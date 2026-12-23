@@ -71,6 +71,7 @@ input[type=range]{height:27px}
 <input id=file type=file accept="audio/*" hidden><small id=status role=status>音楽ファイルから自動で譜面を生成。端末内で処理します。</small><button hidden id=local onclick="choose(2)">読み込んだ曲を選択</button><p id=best></p></aside>
 <section><nav id=diff><button>EASY</button><button>NORMAL</button><button>EXPERT</button></nav>
 <label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.5>
+<label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>判定タイミング <output id=ov></output></label><input id=offset type=range min=-300 max=300>
 <footer><small>＋で判定が遅くなります</small><button onclick="cal()">タップで調整</button></footer>
 <details><summary>判定ライン・レーンの傾き　／　プレビュー</summary>
@@ -84,7 +85,7 @@ input[type=range]{height:27px}
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<label>背景エフェクト<input type=checkbox id=fx></label><label>矢印の方向を厳密に判定（タッチ）<input type=checkbox id=strict></label><p>金色は配点2倍のタップ。フリックは上・左右・斜めに対応。標準では方向自由です。曲の再生時刻と入力時刻の差で判定。±45 ms まで PERFECT、90 まで GREAT、150 まで GOOD。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は見える時間だけを変えます。</p></details>
+<label>背景エフェクト<input type=checkbox id=fx></label><label>矢印の方向を厳密に判定（タッチ）<input type=checkbox id=strict></label><p>金色は配点2倍のタップ。フリックは上・左右・斜めに対応。標準では方向自由です。曲の再生時刻と入力時刻の差で判定。±45 ms まで PERFECT、90 まで GREAT、150 まで GOOD。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。画面上では等速で進みます。</p></details>
 <button class=go onclick="start()">PLAY　▷</button></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は線に沿って左右にスライド（PC は始点キーを長押し）</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
@@ -158,7 +159,28 @@ else if(n.f){tone(t,670,.07,v*.78);tone(t+.016,1050,.075,v*.75);tone(t+.032,1580
 else tone(t,1200,.055,v*.46)
 }
 function sample(i){audio();cue({gold:i===1,f:i===2})}
-function audio(){if(!A){A=new AudioContext();g=A.createGain();g.connect(A.destination);g.gain.value=cfg.vol/100}A.resume()}
+// Keep a steady output-time origin between audio start and pause.
+let origin=null,lag=0,savedOutput=0,warmUntil=0
+$('sync').checked=cfg.sync??(!cfg.offset)
+function syncNote(){$('syncNote').textContent=$('sync').checked?'出力時刻を基準にします。切り替え後は再測定を推奨。':'従来の判定時計を使用。以前の調整値を維持します。'}
+$('sync').onchange=()=>{cfg.sync=$('sync').checked;save();syncNote()}
+syncNote();cfg.sync=$('sync').checked;save()
+function resetClock(){origin=null;warmUntil=A.currentTime+.45;lag=(A.baseLatency||0)+(A.outputLatency||0)}
+function outputTime(stamp){
+let wall=performance.now(),delay=stamp>0&&stamp<=wall&&wall-stamp<500?(wall-stamp)/1000:0
+let engine=A.currentTime
+if(!$('sync').checked)return engine-delay
+if(state==='paused'||state==='ready')return savedOutput
+if(A.state!=='running')return engine-lag
+let ts=A.getOutputTimestamp?.()
+let valid=ts&&ts.contextTime>0&&ts.performanceTime>0&&Math.abs(wall-ts.performanceTime)<500
+let estimated=valid?ts.contextTime+(wall-ts.performanceTime)/1000:engine-lag
+if(valid&&Math.abs(estimated-engine)>Math.max(.5,lag+.2))estimated=engine-lag
+let base=estimated-wall/1000
+if(origin===null||engine<warmUntil||Math.abs(base-origin)>(valid ? .004 : .025))origin=base
+return wall/1000+origin-delay
+}
+function audio(){if(!A){A=new AudioContext();g=A.createGain();g.connect(A.destination);g.gain.value=cfg.vol/100}resetClock();A.resume()}
 function tone(t,f,d,v,type='sine',drop=false){let o=A.createOscillator(),a=A.createGain();o.type=type;o.frequency.value=f;if(drop)o.frequency.exponentialRampToValueAtTime(40,t+.11);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(v,t+.005);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(g);o.start(t);o.stop(t+d)}
 function music(i,t){let root=[[45,41,48,43],[38,41,45,43]][songNo][Math.floor(i/8)%4],hz=n=>440*2**((n-69)/12),r=hz(root),third=[45,38].includes(root)?3:4
 if(i%2===0){tone(t,155,.23,.32,'sine',true);tone(t,r,beat,.17,'triangle')}
@@ -213,22 +235,22 @@ if($('mirror').checked){x=12-w-x;dx=-dx}
 let dir=[0,-90,45,90,-45][(Math.floor(i/16)+songNo)%5]*($('mirror').checked?-1:1)
 notes.push({section,x,w,dx,t:i*beat/2,d,f,s:0,dir,gold:!d&&!f&&i%16===0})}
 add(l,j===12?beat*1.6:0,j===8&&i>=16);if(level&&j===0&&i%32===16)add((l+2)%4,0,false)}
-zero=A.currentTime+2.6;end=96*beat
+zero=A.currentTime+Math.max(2.6,2.5/(.7+cfg.speed*.21)+.32);end=96*beat
 if(songNo===2){notes=chart();end=custom.duration;let src=A.createBufferSource();src.buffer=custom;src.connect(g);src.start(zero)}
 weight=notes.reduce((a,n)=>a+(n.gold?2:1),0);lastHit=-10}
-function now(){return A.currentTime-zero-cfg.offset/1000}
+function now(stamp){return outputTime(stamp)-zero-cfg.offset/1000}
 function judge(n,q,e){n.clean=q!==3;releasedHolds.delete(n);n.s=2;count[q]++;points+=(n.gold?2:1)*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);hp=Math.max(0,Math.min(limit,hp+[1,0,0,-10][q]));if(q!==3)errors.push(e);message=['PERFECT','GREAT','GOOD','MISS'][q]+(q&&q<3?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({gold:n.gold,x:pos(n,1),t:now(),q})}
 function pos(n,u){return n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,u))))}
-function hit(l,id,f=false,angle=0){if(auto||!['ready','play'].includes(state))return
-let t=now()
+function hit(l,id,f=false,angle=0,stamp){if(auto||!['ready','play'].includes(state))return
+let t=now(stamp)
 let pending=Array.from(releasedHolds).find(n=>n.s===1&&n.retake&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:Math.abs(l-pos(n,(t-n.t)/n.d))<=n.w/2+.55))
 if(pending){releasedHolds.delete(pending);pending.retake=false;pending.id=id;held.set(id,pending);return true}
 if(state==='ready')return
 let n,nearest=.151;for(let i=cursor;i<notes.length;i++){let item=notes[i];if(item.t>t+.15)break;let distance=Math.abs(t-item.t);if(distance<nearest&&distance<=.15&&matches(item)){nearest=distance;n=item}}function matches(n){return !n.s&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:l>=n.x-.32&&l<=n.x+n.w+.32)&&(!n.f?!f||typeof id==='number':f&&(typeof id==='number'||!$('strict').checked||Math.cos((angle-n.dir)*Math.PI/180)>.57))}if(!n)return false
 let e=t-n.t;n.e=e;n.q=Math.abs(e)<=.045?0:Math.abs(e)<=.09?1:2;flash[l]=t;cue(n)
 if(n.d){n.s=1;n.id=id;held.set(id,n)}else judge(n,n.q,e);return true}
-function release(id){let n=held.get(id);held.delete(id)
-if(n?.s===1&&(state==='paused'||state==='ready')){releasedHolds.add(n);n.retake=true;n.off=null;return}if(n&&n.s===1&&state==='play')judge(n,now()<n.t+n.d-.09?3:n.q,n.e)}
+function release(id,stamp){let n=held.get(id);held.delete(id)
+if(n?.s===1&&(state==='paused'||state==='ready')){releasedHolds.add(n);n.retake=true;n.off=null;return}if(n&&n.s===1&&state==='play')judge(n,now(stamp)<n.t+n.d-.09?3:n.q,n.e)}
 function score(){return Math.round(points/weight*1e6)}
 function menu(){document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo)}
 function stopAudio(){if(A)A.close();A=null;g=null}
@@ -255,7 +277,7 @@ $('v'+id).textContent=id==='speed'?Number(el.value).toFixed(1):el.value+(id==='o
 $('p'+id).value=el.value
 $('sketch').innerHTML=$('preview').innerHTML
 }
-function freeze(){if(!['play','ready'].includes(state))return;state='paused';A.suspend();let rows=[['speed','ノーツ速度'],['line','判定ライン'],['tilt','遠近感'],['offset','判定タイミング'],['se','判定音']]
+function freeze(){if(!['play','ready'].includes(state))return;savedOutput=outputTime();state='paused';A.suspend();let rows=[['speed','ノーツ速度'],['line','判定ライン'],['tilt','遠近感'],['offset','判定タイミング'],['se','判定音']]
 modal.innerHTML='<b>PAUSE　/　プレイ調整</b><svg id=sketch viewBox="0 0 300 120" style="display:block;width:100%;height:88px;background:#080716;margin-top:8px"></svg>'+rows.map(([id,title])=>{
 let el=$(id);return '<label for="p'+id+'">'+title+'<output id="v'+id+'"></output></label><input type=range id="p'+id+'" min="'+el.min+'" max="'+el.max+'" step="'+(el.step||1)+'" value="'+el.value+'">' }).join('')+'<small>＋で判定が遅くなります。変更は自動保存。</small><nav><button onclick="stopAudio();menu()">選曲へ</button><button onclick="stopAudio();start()">最初から</button><button class=on onclick="resumeGame()">再開 ▷</button></nav>'
 for(let [id] of rows){let el=$('p'+id);el.oninput=()=>tune(id,el.value);el.oninput()}
@@ -264,25 +286,25 @@ function resumeGame(){modal.close();state='ready';resumeAt=performance.now()+150
 let base,samples
 function median(values){let a=[...values].sort((x,y)=>x-y);return Math.round((a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2)}
 function cal(){if(state==='cal'){stopAudio();modal.close()}audio();state='cal';base=A.currentTime+.7;samples=new Map();for(let i=0;i<16;i++)tone(base+i*.6,880,.12,.22);modal.innerHTML='<h2>タイミング調整</h2><p>音に合わせてタップ、またはスペースキー<br>4回以上のズレの中央値を使います</p><button id=pad> TAP </button><p id=read>0 / 16　現在の設定 '+cfg.offset+' ms</p><progress id=measure max=16 value=0 style="width:100%;accent-color:#71ffdf"></progress><p id=hint>同じ拍の入力は1回だけ数えます</p><button onclick="cal()">再測定</button> <button onclick="stopAudio();menu()">戻る</button> <button disabled id=use>適用</button>';modal.showModal();$('pad').onpointerdown=tap}
-function tap(){let t=A.currentTime-base,i=Math.round(t/.6);if(i<0||i>=16||samples.has(i))return;samples.set(i,Math.round((t-i*.6)*1000));let a=[...samples.values()].sort((x,y)=>x-y),m=median(a);$('measure').value=a.length
+function tap(event){let t=outputTime(event?.timeStamp)-base,i=Math.round(t/.6);if(i<0||i>=16||samples.has(i))return;samples.set(i,Math.round((t-i*.6)*1000));let a=[...samples.values()].sort((x,y)=>x-y),m=median(a);$('measure').value=a.length
 $('hint').textContent=a.length<4?'あと '+(4-a.length)+' 回で適用できます':median(a.map(v=>Math.abs(v-m)))>35?'ばらつきが大きめです。再測定がおすすめです。':'設定 '+cfg.offset+' ms → '+m+' ms'
 $('read').textContent=a.length+' / 16　'+m+' ms';$('use').disabled=a.length<4;$('use').onclick=()=>{$('offset').value=m;$('offset').oninput();stopAudio();menu()}}
 modal.oncancel=e=>{e.preventDefault();if(state==='paused')resumeGame();else{stopAudio();menu()}}
-onkeydown=e=>{if(e.repeat)return;if(e.key==='Escape'&&['play','ready'].includes(state)){e.preventDefault();freeze();return}if(state==='cal'&&e.code==='Space'){e.preventDefault();tap()}let l=keys.indexOf(e.key.toLowerCase());if(l>=0)hit(l,l,true)}
-onkeyup=e=>release(keys.indexOf(e.key.toLowerCase()))
+onkeydown=e=>{if(e.repeat)return;if(e.key==='Escape'&&['play','ready'].includes(state)){e.preventDefault();freeze();return}if(state==='cal'&&e.code==='Space'){e.preventDefault();tap(e)}let l=keys.indexOf(e.key.toLowerCase());if(l>=0)hit(l,l,true,0,e.timeStamp)}
+onkeyup=e=>release(keys.indexOf(e.key.toLowerCase()),e.timeStamp)
 let fingers=new Map(),lane;function column(e){return (e.clientX-W/2)/lane+6}
 // Secondary touches do not generate a click. Keep the primary click for keyboard and mouse.
 $('pause').addEventListener('pointerdown',e=>{
 if(e.pointerType==='touch'&&!e.isPrimary){e.preventDefault();freeze()}
 })
-$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,e.clientY,e.clientX,l]);hit(l,'p'+e.pointerId)}
+$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,e.clientY,e.clientX,l]);hit(l,'p'+e.pointerId,false,0,e.timeStamp)}
 $('c').onpointermove=e=>{
 let a=fingers.get(e.pointerId);if(!a)return
 a[0]=column(e);a[2]=e.clientY
 let dx=e.clientX-a[3],dy=a[1]-e.clientY
 if(!a.done&&held.get('p'+e.pointerId)?.s!==1&&Math.hypot(dx,dy)>Math.min(14,H*.021)){
-a.done=hit(a[4],'p'+e.pointerId,true,Math.atan2(dx,dy)*180/Math.PI)}}
-$('c').onpointerup=$('c').onpointercancel=e=>{release('p'+e.pointerId);fingers.delete(e.pointerId)}
+a.done=hit(a[4],'p'+e.pointerId,true,Math.atan2(dx,dy)*180/Math.PI,e.timeStamp)}}
+$('c').onpointerup=$('c').onpointercancel=e=>{release('p'+e.pointerId,e.timeStamp);fingers.delete(e.pointerId)}
 $('c').oncontextmenu=e=>e.preventDefault();document.onvisibilitychange=()=>{if(document.hidden)freeze()}
 let bg=document.createElement('canvas')
 function resize(){W=innerWidth;H=innerHeight;lane=Math.min(W*.081,H*.137);$('c').width=bg.width=W;$('c').height=bg.height=H
@@ -296,16 +318,16 @@ x.fillStyle=grad(h,H,['#442464','#08091d']);x.fillRect(0,h,W,H);x.strokeStyle='#
 onresize=resize;resize()
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
 function label(str,x,y,size,color='white'){ctx.fillStyle=color;ctx.font='italic bold '+size+'px Arial';ctx.textAlign='center';ctx.fillText(str,x,y)}
-function frame(){requestAnimationFrame(frame);if(state==='cal'&&A.currentTime>base+9.3&&!$('pad').disabled){
+function frame(){requestAnimationFrame(frame);if(state==='cal'&&outputTime()>base+9.3&&!$('pad').disabled){
 $('pad').disabled=true;$('pad').textContent='測定終了'
 if(samples.size<4)$('hint').textContent='4回以上の入力が必要です。再測定してください。'
 }
 if(!['play','paused','ready'].includes(state))return
-if(state==='ready'&&performance.now()>=resumeAt){state='play';A.resume()}
+if(state==='ready'&&performance.now()>=resumeAt){state='play';resetClock();A.resume()}
 ctx.drawImage(bg,0,0)
-let t=now(),raw=A.currentTime-zero
+let t=now(),raw=t+cfg.offset/1000
 if(state==='play'){
-while(songNo!==2&&next<192&&next*beat/2<raw+.18){music(next,zero+next*beat/2);next++}
+while(songNo!==2&&next<192&&next*beat/2<A.currentTime-zero+.35){music(next,zero+next*beat/2);next++}
 while(cursor<notes.length&&notes[cursor].s===2)cursor++
 for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+.16)break;if(n.s===2)continue;if(n.retake){n.off??=t;if(t-n.off>.16||t>=n.t+n.d){judge(n,t-n.off<=.09?n.q:3,n.e)}continue}
 if(!auto&&n.s===1&&typeof n.id==='string'){
@@ -313,13 +335,8 @@ let x=fingers.get(+n.id.slice(1))?.[0]
 if(x===undefined||Math.abs(x-pos(n,(t-n.t)/n.d))>n.w/2+.55){n.off??=t;if(t-n.off>.105){judge(n,3,0);continue}}else n.off=null}
 if(auto&&t>=n.t){if(!n.s)cue(n);if(t>=n.t+n.d)judge(n,0,0);else n.s=1}else if(n.s===1&&t>=n.t+n.d)judge(n,n.q,n.e);else if(!n.s&&t>n.t+.15)judge(n,3,0)}
 if((hp<=0&&!practice)||raw>end+.5)return finish(hp<=0&&!practice)}
-let C=W/2,Y=H*cfg.line/100,top=Math.max(shifting?88:63,H*.095),depth=Y-top,travel=2.5/(.7+cfg.speed*.21),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
-function proj(time){let u=1-(time-t)/travel;let z=u/(1+1.25*cfg.tilt/100*(1-u))
-// Compress the distant stretch only. Preserve position and velocity at the join.
-if(z<=0||z>=.65)return z
-let f=z/.65
-return z*(1-.95*cfg.tilt/100*f*(1-f)**2*4)
-}
+let C=W/2,Y=H*cfg.line/100,top=Math.max(shifting?88:63,H*.095),depth=Y-top,travel=2.5/(.7+cfg.speed*.21)*depth/(Y-Math.max(63,H*.095)),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
+function proj(time){return 1+(t-time)/travel}
 function scale(z){return spread(z)}
 function px(l,z){return C+(l-6)*lane*scale(z)}
 function py(z){return top+depth*z}
