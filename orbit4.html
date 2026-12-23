@@ -278,7 +278,12 @@ if(x===undefined||Math.abs(x-pos(n,(t-n.t)/n.d))>n.w/2+.55){n.off??=t;if(t-n.off
 if(auto&&t>=n.t){if(!n.s)cue(n);if(t>=n.t+n.d)judge(n,0,0);else n.s=1}else if(n.s===1&&t>=n.t+n.d)judge(n,n.q,n.e);else if(!n.s&&t>n.t+.15)judge(n,3,0)}
 if((hp<=0&&!practice)||raw>end+.5)return finish(hp<=0&&!practice)}
 let C=W/2,Y=H*cfg.line/100,top=Math.max(63,H*.095),depth=Y-top,travel=2.5/(.7+cfg.speed*.21),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
-function proj(time){let u=1-(time-t)/travel;return u/(1+1.25*cfg.tilt/100*(1-u))}
+function proj(time){let u=1-(time-t)/travel;let z=u/(1+1.25*cfg.tilt/100*(1-u))
+// Compress the distant stretch only. Preserve position and velocity at the join.
+if(z<=0||z>=.65)return z
+let f=z/.65
+return z*(1-.95*cfg.tilt/100*f*(1-f)**2*4)
+}
 function scale(z){return spread(z)}
 function px(l,z){return C+(l-6)*lane*scale(z)}
 function py(z){return top+depth*z}
@@ -298,10 +303,17 @@ for(let side of [-1,1]){
 let edge=side<0?0:12
 for(let i=0;i<5;i++){let x=edge+side*(.35+i*.86);strip(x,x+.035,0,1.5,accent+'88')}
 for(let j=0;j<18;j++){
-let z=proj(t+travel*((j-raw/beat+144)%18)/18)
-let x=px(edge+side*.44,z),y=py(z),h=scale(z)*H*.16
-rect(x,y-h,scale(z)*6,h,accent);rect(x-3*scale(z),y-h,12*scale(z),4,'white')
-strip(edge,edge+side*6,z,z+.005,accent+'88')
+// Keep the approach markers outside the playable lanes.
+let phase=((j/18-raw/travel)%1+1)%1
+let z=proj(t+travel*phase)
+if(z>.12){
+let tail=proj(t+travel*Math.min(1,phase+.055))
+let a=edge+side*.24,b=edge+side*.34
+band(a,b,z,a,b,tail,'#87bfff70')
+}
+let x=px(edge+side*.44,z),y=py(z),h=scale(z)*H*.105
+rect(x,y-h,scale(z)*4,h,accent+'99');rect(x-2*scale(z),y-h,8*scale(z),2,'#c5d9ffad')
+strip(edge,edge+side*6,z,z+.003,accent+'50')
 }}
 strip(0,12,0,1.5,'#090c22ef')
 for(let i=0;i<=12;i++){let d=i%3?.008:.022;strip(i-d,i+d,0,1.5,i===0||i===12?accent:i%3?'#ffffff35':'#b9caff85')}
