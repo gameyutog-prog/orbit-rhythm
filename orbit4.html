@@ -59,6 +59,12 @@ input[type=range]{height:27px}
 #box:has(#pad){width:96vw;padding:8px}
 #calGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
 }
+#diff button{min-width:0;padding-inline:2px}
+#diff button:last-child{color:#e7bfff;border-color:#bd86ff}
+#diff button:last-child.on{background:#cf9eff;color:#151324}
+#masterInfo{display:block;color:#e5caff;margin:12px 0 0;letter-spacing:0}
+#c{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 65px #342166}
+@media(max-width:400px){#diff{gap:4px}#diff button{font-size:clamp(11px,3.5vw,14px)}}
 </style>
 <canvas id=c></canvas><main id=home><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><small>VOL. 04　/　12 LANES</small></header>
 <article><aside><div class=cover>
@@ -82,14 +88,16 @@ input[type=range]{height:27px}
 </svg><h1 id=song></h1><b id=meta></b></div>
 <nav id=tracks><button onclick="choose(0)">01 PRISM</button><button onclick="choose(1)">02 LUNAR</button><button onclick="$('file').click()">＋ 曲を追加</button></nav>
 <input id=file type=file accept="audio/*" hidden><small id=status role=status>音楽ファイルから自動で譜面を生成。端末内で処理します。</small><button hidden id=local onclick="choose(2)">読み込んだ曲を選択</button><p id=best></p></aside>
-<section><nav id=diff><button>EASY</button><button>NORMAL</button><button>EXPERT</button></nav>
+<section><nav id=diff><button>EASY</button><button>NORMAL</button><button>EXPERT</button><button>MASTER</button></nav><small id=masterInfo hidden></small>
 <label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.5>
+<label>落下タイプ<select id=motion><option>奥行き加速</option><option>Y等速</option></select></label>
+<footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
 <footer><small>＋で判定が遅くなります</small><button onclick="cal()">試し打ち・再測定</button></footer>
 <details><summary>判定ライン・レーンの傾き　／　プレビュー</summary>
 <svg id=preview viewBox="0 0 300 120"></svg>
-<label>判定ラインの位置 <output id=lineVal></output></label><input id=line type=range min=62 max=90>
+<label>判定ラインの位置 <output id=lineVal></output></label><input id=line type=range step=.5 min=62 max=90>
 <label>遠近感 <output id=tiltVal></output></label><input id=tilt type=range min=0 max=100>
 <button onclick="resetView()">標準に戻す</button></details>
 <label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
@@ -98,7 +106,7 @@ input[type=range]{height:27px}
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<label>背景エフェクト<input type=checkbox id=fx></label><label>矢印の方向を厳密に判定（タッチ）<input type=checkbox id=strict></label><p>金色は配点2倍のタップ。フリックは上・左右・斜めに対応。標準では方向自由です。曲の再生時刻と入力時刻の差で判定。±45 ms まで PERFECT、90 まで GREAT、150 まで GOOD。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。画面上では等速で進みます。</p></details>
+<label>背景エフェクト<input type=checkbox id=fx></label><label>矢印の方向を厳密に判定（タッチ）<input type=checkbox id=strict></label><p>金色は配点2倍のタップ。フリックは上・左右・斜めに対応。標準では方向自由です。曲の再生時刻と入力時刻の差で判定。±45 ms まで PERFECT、90 まで GREAT、150 まで GOOD。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。「奥行き加速」は手前ほど速く、「Y等速」は縦方向の速度が一定です。</p></details>
 <button class=go onclick="start()">PLAY　▷</button></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は線に沿って左右にスライド（PC は始点キーを長押し）</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
@@ -108,14 +116,36 @@ let W,H,A,g,state='menu',songNo=0,level=1,beat,notes,zero,end,next,points,combo,
 try{cfg=JSON.parse(localStorage.orbit3||'{}')}catch{}
 function save(){try{let saved=JSON.parse(localStorage.orbit3||'{}');for(let k in saved)if(k.startsWith('v4best'))cfg[k]=Math.max(saved[k],cfg[k]||0);localStorage.orbit3=JSON.stringify({...saved,...cfg})}catch{}}
 let custom,trackName='',peaks=[],trackId='',weight,lastHit=0
+// A speed of 10 spans about 0.743 seconds in the reference recording.
+let cinematic=cfg.motion!==1
+if(!cfg.tablet10){
+cfg.tablet10=true
+cfg.previousView={speed:cfg.speed??6,line:cfg.line??83,tilt:cfg.tilt??90,motion:cfg.motion??1}
+cinematic=true
+cfg.motion=0;cfg.linearView??={speed:cfg.speed??6,line:cfg.line??83,tilt:cfg.tilt??90}
+cfg.speed=10;cfg.line=73.5;cfg.tilt=94
+}
+function flight(speed){return cinematic ? .743*2.8/(.7+speed*.21):2.5/(.7+speed*.21)}
+function projectPhase(u){return cinematic?Math.expm1(2.71*u)/Math.expm1(2.71):u}
+function motionHint(){$('motionHint').textContent=cinematic?'手前ほど速く落下　約 '+flight(cfg.speed).toFixed(2)+' 秒':'縦方向の速度を一定に維持'}
+function switchView(next,reset=false){
+cfg[cinematic?'filmView':'linearView']={speed:cfg.speed,line:cfg.line,tilt:cfg.tilt}
+cinematic=next===0;cfg.motion=next;$('motion').selectedIndex=next
+let settings=reset?null:cfg[cinematic?'filmView':'linearView']
+for(let [id,val] of Object.entries(settings??{speed:10,line:73.5,tilt:94}))$(id).value=val
+$('speed').oninput();view();resize()
+}
+function videoPreset(){switchView(0,true)}
+$('motion').selectedIndex=cfg.motion;$('motion').onchange=()=>switchView($('motion').selectedIndex)
 function view(){
+
 cfg.line=+$('line').value;cfg.tilt=+$('tilt').value;save()
 $('lineVal').value=cfg.line+'%';$('tiltVal').value=cfg.tilt+'%'
 let y=cfg.line*1.2,k=spread(0)
 $('preview').innerHTML='<path fill="#332956" d="M'+(150-135*k)+' 10h'+270*k+'L285 '+y+'H15Z"/>'+Array.from({length:13},(_,i)=>'<path stroke="#b49fff" d="M'+(150+(i-6)*22.5*k)+' 10L'+(15+i*22.5)+' '+y+'"/>').join('')+'<path stroke="#71ffdf" stroke-width="4" d="M15 '+y+'H285"/>'
 }
 function spread(z){return 1-(.97*cfg.tilt/100)*(1-z)}
-function resetView(){$('line').value=83;$('tilt').value=90;view()}
+function resetView(){$('line').value=cinematic?73.5:83;$('tilt').value=cinematic?94:90;view()}
 for(let id of ['line','tilt']){$(id).value=cfg[id]??(id==='line'?83:90);$(id).oninput=view}
 view()
 // Each row maps the four original groups to their destinations, before spawning.
@@ -152,11 +182,15 @@ return '<p style="color:#ffe461">SHIFT　/　区間別ノーミス</p><footer st
 function key(){if(isShift())return 'v4bestShift01_'+level+'_'+$('life').selectedIndex
 return  'v4best'+(songNo===2?trackId:songNo)+level+$('life').selectedIndex}
 function choose(i){songNo=i
+$('diff').children[3].hidden=i===2
+if(i===2&&level===3)level=2
+$('masterInfo').hidden=level!==3
+if(level===3)$('masterInfo').textContent='MASTER　'+masterNotes(i,60/[128,156][i],false).length+' NOTES　／　16分連打・同時押し・片手スライド'
 if(i!==0&&$('mode').selectedIndex===3)$('mode').selectedIndex=0
 $('mode').options[3].disabled=i!==0
 $('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').innerHTML='MY<br><em>TRACK</em>';$('meta').textContent=Math.ceil(custom.duration)+' SEC　/　'+chart().length+' NOTES'}
 $('best').textContent=(isShift()?'SHIFT BEST　':'BEST　')+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
-for(let [id,v] of Object.entries({speed:6,offset:0,vol:60})){let e=$(id);e.value=cfg[id]??v;e.oninput=()=>{cfg[id]=+e.value;save();$('sv').value=(cfg.speed||6).toFixed(1);$('ov').value=(cfg.offset||0)+' ms';if(g)g.gain.value=cfg.vol/100};e.oninput()}
+for(let [id,v] of Object.entries({speed:6,offset:0,vol:60})){let e=$(id);e.value=cfg[id]??v;e.oninput=()=>{cfg[id]=+e.value;save();motionHint();$('sv').value=(cfg.speed||6).toFixed(1);$('ov').value=(cfg.offset||0)+' ms';if(g)g.gain.value=cfg.vol/100};e.oninput()}
 $('mode').onchange=()=>choose(songNo);choose(0);$('life').onchange=()=>choose(songNo)
 for(let id of ['mirror','strict','fx']){
 let el=$(id);el.checked=!!cfg[id];el.onchange=()=>{cfg[id]=el.checked;save()}}
@@ -181,7 +215,8 @@ $('sync').checked=canSync&&(cfg.sync??(!cfg.offset))
 function syncNote(){$('syncNote').textContent=!canSync?'自動補正非対応。拍音に合わせて手動補正を測定してください。':$('sync').checked?'自動補正 ON　／　出力時刻が基準です。':'自動補正 OFF　／　再生時計が基準です。'}
 $('sync').onchange=()=>{cfg.sync=$('sync').checked;save();syncNote()}
 syncNote();if(canSync){cfg.sync=$('sync').checked;save()}
-function resetClock(){origin=null;warmUntil=A.currentTime+.45;lag=(A.baseLatency||0)+(A.outputLatency||0)}
+let visualOrigin=null
+function resetClock(){visualOrigin=null;origin=null;warmUntil=A.currentTime+.45;lag=(A.baseLatency||0)+(A.outputLatency||0)}
 function outputTime(stamp){
 let wall=performance.now(),delay=stamp>0&&stamp<=wall&&wall-stamp<500?(wall-stamp)/1000:0
 let engine=A.currentTime
@@ -244,19 +279,75 @@ status.textContent='♪ '+trackName+'　／　自動譜面（タップ中心）'
 if(state==='menu')choose(2)
 }catch{status.textContent='解析できませんでした。拍のはっきりした MP3・WAV をお試しください。'}
 finally{document.querySelector('.go').disabled=false;decoder?.close();$('file').disabled=false}}
+// Four sixteenth-note cells per beat. Uppercase letters are chord accents.
+function masterNotes(song,seconds,shift){
+const bars=[
+'Adjf kdjf Bkdf jdkf','Cjfk djkf Ejdf kdJ-',
+'dfjk fjkd Afjk dfjk','B-kf djfk Cjfk DjK-',
+'Ajfk djkf Bkfj dkfj','Cjfk Djfk Ekdf Jkdf',
+'Adkf jdFk Bjdf kdJ-','L','Bjdf kjdf Ajfk djkf',
+'Cfkj dfjk Edjk fdK-','Adjf kdjf Bkdf jdkf','R',
+'Bkdf jdkf Ajfk djkf','Ejdf kdjk Cfkj dfJ-',
+'dfjk dfjk Afdj kfjd','B-jd kfjk Adjf K-D-',
+'Ajfk djkf Bkfj dkfj','Cjfk djkf Ejdf kdJ-',
+'Bkdf jdkf Adjf kdjf','L','Ajdf kjdf Bjfk djkf',
+'Ekdf Jkdf Cjfk Djfk','R','Bkjf djkf A-jf Z---']
+const chords={A:[0,3],B:[1,2],C:[0,2],E:[1,3],Z:[0,3]}
+let out=[]
+for(let bar=0;bar<24;bar++){
+let pattern=bars[song&&bar<20?(bar+4)%20:bar].replaceAll(' ','')
+let section=bar>>2
+function put(step,k,f=false,d=0,gold=false){
+if(song)k=3-k
+if(shift)k=routes[section][k]
+let w=d||gold||f?3:2+(step+bar)%2,x=k*3+(w===2?(bar+step)%2:0)
+let dx=d?(shift?(routes[section][pattern==='L'?1:2]-k)*.75:(k%2?-2.5:2.5)):0,dir=f?[0,45,-45,90,-90][(bar+step)%5]:0
+if($('mirror').checked){x=12-x-w;dx=-dx;dir=-dir}
+out.push({x,w,dx,dir,t:(bar*4+step/4)*seconds,d:d*seconds,f,gold,section,s:0})
+}
+if(pattern==='L'||pattern==='R'){
+let k=pattern==='L'?0:3
+put(0,k,false,2.5)
+for(let j of [0,2,4,6,8,10])put(j,k===0?2+(j/2)%2:1-(j/2)%2,j===10)
+put(12,0,false,0,true);put(12,3,false,0,true);put(14,1,true);put(14,2,true)
+continue
+}
+for(let j=0;j<16;j++){
+let c=pattern[j];if(c==='-')continue
+if(chords[c])for(let k of chords[c])put(j,k,c==='Z',0,c!=='Z'&&j===0)
+else {
+let k=keys.indexOf(c.toLowerCase()),prev=pattern[j-1],next=pattern[j+1]
+let avoid=[...(chords[prev]||[]),...(chords[next]||[])]
+if(avoid.includes(k)){
+let alt=[k^1,k^2,k^3].find(a=>!avoid.includes(a)&&keys[a]!==prev?.toLowerCase()&&keys[a]!==next?.toLowerCase())
+if(alt!==undefined)k=alt
+}
+put(j,k,c===c.toUpperCase())}
+}
+}
+return out
+}
 const releasedHolds=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){shifting=isShift();releasedHolds.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=[0,0,0,0];errors=[];until=-10
-for(let i=0;i<192;i++){let j=i%16;if(i%2&&!(level===2&&[3,7,11].includes(j)))continue;if(!level&&i%4)continue;if(j===14)continue
+if(level===3)notes=masterNotes(songNo,beat,shifting);else for(let i=0;i<192;i++){let j=i%16;if(i%2&&!(level===2&&[3,7,11].includes(j)))continue;if(!level&&i%4)continue;if(j===14)continue
 let l=([0,2,1,3,2,0,3,1,0,3,1,2,3,1,2,0][j]+Math.floor(i/16)+songNo)%4
 function add(k,d,f){let section=Math.floor(i/32);if(shifting)k=routes[section][k];let w=d?3:level===0?3:2+(i+k)%3,x=Math.min(12-w,Math.max(0,3*k+((i+k)%2)*(3-w))),dx=d&&i%48!==12?(x<5?4:-4):0
 if($('mirror').checked){x=12-w-x;dx=-dx}
 let dir=[0,-90,45,90,-45][(Math.floor(i/16)+songNo)%5]*($('mirror').checked?-1:1)
 notes.push({section,x,w,dx,t:i*beat/2,d,f,s:0,dir,gold:!d&&!f&&i%16===0})}
 add(l,j===12?beat*1.6:0,j===8&&i>=16);if(level&&j===0&&i%32===16)add((l+2)%4,0,false)}
-zero=A.currentTime+Math.max(2.6,2.5/(.7+cfg.speed*.21)+.32);end=96*beat
+zero=A.currentTime+Math.max(2.6,flight(cfg.speed)+.32);end=96*beat
 if(songNo===2){notes=chart();end=custom.duration;let src=A.createBufferSource();src.buffer=custom;src.connect(g);src.start(zero)}
 weight=notes.reduce((a,n)=>a+(n.gold?2:1),0);lastHit=-10}
+// Use the presentation timestamp instead of the variable time spent waiting for JS.
+function presentationTime(frameMs,audio){
+if(!Number.isFinite(frameMs)||A.state!=='running'||(state!=='play'&&state!=='cal'))return audio
+let wall=performance.now(),base=audio-wall/1000
+if(visualOrigin===null||Math.abs(base-visualOrigin)>.075)visualOrigin=base
+else if(A.currentTime<warmUntil)visualOrigin+=(base-visualOrigin)*.16
+return visualOrigin+frameMs/1000
+}
 function now(stamp){return outputTime(stamp)-zero-cfg.offset/1000}
-function judge(n,q,e){n.clean=q!==3;releasedHolds.delete(n);n.s=2;count[q]++;points+=(n.gold?2:1)*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);hp=Math.max(0,Math.min(limit,hp+[1,0,0,-10][q]));if(q!==3)errors.push(e);message=['PERFECT','GREAT','GOOD','MISS'][q]+(q&&q<3?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({gold:n.gold,x:pos(n,1),t:now(),q})}
+function judge(n,q,e){n.clean=q!==3;releasedHolds.delete(n);n.s=2;count[q]++;points+=(n.gold?2:1)*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);hp=Math.max(0,Math.min(limit,hp+[1,0,0,-10][q]));if(q!==3)errors.push(e);message=['PERFECT','GREAT','GOOD','MISS'][q]+(q&&q<3?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({w:n.w,colour:n.gold?"#ffe072":n.f?"#ff7ed7":n.d?mint:"#82cfff",gold:n.gold,x:pos(n,1),t:now(),q})}
 function pos(n,u){return n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,u))))}
 function hit(l,id,f=false,angle=0,stamp){if(auto||!['ready','play'].includes(state))return
 let t=now(stamp)
@@ -264,6 +355,7 @@ let pending=Array.from(releasedHolds).find(n=>n.s===1&&n.retake&&(typeof id==='n
 if(pending){releasedHolds.delete(pending);pending.retake=false;pending.id=id;held.set(id,pending);return true}
 if(state==='ready')return
 let n,nearest=.151;for(let i=cursor;i<notes.length;i++){let item=notes[i];if(item.t>t+.15)break;let distance=Math.abs(t-item.t);if(distance<nearest&&distance<=.15&&matches(item)){nearest=distance;n=item}}function matches(n){return !n.s&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:l>=n.x-.32&&l<=n.x+n.w+.32)&&(!n.f?!f||typeof id==='number':f&&(typeof id==='number'||!$('strict').checked||Math.cos((angle-n.dir)*Math.PI/180)>.57))}if(!n)return false
+if(typeof id==='string'&&!f&&notes.slice(cursor,cursor+8).some(other=>!other.s&&other.f&&l>=other.x-.32&&l<=other.x+other.w+.32&&Math.abs(t-other.t)<nearest))return false
 let e=t-n.t;n.e=e;n.q=Math.abs(e)<=.045?0:Math.abs(e)<=.09?1:2;flash[l]=t;cue(n)
 if(n.d){n.s=1;n.id=id;held.set(id,n)}else judge(n,n.q,e);return true}
 function release(id,stamp){let n=held.get(id);held.delete(id)
@@ -287,7 +379,7 @@ function applyTiming(target,previous){
 $('offset').value=target;$('offset').oninput()
 let b=$('adjust');b.textContent=target+' ms に設定済み　／　戻す';b.onclick=()=>applyTiming(previous,target)}
 function finish(fail){document.body.className="";stopAudio();state='result';$('pause').hidden=true;let s=score();if(!fail&&!practice&&!auto){cfg[key()]=Math.max(s,cfg[key()]||0);save()}
-modal.innerHTML='<b>'+[ 'PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+$('diff').children[level].textContent+'</b><h2>'+(auto?'AUTO':fail?'FAILED':count[0]===notes.length?'ALL PERFECT':maxCombo===notes.length?'FULL COMBO':'CLEAR')+'</h2><h2>'+s.toLocaleString()+'</h2>MAX COMBO　'+maxCombo+' / '+notes.length+'<p>'+count.map((v,i)=>['PERFECT','GREAT','GOOD','MISS'][i]+'　'+v).join('　')+'</p>'+shiftSummary()+graph()+suggestion()+'<p>'+(auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<2&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p><button onclick="menu()">選曲へ</button> <button onclick="start()">リトライ</button>';modal.showModal()}
+modal.innerHTML='<b>'+[ 'PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+$('diff').children[level].textContent+'</b><h2>'+(auto?'AUTO':fail?'FAILED':count[0]===notes.length?'ALL PERFECT':maxCombo===notes.length?'FULL COMBO':'CLEAR')+'</h2><h2>'+s.toLocaleString()+'</h2>MAX COMBO　'+maxCombo+' / '+notes.length+'<p>'+count.map((v,i)=>['PERFECT','GREAT','GOOD','MISS'][i]+'　'+v).join('　')+'</p>'+shiftSummary()+graph()+suggestion()+'<p>'+(auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p><button onclick="menu()">選曲へ</button> <button onclick="start()">リトライ</button>';modal.showModal()}
 function tune(id,value){
 let el=$(id);el.value=value;el.oninput()
 $('v'+id).textContent=id==='speed'?Number(el.value).toFixed(1):el.value+(id==='offset'?' ms':'%')
@@ -305,7 +397,7 @@ function median(values){let a=[...values].sort((x,y)=>x-y);return Math.round((a[
 function cal(){
 draft={speed:cfg.speed,offset:cfg.offset,sync:$('sync').checked}
 state='cal'
-modal.innerHTML='<b>BEAT CHECK　/　100 BPM</b><div id=calGrid><div><button id=pad aria-label="拍音に合わせてタップ"><svg viewBox="0 0 300 130" preserveAspectRatio="none"><path d="M123 0H177L265 130H35Z" fill="#302b52"/><path d="M0 105H300" stroke="#71ffdf" stroke-width="3"/>'+Array.from({length:6},(_,i)=>'<rect id="dot'+i+'" height="6" rx="2" fill="white"/>').join('')+'<text x="150" y="125" text-anchor="middle" fill="#71ffdf">TAP</text></svg></button><p id=read></p><progress id=measure max=16 value=0 style="width:100%;accent-color:#71ffdf"></progress></div><div><label>落下速度 <output id=cs></output></label><input type=range id=cSpeed min=1 max=12 step=.5><label><span id=cStatus>自動補正</span><input type=checkbox id=cSync></label><label>手動補正 <output id=co></output></label><input type=range id=cOffset min=-300 max=300><small>＋で到達と判定が遅くなります</small></div></div><p id=hint></p><nav><button id=again>再測定</button><button id=try>試し打ち</button><button onclick="stopAudio();menu()">取消</button><button class=on id=use>適用</button></nav>'
+modal.innerHTML='<b>BEAT CHECK　/　100 BPM</b><div id=calGrid><div><button id=pad aria-label="拍音に合わせてタップ"><svg viewBox="0 0 300 130" preserveAspectRatio="none"><path d="'+('M'+(150-92*spread(0))+' 0H'+(150+92*spread(0))+'L'+(150+92*spread(130/105))+' 130H'+(150-92*spread(130/105))+'Z')+'" fill="#302b52"/><path d="M0 105H300" stroke="#71ffdf" stroke-width="3"/>'+Array.from({length:6},(_,i)=>'<rect id="dot'+i+'" height="6" rx="2" fill="white"/>').join('')+'<text x="150" y="125" text-anchor="middle" fill="#71ffdf">TAP</text></svg></button><p id=read></p><progress id=measure max=16 value=0 style="width:100%;accent-color:#71ffdf"></progress></div><div><label>落下速度 <output id=cs></output></label><input type=range id=cSpeed min=1 max=12 step=.5><label><span id=cStatus>自動補正</span><input type=checkbox id=cSync></label><label>手動補正 <output id=co></output></label><input type=range id=cOffset min=-300 max=300><small>＋で到達と判定が遅くなります</small></div></div><p id=hint></p><nav><button id=again>再測定</button><button id=try>試し打ち</button><button onclick="stopAudio();menu()">取消</button><button class=on id=use>適用</button></nav>'
 $('cSpeed').value=draft.speed;$('cSync').checked=draft.sync;$('cSync').disabled=!canSync
 $('cSpeed').oninput=()=>{$('cs').value=(draft.speed=+$('cSpeed').value).toFixed(1)}
 $('cSpeed').oninput()
@@ -331,12 +423,12 @@ $('read').textContent=measuring?'測定　0 / 16　補正なしで計測':'試�
 $('hint').textContent=measuring?'音に合わせて4回以上タップ（Space可）。測定値で手動補正を置き換えます。':'白いノーツが線に重なる瞬間にタップ。試し打ちでは補正値は変わりません。'
 showOffset()
 }
-function paintCheck(){
-let t=outputTime()-base,travel=2.5/(.7+draft.speed*.21),offset=draft.measuring?0:draft.offset/1000
+function paintCheck(frameMs){
+let t=presentationTime(frameMs,outputTime())-base,travel=flight(draft.speed),offset=draft.measuring?0:draft.offset/1000
 if($('cStatus').textContent!==clockStatus)$('cStatus').textContent=clockStatus
 let first=Math.max(0,Math.floor((t-offset)/.6))
 for(let j=0;j<6;j++){
-let n=first+j,d=$('dot'+j),z=1+(t-n*.6-offset)/travel,w=44+140*z
+let n=first+j,d=$('dot'+j),z=projectPhase(1+(t-n*.6-offset)/travel),w=184*spread(z)
 d.style.display=n<16&&z>=0&&z<1.2?'':'none'
 d.setAttribute('x',150-w/2);d.setAttribute('width',Math.max(0,w));d.setAttribute('y',105*z-3)
 }
@@ -360,22 +452,26 @@ $('hint').textContent=median(a.map(v=>Math.abs(v-m)))>35?'ばらつきが大き�
 modal.oncancel=e=>{e.preventDefault();if(state==='paused')resumeGame();else{stopAudio();menu()}}
 onkeydown=e=>{if(e.repeat)return;if(e.key==='Escape'&&['play','ready'].includes(state)){e.preventDefault();freeze();return}if(state==='cal'&&e.code==='Space'){e.preventDefault();tap(e)}let l=keys.indexOf(e.key.toLowerCase());if(l>=0)hit(l,l,true,0,e.timeStamp)}
 onkeyup=e=>release(keys.indexOf(e.key.toLowerCase()),e.timeStamp)
-let fingers=new Map(),lane;function column(e){return (e.clientX-W/2)/lane+6}
+let fingers=new Map(),lane;function column(e){return (e.clientX-innerWidth/2)/lane+6}
 // Secondary touches do not generate a click. Keep the primary click for keyboard and mouse.
 $('pause').addEventListener('pointerdown',e=>{
 if(e.pointerType==='touch'&&!e.isPrimary){e.preventDefault();freeze()}
 })
-$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,e.clientY,e.clientX,l]);hit(l,'p'+e.pointerId,false,0,e.timeStamp)}
+$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,e.clientY-(innerHeight-H)/2,e.clientX,l]);hit(l,'p'+e.pointerId,false,0,e.timeStamp)}
 $('c').onpointermove=e=>{
 let a=fingers.get(e.pointerId);if(!a)return
-a[0]=column(e);a[2]=e.clientY
+a[0]=column(e);a[2]=e.clientY-(innerHeight-H)/2;
 let dx=e.clientX-a[3],dy=a[1]-e.clientY
 if(!a.done&&held.get('p'+e.pointerId)?.s!==1&&Math.hypot(dx,dy)>Math.min(14,H*.021)){
 a.done=hit(a[4],'p'+e.pointerId,true,Math.atan2(dx,dy)*180/Math.PI,e.timeStamp)}}
 $('c').onpointerup=$('c').onpointercancel=e=>{release('p'+e.pointerId,e.timeStamp);fingers.delete(e.pointerId)}
 $('c').oncontextmenu=e=>e.preventDefault();document.onvisibilitychange=()=>{if(document.hidden)freeze()}
 let bg=document.createElement('canvas')
-function resize(){W=innerWidth;H=innerHeight;lane=Math.min(W*.081,H*.137);$('c').width=bg.width=W;$('c').height=bg.height=H
+function resize(){
+W=Math.round(Math.min(innerWidth,innerHeight*1.5));H=Math.round(W/1.5)
+$('c').style.width=W+'px';$('c').style.height=H+'px'
+$('pause').style.top=((innerHeight-H)/2+6)+'px';$('pause').style.right=((innerWidth-W)/2+6)+'px'
+lane=W*.074;$('c').width=bg.width=W;$('c').height=bg.height=H
 let x=bg.getContext('2d'),h=H*.65,r=Math.min(W*.24,H*.28),a=W*.43,y=h-r*.88
 function grad(t,b,colors){let z=x.createLinearGradient(0,t,0,b);colors.forEach((c,i)=>z.addColorStop(i/(colors.length-1),c));return z}
 x.fillStyle=grad(0,H,['#080d26','#30246a','#bc559b','#271d50','#08091e']);x.fillRect(0,0,W,H)
@@ -386,11 +482,11 @@ x.fillStyle=grad(h,H,['#442464','#08091d']);x.fillRect(0,h,W,H);x.strokeStyle='#
 onresize=resize;resize()
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
 function label(str,x,y,size,color='white'){ctx.fillStyle=color;ctx.font='italic bold '+size+'px Arial';ctx.textAlign='center';ctx.fillText(str,x,y)}
-function frame(){requestAnimationFrame(frame);if(state==='cal'){paintCheck();return}
+function frame(frameMs){requestAnimationFrame(frame);if(state==='cal'){paintCheck(frameMs);return}
 if(!['play','paused','ready'].includes(state))return
 if(state==='ready'&&performance.now()>=resumeAt){state='play';resetClock();A.resume()}
 ctx.drawImage(bg,0,0)
-let t=now(),raw=t+cfg.offset/1000
+let t=now(),raw=t+cfg.offset/1000,paint=presentationTime(frameMs,raw+zero)-zero-cfg.offset/1000
 if(state==='play'){
 while(songNo!==2&&next<192&&next*beat/2<A.currentTime-zero+.35){music(next,zero+next*beat/2);next++}
 while(cursor<notes.length&&notes[cursor].s===2)cursor++
@@ -400,8 +496,10 @@ let x=fingers.get(+n.id.slice(1))?.[0]
 if(x===undefined||Math.abs(x-pos(n,(t-n.t)/n.d))>n.w/2+.55){n.off??=t;if(t-n.off>.105){judge(n,3,0);continue}}else n.off=null}
 if(auto&&t>=n.t){if(!n.s)cue(n);if(t>=n.t+n.d)judge(n,0,0);else n.s=1}else if(n.s===1&&t>=n.t+n.d)judge(n,n.q,n.e);else if(!n.s&&t>n.t+.15)judge(n,3,0)}
 if((hp<=0&&!practice)||raw>end+.5)return finish(hp<=0&&!practice)}
-let C=W/2,Y=H*cfg.line/100,top=Math.max(shifting?88:63,H*.095),depth=Y-top,travel=2.5/(.7+cfg.speed*.21)*depth/(Y-Math.max(63,H*.095)),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
-function proj(time){return 1+(t-time)/travel}
+t=paint;raw=t+cfg.offset/1000
+let C=W/2,Y=H*cfg.line/100,top=cinematic?Math.max(shifting?88:W<540?62:30,H*.1125):Math.max(shifting?88:63,H*.095),depth=Y-top,travel=cinematic?flight(cfg.speed):flight(cfg.speed)*depth/(Y-Math.max(63,H*.095)),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
+// Only presentation changes. The judgement and song clocks share the original note times.
+function proj(time){return projectPhase(1+(t-time)/travel)}
 function scale(z){return spread(z)}
 function px(l,z){return C+(l-6)*lane*scale(z)}
 function py(z){return top+depth*z}
@@ -410,14 +508,14 @@ ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(px(l,z),py(z));ctx.lineTo(px(r,z)
 function strip(l,r,z,v,color){band(l,r,z,l,r,v,color)}
 if(songNo){
 rect(0,0,W,H,'#060e32');ctx.beginPath();ctx.arc(C,H*.33,H*.232,0,7);ctx.fillStyle='#96cbff';ctx.fill();ctx.beginPath();ctx.arc(C+H*.06,H*.28,H*.215,0,7);ctx.fillStyle='#060e32';ctx.fill()
-}else rect(0,0,W,H,'#10062255')
+}else rect(0,0,W,H,cinematic?'#070d42aa':'#10062255')
 if($('fx').checked){
 ctx.globalAlpha=.14+.13*pulse
 for(let i=0;i<16;i++){let a=i*Math.PI/8+raw*.12;ctx.beginPath();ctx.moveTo(C,top);for(let j of [a,a+.045])ctx.lineTo(C+Math.cos(j)*(W+H),top+Math.sin(j)*(W+H));ctx.fillStyle=accent;ctx.fill()}
 ctx.globalAlpha=1
 for(let i=0;i<90;i++){let u=(i*.618+raw*.18+5)%1,a=i*45;rect(C+Math.cos(a)*W*u,top+Math.sin(a)*H*u,1+3*u,songNo?2:8,accent)}
 }
-for(let side of [-1,1]){
+if(!cinematic)for(let side of [-1,1]){
 let edge=side<0?0:12
 for(let i=0;i<5;i++){let x=edge+side*(.35+i*.86);strip(x,x+.035,0,1.5,accent+'88')}
 // Stationary, evenly spaced edge marks provide a screen-space speed reference.
@@ -427,24 +525,62 @@ let z=1-j*pitch/depth,y=Y-j*pitch,x=px(edge,z),len=j%3?6:13
 rect(side<0?x-len:x,y-1,len,2,j%3?'#c5d9ff88':mint)
 if(j%3===0)rect(side<0?x-len-2:x+len,y-3,2,6,accent)
 }}
-strip(0,12,0,1.5,'#090c22ef')
-for(let i=0;i<=12;i++){let d=i%3?.008:.022;strip(i-d,i+d,0,1.5,i===0||i===12?accent:i%3?'#ffffff35':'#b9caff85')}
-for(let i=Math.max(0,Math.ceil(t/beat));i*beat<t+travel;i++){let z=proj(i*beat);strip(0,12,z,z+.003,i%4?'#ceebff36':'#ceebff88')}
-ctx.shadowBlur=15;ctx.shadowColor=mint;strip(0,12,.996,1.006,mint);ctx.shadowBlur=0
-for(let i=0;i<4;i++)label(keys[i].toUpperCase(),px(i*3+1.5,1.065),Y+H*.082,19,'#ccdafd')
+if(cinematic){
+let floor=ctx.createLinearGradient(0,top,0,H)
+floor.addColorStop(0,'#080d2fbb');floor.addColorStop(.67,'#0a113699');floor.addColorStop(1,'#4046b74a')
+strip(0,12,0,1.9,floor)
+for(let i=0;i<12;i+=2)strip(i,i+1,0,1.9,'#c5daff09')
+}else strip(0,12,0,1.5,'#090c22ef')
+for(let i=0;i<=12;i++){let d=i%3?.008:.022;strip(i-d,i+d,0,1.5,cinematic?(i===0||i===12?'#dcedffaa':'#d9e9ff22'):i===0||i===12?accent:i%3?'#ffffff35':'#b9caff85')}
+if(!cinematic)for(let i=Math.max(0,Math.ceil(t/beat));i*beat<t+travel;i++){let z=proj(i*beat);strip(0,12,z,z+.003,i%4?'#ceebff36':'#ceebff88')}
+let half=Math.min(H*.029,lane*.37)/depth
+if(cinematic){
+strip(0,12,1-half,1+half,'#100b39cc')
+ctx.shadowBlur=10;ctx.shadowColor='#cf79ff'
+for(let z of [1-half,1+half])strip(0,12,z-1/depth,z+1/depth,'#dc97ff')
+ctx.shadowBlur=0
+for(let i=0;i<=12;i++)strip(i-.012,i+.012,1-half,1+half,'#ebc8ff80')
+}else {ctx.shadowBlur=15;ctx.shadowColor=mint;strip(0,12,.996,1.006,mint);ctx.shadowBlur=0}
+for(let i=0;i<4;i++)label(keys[i].toUpperCase(),px(i*3+1.5,1.065),Y+H*.093,Math.min(19,H*.04),'#ccdafd')
+if(cinematic){
+ctx.save();ctx.globalCompositeOperation='lighter'
+for(let b of burst){
+let u=(t-b.t)/.32;if(u<0||u>=1)continue
+let x=px(b.x,1),radius=lane*b.w*.56,h=Math.min(depth*.44,radius*1.6)
+let light=ctx.createLinearGradient(0,Y-h,0,Y+half*depth)
+light.addColorStop(0,b.colour+'00');light.addColorStop(.82,b.colour+'6a');light.addColorStop(1,b.colour+'00')
+ctx.globalAlpha=.68*(1-u)**2
+rect(x-radius,Y-h,radius*2,h+half*depth,light)
+ctx.shadowBlur=18;ctx.shadowColor=b.colour
+rect(x-radius,Y-2,radius*2,4,b.colour)
+ctx.shadowBlur=0
+for(let j=0;j<12;j++){
+ctx.save()
+ctx.translate(x+radius*Math.sin(j*7.7)*(.55+.48*u),Y-h*(.3+.7*(j%5)/4)*u)
+ctx.rotate(j+u*4);let r=(1-u)*Math.min(5,lane*.12)
+rect(-r/2,-r,r,r*2,j%2?'white':b.colour);ctx.restore()
+}
+}
+ctx.restore()
+}
 function cap(x,w,z,col,f,dir=0,gold=false){
-let size=.38+.62*scale(z),h=(7+2*scale(z))/depth
-ctx.shadowBlur=10;ctx.shadowColor=col
+let size=cinematic?Math.max(.12,scale(z)):.38+.62*scale(z),h=cinematic?half*size:(7+2*scale(z))/depth
+if(cinematic&&z<0)return
+ctx.shadowBlur=cinematic?6*size:10;ctx.shadowColor=col
 strip(x-w/2+.05,x+w/2-.05,z-h,z+h,col);ctx.shadowBlur=0
 strip(x-w/2+.05,x+w/2-.05,z+h,z+h*1.25,'#7863ae')
 strip(x-w/2+.11,x+w/2-.11,z-h*.7,z-h*.32,'white')
+if(cinematic){
+strip(x-w/2+.09,x+w/2-.09,z-h*.72,z+h*.56,gold?'#fff3a7':f?'#ffacd8':col===mint?'#9bffe5':'#f2edff')
+strip(x-w/2+.05,x+w/2-.05,z+h*.68,z+h,gold?'#ffbe33':f?pink:col===mint?'#0bdda0':'#67deff')
+}
 if(gold){
 strip(x-w/2+.05,x+w/2-.05,z+h*.62,z+h*1.25,'#e67b05')
 let cx=px(x,z),cy=py(z)
-ctx.save();ctx.translate(cx,cy);ctx.scale(size,size);ctx.rotate(Math.PI/4)
+ctx.save();ctx.translate(cx,cy);let gem=cinematic?Math.min(1,half*depth/13)*size:size;ctx.scale(gem,gem);ctx.rotate(Math.PI/4)
 rect(-8,-8,16,16,'#382203');rect(-5,-5,10,10,'#fff59b');ctx.restore()
 }
-if(f){ctx.save();ctx.translate(px(x,z),py(z)-25*size);ctx.rotate(dir*Math.PI/180);ctx.scale(size,size)
+if(f){ctx.save();ctx.translate(px(x,z),py(z)-(cinematic?half*depth+17:25)*size);ctx.rotate(dir*Math.PI/180);ctx.scale(size,size)
 ctx.beginPath();ctx.moveTo(0,-21);ctx.lineTo(20,1);ctx.lineTo(8,1);ctx.lineTo(8,15);ctx.lineTo(-8,15);ctx.lineTo(-8,1);ctx.lineTo(-20,1);ctx.closePath()
 ctx.lineJoin='round';ctx.strokeStyle='#200e2e';ctx.lineWidth=9;ctx.stroke();ctx.fillStyle='#db126f';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();ctx.restore()}}
 for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+travel)break;if(n.s===2)continue
@@ -464,9 +600,11 @@ ctx.globalAlpha=.22;strip(l-.55,l+.55,.65,1.4,mint);ctx.globalAlpha=1
 ctx.strokeStyle=mint;ctx.lineWidth=2
 for(let [a,b,r] of [[x,Y,15],[x,y,27]]){ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.stroke()}
 }
-for(let b of burst){let u=(t-b.t)/.34;ctx.globalAlpha=1-u
+if(!cinematic)for(let b of burst){let u=Math.max(0,t-b.t)/.34;ctx.globalAlpha=1-u
 for(let j=0;j<14;j++){let a=j*2.4;rect(px(b.x,1)+Math.cos(a)*u*lane*1.6,Y-u*(60+j*7),4,9,b.gold?'#ffe461':j%2?accent:mint)}ctx.globalAlpha=1}
-rect(0,0,W,60,'#090b20fa');rect(0,58,W*Math.max(0,Math.min(1,t/end)),2,accent)
+let openHUD=cinematic&&W>=540&&!shifting
+if(!openHUD)rect(0,0,W,60,'#090b20fa');else{rect(0,0,145,48,'#080d32ac');rect(W-230,0,230,48,'#080d32ac')}
+rect(0,openHUD?0:58,W*Math.max(0,Math.min(1,t/end)),2,accent)
 if(shifting)drawShift(t);label(String(score()).padStart(7,'0'),67,33,22)
 let wide=W>=(shifting?540:580)&&W>H,len=wide?Math.min(210,W*.5-200):Math.min(210,W*.36),left=W-69-len
 label((auto?'AUTO':practice?'FREE':'LIFE')+'   '+hp+' / '+limit,left+len/2,24,12)
@@ -478,8 +616,10 @@ if(rank&&$('fx').checked){ctx.globalAlpha=.45+pop*.4
 for(let j=0;j<rank;j++)for(let side of [-1,1]){
 let x=side<0?j*7:W-5-j*7;rect(x,H*.56-H*.11*rank,4,H*.12*rank,color)}
 ctx.globalAlpha=1}
-if(wide)label(combo+' COMBO',C-56,35,15+pop*2,color);else{label(combo,C,H*.34,36+rank*2+pop*3,color);label('COMBO',C,H*.34+17,12,color)}}
-if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=5;label(message,wide?C+53:C,wide?35:Y-Math.min(103,depth*.32),wide?14:Math.min(22,H*.045),message==='MISS'?pink:mint);ctx.shadowBlur=0}
+if(openHUD){label('COMBO',W*.855,H*.40,Math.min(17,H*.038),'#e4cdff');label(combo,W*.855,H*.49,Math.min(55,H*.081)+pop*3,color)}
+else if(W<540){label(combo+' COMBO',W*.5,Math.min(H-5,Y+H*.23),13,color)}else if(wide)label(combo+' COMBO',C-56,35,15+pop*2,color);else{label(combo,C,H*.34,36+rank*2+pop*3,color);label('COMBO',C,H*.34+17,12,color)}}
+if(t<until&&W<540)label(message,C,Y+H*.16,13,message==='MISS'?pink:mint)
+else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message==='MISS'?pink:mint);ctx.shadowBlur=0}
 if(state==='ready'){
 rect(0,0,W,H,'#090b203d')
 if(notes.some(n=>n.s===1&&n.retake))label('緑のノーツをもう一度長押し',C,H*.58,15,mint)
