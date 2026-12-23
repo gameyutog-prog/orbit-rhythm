@@ -78,7 +78,8 @@ input[type=range]{height:27px}
 <label>判定ラインの位置 <output id=lineVal></output></label><input id=line type=range min=62 max=90>
 <label>遠近感 <output id=tiltVal></output></label><input id=tilt type=range min=0 max=100>
 <button onclick="resetView()">標準に戻す</button></details>
-<label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option></select></label>
+<label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
+<div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが6拍前から次の並びを予告します。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
 <label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
@@ -103,11 +104,46 @@ function spread(z){return 1-(.97*cfg.tilt/100)*(1-z)}
 function resetView(){$('line').value=83;$('tilt').value=90;view()}
 for(let id of ['line','tilt']){$(id).value=cfg[id]??(id==='line'?83:90);$(id).oninput=view}
 view()
-function key(){return 'v4best'+(songNo===2?trackId:songNo)+level+$('life').selectedIndex}
-function choose(i){songNo=i;Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').innerHTML='MY<br><em>TRACK</em>';$('meta').textContent=Math.ceil(custom.duration)+' SEC　/　'+chart().length+' NOTES'}
-$('best').textContent='BEST　'+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
+// Each row maps the four original groups to their destinations, before spawning.
+const routes=[[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,2,1,0],[1,0,3,2],[3,0,1,2]]
+let shifting=false
+function isShift(){return songNo===0&&$('mode').selectedIndex===3}
+function layoutFor(i){
+let order=[]
+routes[i].forEach((dest,src)=>order[$('mirror').checked?3-dest:dest]=src+1)
+return order.join(' ')
+}
+function drawShift(t){
+let b=Math.max(0,t/beat),i=Math.min(5,Math.floor(b/16)),left=Math.ceil(16*(i+1)-b),warn=i<5&&left<=6
+let span=Math.min(W,590),x=(W-span)/2,size=Math.min(16,span/24)
+rect(0,60,W,26,'#19132f')
+label('SHIFT '+(i+1)+'/6',x+span*.13,78,size,'#ffe461')
+label(layoutFor(i),x+span*.365,78,size,mint)
+if(warn){
+rect(x+span*.47,60,span*.53,26,'#ffe461')
+label('NEXT  '+layoutFor(i+1),x+span*.67,77,size,'#151324')
+rect(x+span*.86,62,span*.135,22,'#19132f')
+label(left+'拍',x+span*.927,78,size,'#ffe461')
+for(let j=0;j<6;j++)rect(x+span*(.48+j*.062),81,span*.055,3,j<left?'#19132f':'#d2b543')
+}else for(let j=0;j<6;j++)rect(x+span*(.52+j*.077),70,span*.065,5,j<=i?'#ffe461':'#574a78')
+}
+function shiftSummary(){
+if(!shifting)return ''
+let cells=routes.map((_,i)=>{
+let part=notes.filter(n=>n.section===i),done=part.every(n=>n.s===2),clean=done&&part.every(n=>n.clean)
+return '<span style="padding:6px;color:#101124;background:'+(clean?mint:done?pink:'#aaa')+'">'+(i+1)+(clean?' ✓':done?' ×':' …')+'</span>'
+})
+return '<p style="color:#ffe461">SHIFT　/　区間別ノーミス</p><footer style="gap:2px;font-size:12px">'+cells.join('')+'</footer>'
+}
+function key(){if(isShift())return 'v4bestShift01_'+level+'_'+$('life').selectedIndex
+return  'v4best'+(songNo===2?trackId:songNo)+level+$('life').selectedIndex}
+function choose(i){songNo=i
+if(i!==0&&$('mode').selectedIndex===3)$('mode').selectedIndex=0
+$('mode').options[3].disabled=i!==0
+$('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').innerHTML='MY<br><em>TRACK</em>';$('meta').textContent=Math.ceil(custom.duration)+' SEC　/　'+chart().length+' NOTES'}
+$('best').textContent=(isShift()?'SHIFT BEST　':'BEST　')+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
 for(let [id,v] of Object.entries({speed:6,offset:0,vol:60})){let e=$(id);e.value=cfg[id]??v;e.oninput=()=>{cfg[id]=+e.value;save();$('sv').value=(cfg.speed||6).toFixed(1);$('ov').value=(cfg.offset||0)+' ms';if(g)g.gain.value=cfg.vol/100};e.oninput()}
-choose(0);$('life').onchange=()=>choose(songNo)
+$('mode').onchange=()=>choose(songNo);choose(0);$('life').onchange=()=>choose(songNo)
 for(let id of ['mirror','strict','fx']){
 let el=$(id);el.checked=!!cfg[id];el.onchange=()=>{cfg[id]=el.checked;save()}}
 $('se').value=cfg.se??65
@@ -169,19 +205,19 @@ status.textContent='♪ '+trackName+'　／　自動譜面（タップ中心）'
 if(state==='menu')choose(2)
 }catch{status.textContent='解析できませんでした。拍のはっきりした MP3・WAV をお試しください。'}
 finally{document.querySelector('.go').disabled=false;decoder?.close();$('file').disabled=false}}
-const releasedHolds=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){releasedHolds.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=[0,0,0,0];errors=[];until=-10
+const releasedHolds=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){shifting=isShift();releasedHolds.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=[0,0,0,0];errors=[];until=-10
 for(let i=0;i<192;i++){let j=i%16;if(i%2&&!(level===2&&[3,7,11].includes(j)))continue;if(!level&&i%4)continue;if(j===14)continue
 let l=([0,2,1,3,2,0,3,1,0,3,1,2,3,1,2,0][j]+Math.floor(i/16)+songNo)%4
-function add(k,d,f){let w=d?3:level===0?3:2+(i+k)%3,x=Math.min(12-w,Math.max(0,3*k+((i+k)%2)*(3-w))),dx=d&&i%48!==12?(x<5?4:-4):0
+function add(k,d,f){let section=Math.floor(i/32);if(shifting)k=routes[section][k];let w=d?3:level===0?3:2+(i+k)%3,x=Math.min(12-w,Math.max(0,3*k+((i+k)%2)*(3-w))),dx=d&&i%48!==12?(x<5?4:-4):0
 if($('mirror').checked){x=12-w-x;dx=-dx}
 let dir=[0,-90,45,90,-45][(Math.floor(i/16)+songNo)%5]*($('mirror').checked?-1:1)
-notes.push({x,w,dx,t:i*beat/2,d,f,s:0,dir,gold:!d&&!f&&i%16===0})}
+notes.push({section,x,w,dx,t:i*beat/2,d,f,s:0,dir,gold:!d&&!f&&i%16===0})}
 add(l,j===12?beat*1.6:0,j===8&&i>=16);if(level&&j===0&&i%32===16)add((l+2)%4,0,false)}
 zero=A.currentTime+2.6;end=96*beat
 if(songNo===2){notes=chart();end=custom.duration;let src=A.createBufferSource();src.buffer=custom;src.connect(g);src.start(zero)}
 weight=notes.reduce((a,n)=>a+(n.gold?2:1),0);lastHit=-10}
 function now(){return A.currentTime-zero-cfg.offset/1000}
-function judge(n,q,e){releasedHolds.delete(n);n.s=2;count[q]++;points+=(n.gold?2:1)*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);hp=Math.max(0,Math.min(limit,hp+[1,0,0,-10][q]));if(q!==3)errors.push(e);message=['PERFECT','GREAT','GOOD','MISS'][q]+(q&&q<3?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({gold:n.gold,x:pos(n,1),t:now(),q})}
+function judge(n,q,e){n.clean=q!==3;releasedHolds.delete(n);n.s=2;count[q]++;points+=(n.gold?2:1)*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);hp=Math.max(0,Math.min(limit,hp+[1,0,0,-10][q]));if(q!==3)errors.push(e);message=['PERFECT','GREAT','GOOD','MISS'][q]+(q&&q<3?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({gold:n.gold,x:pos(n,1),t:now(),q})}
 function pos(n,u){return n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,u))))}
 function hit(l,id,f=false,angle=0){if(auto||!['ready','play'].includes(state))return
 let t=now()
@@ -212,7 +248,7 @@ function applyTiming(target,previous){
 $('offset').value=target;$('offset').oninput()
 let b=$('adjust');b.textContent=target+' ms に設定済み　／　戻す';b.onclick=()=>applyTiming(previous,target)}
 function finish(fail){document.body.className="";stopAudio();state='result';$('pause').hidden=true;let s=score();if(!fail&&!practice&&!auto){cfg[key()]=Math.max(s,cfg[key()]||0);save()}
-modal.innerHTML='<b>'+[ 'PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+$('diff').children[level].textContent+'</b><h2>'+(auto?'AUTO':fail?'FAILED':count[0]===notes.length?'ALL PERFECT':maxCombo===notes.length?'FULL COMBO':'CLEAR')+'</h2><h2>'+s.toLocaleString()+'</h2>MAX COMBO　'+maxCombo+' / '+notes.length+'<p>'+count.map((v,i)=>['PERFECT','GREAT','GOOD','MISS'][i]+'　'+v).join('　')+'</p>'+graph()+suggestion()+'<p>'+(auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<2&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p><button onclick="menu()">選曲へ</button> <button onclick="start()">リトライ</button>';modal.showModal()}
+modal.innerHTML='<b>'+[ 'PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+$('diff').children[level].textContent+'</b><h2>'+(auto?'AUTO':fail?'FAILED':count[0]===notes.length?'ALL PERFECT':maxCombo===notes.length?'FULL COMBO':'CLEAR')+'</h2><h2>'+s.toLocaleString()+'</h2>MAX COMBO　'+maxCombo+' / '+notes.length+'<p>'+count.map((v,i)=>['PERFECT','GREAT','GOOD','MISS'][i]+'　'+v).join('　')+'</p>'+shiftSummary()+graph()+suggestion()+'<p>'+(auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<2&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p><button onclick="menu()">選曲へ</button> <button onclick="start()">リトライ</button>';modal.showModal()}
 function tune(id,value){
 let el=$(id);el.value=value;el.oninput()
 $('v'+id).textContent=id==='speed'?Number(el.value).toFixed(1):el.value+(id==='offset'?' ms':'%')
@@ -277,7 +313,7 @@ let x=fingers.get(+n.id.slice(1))?.[0]
 if(x===undefined||Math.abs(x-pos(n,(t-n.t)/n.d))>n.w/2+.55){n.off??=t;if(t-n.off>.105){judge(n,3,0);continue}}else n.off=null}
 if(auto&&t>=n.t){if(!n.s)cue(n);if(t>=n.t+n.d)judge(n,0,0);else n.s=1}else if(n.s===1&&t>=n.t+n.d)judge(n,n.q,n.e);else if(!n.s&&t>n.t+.15)judge(n,3,0)}
 if((hp<=0&&!practice)||raw>end+.5)return finish(hp<=0&&!practice)}
-let C=W/2,Y=H*cfg.line/100,top=Math.max(63,H*.095),depth=Y-top,travel=2.5/(.7+cfg.speed*.21),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
+let C=W/2,Y=H*cfg.line/100,top=Math.max(shifting?88:63,H*.095),depth=Y-top,travel=2.5/(.7+cfg.speed*.21),pulse=1-((raw/beat%1+1)%1),accent=songNo?'#79ceff':pink
 function proj(time){let u=1-(time-t)/travel;let z=u/(1+1.25*cfg.tilt/100*(1-u))
 // Compress the distant stretch only. Preserve position and velocity at the join.
 if(z<=0||z>=.65)return z
@@ -355,8 +391,8 @@ for(let [a,b,r] of [[x,Y,15],[x,y,27]]){ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.s
 for(let b of burst){let u=(t-b.t)/.34;ctx.globalAlpha=1-u
 for(let j=0;j<14;j++){let a=j*2.4;rect(px(b.x,1)+Math.cos(a)*u*lane*1.6,Y-u*(60+j*7),4,9,b.gold?'#ffe461':j%2?accent:mint)}ctx.globalAlpha=1}
 rect(0,0,W,60,'#090b20fa');rect(0,58,W*Math.max(0,Math.min(1,t/end)),2,accent)
-label(String(score()).padStart(7,'0'),67,33,22)
-let wide=W>=580&&W>H,len=wide?Math.min(210,W*.5-200):Math.min(210,W*.36),left=W-69-len
+if(shifting)drawShift(t);label(String(score()).padStart(7,'0'),67,33,22)
+let wide=W>=(shifting?540:580)&&W>H,len=wide?Math.min(210,W*.5-200):Math.min(210,W*.36),left=W-69-len
 label((auto?'AUTO':practice?'FREE':'LIFE')+'   '+hp+' / '+limit,left+len/2,24,12)
 rect(left,32,len,8,'#363654');rect(left,32,len*hp/limit,8,hp/limit<=.3?pink:mint)
 if(combo){
