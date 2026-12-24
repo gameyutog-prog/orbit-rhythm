@@ -1390,16 +1390,16 @@ $('c').oncontextmenu=e=>e.preventDefault();document.onvisibilitychange=()=>{if(d
 let bg=document.createElement('canvas')
 function resize(){
 const portrait=innerHeight>innerWidth;
-const nextW=Math.max(1,Math.round(portrait?innerWidth:Math.min(innerWidth,innerHeight*1.5)));
-const nextH=Math.max(1,Math.round(portrait?Math.min(innerHeight,nextW*1.9):nextW/1.5));
+const nextW=Math.max(1,Math.round(innerWidth));
+const nextH=Math.max(1,Math.round(innerHeight));
 if((W!==nextW||H!==nextH)&&['play','ready'].includes(state)&&A)freeze();
 portraitPlay=portrait;W=nextW;H=nextH
-$('c').style.width=W+'px';$('c').style.height=H+'px';$('c').style.inset='0';$('c').style.margin='auto'
+$('c').style.width='100vw';$('c').style.height='100vh';$('c').style.inset='0';$('c').style.left='0';$('c').style.top='0';$('c').style.right='0';$('c').style.bottom='0';$('c').style.margin='0';$('c').style.transform='none'
 $('pause').style.top=((innerHeight-H)/2+6)+'px';$('pause').style.right=((innerWidth-W)/2+6)+'px'
 $('recStop').style.top=((innerHeight-H)/2+6)+'px';$('recStop').style.right=((innerWidth-W)/2+64)+'px'
 lane=W*.074
 // Keep hit testing in CSS pixels. Limit supersampling on large displays.
-let ratio=cfg.lowRender===true?1:Math.max(1,Math.min(3,Math.max(1.5,devicePixelRatio),Math.sqrt(4200000/(W*H))))
+let ratio=cfg.lowRender===true?1:Math.max(1,Math.min(3,devicePixelRatio||1))
 for(let surface of [$('c'),bg]){
 surface.width=Math.round(W*ratio);surface.height=Math.round(H*ratio)
 surface.getContext('2d').setTransform(surface.width/W,0,0,surface.height/H,0,0)}
@@ -4210,6 +4210,18 @@ function resultExtras(){
 // ORBIT END hub
 frame()
 </script></html>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
