@@ -283,7 +283,7 @@ cfg.speed=10;cfg.line=73.5;cfg.tilt=94
 }
 function flight(speed){return cinematic ? .743*2.8/(.7+speed*.21):2.5/(.7+speed*.21)}
 function projectPhase(u){return cinematic?Math.expm1(2.71*u)/Math.expm1(2.71):u}
-function motionHint(){$('motionHint').textContent=cinematic?'遠近感を保って等速　約 '+flight(cfg.speed).toFixed(2)+' 秒':'縦方向の速度を一定に維持'}
+function motionHint(){$('motionHint').textContent=cinematic?'手前ほど速く落下　約 '+flight(cfg.speed).toFixed(2)+' 秒':'縦方向の速度を一定に維持'}
 function switchView(next,reset=false){
 cfg[cinematic?'filmView':'linearView']={speed:cfg.speed,line:cfg.line,tilt:cfg.tilt}
 cinematic=next===0;cfg.motion=next;$('motion').selectedIndex=next
