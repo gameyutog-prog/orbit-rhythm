@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.3</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.4</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -114,7 +114,7 @@ input[type=range]{height:27px}
 .resultHero{padding:18px 10px;text-align:center;border:1px solid #77709a66;border-radius:16px;background:linear-gradient(145deg,#232044,#101126);overflow:hidden}
 .resultHero h2{letter-spacing:.12em;margin:12px 0 4px;font-size:clamp(20px,5vw,36px)}
 .resultScore{font-size:clamp(30px,8vw,58px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.035em;color:#fff}
-.resultCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.resultCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;margin:12px 0}
 .resultCounts div{padding:9px 2px;text-align:center;border-radius:8px;background:#24213b;color:#fff}
 .resultCounts small,.resultCounts strong{display:block}.resultCounts small{font-size:clamp(8px,2vw,12px)}.resultCounts strong{font-size:20px}
 .resultCounts div:nth-child(1) small{color:#71ffdf}.resultCounts div:nth-child(2) small{color:#ffe461}.resultCounts div:nth-child(3) small{color:#79ceff}.resultCounts div:nth-child(4) small{color:#ff95aa}
@@ -168,12 +168,12 @@ input[type=range]{height:27px}
 <button onclick="resetView()">標準に戻す</button></details>
 <label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
 <div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが最低6拍前（ノーツ表示速度に応じて早め）から次の並びを予告します。長押しは区間境界を越えず、SHIFTでは横移動を抑えます。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
-<label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
+<label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は配点2倍のタップ。フリックは矢印に関係なく、短く素早く指を滑らせた時刻で判定します。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。PERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.3</small></div></section></article>
+<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく、短く素早く指を滑らせた時刻で判定します。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.4</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -335,8 +335,9 @@ return '<span style="padding:6px;color:#101124;background:'+(clean?mint:done?pin
 })
 return '<p style="color:#ffe461">SHIFT　/　区間別ノーミス</p><footer style="gap:2px;font-size:12px">'+cells.join('')+'</footer>'
 }
-function key(){if(isShift())return 'v4bestTiming2ShiftSafe_'+level+'_'+$('life').selectedIndex
-return  'v4bestTiming2_'+(songNo===2?(level===3?'phrase3_'+taste()+'_':'')+trackId:songNo)+level+$('life').selectedIndex}
+function precisionRules(){return session?.kind==='REPLAY'?session.run?.judgmentProfile==='precision1':cfg.judgeProfile!=='legacy'}
+function key(){let prefix=precisionRules()?'v4bestPrecision1':'v4bestTiming2';if(isShift())return prefix+'ShiftSafe_'+level+'_'+$('life').selectedIndex
+return prefix+'_'+(songNo===2?(level===3?'phrase3_'+taste()+'_':'')+trackId:songNo)+level+$('life').selectedIndex}
 const songPalettes={mint:'#71ffdf',violet:'#b69aff',amber:'#ffe461',blue:'#79ceff'};
 let activeLook={accent:'#ff74ba',background:'auto'};
 function applySongLook(){
@@ -372,15 +373,16 @@ if(i!==0&&$('mode').selectedIndex===3)$('mode').selectedIndex=0
 $('mode').options[3].disabled=i!==0
 $('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').innerHTML='MY<br><em>TRACK</em>';$('meta').textContent=Math.ceil(custom.duration)+' SEC　/　'+chart().length+' NOTES'}
 $('best').textContent=(isShift()?'SHIFT BEST　':'BEST　')+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
+$('judgeProfile').value=cfg.judgeProfile==='legacy'?'legacy':'precision';$('judgeProfile').onchange=()=>{cfg.judgeProfile=$('judgeProfile').value;save();choose(songNo)};
 for(let [id,v] of Object.entries({speed:6,offset:0,vol:60})){let e=$(id);e.value=cfg[id]??v;e.oninput=()=>{cfg[id]=+e.value;save();motionHint();$('sv').value=(cfg.speed||6).toFixed(1);$('ov').value=(cfg.offset||0)+' ms';if(g)g.gain.value=cfg.vol/100};e.oninput()}
 $('mode').onchange=()=>choose(songNo);choose(0);$('life').onchange=()=>choose(songNo)
 for(let id of ['mirror','fx']){
 let el=$(id);el.checked=!!cfg[id];el.onchange=()=>{cfg[id]=el.checked;save()}}
-for(const [id,k,def] of [['hitGlow','glow',true],['comboGlow','comboFx',true],['hitVibrate','vibrate',false]]){const el=$(id);el.checked=cfg[k]??def;el.onchange=()=>{cfg[k]=el.checked;save()}}
+for(const [id,k,def] of [['hitGlow','glow',true],['comboGlow','comboFx',true],['hitVibrate','vibrate',false],['fastLabel','fast',true],['statsLabel','stats',true],['apIndicator','apIndicator',true]]){const el=$(id);el.checked=cfg[k]??def;el.onchange=()=>{cfg[k]=el.checked;save()}}
 function renderAlpha(k,min=0){let v=Number(cfg[k]??100);return Math.max(min,Math.min(100,Number.isFinite(v)?v:100))/100}
-for(const [k,min] of [['backAlpha',0],['roadAlpha',30],['noteAlpha',50],['effectAlpha',0]]){let el=$(k);el.value=renderAlpha(k,min)*100;$(k+'Val').value=el.value+'%';el.oninput=()=>{cfg[k]=+el.value;$(k+'Val').value=el.value+'%';save()}}
+for(const [k,min] of [['backAlpha',0],['roadAlpha',30],['noteAlpha',50],['holdAlpha',20],['effectAlpha',0]]){let el=$(k);el.value=renderAlpha(k,min)*100;$(k+'Val').value=el.value+'%';el.oninput=()=>{cfg[k]=+el.value;$(k+'Val').value=el.value+'%';save()}}
 $('lowRender').checked=cfg.lowRender===true;$('lowRender').onchange=()=>{cfg.lowRender=$('lowRender').checked;save();resize()}
-function resetRender(){for(const k of ['backAlpha','roadAlpha','noteAlpha','effectAlpha']){$(k).value=100;$(k).oninput()}$('lowRender').checked=false;$('lowRender').onchange()}
+function resetRender(){for(const k of ['backAlpha','roadAlpha','noteAlpha','holdAlpha','effectAlpha']){$(k).value=100;$(k).oninput()}$('lowRender').checked=false;$('lowRender').onchange()}
 $('se').value=cfg.se??65
 $('se').oninput=()=>{cfg.se=+$('se').value;$('seVal').value=cfg.se+'%';save()}
 $('se').oninput()
@@ -1157,7 +1159,7 @@ put(j,k,c===c.toUpperCase())}
 }
 return out
 }
-const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){stopClip();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=[0,0,0,0];errors=[];until=-10
+const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){stopClip();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
 if(maker){
 auto=!!maker.autoPlay;practice=false
 if(!recording())notes=maker.row.events.map(n=>({...n,w:n.w||3,s:0,dx:($('mirror').checked?-1:1)*(n.dx||0),dir:($('mirror').checked?-1:1)*(n.dir||0),x:$('mirror').checked?12-(n.w||3)-n.x:n.x}))
@@ -1168,6 +1170,7 @@ if($('mirror').checked){x=12-w-x;dx=-dx}
 let dir=[0,-90,45,90,-45][(Math.floor(i/16)+songNo)%5]*($('mirror').checked?-1:1)
 notes.push({section,x,w,dx,t:i*beat/2,d,f,s:0,dir,gold:!d&&!f&&i%16===0})}
 add(l,j===12?beat*1.6:0,j===8&&i>=16);if(level&&j===0&&i%32===16)add((l+2)%4,0,false)}
+if(!maker&&precisionRules()){if(songNo!==2){let holds=0,flicks=0;for(const n of notes){if(n.d&&holds++%3===0||n.f&&flicks++%6===0)n.gold=true}}else if(level===3){for(const n of notes)if(n.f&&analysis.beats.some(b=>b.down&&Math.abs(n.t-b.t)<.045))n.gold=true}}
 if(shifting){
  // Keep SHIFT holds in their mapped group and clear of the next route boundary.
  for(const n of notes)if(n.d>0){
@@ -1184,13 +1187,25 @@ function presentationTime(frameMs,audio){
  return audio
 }
 function now(stamp){return (outputTime(stamp)-zero-cfg.offset/1000)*rate}
-// Stage 01: conservative provisional windows; no chart-specific score correction.
+// Community-measured tap timing, provisional type-specific estimates.
 const JUDGE_WINDOWS=Object.freeze({tap:[55,105],hold:[60,110],flick:[65,115],release:[65,115]});
-function grade(delta,kind){
-if(!Number.isFinite(delta)||!Number.isFinite(rate)||rate<=0)return 3;
-const [perfect,great]=JUDGE_WINDOWS[kind]||JUDGE_WINDOWS.tap;
-const ms=Math.abs(delta)*1000/rate;
-return ms<=perfect+1e-6?0:ms<=great+1e-6?1:ms<=150+1e-6?2:3}
+const GRADE_NAMES=['PERFECT','GREAT','GOOD','MISS','BAD'];
+function timingWindow(kind,gold=false,late=false){
+ if(!precisionRules()){let [p,g]=JUDGE_WINDOWS[kind]||JUDGE_WINDOWS.tap;return [p,g,150,150]}
+ if(kind==='release')return late?[66.667,133.333,141.667,141.667]:[58.333,108.333,125,125];
+ if(kind==='flick')return late?[gold?58.333:41.667,125,133.333,141.667]:[gold?58.333:41.667,108.333,116.667,125];
+ return [gold?55:41.667,gold?75:83.333,108.333,125]
+}
+function grade(delta,kind,gold=false){
+ if(!Number.isFinite(delta)||!Number.isFinite(rate)||rate<=0)return 3;
+ let ms=Math.abs(delta)*1000/rate,[p,g,good,bad]=timingWindow(kind,gold,delta>0);
+ return ms<=p+1e-6?0:ms<=g+1e-6?1:ms<=good+1e-6?2:ms<=bad+1e-6?4:3
+}
+function noteWeight(n){return n.gold?(precisionRules()&&n.f?3:2):1}
+function missParts(){return count[3]+(count[4]||0)}
+function inHitWidth(n,l){return Number.isFinite(l)&&l>=n.x-(precisionRules()?(n.d||n.f?1:.5):.32)&&l<=n.x+n.w+(precisionRules()?(n.d||n.f?1:.5):.32)}
+function atHeadKind(n){return n.f?'flick':n.d?'hold':'tap'}
+function inputWindow(n,delta,kind=atHeadKind(n)){return (timingWindow(kind,!!n.gold,delta>0)[3]+.001)*rate/1000}
 let comboLimit=0, milestoneUntil=-10, milestoneValue=0
 function prepareHolds(){
 weight=comboLimit=0
@@ -1209,12 +1224,12 @@ if(next>=endAt-Math.min(.10,step*.48))break
 n.ticks.push(next);at=next;phase=0}
 }
 let parts=n.d?2+n.ticks.length:1
-comboLimit+=parts;weight+=(n.gold?2:1)*(n.d?2:1)+n.ticks.length*.1
+comboLimit+=parts;weight+=noteWeight(n)*(n.d?2:1)+n.ticks.length*.1
 }}
 function award(n,q,e,u,middle=false){
-let value=middle ? .1 : (n.gold?2:1)
+let value=middle ? .1 : noteWeight(n)
 n.clean=n.clean&&q<2
-count[q]++;points+=value*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);if(combo>0&&combo%100===0){milestoneValue=combo;milestoneUntil=now()+.85}if(!combo)milestoneUntil=-10;hp=Math.max(0,Math.min(limit,hp+(middle?0:[1,0,0,-10][q])));logEvent(n,q,e,u,middle);if(q!==3&&!middle)errors.push(e/rate);if(middle)return;message=['PERFECT','GREAT','GOOD','MISS'][q]+(cfg.fast!==false&&q<3&&Math.abs(e/rate)>=.018?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({w:n.w,colour:n.gold?"#ffe072":n.f?"#ff7ed7":n.d?mint:"#82cfff",gold:n.gold,kind:n.f?"flick":n.d?"hold":"tap",x:pos(n,u),t:now(),q})}
+count[q]++;points+=value*(precisionRules()?[1,.7,.5,0,0]:[1,.75,.4,0])[q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);if(combo>0&&combo%100===0){milestoneValue=combo;milestoneUntil=now()+.85}if(!combo)milestoneUntil=-10;hp=Math.max(0,Math.min(limit,hp+(precisionRules()?(middle?(q===3?-4:0):[0,0,0,-8,-5][q]):(middle?0:[1,0,0,-10][q]))));logEvent(n,q,e,u,middle);if(q!==3&&!middle)errors.push(e/rate);if(middle)return;message=GRADE_NAMES[q]+(cfg.fast!==false&&q!==3&&Math.abs(e/rate)>=.018?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({w:n.w,colour:n.gold?"#ffe072":n.f?"#ff7ed7":n.d?mint:"#82cfff",gold:n.gold,kind:n.f?"flick":n.d?"hold":"tap",x:pos(n,u),t:now(),q})}
 function beginHold(n,q,e,id){
 n.s=1;n.id=id;n.off=null;n.retake=false;n.resumeId=undefined
 if(id!==undefined)held.set(id,n)
@@ -1254,7 +1269,7 @@ releasedHolds.delete(n);n.retake=false;n.resumeId=undefined
 if(held.get(n.id)===n)held.delete(n.id)
 n.s=2;award(n,q,e,1)}
 function onRibbon(n,l,t){
-return Number.isFinite(l)&&Math.abs(l-pos(n,(t-n.t)/n.d))<=n.w/2+.45}
+return Number.isFinite(l)&&Math.abs(l-pos(n,(t-n.t)/n.d))<=n.w/2+(precisionRules()?1:.45)}
 function pos(n,u){return n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,u))))}
 function hit(l,id,f=false,angle=0,stamp){if(auto||!['ready','play'].includes(state))return
 let t=now(stamp)
@@ -1262,23 +1277,26 @@ let pending=(!f||typeof id==='number')&&!held.has(id)?Array.from(releasedHolds).
 if(pending&&regrabHold(pending,id,t))return true
 if(held.has(id))return false
 if(state==='ready')return
-let n,nearest=.150001*rate;for(let i=cursor;i<notes.length;i++){let item=notes[i];if(item.t>t+.150001*rate)break;let distance=Math.abs(t-item.t);if(distance<nearest&&distance<=.150001*rate&&matches(item)){nearest=distance;n=item}}function matches(n){return !n.s&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:l>=n.x-.32&&l<=n.x+n.w+.32)&&(!n.f?!f||typeof id==='number':f)}if(!n)return false
-if(typeof id==='string'&&!f&&notes.slice(cursor,cursor+8).some(other=>!other.s&&other.f&&l>=other.x-.32&&l<=other.x+other.w+.32&&Math.abs(t-other.t)<nearest))return false
-let e=t-n.t;n.e=e;n.q=grade(e,n.f?"flick":n.d?"hold":"tap");flash[l]=t;cue(n)
+let n,nearest=.150001*rate,best=Infinity;for(let i=cursor;i<notes.length;i++){let item=notes[i];if(item.t>t+.150001*rate)break;let dt=t-item.t,distance=Math.abs(dt);
+let penalty=precisionRules()&&typeof id==='string'&&(l<item.x||l>item.x+item.w)?.2*rate:0,key=distance+penalty;
+if(distance<=inputWindow(item,dt)&&key<best&&matches(item)){nearest=distance;best=key;n=item}}
+function matches(n){return !n.s&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:inHitWidth(n,l))&&(!n.f?!f||typeof id==='number':f)}if(!n)return false
+if(typeof id==='string'&&!f&&notes.slice(cursor,cursor+8).some(other=>!other.s&&other.f&&inHitWidth(other,l)&&Math.abs(t-other.t)<=inputWindow(other,t-other.t)&&Math.abs(t-other.t)<nearest))return false
+let e=t-n.t;n.e=e;n.q=grade(e,atHeadKind(n),n.gold);flash[l]=t;cue(n)
 if(n.d)beginHold(n,n.q,e,id);else judge(n,n.q,e);return true}
 function release(id,stamp,l,cancel=false){
 let n=held.get(id);held.delete(id)
 if(n?.s!==1)return
 if(state==='paused'||state==='ready'){detachHold(n);return}
 if(state!=='play')return
-let t=now(stamp),e=t-n.t-n.d,window=.150001*rate
+let t=now(stamp),e=t-n.t-n.d,window=inputWindow(n,e,"release")
 let inside=typeof id==='number'||onRibbon(n,l,t),valid=!cancel&&inside&&(n.off==null||t-n.off<=.105)
 ticksThrough(n,Math.min(t,n.t+n.d),valid&&n.off==null?0:3)
 if(e>window){judge(n,3,e);return}
 if(e< -window||!valid){detachHold(n);if(cancel)n.resumeId=undefined;return}
 // A legitimate tail release can still have unplayed ticks. Count each once.
 ticksThrough(n,n.t+n.d,3)
-judge(n,grade(e,"release"),e)}
+judge(n,grade(e,"release",n.gold),e)}
 function score(){return weight?Math.round(points/weight*1e6):0}
 function menu(){let callback=leaveSession();maker=null;strokes.clear();failedHoldVisuals.clear();$('recStop').hidden=true;document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo);refreshMode();if(callback)callback()}
 function stopAudio(){clockGeneration++;resumePending=false;if(A)A.close();A=null;g=null}
@@ -1302,7 +1320,7 @@ const replay=session?.kind==='REPLAY', complete=!fail&&comboLimit>0&&count.reduc
 const ap=complete&&count[0]===comboLimit,fc=complete&&maxCombo===comboLimit;
 const title=replay?(session.mismatch?'REPLAY / 再現差あり':'REPLAY / 記録一致'):auto?'AUTO':fail?'FAILED':ap?'ALL PERFECT':fc?'FULL COMBO':'CLEAR';
 const celebration=!replay&&!auto&&!maker&&!practice&&!session&&cfg.comboFx!==false&&$('fx').checked&&(ap||fc);
-modal.innerHTML='<section class="resultHero '+(celebration?(ap?'resultAP':'resultFC'):'')+'"><b>'+['PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+(maker?'MY CHART':$('diff').children[level].textContent)+'</b><h2>'+title+'</h2><div class="resultScore">'+s.toLocaleString()+'</div><p>MAX COMBO　'+maxCombo+' / '+comboLimit+'</p></section><div class="resultCounts">'+count.map((v,i)=>'<div><small>'+['PERFECT','GREAT','GOOD','MISS'][i]+'</small><strong>'+v+'</strong></div>').join('')+'</div>' +resultMode()+shiftSummary()+graph()+suggestion()+resultExtras()+'<p>'+(maker?'自作譜面 ／ 通常成績には含まれません':auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p>'+(maker?'<button onclick="takeReview(maker.row)">自作譜面へ</button> ':'')+'<button onclick="menu()">選曲へ</button> <button onclick="retryRound()">リトライ</button>';modal.showModal()}
+modal.innerHTML='<section class="resultHero '+(celebration?(ap?'resultAP':'resultFC'):'')+'"><b>'+['PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+(maker?'MY CHART':$('diff').children[level].textContent)+'</b><h2>'+title+'</h2><small>'+(precisionRules()?'精密判定':'旧ORBIT判定')+'</small><div class="resultScore">'+s.toLocaleString()+'</div><p>MAX COMBO　'+maxCombo+' / '+comboLimit+'</p></section><div class="resultCounts">'+(precisionRules()?[0,1,2,4,3]:[0,1,2,3]).map(i=>'<div><small>'+GRADE_NAMES[i]+'</small><strong>'+count[i]+'</strong></div>').join('')+'</div>' +resultMode()+shiftSummary()+graph()+suggestion()+resultExtras()+'<p>'+(maker?'自作譜面 ／ 通常成績には含まれません':auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p>'+(maker?'<button onclick="takeReview(maker.row)">自作譜面へ</button> ':'')+'<button onclick="menu()">選曲へ</button> <button onclick="retryRound()">リトライ</button>';modal.showModal()}
 function tune(id,value){
 if(roundData&&['offset','speed'].includes(id)&&Number($(id).value)!==Number(value))roundData.settingsChanged=true;
 let el=$(id);el.value=value;el.oninput()
@@ -1582,7 +1600,7 @@ ctx.save();ctx.translate(cx,cy);let gem=cinematic?Math.min(1,half*depth/13)*size
 rect(-8,-8,16,16,'#382203');rect(-5,-5,10,10,'#fff59b');ctx.restore()
 }
 if(f){
-let down=Math.abs(dir)===180,ink=down?'#ff4463':'#f41289'
+let down=Math.abs(dir)===180,ink=gold?'#ffae21':down?'#ff4463':'#f41289'
 let glyph=Math.min(1.2,Math.max(.62,lane/37))*size
 ctx.save();ctx.translate(px(x,z),py(z)-Math.max(half*depth*size,6)-glyph*17)
 ctx.rotate(dir*Math.PI/180);ctx.scale(glyph,glyph)
@@ -1598,30 +1616,33 @@ for(const {n,failed} of visibleRenderNotes(t,travel)){
 const ribbonActive=n.s===1||failed&&t>=n.t
 ctx.globalAlpha=renderAlpha('noteAlpha',50)*(failed?.42:n.retake?.65:1)
 let z=ribbonActive?1:proj(n.t),u=n.d&&ribbonActive?Math.max(0,Math.min(1,(t-n.t)/n.d)):0
-const ribbonInk=failed?'#9ca8c4':n.retake?'#ffd274':mint
+const ribbonInk=failed?'#9ca8c4':n.retake?'#ffd274':n.gold?'#ffd151':mint
 if(n.d){
-let last=pos(n,u),prev=z,w=n.w*.44
+let capAlpha=ctx.globalAlpha;ctx.globalAlpha*=renderAlpha('holdAlpha',20);
+let last=pos(n,u),prev=z,w=n.w*.49
 let segments=cfg.lowRender?12:32;for(let j=1;j<=segments&&u<1;j++){let v=u+(1-u)*j/segments,x=pos(n,v),zz=Math.min(1,proj(n.t+n.d*v))
-band(last-w,last+w,prev,x-w,x+w,zz,failed?'#67769098':'#27dabb98')
-for(let k of [-w,w])band(last+k-.04,last+k+.04,prev,x+k-.04,x+k+.04,zz,ribbonInk)
+band(last-w,last+w,prev,x-w,x+w,zz,failed?'#67769080':n.gold?'#ffc14572':'#36dbac72')
+for(let k of [-w,w])band(last+k-.055,last+k+.055,prev,x+k-.055,x+k+.055,zz,ribbonInk)
+band(last-w*.88,last+w*.88,prev,x-w*.88,x+w*.88,zz,failed?'#aab5d012':n.gold?'#ffeb8930':'#b5ffe92b')
 last=x;prev=zz;if(zz<=0)break}
+ctx.globalAlpha=capAlpha;
 for(let j=n.nextTick;j<n.ticks.length;j++){
 let at=n.ticks[j],v=proj(at);if(v<0)break;if(v>1)continue
 let side=Math.max(2,Math.min(7,lane*.15)*scale(v))
 ctx.save();ctx.translate(px(pos(n,(at-n.t)/n.d),v),py(v));ctx.rotate(Math.PI/4)
-rect(-side,-side,side*2,side*2,'#07565c')
-rect(-side*.65,-side*.65,side*1.3,side*1.3,'#ebfffc');ctx.restore()}
+rect(-side,-side,side*2,side*2,n.gold?'#935a12':'#07565c')
+rect(-side*.65,-side*.65,side*1.3,side*1.3,n.gold?'#fff4b1':'#ebfffc');ctx.restore()}
 if(prev>=0&&prev<1){
-cap(last,n.w,prev,ribbonInk,false)
+cap(last,n.w,prev,ribbonInk,false,0,n.gold&&!failed)
 let x=px(last,prev),y=py(prev),radius=Math.max(2,Math.min(8,lane*.17)*scale(prev))
 ctx.save();ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2)
-ctx.fillStyle='#143954';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+ctx.fillStyle=n.gold?'#9b6b18':'#143954';ctx.fill();ctx.strokeStyle=n.gold?'#fff4b1':'#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
 if(n.s===1){
 let cx=px(pos(n,u),1),r=Math.max(6,lane*.21)
 ctx.save();ctx.beginPath();ctx.arc(cx,Y,r,0,Math.PI*2);ctx.strokeStyle=n.retake||n.off!=null?pink:u>=1?'#ffe46b':'#fff';ctx.lineWidth=3;ctx.stroke()
 if(n.retake)label('押し直す',cx,Y-r-11,13,'#ffd274');else if(u>=1)label('離す',cx,Y-r-11,13,'#ffe46b')
 ctx.restore()}}
-cap(pos(n,u),n.w,z,n.d?ribbonInk:n.f?pink:n.gold?'#ffce32':'#dceaff',n.f,n.dir,n.gold)}
+cap(pos(n,u),n.w,z,n.d?ribbonInk:n.gold?'#ffce32':n.f?pink:'#dceaff',n.f,n.dir,n.gold&&!failed)}
 ctx.globalAlpha=1;burst=burst.filter(b=>t-b.t<.34)
 for(let [l,,y] of fingers.values()){
 let x=px(l,1)
@@ -1641,7 +1662,7 @@ let wide=W>=(shifting?540:580)&&W>H,len=wide?Math.min(210,W*.5-200):Math.min(210
 label((auto?'AUTO':practice?'FREE':'LIFE')+'   '+hp+' / '+limit,left+len/2,24,12)
 rect(left,32,len,8,'#363654');rect(left,32,len*hp/limit,8,hp/limit<=.3?pink:mint)
 if(combo&&cfg.comboFx!==false){
-let rank=Math.min(3,Math.floor(combo/20)),color=['white',mint,'#ff95ce','#ffe461'][rank]
+let rank=Math.min(3,Math.floor(combo/20)),color=cfg.apIndicator!==false&&!auto&&!practice&&!count.slice(1).some(Boolean)?'#ffe461':cfg.apIndicator!==false&&!auto&&!practice&&!count.slice(2).some(Boolean)?mint:['white',mint,'#ff95ce','#ffe461'][rank]
 let pop=Math.max(0,1-(t-lastHit)*7)
 if(rank&&$('fx').checked&&activeLook.background!=='plain'&&!cfg.lowRender){ctx.globalAlpha=.45+pop*.4
 for(let j=0;j<rank;j++)for(let side of [-1,1]){
@@ -1651,9 +1672,9 @@ if(openHUD){label('COMBO',W*.855,H*.40,Math.min(17,H*.038),'#e4cdff');label(comb
 else if(portraitPlay){label(combo+' COMBO',C,Math.max(100,Y-65),Math.min(22,W*.055),color)}else if(W<540){label(combo+' COMBO',W*.5,Math.min(H-5,Y+H*.23),13,color)}else if(wide)label(combo+' COMBO',C-56,35,15+pop*2,color);else{label(combo,C,H*.34,36+rank*2+pop*3,color);label('COMBO',C,H*.34+17,12,color)}}
 if(combo&&cfg.comboFx!==false&&$('fx').checked&&t<milestoneUntil&&t>=milestoneUntil-.85){label(milestoneValue+' COMBO!',C,Math.max(75,H*.18),Math.min(25,W*.055),'#ffe461')}
 if(combo&&cfg.comboFx===false)label(combo+' COMBO',C,48,13)
-if(t<until&&portraitPlay)label(message,C,Y-35,Math.min(22,W*.055),message==='MISS'?pink:mint)
-else if(t<until&&W<540)label(message,C,Y+H*.16,13,message==='MISS'?pink:mint)
-else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message==='MISS'?pink:mint);ctx.shadowBlur=0}
+if(t<until&&portraitPlay)label(message,C,Y-35,Math.min(22,W*.055),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
+else if(t<until&&W<540)label(message,C,Y+H*.16,13,message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
+else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint);ctx.shadowBlur=0}
 if(state==='ready'){
 rect(0,0,W,H,'#090b203d')
 if(notes.some(n=>n.s===1&&n.retake))label('緑のノーツをもう一度長押し',C,H*.58,15,mint)
@@ -1734,8 +1755,8 @@ if(s?.kind==='REMIX'){
 if(['SURVIVAL','ENDLESS'].includes(s?.kind)){limit=[100,200,10][s.lifeIndex];hp=Math.min(limit,s.hp??limit)}else if(s?.hp!=null)hp=s.hp
 if(s?.kind==='REPLAY'){auto=true;practice=false}
 let kind=maker?'MAKER':s?.kind||['通常','練習','AUTO','SHIFT'][$('mode').selectedIndex]
-let chartKey=songToken()+'_'+difficulty()+'_'+noteHash(notes)
-roundData={chart:chartKey,song:songToken(),difficulty:difficulty(),mode:kind,life:$('life').selectedIndex,date:Date.now(),offset:cfg.offset,startOffset:cfg.offset,startSync:$('sync').checked,speed:cfg.speed,sync:$('sync').checked,rate,from,until:end,hits:hitLog}
+let chartKey=songToken()+'_'+difficulty()+'_'+noteHash(notes)+(precisionRules()?'_P1':'')
+roundData={chart:chartKey,judgmentProfile:precisionRules()?'precision1':'legacy',song:songToken(),difficulty:difficulty(),mode:kind,life:$('life').selectedIndex,date:Date.now(),offset:cfg.offset,startOffset:cfg.offset,startSync:$('sync').checked,speed:cfg.speed,sync:$('sync').checked,rate,from,until:end,hits:hitLog}
 if(s?.kind==='DUEL'){
 const ghosts=loadRuns().filter(r=>validDuelGhost(r,roundData));
 s.ghost=ghosts.sort($('duelOpponent').value==='recent'?(a,b)=>b.date-a.date:(a,b)=>b.score-a.score||b.date-a.date)[0]
@@ -1790,7 +1811,7 @@ if(t>Math.max(end+.45,hits[hits.length-1].at+.01)&&s.pos===hits.length){s.mismat
 return true}
 // Mission thresholds are provisional and independent of normal scoring.
 function missionGoal(s){const tier=Math.max(0,Math.min(3,s.tier|0)),n=comboLimit;
-const goals=[{label:'コンボ',value:maxCombo,goal:Math.ceil(n*[.4,.5,.6,.7][tier])},{label:'PERFECT',value:count[0],goal:Math.ceil(n*[.65,.75,.8,.85][tier])},{label:'MISS制限',value:count[3],goal:Math.floor(n*[.06,.04,.025,.015][tier]),less:true},{label:'スコア',value:score(),goal:[700000,800000,850000,900000][tier]},{label:'残りLIFE',value:hp,goal:Math.ceil(limit*[.4,.5,.6,.7][tier])},{label:'GOOD＋MISS制限',value:count[2]+count[3],goal:Math.floor(n*[.15,.1,.07,.04][tier]),less:true}];return goals[s.target]||goals[0]}
+const goals=[{label:'コンボ',value:maxCombo,goal:Math.ceil(n*[.4,.5,.6,.7][tier])},{label:'PERFECT',value:count[0],goal:Math.ceil(n*[.65,.75,.8,.85][tier])},{label:'MISS制限',value:missParts(),goal:Math.floor(n*[.06,.04,.025,.015][tier]),less:true},{label:'スコア',value:score(),goal:[700000,800000,850000,900000][tier]},{label:'残りLIFE',value:hp,goal:Math.ceil(limit*[.4,.5,.6,.7][tier])},{label:'GOOD＋MISS制限',value:count[2]+missParts(),goal:Math.floor(n*[.15,.1,.07,.04][tier]),less:true}];return goals[s.target]||goals[0]}
 function showRemixHistory(){
  const d=document.createElement('dialog'),h=document.createElement('h2');h.textContent='REMIX 履歴';d.append(h);
  let rows=[];try{const a=JSON.parse(localStorage.getItem('orbit.remix.v2')||'[]');if(Array.isArray(a))rows=a.slice(0,50)}catch{}
@@ -1836,19 +1857,19 @@ if(!s)return false
 if(s.onReturn){menu();return true}
 if(s.kind==='練習'&&s.from!=null){
   s.historyStatus=savePracticeRound(roundData);
-  s.attempts=(s.attempts||[]).concat([{score:score(),miss:count[3],perfect:count[0],total:comboLimit}]).slice(-20);
+  s.attempts=(s.attempts||[]).concat([{score:score(),miss:missParts(),perfect:count[0],total:comboLimit}]).slice(-20);
 }
 if(s.loop&&s.from!=null){s.pass++;start();return true}
 if(s.kind==='REMIX'&&!auto&&!maker&&!roundData?.settingsChanged){
- try{let rows=JSON.parse(localStorage.getItem('orbit.remix.v2')||'[]');if(!Array.isArray(rows))rows=[];rows.unshift({date:Date.now(),song:songToken(),difficulty:difficulty(),chart:roundData.chart,score:score(),miss:count[3],fail:!!fail,changes:s.changes});localStorage.setItem('orbit.remix.v2',JSON.stringify(rows.slice(0,50)));s.saveStatus='REMIX履歴保存済み'}catch{s.saveStatus='REMIX履歴保存失敗'}
+ try{let rows=JSON.parse(localStorage.getItem('orbit.remix.v2')||'[]');if(!Array.isArray(rows))rows=[];rows.unshift({date:Date.now(),song:songToken(),difficulty:difficulty(),chart:roundData.chart,score:score(),miss:missParts(),fail:!!fail,changes:s.changes});localStorage.setItem('orbit.remix.v2',JSON.stringify(rows.slice(0,50)));s.saveStatus='REMIX履歴保存済み'}catch{s.saveStatus='REMIX履歴保存失敗'}
 }
 if(s.kind==='DUEL'){s.outcome=fail?'FAILED':score()===s.ghost.score?'DRAW':score()>s.ghost.score?'WIN':'LOSE';saveDuel(s,roundData)}
 if(s.kind==='MISSION'){
 const g=missionGoal(s);s.cleared=!fail&&comboLimit>0&&count.reduce((a,b)=>a+b,0)===comboLimit&&(g.less?g.value<=g.goal:g.value>=g.goal);s.goalResult=g;saveMission(s,roundData,fail);if($('missionTarget').value==='-1'){cfg.challengeIndex=(s.target+1)%6;save()}}
 if(['ENDLESS','SURVIVAL'].includes(s.kind)){
 s.total+=score()
-if(s.kind==='ENDLESS'){s.eligible=s.eligible&&!auto&&!maker&&!practice&&!!roundData&&!roundData.settingsChanged;s.seconds+=Math.max(0,Math.min(end,now()));s.misses+=count[3];if(!fail&&comboLimit>0&&count.reduce((a,b)=>a+b,0)===comboLimit)s.cleared++;else fail=true;if(fail)saveEndless(s)}
-if(s.kind==='SURVIVAL'){s.results.push({song:songNo,chart:roundData?.chart||'',score:score(),miss:count[3],hp,fail:!!fail});if(fail||s.stage===s.orders.length)saveSurvival(s)}
+if(s.kind==='ENDLESS'){s.eligible=s.eligible&&!auto&&!maker&&!practice&&!!roundData&&!roundData.settingsChanged;s.seconds+=Math.max(0,Math.min(end,now()));s.misses+=missParts();if(!fail&&comboLimit>0&&count.reduce((a,b)=>a+b,0)===comboLimit)s.cleared++;else fail=true;if(fail)saveEndless(s)}
+if(s.kind==='SURVIVAL'){s.results.push({song:songNo,chart:roundData?.chart||'',score:score(),miss:missParts(),hp,fail:!!fail});if(fail||s.stage===s.orders.length)saveSurvival(s)}
 if(!fail&&(s.kind==='ENDLESS'||s.stage<s.orders.length)){
 s.hp=hp;let nextSong=s.orders[s.stage%s.orders.length]
 s.stage++;if(s.kind==='ENDLESS')level=Math.min(3,s.baseLevel+Math.floor((s.stage-1)/2));choose(nextSong);start();return true}}
@@ -1857,7 +1878,7 @@ return false}
 function loadPracticeHistory(){try{const a=JSON.parse(localStorage.getItem('orbit.practice.v1')||'[]');return Array.isArray(a)?a.filter(r=>r&&typeof r.chart==='string'&&typeof r.song==='string'&&['from','until','rate','score','miss','date'].every(k=>Number.isFinite(r[k]))).slice(0,100):[]}catch{return []}}
 function savePracticeRound(r){
  if(!r||r.mode!=='練習'||r.fail||r.settingsChanged||!r.hits?.length||auto||maker)return '保存対象外';
- try{const rows=loadPracticeHistory();if(!rows.some(x=>x.chart===r.chart&&x.date===r.date))rows.unshift({chart:r.chart,song:r.song,from:r.from,until:r.until,rate:r.rate,score:r.score,miss:r.counts[3],date:r.date});localStorage.setItem('orbit.practice.v1',JSON.stringify(rows.slice(0,100)));return '履歴保存済み'}catch{return '履歴保存失敗'}
+ try{const rows=loadPracticeHistory();if(!rows.some(x=>x.chart===r.chart&&x.date===r.date))rows.unshift({chart:r.chart,song:r.song,from:r.from,until:r.until,rate:r.rate,score:r.score,miss:r.counts[3]+(r.counts[4]||0),date:r.date});localStorage.setItem('orbit.practice.v1',JSON.stringify(rows.slice(0,100)));return '履歴保存済み'}catch{return '履歴保存失敗'}
 }
 function showPracticeHistory(){
  const d=document.createElement('dialog'),h=document.createElement('h2');h.textContent='この曲の区間練習履歴';d.append(h);
@@ -4092,10 +4113,10 @@ function openSongLibrary(){
  search.oninput=sort.onchange=only.onchange=render;add('p','内蔵曲と現在読み込んだ音源のみ表示。以前の自作曲は同じ音源を再選択してください。BESTは保持中の通常完走履歴を参照します。');add('button','閉じる').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);render();d.showModal();
 }
 function refreshHub(){const el=$('hubSummary');if(el)el.textContent='選択曲の通常完走記録 '+hubRuns().filter(r=>r.song===songToken()).length+' 件';}
-function eligibleHubRun(r){return r&&r.mode==='通常'&&!r.fail&&!r.settingsChanged&&r.rate===1&&Number.isFinite(r.date)&&r.score>=0&&r.score<=1000000&&typeof r.song==='string'&&typeof r.difficulty==='string'&&Array.isArray(r.counts)&&r.counts.length===4&&r.counts.every(n=>Number.isInteger(n)&&n>=0)&&r.counts.reduce((a,b)=>a+b,0)===r.comboLimit&&r.comboLimit>0;}
+function eligibleHubRun(r){return r&&r.mode==='通常'&&!r.fail&&!r.settingsChanged&&r.rate===1&&Number.isFinite(r.date)&&r.score>=0&&r.score<=1000000&&typeof r.song==='string'&&typeof r.difficulty==='string'&&Array.isArray(r.counts)&&r.counts.length===(r.judgmentProfile==="precision1"?5:4)&&r.counts.every(n=>Number.isInteger(n)&&n>=0)&&r.counts.reduce((a,b)=>a+b,0)===r.comboLimit&&r.comboLimit>0;}
 function hubRuns(){return loadRuns().filter(eligibleHubRun);}
 const CAREER_KEY='orbit.career.v1';
-function careerFC(r){return r.counts[2]===0&&r.counts[3]===0&&r.maxCombo===r.comboLimit}
+function careerFC(r){return r.counts[2]===0&&r.counts[3]===0&&!(r.counts[4]||0)&&r.maxCombo===r.comboLimit}
 function careerAP(r){return careerFC(r)&&r.counts[0]===r.comboLimit}
 function careerAdd(c,r){c.clears++;c.fc+=+careerFC(r);c.ap+=+careerAP(r);c.xp+=100+Math.floor(r.score/10000)+50*careerFC(r)+100*careerAP(r);if(!c.songs.includes(r.song)&&c.songs.length<10000)c.songs.push(r.song);c.best=Math.max(c.best,r.score);c.last=[r.date,r.chart];}
 function careerRead(){try{const raw=localStorage.getItem(CAREER_KEY);if(raw){const c=JSON.parse(raw);if(c&&['clears','fc','ap','xp','best'].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0)&&Array.isArray(c.songs)&&c.songs.every(x=>typeof x==='string')&&Array.isArray(c.last))return c;return null}const c={clears:0,fc:0,ap:0,xp:0,best:0,songs:[],last:[]};for(const r of hubRuns().sort((a,b)=>a.date-b.date))careerAdd(c,r);localStorage.setItem(CAREER_KEY,JSON.stringify(c));return c}catch{return null}}
@@ -4130,7 +4151,7 @@ function openPlayerHub(){
  const name=document.createElement('input');name.maxLength=24;name.value=profile;name.setAttribute('aria-label','プレイヤー名');d.append(name);
  const saveName=add('button','名前を保存');const status=add('small','端末内のみ');saveName.onclick=()=>{try{localStorage.setItem('orbit.profile.name',name.value.trim().slice(0,24)||'PLAYER');status.textContent='保存済み'}catch{status.textContent='保存失敗'}};
  add('p','保持中の完走 '+rows.length+' 件 / 楽曲 '+new Set(rows.map(r=>r.song)).size+' 曲');
- const fc=r=>r.counts[2]===0&&r.counts[3]===0&&r.maxCombo===r.comboLimit,ap=r=>fc(r)&&r.counts[0]===r.comboLimit;
+ const fc=r=>r.counts[2]===0&&r.counts[3]===0&&!(r.counts[4]||0)&&r.maxCombo===r.comboLimit,ap=r=>fc(r)&&r.counts[0]===r.comboLimit;
  add('p','FULL COMBO '+rows.filter(fc).length+' / ALL PERFECT '+rows.filter(ap).length);
  const achievements=[['FIRST CLEAR',rows.length>0],['FULL COMBO',rows.some(fc)],['ALL PERFECT',rows.some(ap)],['900K',rows.some(r=>r.score>=900000)],['TWO SONGS',new Set(rows.map(r=>r.song)).size>=2]];
  const career=careerRead();
@@ -4144,7 +4165,7 @@ const RUN_KEY='orbit.runs.v1';
 let runSaveStatus='';
 function validReplay(r,list){
  if(!eligibleHubRun(r)||!r.hits.length||r.hits.length>32000)return false;
- let prev=-Infinity;for(const h of r.hits){if(!h||!Number.isInteger(h.idx)||h.idx<0||h.idx>=list.length||!Number.isInteger(h.q)||h.q<0||h.q>3||!['tap','hold','release','tick','flick'].includes(h.kind)||!Number.isFinite(h.at)||h.at<prev||!Number.isFinite(h.t)||!Number.isFinite(h.points)||!Number.isFinite(h.combo)||!Number.isFinite(h.hp))return false;const n=list[h.idx];if(h.x!==n.x||h.w!==n.w||Math.abs(h.d-n.d)>.001||!Number.isFinite(h.d)||h.at>songLength()+2)return false;prev=h.at}return true;
+ let prev=-Infinity;for(const h of r.hits){if(!h||!Number.isInteger(h.idx)||h.idx<0||h.idx>=list.length||!Number.isInteger(h.q)||h.q<0||h.q>(r.judgmentProfile==='precision1'?4:3)||!['tap','hold','release','tick','flick'].includes(h.kind)||!Number.isFinite(h.at)||h.at<prev||!Number.isFinite(h.t)||!Number.isFinite(h.points)||!Number.isFinite(h.combo)||!Number.isFinite(h.hp))return false;const n=list[h.idx];if(h.x!==n.x||h.w!==n.w||Math.abs(h.d-n.d)>.001||!Number.isFinite(h.d)||h.at>songLength()+2)return false;prev=h.at}return true;
 }
 const REPLAY_ARCHIVE='orbit.replay.archive.v1';
 function replayIdentity(r){return JSON.stringify([r.song,r.chart,r.date])}
@@ -4160,7 +4181,7 @@ function validateBackupValue(k,x){
  if(k==='orbit3')need(obj(x)&&Object.values(x).every(v=>v===null||typeof v==='boolean'||typeof v==='string'||Number.isFinite(v)));
  if(k==='orbit.favorites.v1')need(strings(x)&&new Set(x).size===x.length);
  if(k==='orbit.career.v1')need(obj(x)&&['clears','fc','ap','xp','best'].every(n=>nat(x[n]))&&x.ap<=x.fc&&x.fc<=x.clears&&x.best<=1000000&&strings(x.songs)&&Array.isArray(x.last)&&(x.last.length===0||(x.last.length===2&&Number.isFinite(x.last[0])&&typeof x.last[1]==='string')));
- if(k==='orbit.runs.v1'||k==='orbit.replay.archive.v1')need(Array.isArray(x)&&x.every(r=>obj(r)&&typeof r.chart==='string'&&Number.isFinite(r.score)&&r.score>=0&&r.score<=1000000&&Array.isArray(r.hits)&&r.hits.length<=32000&&r.hits.every(h=>obj(h)&&Number.isFinite(h.t)&&Number.isInteger(h.q)&&h.q>=0&&h.q<=3&&['tap','flick','hold','tick','release'].includes(h.kind)&&(h.ms===null||Number.isFinite(h.ms)))));
+ if(k==='orbit.runs.v1'||k==='orbit.replay.archive.v1')need(Array.isArray(x)&&x.every(r=>obj(r)&&typeof r.chart==='string'&&Number.isFinite(r.score)&&r.score>=0&&r.score<=1000000&&Array.isArray(r.hits)&&r.hits.length<=32000&&r.hits.every(h=>obj(h)&&Number.isFinite(h.t)&&Number.isInteger(h.q)&&h.q>=0&&h.q<=(r.judgmentProfile==='precision1'?4:3)&&['tap','flick','hold','tick','release'].includes(h.kind)&&(h.ms===null||Number.isFinite(h.ms)))));
  const limits={'orbit.mission.v1':100,'orbit.practice.v1':100,'orbit.remix.v2':50,'orbit.endless.v1':50,'orbit.survival.v1':50,'orbit.duel.v1':50};
  if(Object.hasOwn(limits,k))need(Array.isArray(x)&&x.length<=limits[k]&&x.every(r=>obj(r)&&Number.isFinite(r.date)));
  if(k.startsWith('orbit.look.v1:'))need(obj(x)&&['auto','mint','violet','amber','blue'].includes(x.theme)&&['auto','aurora','plain'].includes(x.background));
@@ -4224,10 +4245,10 @@ function saveRound(r){
 function runTiming(r){let a=r.hits.filter(h=>h.kind!=='tick'&&h.kind!=='release'&&Number.isFinite(h.ms)&&h.q<3).map(h=>h.ms);if(a.length<30)return null;let m=median(a);return {m,mad:median(a.map(x=>Math.abs(x-m))),n:a.length}}
 // Repeated failures at the same note and descriptive placement categories.
 function repeatedMisses(current,history){
-  const starts=r=>{const m=new Map();for(const h of r.hits){if(!['tap','hold','flick'].includes(h.kind)||!Number.isInteger(h.idx)||!Number.isFinite(h.t)||!Number.isFinite(h.x)||!Number.isFinite(h.w)||!Number.isInteger(h.q)||h.q<0||h.q>3)continue;const k=h.idx+'|'+h.t+'|'+h.x+'|'+h.w+'|'+h.kind;if(!m.has(k))m.set(k,h);else m.set(k,null)}return m};
+  const starts=r=>{const m=new Map();for(const h of r.hits){if(!['tap','hold','flick'].includes(h.kind)||!Number.isInteger(h.idx)||!Number.isFinite(h.t)||!Number.isFinite(h.x)||!Number.isFinite(h.w)||!Number.isInteger(h.q)||h.q<0||h.q>4)continue;const k=h.idx+'|'+h.t+'|'+h.x+'|'+h.w+'|'+h.kind;if(!m.has(k))m.set(k,h);else m.set(k,null)}return m};
   const maps=[current,...history].map(starts),groups=new Map(),repeat=[];
   const ordered=[...maps[0]].filter(([,h])=>h).sort((a,b)=>a[1].t-b[1].t);
-  for(let i=0;i<ordered.length;i++){const [k,h]=ordered[i],prev=ordered[i-1]?.[1],next=ordered[i+1]?.[1];const observed=maps.map(m=>m.get(k)).filter(Boolean),miss=observed.filter(v=>v.q===3).length;
+  for(let i=0;i<ordered.length;i++){const [k,h]=ordered[i],prev=ordered[i-1]?.[1],next=ordered[i+1]?.[1];const observed=maps.map(m=>m.get(k)).filter(Boolean),miss=observed.filter(v=>(v.q===3||v.q===4)).length;
     if(observed.length<3)continue;
     const tags=[h.kind==='hold'?'長押し':h.kind==='flick'?'フリック':'タップ'];
     if((prev&&h.t-prev.t<=.025)||(next&&next.t-h.t<=.025))tags.push('同時打点');
@@ -4240,8 +4261,8 @@ function repeatedMisses(current,history){
 // Practice suggestions are derived from the current completed normal round only.
 function weakPracticeRanges(r){
   const bins=new Map();
-  for(const h of r.hits){if(!['tap','hold','flick'].includes(h.kind)||!Number.isFinite(h.t)||h.t<0||!Number.isInteger(h.q)||h.q<0||h.q>3)continue;
-    const k=Math.floor(h.t/10),b=bins.get(k)||{n:0,miss:0,good:0};b.n++;b.miss+=+(h.q===3);b.good+=+(h.q===2);bins.set(k,b)}
+  for(const h of r.hits){if(!['tap','hold','flick'].includes(h.kind)||!Number.isFinite(h.t)||h.t<0||!Number.isInteger(h.q)||h.q<0||h.q>4)continue;
+    const k=Math.floor(h.t/10),b=bins.get(k)||{n:0,miss:0,good:0};b.n++;b.miss+=+(h.q===3||h.q===4);b.good+=+(h.q===2);bins.set(k,b)}
   return [...bins].filter(([,b])=>b.n>=8&&b.miss+b.good>=2).map(([k,b])=>({from:Math.max(0,k*10-2),to:Math.min(songLength(),(k+1)*10+2),...b})).filter(b=>b.to>b.from).sort((a,b)=>(b.miss+b.good*.5)/b.n-(a.miss+a.good*.5)/a.n||a.from-b.from).slice(0,3);
 }
 function practiceWeak(index){
@@ -4261,7 +4282,7 @@ function resultExtras(){
   if(cur.mad<=35&&same.length>=2&&base!==null){let vals=[cur.m,...same.map(x=>x.v.m)];if(Math.max(...vals)-Math.min(...vals)<=15){let m=median(vals);if(Math.abs(m-base)>=20)msg='譜面固有の同期差の可能性（音源照合が必要）';else if(Math.abs(base)>=15)msg='複数曲共通の偏り（端末・操作の可能性）';else msg='大きな共通偏りは未検出'}}
   let patterns=repeatedMisses(r,same.map(x=>x.r));
   let practiceLinks=weakPracticeRanges(r).map((b,i)=>'<button onclick="practiceWeak('+i+')">'+b.from.toFixed(1)+'–'+b.to.toFixed(1)+'秒 / MISS '+b.miss+' / GOOD '+b.good+' / 0.80倍ループ</button>').join(' ');
-  let sections=new Map();for(let h of r.hits){if(h.kind==='tick'||h.kind==='release')continue;let k=Math.floor(h.t/15),a=sections.get(k)||{n:0,miss:0,ms:[]};a.n++;if(h.q===3)a.miss++;if(Number.isFinite(h.ms))a.ms.push(h.ms);sections.set(k,a)}
+  let sections=new Map();for(let h of r.hits){if(h.kind==='tick'||h.kind==='release')continue;let k=Math.floor(h.t/15),a=sections.get(k)||{n:0,miss:0,ms:[]};a.n++;if(h.q===3||h.q===4)a.miss++;if(Number.isFinite(h.ms))a.ms.push(h.ms);sections.set(k,a)}
   let weak=[...sections].filter(([k,a])=>a.n>=15&&(a.miss/a.n>=.15||(a.ms.length>=15&&Math.abs(median(a.ms)-cur.m)>=20))).slice(0,8);
   return (practiceLinks?'<p>苦手区間の練習（今回の成績から）</p>'+practiceLinks:'')+'<details><summary>プレイ原因分析（参考）</summary><p>'+msg+'</p><p>中央値 '+cur.m+' ms / MAD '+cur.mad+' ms / '+cur.n+' 打点</p><p>同譜面の過去記録 '+same.length+' 件 / 別曲 '+groups.size+' 曲'+(base===null?'':' / 別曲中央値 '+base+' ms')+'</p><p>要確認区間：'+(weak.length?weak.map(([k,a])=>k*15+'–'+(k+1)*15+'秒（MISS '+a.miss+'/'+a.n+'）').join('、'):'なし')+'</p><p>反復MISS：'+(patterns.repeat.length?patterns.repeat.map(a=>a.t.toFixed(2)+'秒 '+a.miss+'/'+a.n).join('、'):'なし／記録不足')+'</p><p>配置別MISS：'+(patterns.groups.length?patterns.groups.map(([k,a])=>k+' '+a.miss+'/'+a.n+'（'+Math.round(100*a.miss/a.n)+'%）').join('、'):'記録不足')+'</p><p>配置分類は推定であり原因確定ではありません。</p><p>補正 '+r.offset+' ms。自動補正・学習には反映しません。 '+runSaveStatus+'</p></details>';
 }
