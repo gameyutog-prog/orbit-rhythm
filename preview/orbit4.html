@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.9</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.10</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -173,7 +173,7 @@ input[type=range]{height:27px}
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.9</small></div></section></article>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.10</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -2047,7 +2047,7 @@ initModes()
 const names=['初級','中級','上級','超上級'],sections=['イントロ','Aメロ','Bメロ','サビ','間奏','ラスサビ','アウトロ']
 const ink=['#75a3ee','#7bdbd9','#c497fd','#ff83bc','#98abeb','#ffce58','#a9a2c4']
 const base=()=>({rank:1,style:0,density:100,pairs:100,flicks:100,holds:100,offset:0,variant:0,pattern:''})
-let model=null
+let model=null,styleBank=null
 const enabled=()=>songNo===2&&level===3&&!!analysis&&!!custom
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const rnd=(i,s)=>{let h=Math.imul(i+127,374761393)^Math.imul(s+31,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296}
@@ -2241,7 +2241,85 @@ function pulseSpacing(e){
  while(p>.65)p/=2;while(p<.27)p*=2;
  return Math.max(.105,p*.38)
 }
-function rhythmBudgetRows(rows,rank,seed){
+// Beat-normalized, aggregate-only style retrieval. No chart timestamps, pitches,
+// lane sequences, song IDs, audio payloads, network requests or API key.
+const STYLE_SPANS=[1,2,4,8,16,32];
+const STYLE_FEATURES=['events_per_beat','strength','sustain','drums','melody','bass','on_beat','half_beat','off_grid','density_change'];
+function styleNumber(x,lo=0,hi=1){return Number.isFinite(x)&&x>=lo&&x<=hi}
+function validateStyleBank(bank){
+ if(!bank||bank.schema!=='orbit-style-template-v1'||bank.kind!=='aggregate_style_only'||bank.timing_ground_truth!==false||
+  !Array.isArray(bank.prototypes)||bank.prototypes.length<1||bank.prototypes.length>96)throw Error('テンプレート形式が不正');
+ const exact=(obj,keys)=>obj&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+ if(!exact(bank,['schema','kind','timing_ground_truth','source_groups','prototypes'])||!Number.isInteger(bank.source_groups)||bank.source_groups<1||bank.source_groups>100000)throw Error('テンプレート属性が不正');
+ for(const p of bank.prototypes){
+  if(!exact(p,['span','count','center','target'])||!STYLE_SPANS.includes(p.span)||!Number.isInteger(p.count)||p.count<4||p.count>1e6||
+   !Array.isArray(p.center)||p.center.length!==STYLE_FEATURES.length||!p.center.every(v=>styleNumber(v))||
+   !exact(p.target,['short','pulse','rest','ribbon','relative_density'])||
+   !['short','pulse','rest','ribbon'].every(k=>styleNumber(p.target[k]))||!styleNumber(p.target.relative_density,.1,3)||
+   p.target.short+p.target.pulse+p.target.rest>1.01)throw Error('テンプレートの特徴量が不正');
+ }
+ return bank;
+}
+function styleFeatures(rows,beatTimes){
+ if(!rows.length||beatTimes.length<2)return null;
+ const start=beatTimes[0],end=beatTimes.at(-1),beats=beatTimes.length-1;
+ const selected=rows.filter(e=>e.sourceMeasured===true&&e.t>=start&&e.t<end);
+ if(!selected.length)return null;
+ const avg=fn=>selected.reduce((n,e)=>n+fn(e),0)/selected.length;
+ const val=(e,k)=>styleNumber(e[k])?e[k]:0;
+ const counts=new Array(beats).fill(0);
+ let j=0;for(const e of selected){while(j+1<beats&&e.t>=beatTimes[j+1])j++;counts[j]++}
+ const variation=counts.length>1?counts.slice(1).reduce((a,v,i)=>a+Math.abs(v-counts[i]),0)/(counts.length-1):0;
+ // Ratios only: changing BPM while preserving beat-relative evidence is invariant.
+ return [Math.min(1,selected.length/beats/8),avg(e=>Math.min(1,Math.max(0,e.strength??0))),avg(e=>val(e,'tail')),
+  avg(e=>val(e,'drumProxy')),avg(e=>val(e,'melodyProxy')),avg(e=>val(e,'bassProxy')),avg(e=>+(e.grid===1)),
+  avg(e=>+(e.grid===2)),avg(e=>+(e.grid===0)),Math.min(1,variation/5)];
+}
+function styleWindows(source,spans=STYLE_SPANS){
+ const times=(source.beats||[]).map(b=>b.t).filter((t,i,a)=>Number.isFinite(t)&&t>=0&&t<=source.duration&&(!i||t>a[i-1]));
+ const rows=source.rows.filter(e=>e.sourceMeasured===true),out=[];
+ for(const span of spans){
+  let cursor=0;
+  for(let i=0;i+span<times.length;i+=span){
+   const t=times[i],end=times[i+span];
+   if(end<=t||end-t>span*2)continue;
+   while(cursor<rows.length&&rows[cursor].t<t)cursor++;
+   let j=cursor;while(j<rows.length&&rows[j].t<end)j++;
+   const feature=styleFeatures(rows.slice(cursor,j),times.slice(i,i+span+1));
+   if(feature)out.push({span,t,end,feature,period:(end-t)/span});
+  }
+ }
+ return out;
+}
+function styleMatch(bank,window){
+ const supported=bank.prototypes.filter(p=>p.span===window.span);
+ const weights=[2,1,1.2,1,1,1,.8,.7,.7,.6],sum=weights.reduce((a,b)=>a+b,0);
+ let best=null;
+ for(const p of supported){
+  const d=Math.sqrt(p.center.reduce((a,v,i)=>a+weights[i]*(v-window.feature[i])**2,0)/sum);
+  if(d<=.23&&(!best||d<best.distance))best={p,distance:d,confidence:Math.max(0,1-d/.23)*Math.min(1,p.count/12)};
+ }
+ return best;
+}
+function styleAdvice(source,bank){
+ validateStyleBank(bank);
+ const windows=styleWindows(source),matched=windows.map(w=>({...w,match:styleMatch(bank,w)})).filter(w=>w.match&&w.match.confidence>=.20);
+ const events=new Map();
+ for(const w of matched){
+  for(const e of source.rows){
+   if(e.t<w.t)continue;if(e.t>=w.end)break;
+   const prior=events.get(e.t)||{total:0,short:0,pulse:0,rest:0,ribbon:0,relative_density:0};
+   const weight=w.match.confidence*(w.span<=2?.5:w.span<=8?1:.8),t=w.match.p.target;
+   prior.total+=weight;
+   for(const k of ['short','pulse','rest','ribbon','relative_density'])prior[k]+=t[k]*weight;
+   events.set(e.t,prior);
+  }
+ }
+ for(const v of events.values())for(const k of ['short','pulse','rest','ribbon','relative_density'])v[k]/=v.total;
+ return {events,matches:matched.length,windows:windows.length,coverage:events.size/Math.max(1,source.rows.length)};
+}
+
+function rhythmBudgetRows(rows,rank,seed,advice=null){
  const out=[];
  const buckets=new Map();
  for(const e of rows)if(e.sourceMeasured===true){
@@ -2249,21 +2327,29 @@ function rhythmBudgetRows(rows,rank,seed){
   if(!buckets.has(group))buckets.set(group,[]);
   buckets.get(group).push(e)
  }
- const fastQuota=[.08,.14,.23,.29][rank]??.23;
+ const defaultQuota=[.08,.14,.23,.29][rank]??.23;
  for(const [group,set] of buckets){
+  const guides=set.map(e=>advice?.get(e.t)).filter(Boolean);
+  const mean=k=>guides.length?guides.reduce((v,e)=>v+e[k],0)/guides.length:null;
+  const short=mean('short'),restShare=mean('rest');
+  const fastQuota=short==null?defaultQuota:Math.max(.04,Math.min(.32,defaultQuota+Math.max(-.06,Math.min(.05,(short-.16)*.35))));
+  const styleBias=e=>{
+   const a=advice?.get(e.t);if(!a)return 0;
+   return Math.max(-.13,Math.min(.13,(a.pulse-.45)*(e.grid===2?.23:e.grid===1?.12:-.10)+(a.short-.16)*(e.grid>=3?.26:-.06)+(a.ribbon-.40)*(e.tail-.45)*.18));
+  };
   const recurring=set.some(e=>e.laneFromTheme!=null),turn=(group+seed+(recurring?1:0))%4;
   const role=e=>{
    let progress=(e.t-set[0].t)/Math.max(.1,set.at(-1).t-set[0].t);
    let lead=(progress<.5)!==(turn%2===1);
    return lead?(e.melodyProxy??0)*.5+(e.voiceBandProxy??0)*.12:(e.drumProxy??0)*.55+(e.bassProxy??0)*.13
   };
-  const ranked=[...set].sort((a,b)=>(b.score+role(b)+(b.grid===1?.18:b.grid===2?.08:0))-(a.score+role(a)+(a.grid===1?.18:a.grid===2?.08:0)));
+  const ranked=[...set].sort((a,b)=>(b.score+role(b)+styleBias(b)+(b.grid===1?.18:b.grid===2?.08:0))-(a.score+role(a)+styleBias(a)+(a.grid===1?.18:a.grid===2?.08:0)));
   const picked=[];let times=[];
   const prev=out.at(-1);
   const near=e=>{let i=0;while(i<times.length&&times[i]<e.t)i++;return [i,picked[i-1]||prev,picked[i]]};
   const insert=(e,i)=>{picked.splice(i,0,e);times.splice(i,0,e.t)};
   for(const e of ranked){
-   const [i,p,q]=near(e),gap=Math.max(.105,pulseSpacing(e));
+   const [i,p,q]=near(e),gap=Math.max(.105,pulseSpacing(e)*(restShare==null?1:1+Math.max(-.06,Math.min(.12,(restShare-.12)*.30))));
    if((!p||e.t-p.t>=gap-.001)&&(!q||q.t-e.t>=gap-.001))insert(e,i)
   }
   const fast=(a,b)=>b.t-a.t<Math.max(.10,Math.min(.145,Math.min(pulseSpacing(a),pulseSpacing(b))*.84));
@@ -2390,7 +2476,7 @@ function fitNotes(source,cfg,pattern=null){
    local.pop()}
   local.push({...e,i,score,position})}
  if(cfg.rhythmBudget===true){
-  const picked=rhythmBudgetRows(local,r,seed);
+  const picked=rhythmBudgetRows(local,r,seed,cfg.templateMode===true?source.styleAdvice?.events:null);
   if(!picked.length)return [];
   local.splice(0,local.length,...picked);
  }
@@ -2531,7 +2617,9 @@ function fitNotes(source,cfg,pattern=null){
    if(target&&holds<100&&rnd(e.i,seed+11)>holds/100)target=0
    if(cfg.rhythmBudget===true){
     const measured=measuredHoldEnd(source,e,local,i),other=measured==null?0:local.slice(i+1).filter(q=>q.t>e.t+.09&&q.t<measured-.08).length;
-    if(measured&&other>=2&&(e.bar+seed)%3!==1)target=measured-t;
+    const h=cfg.templateMode===true?source.styleAdvice?.events.get(e.t):null;
+    const planHold=h?h.ribbon>=.55?(e.bar+seed)%5!==1:h.ribbon<.22?(e.bar+seed)%3===0:(e.bar+seed)%3!==1:(e.bar+seed)%3!==1;
+    if(measured&&other>=2&&planHold)target=measured-t;
    }else if(!target&&!(e.base?.length>1)&&e.tail>.33&&e.strength>.48&&rnd(e.i,seed+21)<longChance)
     target=Math.min(p*(r>1?1.55:1.1),.78)
    if(target){
@@ -2853,7 +2941,7 @@ root.innerHTML=`<style>
 <div class="ogKnobs">${['density','pairs','flicks','holds'].map((key,i)=>'<div><label for="og'+key+'">'+['密度','同時押し','フリック','長押し'][i]+'<span id="og'+key+'Value"></span></label><input type="range" min="'+(i?0:60)+'" max="'+(i?200:145)+'" step="5" value="100" id="og'+key+'"></div>').join('')}</div>
 <label>この譜面の移動（ms）<input type=number id="ogOffset" value="0" min="-150" max="150" step="1"></label>
 <small>＋で全ノーツを後ろへ移動。端末の判定補正とは別です。初級はタップのみです。</small>
-<div class="ogLine"><button id="ogMake" class="ogAction">3案を比較</button><button id="ogReset">中級に戻す</button><button id="ogLearned">教師パターン生成（試験版）</button><button id="ogAI">AIモデル生成（試験版）</button><button id="ogRhythm">主リズム＋ロング変奏（試験版）</button></div>
+<div class="ogLine"><button id="ogMake" class="ogAction">3案を比較</button><button id="ogReset">中級に戻す</button><button id="ogLearned">教師パターン生成（試験版）</button><button id="ogAI">AIモデル生成（試験版）</button><button id="ogRhythm">主リズム＋ロング変奏（試験版）</button><button id="ogStyleBankOpen" type="button">学習テンプレートJSON読込</button><input id="ogStyleBankFile" type="file" accept=".json,application/json" hidden><button id="ogStyleBankGenerate" type="button" disabled>テンプレートで生成（API不要）</button></div>
 <div id="ogCases"></div>
 <small id="ogHelp"></small>
 <div class="ogLine"><button id="ogSave">採用中の譜面を保存</button><button id="ogRecalc">音源を再解析</button></div>
@@ -3000,7 +3088,7 @@ function show(){
  for(let [i,c] of state.pool.entries()){
   let button=document.createElement('button'),desc=document.createElement('span')
   button.setAttribute('aria-pressed',String(c===state.current));button.disabled=!c.report.valid
-  button.textContent=String.fromCharCode(65+i)+'　'+(c===state.current?'採用中':c.report.valid?'採用':'競合')+'　'+c.notes.length+' NOTES ／ 適合目安 '+c.quality+(c.rhythmArrangement?'・主リズム変奏（音響推定）':c.ai?'・AIモデル（未検証）'+(c.aiThreshold!=null?' 閾値'+c.aiThreshold:''):c.learned?'・教師パターン':c.repaired?'・区間修正':'')+(c.learnedStats?` ／ 適用 ${c.learnedStats.applied}/${c.learnedStats.total}区間`:'')
+  button.textContent=String.fromCharCode(65+i)+'　'+(c===state.current?'採用中':c.report.valid?'採用':'競合')+'　'+c.notes.length+' NOTES ／ 適合目安 '+c.quality+(c.templateArrangement?'・学習テンプレート変奏（端末内・参考）':c.rhythmArrangement?'・主リズム変奏（音響推定）':c.ai?'・AIモデル（未検証）'+(c.aiThreshold!=null?' 閾値'+c.aiThreshold:''):c.learned?'・教師パターン':c.repaired?'・区間修正':'')+(c.learnedStats?` ／ 適用 ${c.learnedStats.applied}/${c.learnedStats.total}区間`:'')
   desc.textContent=c.report.summary;button.append(desc)
   if(c.axes){const line=document.createElement('span'),fmt=v=>Number.isFinite(v)?v.toFixed(1)+'%':'情報不足';
    line.textContent=`評価内訳（推定）：同期±20ms ${fmt(c.axes.sync)}／配置多様性 ${fmt(c.axes.variety)}／移動余裕 ${fmt(c.axes.movement)}／区間技術適合 ${fmt(c.axes.structure)}／元譜面類似 ${fmt(c.referenceSimilarity*100)}`;button.append(line);}
@@ -3084,6 +3172,33 @@ el('Make').onclick=()=>{
  model.pool=pool
  say('候補を選ぶと下の PLAY で遊べます。')
  show()}
+el('StyleBankOpen').onclick=()=>{if(enabled())el('StyleBankFile').click()};
+el('StyleBankFile').onchange=async()=>{
+ const f=el('StyleBankFile').files?.[0];el('StyleBankFile').value='';if(!f)return;
+ try{
+  if(f.size>262144)throw Error('テンプレート容量が上限を超えています');
+  styleBank=validateStyleBank(JSON.parse(await f.text()));
+  el('StyleBankGenerate').disabled=false;
+  say('端末内テンプレート '+styleBank.prototypes.length+'種類を読込。曲やノーツの時刻の保存・外部通信なし。');
+ }catch(e){say('テンプレート読込中止：'+e.message)}
+};
+el('StyleBankGenerate').onclick=()=>{
+ if(!enabled()||!styleBank)return;stopClip();
+ try{
+  model.source.styleAdvice=styleAdvice(model.source,styleBank);
+  const a=model.source.styleAdvice;
+  if(a.matches===0||a.coverage<.15)throw Error('似ている区間の根拠が不足');
+  const cfg={...readConfig(),rank:model.current.config.rank,offset:0,pattern:'',rhythmBudget:true,templateMode:true};
+  const rows=[];
+  for(let i=0;i<4;i++){
+   const c=evaluate(model.source,{...cfg,variant:801+i});
+   if(c.notes.length&&c.report.valid){c.repaired=true;c.templateArrangement=true;c.learnedComparison=learnedComparison(model.current,c);rows.push(c)}
+  }
+  const unique=[...new Map(rows.map(x=>[noteHash(x.notes),x])).values()];
+  if(!unique.length)throw Error('安全なテンプレート候補が見つかりません');
+  model.pool=[model.current,...unique];say('テンプレート変奏 '+unique.length+'案・類似'+a.matches+'/'+a.windows+'区間。参考学習のみ、打点はこの曲の実検出イベント。採用までは元譜面を変更しません。');show();
+ }catch(e){say('テンプレート生成中止：'+e.message+'。従来譜面を維持します。')}
+};
 el('Rhythm').onclick=()=>{
  if(!enabled())return;
  stopClip();
