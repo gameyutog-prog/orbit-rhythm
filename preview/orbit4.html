@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.22</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.23</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -372,8 +372,9 @@ input[type=range]{height:27px}
 #uiImportDialog .uiGuideButton{display:block;width:100%;margin:7px 0;background:#21343c;border-color:#629c97;color:#b4fff2}
 @media(max-width:480px){#uiAudioGuideDialog{padding:12px}#uiAudioGuideDialog .uiGuidePart{padding:11px}#uiAudioGuideDialog .uiGuideExamples{grid-template-columns:1fr}#uiAudioGuideDialog h3{font-size:15px}#uiAudioGuideDialog li,#uiAudioGuideDialog p{font-size:13px}}
 
+#uiPackDialog{width:min(720px,95vw);max-width:none;max-height:92dvh;overflow:auto;border:1px solid #71698f;border-radius:16px;background:#18172a;padding:18px;text-align:left}#uiPackDialog button{transform:none;border-radius:8px;min-height:42px}#uiPackDialog p{line-height:1.6;font-size:13px;color:#d6d3e8}#uiPackDialog #uiPackRows{max-height:270px;overflow:auto;display:grid;gap:6px;margin:12px 0}#uiPackDialog #uiPackRows label{display:flex;justify-content:flex-start;align-items:center;gap:8px;padding:10px;margin:0;background:#25233c;border-radius:8px;overflow-wrap:anywhere}#uiPackDialog input[type=file]{max-width:100%}#uiPackDialog #uiPackExport,#uiPackDialog #uiPackApply{width:100%;background:#71ffdf;color:#151429;margin:8px 0}#uiPackDialog button:disabled{opacity:.45}#uiPackDialog #uiPackStatus{padding:10px;background:#272f3c;border-radius:8px;color:#a3ffec}
 </style>
-<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
+<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.25.23</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
 <div id="uiLanding">
  <div class="uiLandingHero"><div class="uiLandingKicker">RHYTHM GAME / ORBIT</div><h1>音楽を選んで、<br>リズムに乗ろう。</h1><p>内蔵曲から遊ぶか、自分の曲で自動譜面を作ろう。</p></div>
  <div class="uiLandingChoices">
@@ -384,7 +385,7 @@ input[type=range]{height:27px}
 <div id="uiSongShelf" hidden>
  <div class="uiShelfHeading"><button class="uiBack" onclick="uiShowScreen('landing')">‹ ホーム</button><div><h2>曲を選ぶ</h2><small>内蔵曲と持ち込み曲</small></div><button class="uiAdd" onclick="uiImport()">＋ 新規追加</button></div>
  <div class="uiShelfTools"><input type="search" id="uiShelfSearch" aria-label="曲名検索" placeholder="曲名で検索"><select id="uiShelfFilter" aria-label="曲の種類"><option value="all">すべての曲</option><option value="builtin">内蔵曲</option><option value="custom">持ち込み曲</option><option value="favorite">お気に入り</option></select><select id="uiShelfSort" aria-label="曲の並び順"><option value="default">標準順</option><option value="name">曲名順</option><option value="favorite">お気に入り優先</option></select></div>
- <p id="uiShelfStatus" role="status"></p><div id="uiShelfGrid"></div><button class="uiManage" onclick="openAudioLibrary()">保存した音源を管理　›</button>
+ <p id="uiShelfStatus" role="status"></p><div id="uiShelfGrid"></div><button class="uiManage" onclick="openAudioLibrary()">保存した音源を管理　›</button> <button class="uiManage" onclick="openLibraryPack()">曲・譜面をまとめて引き継ぐ　›</button>
 </div>
 <article id="uiPreparation"><aside><button type="button" class="uiBack uiPrepBack" onclick="uiShowScreen('songs')">‹ 曲一覧へ</button><div class="uiStep"><span>01</span><h2>選択した曲</h2><small>曲を変更できます</small></div><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
 <svg class=art viewBox="0 0 500 450" preserveAspectRatio="xMaxYMid meet" aria-label="ヘッドホンを着けた黒猫の切り絵">
@@ -421,9 +422,9 @@ input[type=range]{height:27px}
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.22</small></div></section></article>
+</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.23</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
-<button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiAudioGuideDialog" aria-label="音楽の入れ方ガイド">
+<button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiPackDialog" aria-label="曲・譜面の引き継ぎ"><div class="uiDialogHead"><h2>曲・譜面の引き継ぎ</h2><button type="button" onclick="$('uiPackDialog').close()">✕ 閉じる</button></div><p>保存された複数の音楽、ジャケット、採用・保存譜面、自作譜面をまとめて一つのファイルにします。音源は外部に送信されません。新しいパソコンや端末で同じファイルを読み込むと、保存曲が追加されます。</p><h3>1. この端末から書き出す</h3><nav><button id="uiPackAll">すべて選択</button><button id="uiPackNone">選択解除</button></nav><div id="uiPackRows"></div><button id="uiPackExport" type="button" disabled>選んだ曲を引き継ぎファイルに保存</button><h3>2. 新しい端末で読み込む</h3><p>作成した .orbitpack をUSBメモリなど自分の使える方法で移動し、新しい端末のORBITで選びます。既に保存済みの曲は上書きしません。</p><label>引き継ぎファイル<input id="uiPackInput" type="file" accept=".orbitpack,application/x-orbit-library"></label><button id="uiPackApply" type="button" disabled>検査済みの曲を追加する</button><p id="uiPackStatus" role="status" aria-live="polite"></p><small>設定や成績の移行は別の「バックアップ」を使用。本機能は音源・ジャケット・譜面を移す機能です。</small></dialog><dialog id="uiAudioGuideDialog" aria-label="音楽の入れ方ガイド">
  <div class="uiDialogHead"><h2>音楽の入れ方ガイド</h2><button type="button" onclick="$('uiAudioGuideDialog').close()">✕ 閉じる</button></div>
  <div class="uiGuideLead"><b>初めての人も大丈夫！</b><p>ORBITは、スマホやパソコンに保存した音楽ファイルから、自動で遊べる譜面を作ります。MP3に詳しくなくても使えます。</p></div>
  <div class="uiGuideJump"><a href="#guideFile">音楽ファイルとは</a><a href="#guideScratch">Scratchの音源</a><a href="#guideImport">ORBITに入れる</a><a href="#guideTrouble">困ったとき</a></div>
@@ -461,7 +462,7 @@ input[type=range]{height:27px}
  </section>
  <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
 </dialog>
-<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>端末内保存データ</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.22</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.23</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -1519,14 +1520,14 @@ try{
 decoder=new AudioContext()
 let progress=typeof genProgress==='function'?genProgress:async()=>{}
 await progress(5,'音源を読み込み')
-let buf=await decoder.decodeAudioData(await file.arrayBuffer())
+const audioBytes=await file.arrayBuffer(),rawAudioSha=await packSHA(audioBytes).catch(()=>"");let buf=await decoder.decodeAudioData(audioBytes)
 await progress(25,'音の立ち上がり')
 let reuse=typeof genRestore==='function'?genRestore(file,buf):null,profile=chartSilenceProfile(buf),list=chartActiveEvents(reuse?.peaks||analyze(buf),profile)
 await progress(55,'テンポと旋律')
 if(list.length<3)throw Error()
-let nextAnalysis=reuse?.analysis||mapSong(buf,list,taste());nextAnalysis.notes=guardAutomaticChart(nextAnalysis.notes,profile).notes
+let nextAnalysis=reuse?.analysis||mapSong(buf,list,taste());nextAnalysis.notes=guardAutomaticChart(nextAnalysis.notes,profile).notes;nextAnalysis.portableSaved=await packReadCurrent(file.name+file.size+file.lastModified,rawAudioSha,buf.duration)
 await progress(90,'譜面を確認')
-activityProfile=audioActivity(buf);analysis=nextAnalysis;custom=buf;peaks=list;trackName=file.name;trackId=file.name+file.size+file.lastModified
+activityProfile=audioActivity(buf);analysis=nextAnalysis;custom=buf;peaks=list;trackName=file.name;trackId=file.name+file.size+file.lastModified;currentAudioSha=rawAudioSha
 status.textContent='♪ '+trackName+'　／　MASTER ／ 旋律・リズム・サビ候補を解析 ／ '+chartSilenceSummary(profile);$('local').hidden=false
 if(options?.artwork&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(options.artwork))try{localStorage.setItem('orbit.jacket.v1:'+audioTrackToken(trackId),options.artwork)}catch{status.textContent+=' ／ 画像の保存に失敗'}
 if(state==='menu')choose(2)
@@ -1537,7 +1538,7 @@ finally{$('makerOpen').disabled=document.querySelector('.go').disabled=false;dec
 // Private audio library: IndexedDB, separate from JSON backups.
 function audioLibraryDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('orbit.audio.library.v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('tracks',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('別タブを閉じてください'))})}
 async function audioLibraryOp(mode,fn){let db=await audioLibraryDB();try{return await new Promise((resolve,reject)=>{let tx=db.transaction('tracks',mode),result;tx.oncomplete=()=>resolve(result);tx.onabort=tx.onerror=()=>reject(tx.error||Error('保存処理失敗'));try{fn(tx.objectStore('tracks'),v=>result=v,tx)}catch(e){tx.abort();reject(e)}})}finally{db.close()}}
-function storeLocalAudio(file){if(file.size>40*1024*1024)throw Error('1曲40MBまで');let id=file.name+file.size+file.lastModified;return audioLibraryOp('readwrite',(st,done,tx)=>{let r=st.getAll();r.onsuccess=()=>{let others=r.result.filter(x=>x.id!==id);if(others.length>=20||others.reduce((a,x)=>a+x.size,0)+file.size>200*1024*1024){tx.abort();return}st.put({id,name:file.name,size:file.size,modified:file.lastModified,type:file.type,blob:file,savedAt:Date.now(),...(id===trackId?currentAudioSummary():{})});done(id)}})}
+function storeLocalAudio(file){if(file.size>40*1024*1024)throw Error('1曲40MBまで');let id=file.name+file.size+file.lastModified,portable=null;try{if(id===trackId&&songNo===2)portable=genPortableSnapshot()}catch{}return audioLibraryOp('readwrite',(st,done,tx)=>{let r=st.getAll();r.onsuccess=()=>{let others=r.result.filter(x=>x.id!==id);if(others.length>=20||others.reduce((a,x)=>a+x.size,0)+file.size>200*1024*1024){tx.abort();return}st.put({id,name:file.name,size:file.size,modified:file.lastModified,type:file.type,blob:file,savedAt:Date.now(),...(id===trackId?currentAudioSummary():{}),...(portable?{portable,sha256:currentAudioSha}:r.result.find(q=>q.id===id&&q.sha256===currentAudioSha&&q.portable)?{portable:r.result.find(q=>q.id===id).portable,sha256:currentAudioSha}:{})});done(id)}})}
 function displayTrackName(name){
  const title=String(name||'').replace(/\.(mp3|wav|m4a|aac|flac|ogg|opus|webm|mp4|wma|aif|aiff)$/i,'').trim();
  return title||'持ち込み曲';
@@ -1760,17 +1761,18 @@ function tracePass(t){
  while(traceCursor<tracePulses.length&&tracePulses[traceCursor].s===2)traceCursor++;
 }
 const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){inputFeedbackPulses=[];stopClip();clearTraceContacts();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
+const transferredFrozen=!maker&&songNo===2?genFrozenChart():null;
 if(maker){
 auto=!!maker.autoPlay;practice=false
 if(!recording())notes=maker.row.events.map(n=>({...n,w:n.w||3,s:0,dx:($('mirror').checked?-1:1)*(n.dx||0),dir:($('mirror').checked?-1:1)*(n.dir||0),...(n.tailFlick===true?{tailFlick:true,tailDir:($('mirror').checked?-1:1)*(n.tailDir||0)}:{}),x:$('mirror').checked?12-(n.w||3)-n.x:n.x}))
-}else if(songNo===2)notes=chart();else if(level===3)notes=masterNotes(songNo,beat,shifting);else for(let i=0;i<192;i++){let j=i%16;if(i%2&&!(level===2&&[3,7,11].includes(j)))continue;if(!level&&i%4)continue;if(j===14)continue
+}else if(songNo===2)notes=transferredFrozen||chart();else if(level===3)notes=masterNotes(songNo,beat,shifting);else for(let i=0;i<192;i++){let j=i%16;if(i%2&&!(level===2&&[3,7,11].includes(j)))continue;if(!level&&i%4)continue;if(j===14)continue
 let l=([0,2,1,3,2,0,3,1,0,3,1,2,3,1,2,0][j]+Math.floor(i/16)+songNo)%4
 function add(k,d,f){let section=Math.floor(i/32);if(shifting)k=routes[section][k];let w=d?3:level===0?3:2+(i+k)%3,x=Math.min(12-w,Math.max(0,3*k+((i+k)%2)*(3-w))),dx=d&&i%48!==12?(x<5?4:-4):0
 if($('mirror').checked){x=12-w-x;dx=-dx}
 let dir=[0,-90,45,90,-45][(Math.floor(i/16)+songNo)%5]*($('mirror').checked?-1:1)
 notes.push({section,x,w,dx,t:i*beat/2,d,f,s:0,dir,gold:!d&&!f&&i%16===0})}
 add(l,j===12?beat*1.6:0,j===8&&i>=16);if(level&&j===0&&i%32===16)add((l+2)%4,0,false)}
-if(!maker&&precisionRules()){if(songNo!==2){let holds=0,flicks=0;for(const n of notes){if(n.d&&holds++%3===0||n.f&&flicks++%6===0)n.gold=true}}else if(level===3){for(const n of notes)if(n.f&&analysis.beats.some(b=>b.down&&Math.abs(n.t-b.t)<.045))n.gold=true}}
+if(!transferredFrozen&&!maker&&precisionRules()){if(songNo!==2){let holds=0,flicks=0;for(const n of notes){if(n.d&&holds++%3===0||n.f&&flicks++%6===0)n.gold=true}}else if(level===3){for(const n of notes)if(n.f&&analysis.beats.some(b=>b.down&&Math.abs(n.t-b.t)<.045))n.gold=true}}
 if(shifting){
  // Keep SHIFT holds in their mapped group and clear of the next route boundary.
  for(const n of notes)if(n.d>0){
@@ -1779,8 +1781,8 @@ if(shifting){
   n.dx=0;
  }
 }
-if(!maker&&extendedNotes()&&level>=2&&!shifting)decorateTailFlicks(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
-if(!maker&&traceEnabled()&&level>=2&&!shifting)decorateTraces(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
+if(!transferredFrozen&&!maker&&extendedNotes()&&level>=2&&!shifting)decorateTailFlicks(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
+if(!transferredFrozen&&!maker&&traceEnabled()&&level>=2&&!shifting)decorateTraces(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
 if(!setRange())return
 prepareHolds();prepareTracePulses();lastHit=-10}
 // Use the presentation timestamp instead of the variable time spent waiting for JS.
@@ -2607,7 +2609,7 @@ initModes()
 // ORBIT END session
 // ORBIT BEGIN generator
 // ORBIT / custom-song workshop. All timing here is in seconds from decoded sample zero.
-;const {genProgress,genCurrent,genRange,genDiagnose,genRestore,genVariants,genRank,genRankIndex,genReset,genLearnedContext,genAddLearned}=(()=>{
+;const {genProgress,genCurrent,genRange,genDiagnose,genRestore,genVariants,genRank,genRankIndex,genReset,genLearnedContext,genAddLearned,genPortableSnapshot,genFindSavedPortable,genFrozenChart}=(()=>{
 'use strict'
 const names=['初級','中級','上級','超上級'],sections=['イントロ','Aメロ','Bメロ','サビ','間奏','ラスサビ','アウトロ']
 const ink=['#75a3ee','#7bdbd9','#c497fd','#ff83bc','#98abeb','#ffce58','#a9a2c4']
@@ -3551,7 +3553,7 @@ function store(){
  try{
   // Keep authored/selected notes independent of disposable analysis data.
   localStorage.setItem(model.id+'.saved',JSON.stringify({version:1,duration:cache.duration,chosen:cache.chosen,config:cache.config,parts:cache.parts,changed:cache.changed}));
-  localStorage.setItem(model.id,JSON.stringify(cache));return true
+  localStorage.setItem(model.id,JSON.stringify(cache));try{void packUpdateCurrentChart(portableSnapshot())}catch{}return true
  }catch{return false}
 }
 function restoreSaved(id,duration){
@@ -3592,14 +3594,14 @@ function resolveChart(config){
 function ensure(){
  if(!custom||!analysis)return null
  if(model?.audio===custom&&model.a===analysis)return model
- let saved=restoreSaved(fingerprint(trackId,custom),custom.duration)||analysis.saved
+ let saved=restoreSaved(fingerprint(trackId,custom),custom.duration)||analysis.saved;const portable=analysis.portableSaved;if(portable&&(!saved||noteHash(saved.chosen)===portable.hash))saved={chosen:portable.notes,config:portable.config,portable};
  let parts=(saved?.changed?saved.parts:null)||structure(analysis,custom.duration)
  model={audio:custom,a:analysis,id:fingerprint(trackId,custom),source:compile(custom,analysis,peaks,parts),pool:[],history:[],status:''}
  model.source.changed=!!saved?.changed
  if(saved){
   let config={...base(),...saved.config},notes=saved.chosen.map(clean),report=diagnose(notes,custom.duration,.5,model.source.events,analysis.beats)
-  model.current={notes,config,report,quality:null}
-  const oldGuard=guardAutomaticChart(notes,model.source.silence);model.status='保存済みの譜面を復元しました。'+(oldGuard.removed||oldGuard.shortened?' 無音対応を適用するには新しい候補を生成してください（保存譜面は維持）。':'')
+  model.current={notes,config,report,quality:null,...(saved.portable?{frozen:saved.portable.frozen,frozenFeature:saved.portable.feature,portableSourceVersion:saved.portable.createdWith,frozenLevels:saved.portable.levels,frozenWith:saved.portable.frozenWith}:{})}
+  const oldGuard=guardAutomaticChart(notes,model.source.silence);model.status=(saved.portable?'引き継ぎ譜面を復元しました（作成版 '+saved.portable.createdWith+'）。':'保存済みの譜面を復元しました。')+(oldGuard.removed||oldGuard.shortened?' 無音対応を適用するには新しい候補を生成してください（保存譜面は維持）。':'')
  }else{
   try{
    model.current=localModelCandidate(model.source,{...base(),modelPolicy:0});
@@ -3635,6 +3637,49 @@ function addLearned(ctx,rows,stats=null){
  model.pool=[...new Set([ctx.current,...model.pool])].filter(x=>!x.learned).slice(0,4).concat(c);
  model.status='教師パターン候補を追加しました。通常譜面は採用中のままです。'+(stats?` 適用 ${stats.applied}/${stats.total}区間（${Math.round(100*stats.applied/stats.total)}%）。未適用: 境界 ${stats.boundary}、検索 ${stats.noMatch}、反復 ${stats.repetition}、接続 ${stats.context}、同期 ${stats.sync}。`: '');
 }
+function portableLowGrades(){
+ const levels={};
+ for(let difficulty=0;difficulty<3;difficulty++){
+  const gap=[.49,.28,.165][difficulty],cells=new Map(),out=[];
+  for(const p of peaks){const k=Math.floor(p.t/gap);if([k-1,k,k+1].some(j=>Math.abs(cells.get(j)-p.t)<gap))continue;cells.set(k,p.t);out.push(p)}
+  let notes=out.sort((a,b)=>a.t-b.t).map((p,i)=>({t:p.t,x:[0,2,1,3,1,2,0,3,2,1,3,0][i%12]*3,w:3,s:0,d:0,dx:0,dir:0,f:false,gold:p.v>=peaks[Math.floor(peaks.length*.12)].v&&i%3===0}));
+  if(difficulty===2&&extendedNotes())decorateTailFlicks(notes,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+  if(difficulty===2&&traceEnabled())decorateTraces(notes,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+  notes=packNoteRows(notes,custom.duration);levels[difficulty]={notes,hash:noteHash(notes)};
+ }
+ return levels
+}
+function portableSnapshot(){
+ if(!custom||!analysis||songNo!==2||!packHashPattern.test(currentAudioSha))return null;
+ const m=ensure(),chosen=packNoteRows(m.current.notes,custom.duration);
+ const feature={judgement:precisionRules()?'precision1':'legacy',extended:extendedNotes(),trace:traceEnabled()};
+ const reused=!!m.current.frozen&&JSON.stringify(feature)===JSON.stringify(m.current.frozenFeature);let frozen=reused?m.current.frozen.map(n=>({...n})):chosen.map(n=>({...n,s:0}));
+ if(!reused){
+  if(precisionRules())for(const n of frozen)if(n.f&&analysis.beats.some(b=>b.down&&Math.abs(n.t-b.t)<.045))n.gold=true;
+  if(extendedNotes())decorateTailFlicks(frozen,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+  if(traceEnabled())decorateTraces(frozen,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+ }
+ frozen=packNoteRows(frozen,custom.duration);
+ return packChart({schema:'orbit-portable-chart-v1',audioSha:currentAudioSha,createdWith:m.current.portableSourceVersion||ORBIT_VERSION,duration:custom.duration,notes:chosen,hash:noteHash(chosen),config:m.current.config,frozen,frozenHash:noteHash(frozen),feature,frozenWith:reused?m.current.frozenWith||ORBIT_VERSION:ORBIT_VERSION,levels:reused&&m.current.frozenLevels?m.current.frozenLevels:portableLowGrades()},currentAudioSha)
+}
+async function findSavedPortable(id,blob,sha){
+ if(!blob||!packHashPattern.test(sha))return null;
+ let decoder;try{
+  decoder=new AudioContext();const buf=await decoder.decodeAudioData(await blob.arrayBuffer());
+  const old=restoreSaved(fingerprint(id,buf),buf.duration);if(!old)return null;
+  const notes=packNoteRows(old.chosen,buf.duration);
+  return packChart({schema:'orbit-portable-chart-v1',audioSha:sha,createdWith:'旧保存譜面（作成版不明）',duration:buf.duration,notes,hash:noteHash(notes),config:old.config},sha);
+ }catch{return null}finally{decoder?.close()}
+}
+function frozenChart(){
+ if(songNo!==2||!custom||!analysis)return null;
+ const c=ensure().current;
+ const features={judgement:precisionRules()?'precision1':'legacy',extended:extendedNotes(),trace:traceEnabled()};
+ if(!c.frozen||JSON.stringify(features)!==JSON.stringify(c.frozenFeature))return null;
+ const mirror=$('mirror').checked;
+ const seq=level===3?c.frozen:c.frozenLevels?.[level]?.notes;if(!seq)return null;return seq.map(n=>({...n,s:0,x:mirror?12-n.w-n.x:n.x,dx:mirror?-n.dx:n.dx,dir:mirror?-n.dir:n.dir,...(n.tailFlick?{tailDir:mirror?-n.tailDir:n.tailDir}:{})}))
+}
+
 function current(){
  if(!custom||!analysis)return []
  return ensure().current.notes.map(clean)}
@@ -3699,7 +3744,7 @@ root.innerHTML=`<style>
 </style>
 <div class="uiStep uiGenerate"><span>03</span><h2>自動譜面作成</h2><small>自分の曲向け</small></div><p class="uiGenLead">難しさと曲の特徴を選ぶ → 候補を作る → 採用して遊ぶ</p><div class="ogTabs" id="ogRank" role="group" aria-label="自動譜面の難易度">${names.map((s,i)=>'<button data-og="'+i+'">'+s+'</button>').join('')}</div>
 <output id="ogInfo"></output>
-<small id="ogMessage" role="status" aria-live="polite"></small><small id="ogSilenceInfo" role="status"></small><div class="ogLine uiModelSelect"><label>譜面の傾向<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label></div>
+<small id="ogMessage" role="status" aria-live="polite"></small><small id="ogSilenceInfo" role="status"></small><small id="ogFixedInfo" role="status"></small><button id="ogRestoreFeature" type="button" hidden>保存時の判定設定で遊ぶ</button><div class="ogLine uiModelSelect"><label>譜面の傾向<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label></div>
 <small id="ogModelInfo">4曲・31テンプレートを内蔵。JSON・API・音源の外部送信は不要。</small>
 <h3 class="uiGenTitle">曲の特徴（自動でも手動でもOK）</h3><div id="ogSongAxes">
  <label>① 曲の速さ<select id="ogAxisSpeed"><option value="auto">自動判定</option><option value="fast">速い系</option><option value="slow">遅い系</option></select></label>
@@ -3765,7 +3810,7 @@ function selectCandidate(c,keep=false){
  model.current=c
  if(!keep)model.pool=[]
  stamp();syncConfig()
- choose(2)}
+ choose(2);try{void packUpdateCurrentChart(portableSnapshot())}catch{}}
 function toPos(t){return clamp(t,0,Math.max(0,model.source.duration-.1))}
 function moveTo(t){
  el('From').value=toPos(t).toFixed(2)
@@ -3864,6 +3909,7 @@ function show(){
  $('masterInfo').textContent=state.a.info.replace(/\d+ NOTES/,state.current.notes.length+' NOTES')
  if(state.source.changed)$('masterInfo').textContent=$('masterInfo').textContent.split(' ／ サビ候補')[0]+' ／ 区間修正済み'
  el('Info').textContent=state.current.report.summary
+ const fixed=state.current.frozenFeature,match=!!fixed&&fixed.judgement===(precisionRules()?'precision1':'legacy')&&fixed.extended===extendedNotes()&&fixed.trace===traceEnabled();el('FixedInfo').textContent=state.current.portableSourceVersion?(state.current.frozen?(match?'固定譜面：'+(state.current.frozenWith||state.current.portableSourceVersion)+'（生成し直さずに再生）':'保存時と判定設定が異なります。固定譜面を使うには下のボタンを押してください。'):'旧保存の打点・配置を復元（当時の最終装飾は記録されていません）') : '';el('RestoreFeature').hidden=!fixed||match;el('RestoreFeature').onclick=()=>{if(!fixed)return;cfg.judgeProfile=fixed.judgement==='legacy'?'legacy':'precision';cfg.extendedNotes=fixed.extended;cfg.traceNotes=fixed.trace;$('judgeProfile').value=cfg.judgeProfile;$('extendedNotes').checked=cfg.extendedNotes;$('traceNotes').checked=cfg.traceNotes;save();choose(2)}
  el('SilenceInfo').textContent=chartSilenceSummary(state.source.silence)+(state.current.silenceGuard?.removed||state.current.silenceGuard?.shortened?' ／ 除外 '+state.current.silenceGuard.removed+'・短縮 '+state.current.silenceGuard.shortened:'')
  el('Message').textContent=state.status
  el('Cases').replaceChildren()
@@ -4094,7 +4140,7 @@ el('Play').onclick=()=>{
  playSection(t,Math.min(custom.duration,t+8),1,false)}
 const legacyChart=chart,legacyKey=key,legacyChoice=choose
 chart=function(){
- if(!enabled())return legacyChart()
+ if(!enabled()){const frozen=songNo===2?frozenChart():null;return frozen||legacyChart()}
  let mirror=$('mirror').checked
  return ensure().current.notes.map(n=>({...n,s:0,x:mirror?12-n.w-n.x:n.x,dx:mirror?-n.dx:n.dx,dir:mirror?-n.dir:n.dir}))}
 key=function(){
@@ -4104,7 +4150,7 @@ choose=function(i){legacyChoice(i);show()}
 show()
 return {genProgress:progress,genDiagnose:diagnose,genCurrent:current,genRange:range,genRestore:restore,
  genRank:()=>enabled()?names[ensure().current.config.rank]:'',genRankIndex:()=>enabled()?ensure().current.config.rank:1,genReset:reset,
- genLearnedContext:learnedContext,genAddLearned:addLearned,genVariants:()=>enabled()?variations(ensure().current.config):[]}
+ genLearnedContext:learnedContext,genAddLearned:addLearned,genPortableSnapshot:portableSnapshot,genFindSavedPortable:findSavedPortable,genFrozenChart:frozenChart,genVariants:()=>enabled()?variations(ensure().current.config):[]}
 })()
 // ORBIT END generator
 // ORBIT BEGIN editor
@@ -5599,6 +5645,137 @@ function uiInitNavigation(){
  const oldSpeedInput=$('speed').oninput;$('speed').oninput=e=>{oldSpeedInput.call($('speed'),e);uiQuickSpeed()};uiQuickSpeed();
  for(const id of ['uiShelfSearch','uiShelfFilter','uiShelfSort'])$(id).addEventListener(id==='uiShelfSearch'?'input':'change',uiRenderShelf);
  uiShowScreen('landing');
+}
+
+// ORBIT portable song pack v1. Audio payload stays binary; no network calls.
+const ORBIT_VERSION='2026.12.25.23',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
+let currentAudioSha='';
+const packHashPattern=/^[0-9a-f]{64}$/;
+async function packSHA(bytes){if(!globalThis.crypto?.subtle)throw Error('HTTPS版で引き継ぎを使ってください。');const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')}
+function packNoteRows(rows,duration){
+ if(!Array.isArray(rows)||!rows.length||rows.length>16000||!Number.isFinite(duration)||duration<=0||duration>3600)throw Error('譜面の長さ・形式が不正です。');
+ let old=-1;
+ return rows.map(n=>{
+  if(!n||typeof n!=='object'||!Number.isFinite(n.t)||n.t<0||n.t>=duration||!Number.isFinite(n.d)||n.d<0||n.t+n.d>duration+.002||
+   !Number.isInteger(n.x)||!Number.isInteger(n.w)||n.x<0||n.w<1||n.x+n.w>12||!Number.isFinite(n.dx)||n.x+n.dx<0||n.x+n.w+n.dx>12||!n.d&&n.dx!==0||
+   !Number.isFinite(n.dir)||Math.abs(n.dir)>180||typeof n.f!=='boolean'||typeof n.gold!=='boolean'||n.f&&n.d||!validTail(n)||!validTraceNote(n)||Object.hasOwn(n,'traceFlick'))throw Error('譜面に不正なノーツがあります。');
+  if(n.t<old)throw Error('譜面の順番が不正です。');old=n.t;
+  return {t:n.t,x:n.x,w:n.w,d:n.d,dx:n.dx,dir:n.dir,f:n.f,gold:n.gold,...(n.trace===true?{trace:true}:{}),...(n.tailFlick===true?{tailFlick:true,tailDir:n.tailDir}:{})}
+ });
+}
+function packConfig(c){
+ const n=(key,min,max,def)=>Number.isFinite(c?.[key])&&c[key]>=min&&c[key]<=max?c[key]:def;
+ const a=c?.songAxes||{};
+ return {rank:Math.trunc(n('rank',0,3,1)),style:Math.trunc(n('style',0,3,0)),density:n('density',60,145,100),pairs:n('pairs',0,200,100),flicks:n('flicks',0,200,100),holds:n('holds',0,200,100),offset:n('offset',-150,150,0),variant:Math.trunc(n('variant',0,10000,0)),pattern:'',modelPolicy:Math.trunc(n('modelPolicy',-1,4,-1)),songAxes:{speed:['auto','fast','slow'].includes(a.speed)?a.speed:'auto',dynamics:['auto','uniform','contrast'].includes(a.dynamics)?a.dynamics:'auto',tempoChange:['auto','variable','stable'].includes(a.tempoChange)?a.tempoChange:'auto'}};
+}
+function packChart(c,sha){
+ if(c==null)return null;
+ if(!c||c.schema!=='orbit-portable-chart-v1'||c.audioSha!==sha||!packHashPattern.test(sha)||typeof c.createdWith!=='string'||c.createdWith.length>64)throw Error('譜面の音源識別情報が不正です。');
+ const notes=packNoteRows(c.notes,c.duration);if(noteHash(notes)!==c.hash)throw Error('譜面のハッシュが一致しません。');
+ let frozen=null,feature=null;
+ if(c.frozen!=null){frozen=packNoteRows(c.frozen,c.duration);if(noteHash(frozen)!==c.frozenHash)throw Error('固定譜面のハッシュが一致しません。');if(!c.feature||!['legacy','precision1'].includes(c.feature.judgement)||typeof c.feature.extended!=='boolean'||typeof c.feature.trace!=='boolean'||c.feature.trace&&!c.feature.extended)throw Error('固定譜面の判定方式が不正です。');feature={judgement:c.feature.judgement,extended:c.feature.extended,trace:c.feature.trace}}
+ let levels=null;
+ if(c.levels!=null){if(!feature||!c.levels||Object.keys(c.levels).sort().join(',')!=='0,1,2')throw Error('難易度別譜面が不正です。');levels={};for(const k of ['0','1','2']){const r=c.levels[k],seq=packNoteRows(r?.notes,c.duration);if(noteHash(seq)!==r.hash)throw Error('難易度別譜面のハッシュ不一致');levels[k]={notes:seq,hash:r.hash}}}
+ const frozenWith=typeof c.frozenWith==='string'&&c.frozenWith.length<=64?c.frozenWith:c.createdWith;
+ return {schema:'orbit-portable-chart-v1',audioSha:sha,createdWith:c.createdWith,duration:c.duration,notes,hash:c.hash,config:packConfig(c.config),...(frozen?{frozen,frozenHash:c.frozenHash,feature,frozenWith}:{}),...(levels?{levels}:{})}
+}
+function packJacket(data){if(data==null)return null;if(typeof data!=='string'||data.length>350000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/=]*$/.test(data))throw Error('ジャケットの形式が不正です。');return data}
+function packTrackMeta(r){
+ if(!r||typeof r.name!=='string'||!r.name||r.name.length>256||!Number.isInteger(r.size)||r.size<=0||r.size>40*1024*1024||!Number.isSafeInteger(r.modified)||r.modified<0||
+  r.id!==r.name+r.size+r.modified||typeof r.type!=='string'||r.type.length>128||r.type&&!/^[a-zA-Z0-9.+\-]+\/[a-zA-Z0-9.+\-]+$/.test(r.type))throw Error('音源の名前・容量・形式が不正です。');
+ return {id:r.id,name:r.name,size:r.size,modified:r.modified,type:r.type,duration:Number.isFinite(r.duration)&&r.duration>0&&r.duration<=3600?r.duration:null,bpm:typeof r.bpm==='string'&&r.bpm.length<=40?r.bpm:'',savedAt:Number.isSafeInteger(r.savedAt)?r.savedAt:0}
+}
+function packTakes(id,rows){
+ if(!Array.isArray(rows)||rows.length>40)throw Error('保存譜面が多すぎます。');
+ return rows.map(r=>{if(!r||r.song!=='file:'+id||!Number.isSafeInteger(r.created)||r.created<0||!Number.isFinite(r.end))throw Error('自作譜面の形式が不正です。');
+ const events=packNoteRows(r.events,r.end+.001);return {song:r.song,created:r.created,events,end:r.end,saved:true}})
+}
+function readSavedTakes(id){
+ const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^orbit\.take\.\d+$/.test(k||''))continue;try{const r=JSON.parse(localStorage.getItem(k));if(r?.song==='file:'+id)out.push(...packTakes(id,[r]))}catch{}}
+ if(out.length>40)throw Error('1曲の自作譜面は40件まで移行できます。');return out;
+}
+async function packEncode(rows,includeChart=true){
+ if(!Array.isArray(rows)||!rows.length||rows.length>20)throw Error('1〜20曲選んでください。');
+ const tracks=[],payload=[];let total=0;const ids=new Set();
+ for(const r of rows){
+  const meta=packTrackMeta(r);if(ids.has(meta.id)||!r.blob||r.blob.size!==meta.size)throw Error('重複または音源不足');ids.add(meta.id);
+  total+=meta.size;if(total>PACK_LIMIT)throw Error('合計200MBを超えています。');
+  const sha=await packSHA(await r.blob.arrayBuffer());
+  let chart=null;
+  if(includeChart){
+   try{chart=packChart(r.portable,sha)}catch{}
+   if(meta.id===trackId&&songNo===2&&sha===currentAudioSha)try{chart=genPortableSnapshot()||chart}catch{}
+   if(!chart)try{chart=await genFindSavedPortable(meta.id,r.blob,sha)}catch{}
+  }
+  const jacket=packJacket(localStorage.getItem('orbit.jacket.v1:'+audioTrackToken(meta.id)));
+  tracks.push({...meta,sha256:sha,jacket,chart,takes:includeChart?readSavedTakes(meta.id):[]});payload.push(r.blob)
+ }
+ const manifest={schema:'orbit-library-pack-v1',created:Date.now(),appVersion:ORBIT_VERSION,tracks};
+ const bytes=new TextEncoder().encode(JSON.stringify(manifest));if(bytes.length>PACK_MANIFEST_LIMIT)throw Error('譜面情報が大きすぎます。');
+ const prefix=new Uint8Array(PACK_MAGIC.length+4);prefix.set(new TextEncoder().encode(PACK_MAGIC),0);new DataView(prefix.buffer).setUint32(PACK_MAGIC.length,bytes.length,true);
+ return {blob:new Blob([prefix,bytes,...payload],{type:'application/x-orbit-library'}),manifest}
+}
+async function packDecode(file){
+ if(!file||file.size>PACK_LIMIT+PACK_MANIFEST_LIMIT+PACK_MAGIC.length+4||file.size<PACK_MAGIC.length+4)throw Error('引き継ぎファイルの容量が不正です。');
+ const header=new Uint8Array(await file.slice(0,PACK_MAGIC.length+4).arrayBuffer());
+ if(new TextDecoder().decode(header.slice(0,PACK_MAGIC.length))!==PACK_MAGIC)throw Error('ORBITの引き継ぎファイルを選んでください。');
+ const len=new DataView(header.buffer).getUint32(PACK_MAGIC.length,true);let offset=PACK_MAGIC.length+4+len;
+ if(len<2||len>PACK_MANIFEST_LIMIT||offset>file.size)throw Error('引き継ぎファイルが破損しています。');
+ const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.slice(PACK_MAGIC.length+4,offset).arrayBuffer()));
+ if(!raw||raw.schema!=='orbit-library-pack-v1'||typeof raw.appVersion!=='string'||raw.appVersion.length>64||!Array.isArray(raw.tracks)||!raw.tracks.length||raw.tracks.length>20)throw Error('未対応の引き継ぎ形式です。');
+ const rows=[],ids=new Set();let total=0;
+ for(const entry of raw.tracks){
+  const meta=packTrackMeta(entry);if(ids.has(meta.id)||!packHashPattern.test(entry.sha256))throw Error('音源IDの重複・ハッシュ不正');ids.add(meta.id);
+  total+=meta.size;if(total>PACK_LIMIT||offset+meta.size>file.size)throw Error('音源データが破損しています。');
+  const blob=file.slice(offset,offset+meta.size,meta.type);offset+=meta.size;
+  if(await packSHA(await blob.arrayBuffer())!==entry.sha256)throw Error('音源のチェックサムが一致しません。');
+  rows.push({...meta,blob,sha256:entry.sha256,portable:packChart(entry.chart,entry.sha256),jacket:packJacket(entry.jacket),takes:packTakes(meta.id,entry.takes)});
+ }
+ if(offset!==file.size)throw Error('余分なデータがあります。');
+ return {version:raw.appVersion,rows}
+}
+function packDownload(blob){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='ORBIT-引き継ぎ-'+new Date().toISOString().slice(0,10)+'.orbitpack';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+async function packExisting(){return audioLibraryOp('readonly',(st,done)=>{const r=st.getAll();r.onsuccess=()=>done(r.result)})}
+async function packImport(decoded){
+ const existing=await packExisting(),known=new Set(existing.map(r=>r.id)),fresh=decoded.rows.filter(r=>!known.has(r.id));
+ if(existing.length+fresh.length>20||existing.reduce((a,r)=>a+r.size,0)+fresh.reduce((a,r)=>a+r.size,0)>PACK_LIMIT)throw Error('端末保存の上限を超えます。既存曲を整理してから再試行してください。');
+ // Preflight validation was completed before any writes. Never replace existing audio or local records.
+ const undo=[],putLocal=(key,value)=>{if(localStorage.getItem(key)!==null)return;localStorage.setItem(key,value);undo.push([key,value])};
+ try{
+  for(const r of fresh){
+   if(r.jacket)putLocal('orbit.jacket.v1:'+audioTrackToken(r.id),r.jacket);
+   for(const take of r.takes){let created=take.created;while(localStorage.getItem('orbit.take.'+created)!==null){if(++created>Number.MAX_SAFE_INTEGER)throw Error('譜面IDが競合しました。')}putLocal('orbit.take.'+created,JSON.stringify({...take,created}))}
+  }
+  await audioLibraryOp('readwrite',(st,done,tx)=>{
+   const check=st.getAll();check.onsuccess=()=>{const now=check.result,knownAgain=new Set(now.map(x=>x.id));
+    if(fresh.some(r=>knownAgain.has(r.id))||now.length+fresh.length>20||now.reduce((a,r)=>a+r.size,0)+fresh.reduce((a,r)=>a+r.size,0)>PACK_LIMIT){tx.abort();return}
+    for(const {jacket,takes,...r} of fresh)st.add({...r,importedPack:true});done(fresh.length)
+   };
+  });
+ }catch(e){for(const [k,value] of undo)try{if(localStorage.getItem(k)===value)localStorage.removeItem(k)}catch{}throw e}
+ return {added:fresh.length,skipped:decoded.rows.length-fresh.length,charts:fresh.filter(r=>r.portable).length,takes:fresh.reduce((a,r)=>a+r.takes.length,0)};
+}
+async function packReadCurrent(id,sha,duration){
+ try{const row=await audioLibraryOp('readonly',(st,done)=>{const r=st.get(id);r.onsuccess=()=>done(r.result)});const chart=packChart(row?.portable,sha);if(chart&&Math.abs(chart.duration-duration)<.03){packNoteRows(chart.notes,duration);if(chart.frozen)packNoteRows(chart.frozen,duration);for(const r of Object.values(chart.levels||{}))packNoteRows(r.notes,duration);return chart}}catch{}return null
+}
+async function packUpdateCurrentChart(snapshot){
+ if(!snapshot||!trackId)return;const id=trackId,sha=currentAudioSha,chart=packChart(snapshot,sha);
+ try{await audioLibraryOp('readwrite',(st,done)=>{const r=st.get(id);r.onsuccess=()=>{if(r.result&&r.result.id===id)st.put({...r.result,portable:chart,sha256:sha});done(true)}})}catch{}
+}
+let packStage=null;
+async function openLibraryPack(){
+ if(state!=='menu'||$('file').disabled)return;uiCloseMenu();
+ const d=$('uiPackDialog'),list=$('uiPackRows'),status=$('uiPackStatus');d.showModal();list.replaceChildren();packStage=null;$('uiPackApply').disabled=true;$('uiPackInput').value='';status.textContent='保存曲を読み込み中…';
+ let rows=[];try{rows=await packExisting()}catch{status.textContent='保存曲を開けませんでした。';return}
+ if(!d.open)return;
+ for(const r of rows){const label=document.createElement('label'),box=document.createElement('input'),text=document.createElement('span');box.type='checkbox';box.checked=true;box.dataset.id=r.id;text.textContent=displayTrackName(r.name)+' ／ '+(r.size/1048576).toFixed(1)+'MB'+(r.portable?' ／ 譜面保存済み':'');label.append(box,text);list.append(label)}
+ status.textContent=rows.length+' 曲。保存済みの譜面のみ確実に移行し、未保存の過去譜面を復元したとは扱いません。';
+ $('uiPackAll').onclick=()=>list.querySelectorAll('input').forEach(x=>x.checked=true);
+ $('uiPackNone').onclick=()=>list.querySelectorAll('input').forEach(x=>x.checked=false);
+ $('uiPackExport').disabled=!rows.length;
+ $('uiPackExport').onclick=async()=>{try{$('uiPackExport').disabled=true;status.textContent='ファイルを作成中…';const selected=new Set([...list.querySelectorAll('input:checked')].map(x=>x.dataset.id)),result=await packEncode(rows.filter(r=>selected.has(r.id)),true);packDownload(result.blob);status.textContent=result.manifest.tracks.length+'曲をファイル化。固定・保存譜面 '+result.manifest.tracks.filter(r=>r.chart).length+'曲、自作譜面 '+result.manifest.tracks.reduce((a,r)=>a+r.takes.length,0)+'件。'}catch(e){status.textContent=e.message}finally{$('uiPackExport').disabled=!rows.length}};
+ $('uiPackInput').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';packStage=null;$('uiPackApply').disabled=true;if(!file)return;try{status.textContent='ファイルの整合性を検査中…';const decoded=await packDecode(file);const existing=await packExisting(),known=new Set(existing.map(r=>r.id));if(!d.open)return;packStage=decoded;$('uiPackApply').disabled=false;status.textContent='作成版 '+decoded.version+' ／ '+decoded.rows.length+'曲（固定・保存譜面 '+decoded.rows.filter(r=>r.portable).length+'曲）。既存曲 '+decoded.rows.filter(r=>known.has(r.id)).length+'曲は上書きせず保持します。確認後に取り込んでください。'}catch(e){status.textContent='読み込めません：'+e.message}};
+ $('uiPackApply').onclick=async()=>{if(!packStage)return;try{$('uiPackApply').disabled=true;const result=await packImport(packStage);packStage=null;status.textContent=result.added+'曲を追加 ／ '+result.skipped+'曲は既存のまま ／ 譜面 '+result.charts+'曲・自作 '+result.takes+'件。選曲一覧を開くと表示されます。';if(homeEl.dataset.screen==='songs')uiRefreshShelf()}catch(e){status.textContent='取込中止：'+e.message;$('uiPackApply').disabled=false}};
 }
 
 uiInitNavigation();uiInitImportDialog();
