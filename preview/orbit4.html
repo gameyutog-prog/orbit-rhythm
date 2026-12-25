@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.14</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.15</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -168,12 +168,12 @@ input[type=range]{height:27px}
 <button onclick="resetView()">標準に戻す</button></details>
 <label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
 <div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが最低6拍前（ノーツ表示速度に応じて早め）から次の並びを予告します。長押しは区間境界を越えず、SHIFTでは横移動を抑えます。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
-<label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>トレースノーツ（拡張譜面）<input type=checkbox id=traceNotes></label><label>プレイ画面の比率<select id=layoutMode><option value=auto>自動（PCはiPad比率・スマホは画面比率）</option><option value=tablet>iPad 4:3（縦横対応）</option><option value=phone>スマホ 19.5:9（縦横対応）</option><option value=native>画面全体の比率</option></select></label><small id=layoutHint></small><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
+<label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>トレースノーツ（拡張譜面）<input type=checkbox id=traceNotes></label><label>連続トレースの点線ガイド（描画のみ）<input type=checkbox id=traceGuides></label><label>プレイ画面の比率<select id=layoutMode><option value=auto>自動（PCはiPad比率・スマホは画面比率）</option><option value=tablet>iPad 4:3（縦横対応）</option><option value=phone>スマホ 19.5:9（縦横対応）</option><option value=native>画面全体の比率</option></select></label><small id=layoutHint></small><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.14</small></div></section></article>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.15</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -377,6 +377,7 @@ $('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=
 $('best').textContent=(isShift()?'SHIFT BEST　':'BEST　')+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
 $('layoutMode').value=['auto','tablet','phone','native'].includes(cfg.layoutMode)?cfg.layoutMode:'auto';$('layoutMode').onchange=()=>{cfg.layoutMode=$('layoutMode').value;save();resize()};
 $('traceNotes').checked=cfg.traceNotes!==false;$('traceNotes').onchange=()=>{cfg.traceNotes=$('traceNotes').checked;save();choose(songNo)};
+$('traceGuides').checked=cfg.traceGuides!==false;$('traceGuides').onchange=()=>{cfg.traceGuides=$('traceGuides').checked;save()};
 $('extendedNotes').checked=cfg.extendedNotes!==false;$('extendedNotes').onchange=()=>{cfg.extendedNotes=$('extendedNotes').checked;save();choose(songNo)};
 $('judgeProfile').value=cfg.judgeProfile==='legacy'?'legacy':'precision';$('judgeProfile').onchange=()=>{cfg.judgeProfile=$('judgeProfile').value;save();choose(songNo)};
 for(let [id,v] of Object.entries({speed:6,offset:0,vol:60})){let e=$(id);e.value=cfg[id]??v;e.oninput=()=>{cfg[id]=+e.value;save();motionHint();$('sv').value=(cfg.speed||6).toFixed(1);$('ov').value=(cfg.offset||0)+' ms';if(g)g.gain.value=cfg.vol/100};e.oninput()}
@@ -1199,9 +1200,49 @@ function decorateTraces(list,{local=false,peakRows=[],beatRows=[],period=.5}={})
  }return count
 }
 const traceContacts=new Map(),traceBlocked=new Map();
-let tracePulses=[],traceCursor=0;
+// Cosmetic trace guide: independent trace points retain their own scoring.
+// Never creates an event, merges score, changes a note, or grants a hit.
+function buildTraceGuideLinks(list){
+ const rows=[...list].filter(n=>Number.isFinite(n.t)&&Number.isFinite(n.x)&&Number.isFinite(n.w)&&n.w>0).sort((a,b)=>a.t-b.t||a.x-b.x);
+ const center=n=>n.x+n.w/2,side=n=>center(n)>=6?1:0,byHand=[[],[]],holds=[[],[]],both=new Map();
+ for(const n of rows){byHand[side(n)].push(n);if(n.d>0)holds[side(n)].push(n);both.set(n.t,(both.get(n.t)||0)+1)}
+ const links=[];
+ for(let h=0;h<2;h++){
+  const b=byHand[h],active=holds[h];let j=0,maxEnd=-Infinity;
+  for(let i=1;i<b.length;i++){
+   const a=b[i-1],z=b[i],dt=z.t-a.t;
+   while(j<active.length&&active[j].t<z.t+.001){maxEnd=Math.max(maxEnd,active[j].t+active[j].d);j++}
+   if(a.trace!==true||z.trace!==true||a.d||z.d||a.f||z.f||dt<.10||dt>.56||Math.abs(center(a)-center(z))>3.1||maxEnd>a.t-.035||both.get(a.t)>1||both.get(z.t)>1)continue;
+   links.push({a,z,hand:h});
+  }
+ }
+ return links.sort((a,b)=>a.a.t-b.a.t||a.hand-b.hand)
+}
+function traceGuideCenter(link,u){const a=link.a.x+link.a.w/2,b=link.z.x+link.z.w/2,v=Math.max(0,Math.min(1,u));return a+(b-a)*(.5-.5*Math.cos(Math.PI*v))}
+function paintTraceGuides(ctx,links,t,travel,proj,px,py){
+ if(!Number.isFinite(t)||!Number.isFinite(travel)||travel<=0)return;
+ ctx.save();ctx.globalAlpha*=.58;ctx.strokeStyle='#abf8e8';ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([5,5]);
+ for(const link of links){
+  if(link.a.t>t+travel)break;
+  if(link.z.t<t)continue;
+  const from=Math.max(link.a.t,t),to=Math.min(link.z.t,t+travel);
+  if(to<=from)continue;
+  let started=false;ctx.beginPath();
+  for(let j=0;j<=12;j++){
+   const time=from+(to-from)*j/12,u=(time-link.a.t)/(link.z.t-link.a.t),z=proj(time);
+   if(!Number.isFinite(z)||z<0||z>1.03)continue;
+   const x=px(traceGuideCenter(link,u),z),y=py(z);
+   if(!Number.isFinite(x)||!Number.isFinite(y))continue;
+   if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y)
+  }
+  if(started)ctx.stroke()
+ }
+ ctx.restore()
+}
+
+let tracePulses=[],traceCursor=0,traceGuideSegments=[];
 function clearTraceContacts(){traceContacts.clear();traceBlocked.clear()}
-function prepareTracePulses(){tracePulses=notes.filter(n=>n.trace===true).sort((a,b)=>a.t-b.t||a.x-b.x);traceCursor=0;clearTraceContacts()}
+function prepareTracePulses(){tracePulses=notes.filter(n=>n.trace===true).sort((a,b)=>a.t-b.t||a.x-b.x);traceCursor=0;traceGuideSegments=buildTraceGuideLinks(notes);clearTraceContacts()}
 function consumeTraceContact(id,t,kind='regular'){traceBlocked.set(id,{t,kind})}
 function setTraceContact(id,l,t){
  if(!Number.isFinite(l)||!Number.isFinite(t))return;
@@ -1713,6 +1754,7 @@ ctx.strokeStyle='#260c38';ctx.lineWidth=6;ctx.stroke()
 ctx.fillStyle=j?ink:'#fff';ctx.fill();ctx.strokeStyle=j?'#ffdcef':ink;ctx.lineWidth=2;ctx.stroke()}
 ctx.restore()}}
 ctx.globalAlpha=renderAlpha('noteAlpha',50)
+if(cfg.traceGuides!==false&&traceGuideSegments.length)paintTraceGuides(ctx,traceGuideSegments,t,travel,proj,px,py);
 for(const {n,failed} of visibleRenderNotes(t,travel)){
 const ribbonActive=n.s===1||failed&&t>=n.t
 ctx.globalAlpha=renderAlpha('noteAlpha',50)*(failed?.42:n.retake?.65:1)
@@ -3795,6 +3837,13 @@ function openEditor(source='blank',autoGroup=null){
         }else if(d!==null)rect(x-5,y,2,dh,'#ff86bf')
       }
       if(n.f)text(({0:'↑',90:'→',180:'↓','-180':'↓','-90':'←',45:'↗','-45':'↖'})[n.dir]||'↑',x-5,y+dh*.5+5,'#280a30','bold 16px Arial')
+    }
+    if(cfg.traceGuides!==false){
+     pen.save();pen.strokeStyle='#8ee6dd99';pen.lineWidth=2;pen.setLineDash([4,5]);
+     for(const link of buildTraceGuideLinks(events)){
+      if(link.z.t<startAt||link.a.t>startAt+span)continue;
+      pen.beginPath();for(let j=0;j<=12;j++){let u=j/12,t=link.a.t+(link.z.t-link.a.t)*u,x=xOf(t),y=yOf(traceGuideCenter(link,u));if(j===0)pen.moveTo(x,y);else pen.lineTo(x,y)}pen.stroke();
+     }pen.restore();
     }
     for(let i=0;i<events.length;i++){
       let n=events[i];if(n.t>startAt+span)break
