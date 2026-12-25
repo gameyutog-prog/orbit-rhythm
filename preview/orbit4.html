@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.26</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.27</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -428,7 +428,7 @@ body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-
 
 #uiDevDialog,#uiDevPinDialog{width:min(690px,95vw);max-width:none;max-height:92dvh;overflow:auto;border:1px solid #71698f;border-radius:15px;background:#18172a;text-align:left;padding:18px}#uiDevPinDialog{width:min(360px,94vw);text-align:center}#uiDevPinDialog input{width:80%;text-align:center;font-size:24px;background:#0f1125;color:white;padding:10px;border:1px solid #71698f;border-radius:8px}#uiDevDialog button,#uiDevPinDialog button{transform:none;border-radius:8px;min-height:42px}#uiDevDialog section{border-radius:12px;box-shadow:none;border:1px solid #504969;background:#121225;padding:14px;margin:12px 0}#uiDevDialog h3{color:#b7fff0;font-size:16px;margin:0 0 10px}#uiDevDialog p,#uiDevDialog small{font-size:12px;line-height:1.6;letter-spacing:0;color:#d1cde4}#uiDevDialog input:not([type=checkbox]):not([type=range]){max-width:100%;min-width:0;background:#26233c;color:white;border:1px solid #71698f;padding:8px;border-radius:6px}#uiDevDialog label{flex-wrap:wrap;gap:8px}#uiDevDialog .uiDevParams{display:grid;grid-template-columns:1fr 1fr;gap:8px}#uiDevDialog .uiDevParams input{width:88px}#uiDevDialog #uiDevApplyProfile{background:#71ffdf;color:#171827}#uiDevDialog #uiDevProfileStatus{color:#71ffdf}
 </style>
-<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.25.26</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
+<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.25.27</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
 <div id="uiLanding">
  <div class="uiLandingHero"><div class="uiLandingKicker">RHYTHM GAME / ORBIT</div><h1>音楽を選んで、<br>リズムに乗ろう。</h1><p>内蔵曲から遊ぶか、自分の曲で自動譜面を作ろう。</p></div>
  <div class="uiLandingChoices">
@@ -476,7 +476,7 @@ body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.26</small></div></section></article>
+</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.27</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiDevPinDialog" aria-label="暗証番号"><h2>暗証番号</h2><input id="uiDevPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="暗証番号"><p id="uiDevPinStatus" role="status"></p><nav><button onclick="$('uiDevPinDialog').close()">取消</button><button id="uiDevPinSubmit">確認</button></nav></dialog>
 <dialog id="uiDevDialog" aria-label="試験用開発メニュー"><div class="uiDialogHead"><h2>試験用開発メニュー</h2><button type="button" onclick="$('uiDevDialog').close()">✕ 閉じる</button></div><p>この端末で試験機能を開くためのメニューです。公開HTMLの暗証番号はセキュリティ上の認証ではありません。</p>
@@ -519,7 +519,7 @@ body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-
  </section>
  <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
 </dialog>
-<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.26</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.27</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -2872,13 +2872,33 @@ function songAxisSummary(source,settings){
  return labels.join(' × ')+' ／ '+measured.join('・')+'。音源とノーツ落下速度は変えません。';
 }
 
+function phraseCandidateGate(candidate,old){
+ const good=c=>c.notes.length>0&&c.report.valid;
+ if(!good(candidate))return {accept:false,reason:'invalid'};
+ if(!good(old))return {accept:true,reason:'only-valid'};
+ const a=candidate.report,b=old.report;
+ const strain=r=>(r.handLoad.rapid+2*r.handLoad.fastTravel)/Math.max(1,r.handLoad.transitions);
+ const maxChange=old.notes.length<20?3:Math.ceil(old.notes.length*.14);
+ if(Math.abs(candidate.notes.length-old.notes.length)>maxChange)return {accept:false,reason:'density'};
+ if(candidate.quality<old.quality-2)return {accept:false,reason:'heuristic-quality'};
+ if(strain(a)>strain(b)+.055)return {accept:false,reason:'finger-strain'};
+ if(b.syncStats&&(!a.syncStats||a.syncStats.within20+.015<b.syncStats.within20||a.syncStats.p90>b.syncStats.p90+4))
+  return {accept:false,reason:'sync'};
+ return {accept:true,reason:'quality-guard'};
+}
 function localModelCandidate(source,cfg,variant=0){
  const policy=genPolicy(cfg.modelPolicy);
  if(!policy)return evaluate(source,cfg,patternFor(cfg));
  const a=adviceFor(source);
- const next={...cfg,songAxes:normalizeSongAxes(cfg.songAxes),rhythmBudget:true,templateMode:a.matches>0&&a.coverage>=.15,offset:0,pattern:'',variant:900+cfg.modelPolicy*20+variant};
- const c=evaluate(source,next,null);
+ const next={...cfg,songAxes:normalizeSongAxes(cfg.songAxes),rhythmBudget:true,phrasePlannerV2:true,templateMode:a.matches>0&&a.coverage>=.15,offset:0,pattern:'',variant:900+cfg.modelPolicy*20+variant};
+ let c=evaluate(source,next,null);
+ // A/B gate runs the previous planner on the same measured attacks. Avoid
+ // replacing a safe chart with a substantially thinner or more strained one.
+ const old=evaluate(source,{...next,phrasePlannerV2:false},null);
+ const gate=phraseCandidateGate(c,old);
+ if(!gate.accept)c=old;
  if(!c.notes.length||!c.report.valid)throw Error('安全な生成モデル候補が見つかりません');
+ c.phraseGate={...gate,selected:gate.accept?'phrase-v2':'legacy'};
  c.repaired=true;c.builtinModel=true;c.modelName=policy.name;c.songAxes=resolvedSongAxes(source,next.songAxes);return c;
 }
 const enabled=()=>songNo===2&&level===3&&!!analysis&&!!custom
@@ -3153,13 +3173,80 @@ function styleAdvice(source,bank){
  return {events,matches:matched.length,windows:windows.length,coverage:events.size/Math.max(1,source.rows.length)};
 }
 
-function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null){
+// Phrase-aware original onset selection. The source's measured attacks are the
+// sole timing candidates; never manufacture a beat, quantize or stretch time.
+// Role estimates are on-device acoustic proxies, not separated stems or lyrics.
+function phraseRhythmPlan(set,prior,seed,policy){
+ const plan=new Map(),bars=new Map();
+ for(const e of set){if(!bars.has(e.bar))bars.set(e.bar,[]);bars.get(e.bar).push(e)}
+ const v=(e,k)=>Number.isFinite(e[k])?clamp(e[k],0,1):0;
+ const parts=[...bars.values()];
+ function strengths(e){
+  const vocal=v(e,'melodyProxy')*(policy?.lead??.50)+v(e,'voiceBandProxy')*(policy?.voice??.12);
+  const drum=v(e,'drumProxy')*(policy?.beat??.55)+v(e,'bassProxy')*(policy?.bass??.13)*(policy?.bassAdvisory?.get(e.t)??1);
+  return {vocal,drum};
+ }
+ function support(e){return Math.max(v(e,'melodyProxy'),v(e,'voiceBandProxy')*.75,v(e,'drumProxy'),v(e,'bassProxy')*.75)}
+ function activity(e){return {lead:.74*v(e,'melodyProxy')+.26*v(e,'voiceBandProxy'),drum:.74*v(e,'drumProxy')+.26*v(e,'bassProxy')}}
+ const nearestPrior=t=>{
+  let lo=0,hi=prior.length;
+  while(lo<hi){const m=(lo+hi)>>1;if(prior[m].t<t)lo=m+1;else hi=m;}
+  const a=prior[lo-1],b=prior[lo];
+  return !a?b:!b?a:Math.abs(a.t-t)<=Math.abs(b.t-t)?a:b;
+ };
+ // Choose which sound is actually dominant within each half-bar.
+ // Only mix roles where both have evidence; single-role phrases retain that role.
+ for(let b=0;b<parts.length;b++){
+  const rows=parts[b],first=rows[0],p=Number.isFinite(first.p)&&first.p>0?first.p:.5;
+  const start=Number.isFinite(first.start)?first.start:first.t,span=p*(first.meter||4);
+  const halves=[[],[]];for(const e of rows)halves[e.t>=start+span*.5?1:0].push(e);
+  let evidence=halves.map(h=>{
+   const mean=k=>h.length?h.reduce((s,e)=>s+activity(e)[k],0)/h.length:0;
+   return {lead:mean('lead'),drum:mean('drum'),count:h.length};
+  });
+  const cadence=b===parts.length-1&&parts.length>=3;
+  for(let i=0;i<rows.length;i++){
+   const e=rows[i],half=e.t>=start+span*.5?1:0,here=evidence[half],other=evidence[1-half],a=activity(e),s=strengths(e);
+   const dominant=here.lead-here.drum;
+   let mix=dominant>.12?.8:dominant<-.12?.2:.5;
+   // Call and response only when the two sources actually coexist.
+   if(Math.abs(dominant)<=.12&&here.lead>=.22&&here.drum>=.22&&other.count&&here.count>=2&&other.lead>=.16&&other.drum>=.16)
+    mix=((first.bar+seed+half)%2===0)?.67:.33;
+   if(!here.count||Math.max(here.lead,here.drum)<.10)mix=.5;
+   const role=mix*s.vocal+(1-mix)*s.drum+.22*Math.max(s.vocal,s.drum);
+   let bias=0,match=false;
+   // Preserve a recognizable rhythmic backbone in a detected recurrence, but
+   // reward measured alternate accents near the cadence instead of copying it.
+   if(Number.isFinite(e.laneFromTheme)&&e.laneFromTheme<e.t-.12){
+    const old=nearestPrior(e.laneFromTheme);
+    if(old&&Math.abs(old.t-e.laneFromTheme)<=Math.min(.043,p*.10)&&old.sourceMeasured===true){
+     const oldRole=activity(old),similar=1-Math.min(1,Math.abs(a.lead-oldRole.lead)+Math.abs(a.drum-oldRole.drum));
+     if(similar>=.52&&e.strength>=.38&&e.focus>=.28){bias+=(cadence&&half===1?.035:.14)*similar;match=true}
+    }
+    if(cadence&&half===1&&!match&&support(e)>=.45&&e.strength>=.48&&e.focus>=.35)bias+=.09;
+   }
+   // Measured phrase punctuation. A large local gap is meaningful, not a
+   // reason to insert notes in the silence. Protect its following salient head.
+   const prev=rows[i-1],next=rows[i+1],before=prev?e.t-prev.t:Infinity,after=next?next.t-e.t:Infinity;
+   if(e.strength>=.62&&e.focus>=.40&&(before>=p*.70||after>=p*.70))bias+=.07;
+   if(e.entry&&e.strength>=.45)bias+=.06;
+   // Give a clearly audible offbeat an opportunity without over-weighting weak noise.
+   if(e.grid!==1&&e.strength>=.60&&e.focus>=.45&&support(e)>=.42)bias+=.045;
+   plan.set(e.t,{role,bias:clamp(bias,0,.23),match,mix,cadence});
+  }
+ }
+ return plan;
+}
+
+function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null,phraseV2=true){
  const out=[];
- const buckets=new Map();
+ const buckets=new Map();let previousGroup=-1;
  for(const e of rows)if(e.sourceMeasured===true){
-  const group=Math.floor(e.bar/4);
+  // Split actual section boundaries as well as four-bar windows.
+  const window=Math.floor(e.bar/4),last=previousGroup;
+  const lastSet=buckets.get(last),group=phraseV2?(lastSet&&lastSet[0].kind===e.kind&&Math.floor(lastSet[0].bar/4)===window?last:(last??-1)+1):window;
   if(!buckets.has(group))buckets.set(group,[]);
-  buckets.get(group).push(e)
+  buckets.get(group).push(e);previousGroup=group;
  }
  const defaultQuota=[.08,.14,.23,.29][rank]??.23;
  for(const [group,set] of buckets){
@@ -3174,7 +3261,9 @@ function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null){
    return Math.max(-.13,Math.min(.13,(a.pulse-.45)*(e.grid===2?.23:e.grid===1?.12:-.10)+(a.short-.16)*(e.grid>=3?.26:-.06)+(a.ribbon-.40)*(e.tail-.45)*.18));
   };
   const recurring=set.some(e=>e.laneFromTheme!=null),turn=(group+seed+(recurring?1:0))%4;
+  const phrase=phraseV2?phraseRhythmPlan(set,out,seed,policy):null;
   const role=e=>{
+   if(phrase)return phrase.get(e.t).role;
    let progress=(e.t-set[0].t)/Math.max(.1,set.at(-1).t-set[0].t);
    let lead=(progress<.5)!==(turn%2===1);
    if(!policy)return lead?(e.melodyProxy??0)*.5+(e.voiceBandProxy??0)*.12:(e.drumProxy??0)*.55+(e.bassProxy??0)*.13;
@@ -3183,7 +3272,8 @@ function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null){
    // Keep an intentional local lead/drum dialogue, rather than ignoring the other instrument.
    return lead?vocal+.24*percussion:percussion+.24*vocal
   };
-  const ranked=[...set].sort((a,b)=>(b.score+role(b)+styleBias(b)+(b.grid===1?.18:b.grid===2?.08:0))-(a.score+role(a)+styleBias(a)+(a.grid===1?.18:a.grid===2?.08:0)));
+  const weight=e=>e.score+role(e)+styleBias(e)+(e.grid===1?.18:e.grid===2?.08:0)+(phrase?.get(e.t)?.bias??0);
+  const ranked=[...set].sort((a,b)=>weight(b)-weight(a)||a.t-b.t);
   const picked=[];let times=[];
   const prev=out.at(-1);
   const near=e=>{let i=0;while(i<times.length&&times[i]<e.t)i++;return [i,picked[i-1]||prev,picked[i]]};
@@ -3193,7 +3283,7 @@ function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null){
    if((!p||e.t-p.t>=gap-.001)&&(!q||q.t-e.t>=gap-.001))insert(e,i)
   }
   const fast=(a,b)=>b.t-a.t<Math.max(.10,Math.min(.145,Math.min(pulseSpacing(a),pulseSpacing(b))*.84));
-  let count=picked.slice(1).filter((e,j)=>fast(picked[j],e)).length;
+  let count=picked.slice(1).filter((e,j)=>fast(picked[j],e)).length+(phraseV2&&prev&&picked.length&&fast(prev,picked[0])?1:0);
   for(const e of ranked){
    if(times.includes(e.t))continue;
    const [i,p,q]=near(e);
@@ -3366,7 +3456,7 @@ function fitNotes(source,cfg,pattern=null){
    local.pop()}
   local.push({...e,i,score,position})}
  if(cfg.rhythmBudget===true){
-  const picked=rhythmBudgetRows(local,r,seed,cfg.templateMode===true?source.styleAdvice?.events:null,policy);
+  const picked=rhythmBudgetRows(local,r,seed,cfg.templateMode===true?source.styleAdvice?.events:null,policy,cfg.phrasePlannerV2!==false);
   if(!picked.length)return [];
   local.splice(0,local.length,...picked);
  }
@@ -3737,7 +3827,7 @@ function ensure(){
  }else{
   try{
    model.current=localModelCandidate(model.source,{...base(),modelPolicy:0});
-   model.status='3軸自動判定＋AUTOバランスで生成しました（31学習テンプレート・低音学習補助・端末内）。';
+   model.status='3軸自動判定＋AUTOバランスで生成しました。'+(model.current.phraseGate?.selected==='phrase-v2'?' 曲の反復・変奏・音の掛け合いを考慮。':' 安全比較で従来の選択方式を採用。')+'（端末内）';
   }catch{model.current=resolveChart(base());model.status='安全な学習候補が不足したため従来譜面を使用します。'}
  }
  stamp()
@@ -3933,7 +4023,7 @@ function syncConfig(){
  el('Style').selectedIndex=c.style
  el('GenerationModel').value=genPolicy(c.modelPolicy)?String(c.modelPolicy):'-1'
  const axes=normalizeSongAxes(c.songAxes);el('AxisSpeed').value=axes.speed;el('AxisDynamics').value=axes.dynamics;el('AxisChange').value=axes.tempoChange;axisDisplay()
- el('ModelInfo').textContent=genPolicy(c.modelPolicy)?.desc||'従来の生成方式（保存済み譜面を維持）'
+ el('ModelInfo').textContent=genPolicy(c.modelPolicy)?.desc||'従来の生成方式（保存済み譜面を維持）';if(model.current.phraseGate)el('ModelInfo').textContent+=' ／ '+(model.current.phraseGate.selected==='phrase-v2'?'フレーズ応答 V2':'比較結果：従来選択を維持')+'（推定・実音打点のみ）'
  for(let key of knobs){el(key).value=c[key];el(key+'Value').textContent=c[key]+'%'}
  el('Offset').value=c.offset;el('Offset').disabled=!!genPolicy(c.modelPolicy);setPattern(c.pattern)}
 function say(s){model.status=s;el('Message').textContent=s}
@@ -5801,7 +5891,7 @@ function uiInitNavigation(){
 }
 
 // ORBIT portable song pack v1. Audio payload stays binary; no network calls.
-const ORBIT_VERSION='2026.12.25.26',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
+const ORBIT_VERSION='2026.12.25.27',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
 let currentAudioSha='';
 const packHashPattern=/^[0-9a-f]{64}$/;
 async function packSHA(bytes){if(!globalThis.crypto?.subtle)throw Error('HTTPS版で引き継ぎを使ってください。');const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')}
