@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.16</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.17</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -250,7 +250,7 @@ input[type=range]{height:27px}
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-</details><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.16</small></div></section></article>
+</details><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.17</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -1036,6 +1036,71 @@ function audioActivity(buffer){
  const runs=[];for(let i=0;i<rms.length;i++){const kind=rms[i]>=threshold?'active':'quiet',end=Math.min(buffer.duration,(i+1)*hop),last=runs.at(-1);if(last?.kind===kind)last.end=end;else runs.push({start:i*hop,end,kind});}
  return {version:1,hop,threshold,runs};
 }
+// Independent 10ms silence detection for automatic chart generation only.
+// Conservative threshold, RMS and peaks across all channels; no PCM retained.
+const chartSilenceCache=new WeakMap();
+function chartSilenceProfile(buffer){
+ const cached=chartSilenceCache.get(buffer);if(cached)return cached;
+ const sr=buffer.sampleRate,step=Math.max(1,Math.round(sr*.01)),hop=step/sr,duration=buffer.duration;
+ const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+ const rms=[],peak=[];
+ for(let i=0;i<buffer.length;i+=step){
+  const end=Math.min(i+step,buffer.length);let sum=0,top=0;
+  for(const c of channels)for(let j=i;j<end;j++){const s=Math.abs(c[j]);sum+=s*s;if(s>top)top=s}
+  rms.push(Math.sqrt(sum/Math.max(1,(end-i)*channels.length)));peak.push(top);
+ }
+ const levels=rms.filter(x=>x>1e-8).sort((a,b)=>a-b),ref=levels[Math.floor(Math.max(0,levels.length-1)*.85)]||0;
+ const threshold=Math.max(.000025,Math.min(.0005,ref*.0035)),quiet=[];
+ let start=-1;
+ for(let i=0;i<=rms.length;i++){
+  const silent=i<rms.length&&rms[i]<threshold&&peak[i]<threshold*3.2;
+  if(silent&&start<0)start=i;
+  if(!silent&&start>=0){
+   const a=start*hop,b=Math.min(duration,i*hop),edge=start===0||i===rms.length;
+   if(b-a>=(edge?.06:.115)-1e-8)quiet.push({start:a,end:b,leading:start===0,trailing:i===rms.length});
+   start=-1;
+  }
+ }
+ const result={quiet,threshold,hop,duration,terminal:quiet.at(-1)?.trailing?quiet.at(-1).start:duration};
+ chartSilenceCache.set(buffer,result);return result;
+}
+function chartQuietAt(profile,t){
+ if(!profile||!Number.isFinite(t))return false;
+ // Quiet runs are ordered and disjoint. No grace interval at a terminal silence.
+ let lo=0,hi=profile.quiet.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(profile.quiet[m].end<=t)lo=m+1;else hi=m}
+ const q=profile.quiet[lo];
+ return !!q&&t>=q.start-1e-8&&t<q.end-1e-8;
+}
+function chartActiveEvents(events,profile){return events.filter(e=>!chartQuietAt(profile,e.t))}
+function guardAutomaticChart(notes,profile){
+ if(!profile)return {notes,removed:0,shortened:0};
+ let removed=0,shortened=0;const out=[];
+ for(const raw of notes){
+  if(chartQuietAt(profile,raw.t)){removed++;continue}
+  let n={...raw};
+  if(n.d>0){
+   let lo=0,hi=profile.quiet.length;
+   while(lo<hi){const m=(lo+hi)>>1;if(profile.quiet[m].start<=n.t)lo=m+1;else hi=m}
+   const q=profile.quiet[lo];
+   if(q&&q.start<n.t+n.d-1e-8){
+    const original=n.d,d=Math.max(0,Math.floor((q.start-n.t)*1000+1e-7)/1000);
+    if(d<.15){n.d=0;n.dx=0;n.f=false}
+    else{n.d=d;n.dx=(n.dx||0)*(.5-.5*Math.cos(Math.PI*d/original))}
+    delete n.tailFlick;delete n.tailDir;
+    shortened++;
+   }
+  }
+  out.push(n);
+ }
+ return {notes:out,removed,shortened};
+}
+function chartSilenceSummary(profile){
+ if(!profile)return '';
+ const breaks=profile.quiet.filter(q=>!q.leading&&!q.trailing);
+ return '無音検出：途中 '+breaks.length+'区間'+(profile.terminal<profile.duration?' ／ 曲末 '+(profile.duration-profile.terminal).toFixed(2)+'秒はノーツなし':' ／ 曲末の音まで使用');
+}
+
 let activityProfile=null;
 function analyze(buffer){
 let data=buffer.getChannelData(0),right=buffer.numberOfChannels>1?buffer.getChannelData(1):null,step=Math.round(buffer.sampleRate*.01),flux=[],powers=[],prev=0,mean=0
@@ -1099,7 +1164,7 @@ $('clipStatus').textContent=''
 }
 function compareParts(){
 if(!analysis||songNo!==2||level!==3||!$('compare').open)return
-let a=analysis.arrange(Math.min(2,taste()+1)),b=analysis.arrange(Math.max(-2,taste()-1))
+let a=analysis.arrange(Math.min(2,taste()+1)),b=analysis.arrange(Math.max(-2,taste()-1));a.notes=guardAutomaticChart(a.notes,chartSilenceProfile(custom)).notes;b.notes=guardAutomaticChart(b.notes,chartSilenceProfile(custom)).notes
 let first=new Set(a.notes.map(n=>n.t)),second=new Set(b.notes.map(n=>n.t))
 let differences=[...new Set([...first,...second])].filter(t=>first.has(t)!==second.has(t)).sort((x,y)=>x-y)
 let clip=Math.min(custom.duration,6),start=0,best=0
@@ -1145,7 +1210,7 @@ function useTaste(next){
 stopClip()
 if(!analysis||next==null)return
 cfg.melodyTaste=next;save()
-analysis=analysis.arrange(next);choose(2)
+analysis=analysis.arrange(next);analysis.notes=guardAutomaticChart(analysis.notes,chartSilenceProfile(custom)).notes;choose(2)
 $('clipStatus').textContent=tasteLabel(next)+' を適用しました。'}
 $('compare').ontoggle=()=>{if($('compare').open)compareParts();else stopClip()}
 for(let id of ['A','B']){
@@ -1177,13 +1242,13 @@ let progress=typeof genProgress==='function'?genProgress:async()=>{}
 await progress(5,'音源を読み込み')
 let buf=await decoder.decodeAudioData(await file.arrayBuffer())
 await progress(25,'音の立ち上がり')
-let reuse=typeof genRestore==='function'?genRestore(file,buf):null,list=reuse?.peaks||analyze(buf)
+let reuse=typeof genRestore==='function'?genRestore(file,buf):null,profile=chartSilenceProfile(buf),list=chartActiveEvents(reuse?.peaks||analyze(buf),profile)
 await progress(55,'テンポと旋律')
 if(list.length<3)throw Error()
-let nextAnalysis=reuse?.analysis||mapSong(buf,list,taste())
+let nextAnalysis=reuse?.analysis||mapSong(buf,list,taste());nextAnalysis.notes=guardAutomaticChart(nextAnalysis.notes,profile).notes
 await progress(90,'譜面を確認')
 activityProfile=audioActivity(buf);analysis=nextAnalysis;custom=buf;peaks=list;trackName=file.name;trackId=file.name+file.size+file.lastModified
-status.textContent='♪ '+trackName+'　／　MASTER ／ 旋律・リズム・サビ候補を解析';$('local').hidden=false
+status.textContent='♪ '+trackName+'　／　MASTER ／ 旋律・リズム・サビ候補を解析 ／ '+chartSilenceSummary(profile);$('local').hidden=false
 if(state==='menu')choose(2)
 await progress(100,'完了')
 if(offerSave&&confirm('この音源を端末内に保存しますか？ 自作または保存許可のある音源のみ保存してください。外部送信はありません。')){try{await storeLocalAudio(file);status.textContent+=' ／ 保存済み'}catch(err){status.textContent+=' ／ 保存失敗：'+err.message}}
@@ -2445,14 +2510,14 @@ function structure(a,seconds){
  return out.sort((a,b)=>a.t-b.t).filter((s,i,a)=>i===a.length-1||a[i+1].t-s.t>.05)
 }
 function compile(audio,a,events,parts){
- const beats=a.beats||[],duration=audio.duration
+ const beats=a.beats||[],duration=audio.duration,silence=chartSilenceProfile(audio)
  let t=-1,bar=-1,rows=[],baseMap=new Map()
  for(let n of a.notes){
   if(!baseMap.has(n.t))baseMap.set(n.t,[])
   baseMap.get(n.t).push(n)}
  let raw=new Map(events.map(e=>[e.t,e])),measured=new Set(events.filter(e=>Number.isFinite(e.t)&&Number.isFinite(e.v)&&Number.isFinite(e.power)).map(e=>e.t))
  for(let n of a.notes)if(!raw.has(n.t))raw.set(n.t,{t:n.t,v:3,power:1})
- let eventsSorted=[...raw.values()].sort((a,b)=>a.t-b.t)
+ let eventsSorted=chartActiveEvents([...raw.values()],silence).sort((a,b)=>a.t-b.t)
  let index=0,beatIndex=-1,measure=[],meter=4
  for(let e of eventsSorted){
   if(e.t<0||e.t>=duration)continue
@@ -2473,7 +2538,7 @@ function compile(audio,a,events,parts){
   for(let link of a.links||[])if(t>=link.b-.02&&t<link.b+link.length+.05){laneFromTheme=t-link.b+link.a;break}
   rows.push({t,sourceMeasured:measured.has(t),p:period,bar:Math.max(0,bar),meter,start:measure.at(-1)||0,kind,hot,entry,grid,base:baseMap.get(t),strength:strength+accent,pitch:e.pitch??-1,noise:e.noise||0,tail:e.tail||0,focus:e.focus??.65,laneFromTheme,...Object.fromEntries(roleKeys.filter(k=>Number.isFinite(e[k])).map(k=>[k,clamp(e[k],0,1)]))})
  }
- return {rows,duration,events:eventsSorted,beats,a,parts,audio}
+ return {rows,duration,events:eventsSorted,beats,a,parts,audio,silence}
 }
 // Four hand positions on twelve lanes. Select lane order independently from
 // onset selection to keep the source clock intact on rolls and swing.
@@ -2990,8 +3055,9 @@ function fitNotes(source,cfg,pattern=null){
 function evaluate(source,config,pattern){
  let notes=fitNotes(source,config,pattern),offset=config.offset/1000
  if(offset)for(let n of notes)n.t=clamp(n.t+offset,0,Math.max(0,source.duration-n.d-.001))
+ const guarded=guardAutomaticChart(notes,source.silence);notes=guarded.notes;
  let report=diagnose(notes,source.duration,.5,source.events,source.beats)
- return {notes,config,report,quality:scoreCandidate(source,config,notes,report)}
+ return {notes,config,report,quality:scoreCandidate(source,config,notes,report),silenceGuard:{removed:guarded.removed,shortened:guarded.shortened}}
 }
 function scoreCandidate(source,config,notes,report){
  let sync=1-Math.min(.75,Math.abs(report.offset)/100)
@@ -3152,7 +3218,7 @@ function ensure(){
  if(saved){
   let config={...base(),...saved.config},notes=saved.chosen.map(clean),report=diagnose(notes,custom.duration,.5,model.source.events,analysis.beats)
   model.current={notes,config,report,quality:null}
-  model.status='保存済みの譜面を復元しました。'
+  const oldGuard=guardAutomaticChart(notes,model.source.silence);model.status='保存済みの譜面を復元しました。'+(oldGuard.removed||oldGuard.shortened?' 無音対応を適用するには新しい候補を生成してください（保存譜面は維持）。':'')
  }else{
   try{
    model.current=localModelCandidate(model.source,{...base(),modelPolicy:0});
@@ -3179,7 +3245,7 @@ function learnedComparison(base,c){
 }
 function addLearned(ctx,rows,stats=null){
  if(!ctx||!custom||!analysis||songNo!==2||ensure()!==ctx.model||model.source!==ctx.source||model.current!==ctx.current)throw Error('元の生成条件が変わりました。開き直してください。')
- let notes=rows.map(clean),config={...ctx.current.config};
+ let notes=rows.map(clean),config={...ctx.current.config};if(stats)notes=guardAutomaticChart(notes,model.source.silence).notes;
  if(!notes.length||JSON.stringify(notes)===JSON.stringify(ctx.current.notes.map(clean)))throw Error('元譜面と異なるノーツが必要です。')
  let report=diagnose(notes,model.source.duration,.5,model.source.events,model.source.beats);
  if(!report.valid)throw Error('重大な配置問題があるため候補に追加できません。');
@@ -3252,7 +3318,7 @@ root.innerHTML=`<style>
 </style>
 <div class="uiStep uiGenerate"><span>03</span><h2>自動譜面作成</h2><small>自分の曲向け</small></div><p class="uiGenLead">難しさと曲の特徴を選ぶ → 候補を作る → 採用して遊ぶ</p><div class="ogTabs" id="ogRank" role="group" aria-label="自動譜面の難易度">${names.map((s,i)=>'<button data-og="'+i+'">'+s+'</button>').join('')}</div>
 <output id="ogInfo"></output>
-<small id="ogMessage" role="status" aria-live="polite"></small><div class="ogLine uiModelSelect"><label>譜面の傾向<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label></div>
+<small id="ogMessage" role="status" aria-live="polite"></small><small id="ogSilenceInfo" role="status"></small><div class="ogLine uiModelSelect"><label>譜面の傾向<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label></div>
 <small id="ogModelInfo">4曲・31テンプレートを内蔵。JSON・API・音源の外部送信は不要。</small>
 <h3 class="uiGenTitle">曲の特徴（自動でも手動でもOK）</h3><div id="ogSongAxes">
  <label>① 曲の速さ<select id="ogAxisSpeed"><option value="auto">自動判定</option><option value="fast">速い系</option><option value="slow">遅い系</option></select></label>
@@ -3417,6 +3483,7 @@ function show(){
  $('masterInfo').textContent=state.a.info.replace(/\d+ NOTES/,state.current.notes.length+' NOTES')
  if(state.source.changed)$('masterInfo').textContent=$('masterInfo').textContent.split(' ／ サビ候補')[0]+' ／ 区間修正済み'
  el('Info').textContent=state.current.report.summary
+ el('SilenceInfo').textContent=chartSilenceSummary(state.source.silence)+(state.current.silenceGuard?.removed||state.current.silenceGuard?.shortened?' ／ 除外 '+state.current.silenceGuard.removed+'・短縮 '+state.current.silenceGuard.shortened:'')
  el('Message').textContent=state.status
  el('Cases').replaceChildren()
  if(state.pool.length>1)el('Candidates').open=true
@@ -3589,7 +3656,7 @@ el('AI').onclick=async()=>{
  if(!enabled()||ensure()!==ctx.model||model.source!==ctx.source||model.current!==ctx.current)throw Error('生成条件が変わりました');
  const config={...ctx.current.config}, accepted=[],seen=new Set();
  for(const item of result.results){
-  const notes=item.notes.map(clean),report=diagnose(notes,duration,.5,model.source.events,model.source.beats);
+  const notes=item.notes.map(clean),guarded=guardAutomaticChart(notes,model.source.silence);if(guarded.removed||guarded.shortened)continue;const report=diagnose(notes,duration,.5,model.source.events,model.source.beats);
   if(!report.valid)continue;
   const key=JSON.stringify(notes);if(seen.has(key))continue;seen.add(key);
   const c={notes,config:{...config},report,quality:scoreCandidate(model.source,config,notes,report),ai:true,repaired:true,aiStats:item.repairStats,aiThreshold:item.threshold,aiSections:item.sectionDiagnostics,aiSectionChanges:item.sectionChanges||[]};
@@ -3620,13 +3687,13 @@ el('Recalc').onclick=async()=>{
  let buf=custom
  try{
   el('Recalc').disabled=true;await progress(15,'音源を再解析')
-  let list=analyze(buf)
+  let profile=chartSilenceProfile(buf),list=chartActiveEvents(analyze(buf),profile)
   await progress(45,'拍と旋律')
   if(custom!==buf||list.length<3)return
-  let a=mapSong(buf,list,taste())
+  let a=mapSong(buf,list,taste());a.notes=guardAutomaticChart(a.notes,profile).notes
   if(custom!==buf)return
   activityProfile=audioActivity(buf);analysis=a;peaks=list;model=null;choose(songNo)
-  $('status').textContent='♪ '+trackName+'　／　再解析しました。'
+  $('status').textContent='♪ '+trackName+'　／　再解析しました。 '+chartSilenceSummary(profile)
  }catch{say('再解析できませんでした。')}
  finally{el('Recalc').disabled=false;progress(100,'完了')}}
 el('Reset').onclick=()=>{reset();syncConfig()}
