@@ -1,0 +1,2 @@
+TensorFlow.js WASM backend 3.21.0 (Apache-2.0), https://github.com/tensorflow/tfjs/tree/tfjs-v3.21.0/tfjs-backend-wasm . Copyright TensorFlow authors. Distributed under Apache License Version 2.0, included in THIRD_PARTY_NOTICES.txt; https://www.apache.org/licenses/LICENSE-2.0 .
+ORBIT modification: Register a wrapper around WASM Fill with float32 fallback when dtype is not supplied by TensorFlow.js 3.21.0 graph. No audio is uploaded; same-origin model assets only.
