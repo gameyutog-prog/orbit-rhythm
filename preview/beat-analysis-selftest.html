@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>ORBIT Beat This browser test</title><style>body{background:#13151b;color:#f3f6ff;font:18px system-ui;padding:2rem}button{padding:12px}pre{white-space:pre-wrap}</style><h1>ORBIT 拍解析・ブラウザ検証</h1><p>端末内で数値テスト信号と無音を作成して解析します。楽曲やファイルは外部送信しません。</p><button id="run">検証を実行</button><button id="cancel" disabled>中止</button><pre id="status" role="status">未実行</pre><script>
+const rate=22050,run=document.querySelector('#run'),cancel=document.querySelector('#cancel'),status=document.querySelector('#status');let active=null,revision=0;
+function make(ref,dur){let pcm=new Float32Array(rate*dur),seed=41;for(let i=0;i<ref.length;i++){let start=Math.round(ref[i]*rate);for(let j=0;j<551&&start+j<pcm.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;pcm[start+j]=((seed/4294967296)*2-1)*.22*Math.exp(-j/(rate*.006))*(i%4===0?1:.7)}}return pcm}
+function infer(pcm,label){return new Promise((resolve,reject)=>{let w=new Worker('./assets/beat-this/beat_worker.js'),finished=false,timer;const stop=(e,v)=>{if(finished)return;finished=true;clearTimeout(timer);w.terminate();active=null;e?reject(e):resolve(v)};active=()=>stop(Error('中止'));timer=setTimeout(()=>stop(Error('時間上限')),180000);w.onerror=e=>stop(Error(e.message));w.onmessage=e=>{let d=e.data;if(d.type==='progress')status.textContent=label+' '+Math.round(100*d.value)+'%';else if(d.type==='stage')status.textContent=label+' '+d.message;else if(d.type==='error')stop(Error(d.message));else if(d.type==='done')stop(null,d)};w.postMessage({pcm},[pcm.buffer]);})}
+function score(ref,out,tol){let count=0,j=0;for(const x of ref){while(j<out.beats.length&&out.beats[j]<x-tol)j++;if(j<out.beats.length&&Math.abs(out.beats[j]-x)<=tol){count++;j++}}return {count,f1:2*count/Math.max(1,ref.length+out.beats.length)}}
+run.onclick=async()=>{run.disabled=true;cancel.disabled=false;const rev=++revision;try{
+ const a=await infer(new Float32Array(rate*2),'無音');if(a.beats.length||a.downbeats.length||!a.silence)throw Error('無音に誤検出');
+ const ref=Array.from({length:39},(_,i)=>.5+i*.5),out=await infer(make(ref,20),'120 BPM');const s=score(ref,out,.041);
+ let varRef=[];for(let t=.5;t<20-.15;t+=t<8?.5:.40)varRef.push(t);const o=await infer(make(varRef,20),'120→150 BPM'),v=score(varRef,o,.041);
+ if(out.downbeats.some(x=>!out.beats.includes(x))||o.downbeats.some(x=>!o.beats.includes(x)))throw Error('downbeat schema');
+ if(s.f1<.82||v.f1<.75)throw Error(`拍精度不足（一定${s.f1.toFixed(3)}／変化${v.f1.toFixed(3)}）`);
+ status.textContent=`PASS：無音0拍。一定120 BPM ${s.count}/${ref.length}一致・推定${out.beats.length}件・40ms F1 ${s.f1.toFixed(3)}。変化120→150 BPM ${v.count}/${varRef.length}一致・推定${o.beats.length}件・F1 ${v.f1.toFixed(3)}。小節は未校正。外部音源送信なし。`;
+ }catch(e){if(rev===revision)status.textContent='FAIL：'+e.message}finally{if(rev===revision){run.disabled=false;cancel.disabled=true}}};
+cancel.onclick=()=>{revision++;active?.();run.disabled=false;cancel.disabled=true;status.textContent='中止しました。'};
+</script>
