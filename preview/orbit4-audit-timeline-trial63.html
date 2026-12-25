@@ -5994,7 +5994,7 @@ root.innerHTML=`<style>
 #orbitGen #ogCases button{width:100%;margin:3px 0;text-align:left}
 #orbitGen #ogCases button span{display:block;font-weight:400}
 #orbitGen .ogChoice{display:flex;justify-content:space-between;align-items:center;gap:5px}
-#orbitGen #ogAuditWindows{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin:7px 0;max-height:290px;overflow:auto;padding:3px} #orbitGen .auditWindow{background:#122332;color:#f1f7ff;min-height:76px;border:1px solid #385569;border-radius:9px;display:grid;gap:4px;text-align:left;padding:7px;line-height:1.2;font-size:12px;white-space:normal} #orbitGen .auditWindow[aria-pressed="true"]{border:2px solid #63f3d2;background:#183b40} #orbitGen .auditWindow[data-review="true"]{border-left:4px solid #ffc56e} #orbitGen .auditWindow:disabled{opacity:.46} #orbitGen .auditMeter{display:flex;background:#303c4f;border-radius:4px;height:6px;overflow:hidden} #orbitGen .auditMeter i{display:block;height:6px;background:#62cbd6} #orbitGen .auditMeter i+i{background:#ae8cff} #orbitGen #ogAuditFocus{display:block;line-height:1.6;color:#d6e5ff} #orbitGen #ogAuditPractice{margin:6px 0;width:100%;min-height:36px} #orbitGen #ogSegments{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#orbitGen #ogAuditWindows{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin:7px 0;max-height:290px;overflow:auto;padding:3px} #orbitGen .auditWindow{background:#122332;color:#f1f7ff;min-height:76px;border:1px solid #385569;border-radius:9px;display:grid;gap:4px;text-align:left;padding:7px;line-height:1.2;font-size:12px;white-space:normal} #orbitGen .auditWindow[aria-pressed="true"]{border:2px solid #63f3d2;background:#183b40;color:#f5fbff!important} #orbitGen .auditWindow[aria-pressed="true"] span{color:#f5fbff!important} #orbitGen .auditWindow[aria-pressed="true"] strong{color:#96f7e2!important} #orbitGen .auditWindow[data-review="true"]{border-left:4px solid #ffc56e} #orbitGen .auditWindow:disabled{opacity:.46} #orbitGen .auditMeter{display:flex;background:#303c4f;border-radius:4px;height:6px;overflow:hidden} #orbitGen .auditMeter i{display:block;height:6px;background:#62cbd6} #orbitGen .auditMeter i+i{background:#ae8cff} #orbitGen #ogAuditFocus{display:block;line-height:1.6;color:#d6e5ff} #orbitGen #ogAuditPractice{margin:6px 0;width:100%;min-height:36px} #orbitGen #ogSegments{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 #orbitGen #ogSegments button{font-size:11px;padding:2px 6px;min-height:30px;border-bottom:3px solid var(--tone)}
 #orbitGen #ogType{max-width:56%}
 #orbitGen #ogProblems{max-height:8em;overflow:auto}
@@ -6372,7 +6372,7 @@ function validAuditPractice(view,owner,key,entry,busy,state,enabled,duration){
 }
 
 let syncAuditView=null;
-function syncAuditFmt(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function syncAuditFmt(t){const x=Math.round(t*10)/10,m=Math.floor(x/60),sec=x-m*60;return m+':'+String(Math.floor(sec)).padStart(2,'0')+(Math.abs(sec-Math.floor(sec))>.05?'.'+Math.round((sec-Math.floor(sec))*10):'')}
 function refreshAuditPractice(){
  const btn=el('AuditPractice'),focus=el('AuditFocus'),grid=el('AuditWindows');if(!btn||!focus||!grid)return;
  const owner=model,key=syncAuditKey(owner?.current?.notes),entry=syncAuditLookup(owner?.current,owner);
