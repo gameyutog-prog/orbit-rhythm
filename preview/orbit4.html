@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.18</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.19</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -225,9 +225,121 @@ input[type=range]{height:27px}
 #audioLibraryDialog button[aria-pressed=true]{color:#ffe461}
 @media(max-width:420px){#audioLibraryDialog{padding:12px}#audioLibraryDialog .audioLibraryCard{grid-template-columns:48px minmax(0,1fr);padding:8px}#audioLibraryDialog .audioLibraryArt{width:48px;height:48px;font-size:25px}#home .cover[data-song-type="custom"] h1{font-size:22px}}
 
+/* App-like navigation: menus stay separate from the gameplay canvas. */
+#home[data-screen="landing"] #uiPreparation,#home[data-screen="songs"] #uiPreparation,#home:not([data-screen="prepare"]) #uiPrepFooter{display:none}
+#home header{gap:10px}
+#home .uiTopNav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+#home .uiTopNav button{font:750 13px system-ui,sans-serif;min-height:40px;flex:0 0 auto;background:#211e36;color:#fff;border:1px solid #6b628c;padding:8px 13px}
+#home .uiTopNav button:last-child{background:#71ffdf;color:#151324;border-color:#71ffdf}
+#uiLanding{margin:24px 0}
+#home .uiLandingHero{min-height:275px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,58px);border:1px solid #6b6689;border-radius:20px;background:radial-gradient(ellipse at 78% 23%,#6254b0 0%,transparent 60%),linear-gradient(115deg,#1d2045,#141226 60%);position:relative;overflow:hidden}
+#home .uiLandingHero::after{content:"◌";position:absolute;font:900 clamp(180px,34vw,340px)/1 Arial;color:#71ffdf30;right:2%;top:-12%;pointer-events:none}
+#home .uiLandingKicker{font:800 13px system-ui,sans-serif;color:#88ffe5;letter-spacing:.18em;margin-bottom:14px}
+#home .uiLandingHero h1{font:900 clamp(32px,5vw,62px)/1.15 system-ui,sans-serif;transform:none;letter-spacing:-.025em;text-shadow:none;-webkit-text-stroke:0;margin:0;position:relative;z-index:1}
+#home .uiLandingHero p{color:#e3dff5;font-size:15px;line-height:1.5;position:relative;z-index:1;margin:16px 0 0}
+#home .uiLandingChoices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+#home .uiLandingChoice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:24px;border:1px solid #71ffdf9c;border-radius:18px;min-height:200px;background:linear-gradient(135deg,#213f48,#151b2c);box-shadow:0 8px 16px #0004}
+#home .uiLandingChoice.uiNewChoice{background:linear-gradient(135deg,#352951,#18172d);border-color:#b09aff}
+#home .uiLandingChoice strong{font-size:clamp(19px,3vw,28px);color:#fff}
+#home .uiChoiceIcon{font-size:30px;color:#71ffdf;line-height:1;font-weight:800}
+#home .uiNewChoice .uiChoiceIcon{color:#cbb3ff}
+#home .uiLandingChoice small{font-size:13px;letter-spacing:0;text-align:left;color:#d5d5e6}
+#home .uiChoiceGo{margin-top:auto;padding-top:12px;font-weight:800;color:#9affeb;font-size:13px}
+#home .uiNewChoice .uiChoiceGo{color:#d9c4ff}
+#home .uiLandingPrivacy{color:#c5c1d7;text-align:center;font-size:12px}
+#home #uiSongShelf{margin:22px 0}
+#home .uiShelfHeading{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-bottom:18px}
+#home .uiShelfHeading h2{font-size:26px;margin:0;color:#fff}
+#home .uiShelfHeading small{letter-spacing:0}
+#home .uiBack{background:#222137;border-color:#6b628c;min-height:42px;font-size:13px}
+#home .uiAdd{background:#71ffdf;color:#141324;border-color:#71ffdf}
+#home .uiShelfTools{display:flex;gap:10px;flex-wrap:wrap;background:#17172a;border:1px solid #514969;border-radius:12px;padding:12px}
+#home .uiShelfTools input{flex:1 1 200px;min-width:0;padding:11px;border:1px solid #726d97;border-radius:8px;background:#101224;color:#fff}
+#home .uiShelfTools select{flex:0 1 180px;max-width:100%;min-width:0}
+#home #uiShelfStatus{font-size:12px;color:#d0cada;margin:10px 0}
+#home #uiShelfGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#home .uiSongCard{position:relative;border:1px solid #554b73;border-radius:14px;background:#1b192c;overflow:hidden;min-width:0}
+#home .uiSongCard[data-selected="true"]{outline:2px solid #71ffdf;outline-offset:1px}
+#home .uiSongPick{display:flex;flex-direction:column;width:100%;border:0;border-radius:0;padding:0;text-align:left;background:transparent}
+#home .uiShelfArt{display:grid;place-items:center;width:100%;aspect-ratio:1.5;overflow:hidden;background:linear-gradient(130deg,#265879,#7948a2);position:relative}
+#home .uiShelfArt[data-art="PRISM"]{background:linear-gradient(135deg,#493087,#ae5595 65%,#87eddf)}
+#home .uiShelfArt[data-art="LUNAR"]{background:linear-gradient(135deg,#252862,#5e7fbc 65%,#98e3ff)}
+#home .uiShelfArt strong{font:italic 900 clamp(24px,4vw,46px)/1 Arial;color:white;text-shadow:2px 3px #19142c55;letter-spacing:.04em}
+#home .uiShelfArt img{width:100%;height:100%;object-fit:cover}
+#home .uiSongCardText{width:100%;padding:12px;min-height:139px}
+#home .uiSongCardText small{font-size:10px;letter-spacing:0;color:#a7e8e5}
+#home .uiSongCardText h3{font-size:17px;color:#fff;line-height:1.3;margin:7px 0;overflow-wrap:anywhere}
+#home .uiSongCardText p{font-size:12px;color:#c7c2dc;line-height:1.25;margin:0 0 10px}
+#home .uiRankChips{display:flex;gap:4px;flex-wrap:wrap}
+#home .uiRankChips span{font-size:9px;font-weight:800;color:#e3e2f4;border-radius:3px;padding:4px;background:#383653}
+#home .uiRankChips span:last-child{background:#62468e}
+#home .uiSongStar{position:absolute;right:8px;top:8px;min-height:40px;min-width:40px;border-radius:50%;font-size:22px;color:white;background:#121023d9;padding:3px}
+#home .uiSongStar[aria-pressed=true]{color:#ffd966}
+#home .uiManage{margin:16px 0}
+#home .uiPrepBack{margin-bottom:12px;width:100%;text-align:left}
+#home .uiQuickSettings{display:block;width:100%;margin:8px 0;text-align:left;min-height:43px;color:#c8fff3;background:#263a41;border:1px solid #5e9991;font-size:13px}
+#home .uiOpenConfig{margin-top:12px}
+#uiMainMenuDialog,#uiSettingsDialog{width:min(760px,95vw);max-width:none;max-height:92dvh;border:1px solid #756e9b;border-radius:16px;padding:18px;text-align:left;overflow:auto;background:#18162b;box-shadow:0 16px 50px #000a}
+#uiMainMenuDialog{width:min(560px,95vw)}
+#uiMainMenuDialog button,#uiSettingsDialog button,#uiSettingsDialog select{transform:none;border-radius:8px;min-width:0;min-height:42px;max-width:100%;white-space:normal}
+.uiDialogHead{display:flex;align-items:center;gap:8px;position:sticky;top:-18px;background:#18162b;z-index:2;padding:8px 0}
+.uiDialogHead h2{font-size:21px;margin:0 auto 0 0}
+.uiDialogHead button{font-size:12px;padding:6px 9px}
+.uiMenuChoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.uiMenuChoices button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;line-height:1.3;padding:15px;min-height:80px!important}
+.uiMenuChoices strong{color:#a3ffed;font-size:15px}
+.uiMenuChoices small{letter-spacing:0;color:#cecadf;font-size:11px}
+#uiSettingsDialog .uiSettingsTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+#uiSettingsDialog .uiSettingsTabs button{padding:7px 4px;font-size:13px;font-weight:800}
+#uiSettingsDialog .uiSettingsTabs .on{background:#71ffdf;color:#161326}
+#uiSettingsDialog .uiAutoSave{font-size:12px;color:#d1cfdf;padding:8px 0;margin:0;border-bottom:1px solid #51496d}
+#uiSettingsDialog h3{font-size:16px;margin:18px 0 8px;color:#fff}
+#uiSettingsDialog label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:40px;border-bottom:1px solid #3a354f;margin:8px 0;padding:5px 1px;color:#f4f0ff}
+#uiSettingsDialog small{letter-spacing:0}
+#uiSettingsDialog label:has(#vol){display:grid;grid-template-columns:120px minmax(0,1fr)}
+#uiSettingsDialog #layoutMode{width:100%}
+#uiSettingsDialog footer{flex-wrap:wrap}
+#uiSettingsDialog summary{font-size:14px;font-weight:800;color:#b9fff1}
+@media(max-width:720px){
+ #home header{align-items:flex-start;flex-wrap:wrap;letter-spacing:1px}
+ #home .uiTopNav{width:100%;justify-content:space-between}
+ #home .uiTopNav button{flex:1;font-size:12px;padding:5px}
+ #home .uiLandingHero{min-height:200px;padding:22px}
+ #home .uiLandingChoices{grid-template-columns:1fr;gap:10px}
+ #home .uiLandingChoice{min-height:145px;padding:14px;gap:7px}
+ #home .uiLandingChoice strong{font-size:22px}
+ #home .uiLandingHero h1{font-size:34px}
+ #home .uiShelfHeading{gap:8px;grid-template-columns:auto 1fr auto}
+ #home .uiShelfHeading h2{font-size:18px}
+ #home .uiShelfHeading button{font-size:11px;padding:7px}
+ #home .uiShelfTools{padding:8px;gap:6px}
+ #home .uiShelfTools input{flex:1 0 100%}
+ #home .uiShelfTools select{flex:1}
+ #home #uiShelfGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #home .uiSongCardText{padding:8px;min-height:125px}
+ #home .uiSongCardText h3{font-size:14px}
+ #home .uiSongCardText small{font-size:9px}
+ #home .uiRankChips span{font-size:8px;padding:3px}
+ #uiMainMenuDialog,#uiSettingsDialog{padding:12px}
+ .uiDialogHead{top:-12px}
+ #uiSettingsDialog .uiSettingsTabs button{font-size:11px;line-height:1.2}
+}
+
 </style>
-<canvas id=c></canvas><main id=home><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><small>VOL. 04　/　12 LANES</small></header>
-<article><aside><div class="uiStep"><span>01</span><h2>選曲</h2><small>遊びたい曲を選ぶ</small></div><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
+<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
+<div id="uiLanding">
+ <div class="uiLandingHero"><div class="uiLandingKicker">RHYTHM GAME / ORBIT</div><h1>音楽を選んで、<br>リズムに乗ろう。</h1><p>内蔵曲から遊ぶか、自分の曲で自動譜面を作ろう。</p></div>
+ <div class="uiLandingChoices">
+  <button type="button" class="uiLandingChoice" onclick="uiShowScreen('songs')"><span class="uiChoiceIcon">♫</span><strong>曲を選ぶ</strong><small>内蔵曲・保存済みの持ち込み曲</small><span class="uiChoiceGo">選曲画面へ　›</span></button>
+  <button type="button" class="uiLandingChoice uiNewChoice" onclick="uiImport()"><span class="uiChoiceIcon">＋</span><strong>新しく曲を入れる</strong><small>MP3・WAVなどの音源から自動作成</small><span class="uiChoiceGo">音楽ファイルを選ぶ　›</span></button>
+ </div><p class="uiLandingPrivacy">音源と譜面は端末内で扱います。保存した曲は次回も選べます。</p>
+</div>
+<div id="uiSongShelf" hidden>
+ <div class="uiShelfHeading"><button class="uiBack" onclick="uiShowScreen('landing')">‹ ホーム</button><div><h2>曲を選ぶ</h2><small>内蔵曲と持ち込み曲</small></div><button class="uiAdd" onclick="uiImport()">＋ 新規追加</button></div>
+ <div class="uiShelfTools"><input type="search" id="uiShelfSearch" aria-label="曲名検索" placeholder="曲名で検索"><select id="uiShelfFilter" aria-label="曲の種類"><option value="all">すべての曲</option><option value="builtin">内蔵曲</option><option value="custom">持ち込み曲</option><option value="favorite">お気に入り</option></select><select id="uiShelfSort" aria-label="曲の並び順"><option value="default">標準順</option><option value="name">曲名順</option><option value="favorite">お気に入り優先</option></select></div>
+ <p id="uiShelfStatus" role="status"></p><div id="uiShelfGrid"></div><button class="uiManage" onclick="openAudioLibrary()">保存した音源を管理　›</button>
+</div>
+<article id="uiPreparation"><aside><button type="button" class="uiBack uiPrepBack" onclick="uiShowScreen('songs')">‹ 曲一覧へ</button><div class="uiStep"><span>01</span><h2>選択した曲</h2><small>曲を変更できます</small></div><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
 <svg class=art viewBox="0 0 500 450" preserveAspectRatio="xMaxYMid meet" aria-label="ヘッドホンを着けた黒猫の切り絵">
 <defs><pattern id=dots width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#100e1a"/></pattern></defs>
 <path fill="#895bff" d="M0 80L495 12 436 410 24 436 80 343Z"/>
@@ -246,14 +358,14 @@ input[type=range]{height:27px}
 <path stroke="#100e1a" stroke-width="8" d="M133 195v50m302-65v50"/>
 </g><path fill="#ffe461" stroke="#100e1a" stroke-width="5" d="M10 38L106 92 65 108 130 159 20 117 55 97Z"/>
 </svg><h1 id=song></h1><b id=meta></b></div>
-<nav id=tracks aria-label="楽曲選択"><button onclick="choose(0)">PRISM DRIVE</button><button onclick="choose(1)">LUNAR TIDE</button><button onclick="$('file').click()">＋ 自分の曲</button></nav>
-<input id=file type=file accept="audio/*" hidden><small id=status role=status>MASTER は曲の変化に合わせて自動生成。端末内で処理します。</small><div class="uiLibrary"><button onclick="openAudioLibrary()">持ち込み曲一覧</button><button hidden id=local onclick="choose(2)">読み込んだ曲</button><button type="button" onclick="openSongLibrary()">楽曲検索・お気に入り</button></div><button id=makerOpen onclick="makerHome()"><b>● MAKER</b>譜面メーカー　▷</button><p id=best></p><details class="uiMore"><summary>記録・プロフィール・バックアップ</summary><div class="uiHub"><button type="button" onclick="openPlayerHub()">プロフィール・ローカルランキング</button><small id="hubSummary"></small><button type="button" onclick="openReplayHub()">リプレイ履歴</button><button type="button" onclick="openBackupHub()">バックアップ</button><button type="button" onclick="openProgressHub()">スコア推移・苦手分析</button></div></details><details id=songLook class="uiMore"><summary>楽曲別テーマ・背景</summary><label>テーマ<select id=songTheme onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="mint">ミント</option><option value="violet">紫</option><option value="amber">金</option><option value="blue">青</option></select></label><label>背景<select id=songBackdrop onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="aurora">オーロラ</option><option value="plain">暗色・低負荷</option></select></label><label>ジャケット（自作・利用許可済み画像のみ）<input id=jacketFile type=file accept="image/png,image/jpeg,image/webp" onchange="importJacket(this)"></label><button type=button onclick="removeJacket()">ジャケットを解除</button><small id=songLookStatus role=status></small></details></aside>
+<nav id=tracks class="uiLegacyTracks" aria-label="楽曲選択" hidden><button onclick="choose(0)">PRISM DRIVE</button><button onclick="choose(1)">LUNAR TIDE</button><button onclick="$('file').click()">＋ 自分の曲</button></nav>
+<input id=file type=file accept="audio/*" hidden><small id=status role=status>MASTER は曲の変化に合わせて自動生成。端末内で処理します。</small><div class="uiLibrary uiLegacyTracks" hidden><button onclick="openAudioLibrary()">持ち込み曲一覧</button><button hidden id=local onclick="choose(2)">読み込んだ曲</button><button type="button" onclick="openSongLibrary()">楽曲検索・お気に入り</button></div><button id=makerOpen onclick="makerHome()"><b>● MAKER</b>譜面メーカー　▷</button><p id=best></p><details class="uiMore"><summary>記録・プロフィール・バックアップ</summary><div class="uiHub"><button type="button" onclick="openPlayerHub()">プロフィール・ローカルランキング</button><small id="hubSummary"></small><button type="button" onclick="openReplayHub()">リプレイ履歴</button><button type="button" onclick="openBackupHub()">バックアップ</button><button type="button" onclick="openProgressHub()">スコア推移・苦手分析</button></div></details><details id=songLook class="uiMore"><summary>楽曲別テーマ・背景</summary><label>テーマ<select id=songTheme onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="mint">ミント</option><option value="violet">紫</option><option value="amber">金</option><option value="blue">青</option></select></label><label>背景<select id=songBackdrop onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="aurora">オーロラ</option><option value="plain">暗色・低負荷</option></select></label><label>ジャケット（自作・利用許可済み画像のみ）<input id=jacketFile type=file accept="image/png,image/jpeg,image/webp" onchange="importJacket(this)"></label><button type=button onclick="removeJacket()">ジャケットを解除</button><small id=songLookStatus role=status></small></details></aside>
 <section><div class="uiStep"><span>02</span><h2>プレイ準備</h2><small>難易度・速度を決める</small></div><nav id=diff aria-label="難易度"><button>EASY</button><button>NORMAL</button><button>EXPERT</button><button>MASTER</button></nav>
 
 
 <div class="uiQuick"><label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
 <div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが最低6拍前（ノーツ表示速度に応じて早め）から次の並びを予告します。長押しは区間境界を越えず、SHIFTでは横移動を抑えます。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
-<label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1>
+<button type="button" id="uiSpeedSummary" class="uiQuickSettings" onclick="uiOpenSettings('operation')">速度　›</button>
 </div><button class=go onclick="start()">▶ プレイ開始</button><p class="uiTip">PC：D F J K　／　スマホ・タブレット：画面タッチ</p><small id=masterInfo hidden></small><details id="compare" hidden>
 <summary>音の選び方を聴き比べる <span id="tasteName"></span></summary>
 <small id="clipHint"></small>
@@ -262,24 +374,22 @@ input[type=range]{height:27px}
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><details class="uiMore uiSettings"><summary>設定：音ズレ・画面・判定・音量</summary><p class="uiSub">必要な項目だけ開いて調整できます。</p><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.19</small></div></section></article>
+<footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
+<button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>端末内保存データ</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.19</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
-<footer><small>＋で判定が遅くなります</small><button onclick="cal()">試し打ち・再測定</button></footer>
-<details><summary>判定ライン・レーンの傾き　／　プレビュー</summary>
+<footer><small>＋で判定が遅くなります</small><button onclick="uiCloseSettings();uiShowScreen('prepare');cal()">試し打ち・再測定</button></footer>
+<h3>入力</h3><label>左右反転<input type=checkbox id=mirror></label>
+<label>振動（対応端末）<input type=checkbox id=hitVibrate></label></div><div role="tabpanel" id="uiSetting-visual" aria-labelledby="uiTab-visual" hidden><h3>画面の表示</h3><label>プレイ画面の比率<select id=layoutMode><option value=auto>自動（PCはiPad比率・スマホは画面比率）</option><option value=tablet>iPad 4:3（縦横対応）</option><option value=phone>スマホ 19.5:9（縦横対応）</option><option value=native>画面全体の比率</option></select></label><small id=layoutHint></small><details><summary>判定ライン・レーンの傾き　／　プレビュー</summary>
 <svg id=preview viewBox="0 0 300 120"></svg>
 <label>判定ラインの位置 <output id=lineVal></output></label><input id=line type=range step=.5 min=62 max=90>
 <label>遠近感 <output id=tiltVal></output></label><input id=tilt type=range min=0 max=100>
 <button onclick="resetView()">標準に戻す</button></details>
-<label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>トレースノーツ（拡張譜面）<input type=checkbox id=traceNotes></label><label>連続トレースの点線ガイド（描画のみ）<input type=checkbox id=traceGuides></label><label>プレイ画面の比率<select id=layoutMode><option value=auto>自動（PCはiPad比率・スマホは画面比率）</option><option value=tablet>iPad 4:3（縦横対応）</option><option value=phone>スマホ 19.5:9（縦横対応）</option><option value=native>画面全体の比率</option></select></label><small id=layoutHint></small><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
-<label>全体音量<input type=range id=vol></label>
+<h3>ノーツ演出</h3><label>判定の光<input type=checkbox id=hitGlow></label><label>打鍵演出の量<select id=hitEffectLevel><option value="low">控えめ（おすすめ）</option><option value="high">多め（光・粒子）</option><option value="off">なし</option></select></label><small>演出のみを変更。ノーツのタイミング・判定は変わりません。</small><label>コンボ演出<input type=checkbox id=comboGlow></label><label>背景エフェクト<input type=checkbox id=fx></label><details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details></div><div role="tabpanel" id="uiSetting-sound" aria-labelledby="uiTab-sound" hidden><h3>音量・判定音</h3><label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
-<nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>打鍵演出の量<select id=hitEffectLevel><option value="low">控えめ（おすすめ）</option><option value="high">多め（光・粒子）</option><option value="off">なし</option></select></label><small>演出のみを変更。ノーツのタイミング・判定は変わりません。</small><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-</details><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.18</small></div></section></article>
-<footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
-<button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
+<nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav></div><div role="tabpanel" id="uiSetting-judgement" aria-labelledby="uiTab-judgement" hidden><h3>判定・譜面のルール</h3><label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>トレースノーツ（拡張譜面）<input type=checkbox id=traceNotes></label><label>連続トレースの点線ガイド（描画のみ）<input type=checkbox id=traceGuides></label><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><details><summary>判定の仕組み</summary><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details></div></dialog>
 
 <script>const $=id=>document.getElementById(id),ctx=$('c').getContext('2d'),homeEl=$('home'),modal=$('box'),keys='dfjk',mint='#67ffe3',pink='#ff74ba'
 let W,H,A,g,state='menu',songNo=0,level=1,beat,notes,zero,end,next,points,combo,maxCombo,hp,count,errors,auto,practice,flash=[],message='',until,held=new Map(),cfg={}
@@ -5191,6 +5301,93 @@ function resultExtras(){
   let weak=[...sections].filter(([k,a])=>a.n>=15&&(a.miss/a.n>=.15||(a.ms.length>=15&&Math.abs(median(a.ms)-cur.m)>=20))).slice(0,8);
   return (practiceLinks?'<p>苦手区間の練習（今回の成績から）</p>'+practiceLinks:'')+'<details><summary>プレイ原因分析（参考）</summary><p>'+msg+'</p><p>中央値 '+cur.m+' ms / MAD '+cur.mad+' ms / '+cur.n+' 打点</p><p>同譜面の過去記録 '+same.length+' 件 / 別曲 '+groups.size+' 曲'+(base===null?'':' / 別曲中央値 '+base+' ms')+'</p><p>要確認区間：'+(weak.length?weak.map(([k,a])=>k*15+'–'+(k+1)*15+'秒（MISS '+a.miss+'/'+a.n+'）').join('、'):'なし')+'</p><p>反復MISS：'+(patterns.repeat.length?patterns.repeat.map(a=>a.t.toFixed(2)+'秒 '+a.miss+'/'+a.n).join('、'):'なし／記録不足')+'</p><p>配置別MISS：'+(patterns.groups.length?patterns.groups.map(([k,a])=>k+' '+a.miss+'/'+a.n+'（'+Math.round(100*a.miss/a.n)+'%）').join('、'):'記録不足')+'</p><p>配置分類は推定であり原因確定ではありません。</p><p>補正 '+r.offset+' ms。自動補正・学習には反映しません。 '+runSaveStatus+'</p></details>';
 }
+// Screen/navigation presentation only. Existing chart engine and controls are reused.
+let orbitShelfRows=[],orbitShelfRequest=0;
+function uiShowScreen(screen){
+ if(state!=='menu'||!['landing','songs','prepare'].includes(screen))return;
+ if($('file').disabled&&screen!=='prepare')return;
+ homeEl.dataset.screen=screen;
+ $('uiLanding').hidden=screen!=='landing';$('uiSongShelf').hidden=screen!=='songs';
+ if(screen==='songs')uiRefreshShelf();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function uiImport(){if(state==='menu'&&!$('file').disabled)$('file').click()}
+function uiOpenMenu(){if(state==='menu'&&!$('uiMainMenuDialog').open)$('uiMainMenuDialog').showModal()}
+function uiCloseMenu(){if($('uiMainMenuDialog').open)$('uiMainMenuDialog').close()}
+function uiCloseSettings(){if($('uiSettingsDialog').open)$('uiSettingsDialog').close()}
+function uiSettingsTab(tab){
+ const names=['operation','visual','sound','judgement'];
+ if(!names.includes(tab))tab='operation';
+ for(const id of names){const panel=$('uiSetting-'+id),button=$('uiTab-'+id);panel.hidden=id!==tab;button.setAttribute('aria-selected',String(id===tab));button.classList.toggle('on',id===tab)}
+}
+function uiOpenSettings(tab='operation'){
+ if(state!=='menu')return;uiCloseMenu();uiSettingsTab(tab);
+ if(!$('uiSettingsDialog').open)$('uiSettingsDialog').showModal();
+ $('uiSettingsDialog').scrollTop=0;
+}
+function uiQuickSpeed(){const x=$('uiSpeedSummary');if(x)x.textContent='速度 '+Number($('speed').value).toFixed(1)+'　›'}
+function uiSongRow(song,r=null){
+ if(song===0)return {kind:'builtin',i:0,token:'PRISM',title:'PRISM DRIVE',side:'PRISM',bpm:'128 BPM',duration:'0:45'};
+ if(song===1)return {kind:'builtin',i:1,token:'LUNAR',title:'LUNAR TIDE',side:'LUNAR',bpm:'156 BPM',duration:'0:37'};
+ const id=r?.id??trackId,current=id===trackId&&!!custom,summary=current?currentAudioSummary():r||{};
+ return {kind:'custom',i:2,token:audioTrackToken(id),id,title:displayTrackName(r?.name??trackName),side:'♫',bpm:summary.bpm||'',duration:trackDuration(summary.duration),saved:!!r,raw:r,current};
+}
+async function uiRefreshShelf(){
+ const serial=++orbitShelfRequest;
+ // Built-ins and a currently loaded unsaved track are available immediately.
+ orbitShelfRows=[uiSongRow(0),uiSongRow(1)];
+ if(custom)orbitShelfRows.push(uiSongRow(2));
+ uiRenderShelf();
+ try{
+  const saved=await audioLibraryOp('readonly',(st,done)=>{let r=st.getAll();r.onsuccess=()=>done(r.result)});
+  if(serial!==orbitShelfRequest||homeEl.dataset.screen!=='songs')return;
+  orbitShelfRows=[uiSongRow(0),uiSongRow(1),...saved.map(r=>uiSongRow(2,r))];
+  if(custom&&!saved.some(r=>r.id===trackId))orbitShelfRows.push(uiSongRow(2));
+  uiRenderShelf();
+ }catch{if(serial===orbitShelfRequest)$('uiShelfStatus').textContent+=' ／ 保存曲を開けませんでした。'}
+}
+function uiRenderShelf(){
+ const grid=$('uiShelfGrid');grid.replaceChildren();
+ const search=$('uiShelfSearch').value.normalize('NFKC').toLocaleLowerCase('ja'),filter=$('uiShelfFilter').value,sort=$('uiShelfSort').value,fav=songFavorites();
+ let rows=orbitShelfRows.filter(r=>r.title.normalize('NFKC').toLocaleLowerCase('ja').includes(search)&&
+  (filter==='all'||filter==='favorite'&&fav.includes(r.token)||filter==='builtin'&&r.kind==='builtin'||filter==='custom'&&r.kind==='custom'));
+ if(sort==='name')rows.sort((a,b)=>a.title.localeCompare(b.title,'ja'));
+ else if(sort==='favorite')rows.sort((a,b)=>Number(fav.includes(b.token))-Number(fav.includes(a.token)));
+ const add=(tag,text,parent)=>{const x=document.createElement(tag);if(text)x.textContent=text;parent.append(x);return x};
+ for(const r of rows){
+  const card=add('div','',grid);card.className='uiSongCard';card.dataset.kind=r.kind;card.dataset.selected=String(songNo===r.i&&(r.i!==2||r.id===trackId));
+  const pick=add('button','',card);pick.className='uiSongPick';pick.setAttribute('aria-label',r.title+' を選曲');
+  const art=add('div','',pick);art.className='uiShelfArt';art.dataset.art=r.kind==='builtin'?r.token:'CUSTOM';
+  let hasJacket=false;try{const jacket=localStorage.getItem('orbit.jacket.v1:'+r.token);if(typeof jacket==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(jacket)){const im=add('img','',art);im.alt='';im.src=jacket;hasJacket=true}}catch{}
+  if(!hasJacket)add('strong',r.side,art);
+  const body=add('div','',pick);body.className='uiSongCardText';
+  add('small',r.kind==='builtin'?'ORBIT オリジナル':r.saved?'端末に保存済み':'読み込み中の曲（未保存）',body);
+  add('h3',r.title,body);
+  add('p',[r.bpm,r.duration].filter(Boolean).join(' ／ ')||'選択して解析',body);
+  const ranks=add('div','',body);ranks.className='uiRankChips';for(const label of ['EASY','NORMAL','EXPERT','MASTER'])add('span',label,ranks);
+  const star=add('button',fav.includes(r.token)?'★':'☆',card);star.className='uiSongStar';star.setAttribute('aria-label',r.title+' お気に入り');star.setAttribute('aria-pressed',String(fav.includes(r.token)));
+  star.onclick=()=>{try{let f=songFavorites(),next=f.includes(r.token)?f.filter(x=>x!==r.token):[...f,r.token];if(next.length>10000)throw Error('limit');localStorage.setItem('orbit.favorites.v1',JSON.stringify(next));uiRenderShelf()}catch{$('uiShelfStatus').textContent='お気に入りを保存できませんでした。'}};
+  pick.onclick=async()=>{
+   if(state!=='menu'||$('file').disabled)return;
+   uiShowScreen('prepare');
+   if(r.i!==2||r.id===trackId&&custom){choose(r.i);return}
+   if(!r.raw?.blob){$('status').textContent='音源を開けませんでした。';return}
+   await loadLocalAudio(new File([r.raw.blob],r.raw.name,{type:r.raw.type,lastModified:r.raw.modified}));
+   if(r.id===trackId&&songNo===2&&custom)try{
+    const meta=currentAudioSummary();await audioLibraryOp('readwrite',st=>{let req=st.get(r.id);req.onsuccess=()=>{if(req.result)st.put({...req.result,...meta})}});
+   }catch{}
+  };
+ }
+ $('uiShelfStatus').textContent=rows.length+' / '+orbitShelfRows.length+' 曲'+(rows.length?'':'　条件に合う曲はありません。');
+}
+function uiInitNavigation(){
+ $('file').addEventListener('change',e=>{if(e.target.files?.length)uiShowScreen('prepare')},true);
+ const oldSpeedInput=$('speed').oninput;$('speed').oninput=e=>{oldSpeedInput.call($('speed'),e);uiQuickSpeed()};uiQuickSpeed();
+ for(const id of ['uiShelfSearch','uiShelfFilter','uiShelfSort'])$(id).addEventListener(id==='uiShelfSearch'?'input':'change',uiRenderShelf);
+ uiShowScreen('landing');
+}
+
+uiInitNavigation();
 // ORBIT END hub
 frame()
 </script></html>
