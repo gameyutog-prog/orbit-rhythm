@@ -4439,7 +4439,7 @@ root.innerHTML=`<style>
  <label>③ BPM変化<select id="ogAxisChange"><option value="auto">自動判定</option><option value="variable">急変に対応</option><option value="stable">ほぼ変わらない</option></select></label>
 </div><small id="ogAxisInfo" role="status" style="display:block;white-space:normal"></small>
 <div class="ogLine"><button id="ogAxisMake" type="button" class="ogAction">この設定で候補を作る</button><button id="ogAxisAuto" type="button">すべて自動に戻す</button></div>
-<div class="ogLine"><button id="ogModelAll" type="button">5モデルを比較</button><button id="ogChallenge" type="button">高密度MASTER候補（試験）</button></div><small id="ogChallengeStatus" role="status">上級・超上級向け。実音打点と運指を優先して打点を増やす、採用前の比較機能です。</small><details id="ogMusicPanel"><summary>音楽理解AIで候補を作る（試験）</summary><small>音の発音・持続・強弱を端末内で分析。元ノーツ時刻は変更せず候補だけ比較。独立した拍・推定BPMの検証も選べます。感情や歌詞の理解はまだ研究中です。</small><label><input id="ogMusicPitch" type="checkbox" checked>Basic Pitch音高AIも使用（時間がかかります）</label><label><input id="ogMusicBeat" type="checkbox">Beat This! 拍・小節AI（初回約22MB）</label><label><input id="ogMusicRole" type="checkbox">音響成分・曲構造（持続／打撃／反復の推定）</label><div class="ogLine"><button id="ogMusicRun" type="button" class="ogAction">音楽を解析して候補を比較</button><button id="ogMusicCancel" type="button" disabled>中止</button></div><small id="ogMusicStatus" role="status">未実行・音源の外部送信なし</small></details><details class="uiGenCandidates" id="ogCandidates"><summary>候補を選ぶ・採用する</summary><p class="uiGenLead">「採用」を押すとプレイする譜面が切り替わります。</p><div id="ogCases"></div><small id="ogHelp"></small><div class="ogLine"><button id="ogSave">採用した譜面を端末に保存</button></div></details><details id="ogOpen"><summary>さらに細かく調整（上級者向け）</summary><div class="ogLine"><button id="ogModelMake" type="button">現在の設定で候補を再生成</button></div>
+<div class="ogLine"><button id="ogModelAll" type="button">5モデルを比較</button><button id="ogChallenge" type="button">高密度MASTER候補（試験）</button></div><small id="ogChallengeStatus" role="status">上級・超上級向け。実音打点と運指を優先して打点を増やす、採用前の比較機能です。</small><details id="ogMusicPanel"><summary>音楽理解AIで候補を作る（試験）</summary><small>音の発音・持続・強弱を端末内で分析。元ノーツ時刻は変更せず候補だけ比較。独立した拍・推定BPMの検証も選べます。感情や歌詞の理解はまだ研究中です。</small><label><input id="ogMusicPitch" type="checkbox" checked>Basic Pitch音高AIも使用（時間がかかります）</label><label><input id="ogMusicBeat" type="checkbox">Beat This! 拍・小節AI（初回約22MB）</label><label><input id="ogMusicRole" type="checkbox">音響成分・曲構造（持続／打撃／反復の推定）</label><div class="ogLine"><button id="ogMusicRun" type="button" class="ogAction">音楽を解析して候補を比較</button><button id="ogMusicCancel" type="button" disabled>中止</button></div><small id="ogMusicStatus" role="status">未実行・音源の外部送信なし</small><details id="ogMusicRoleDetails" hidden><summary>音響区間の内訳（推定）</summary><pre id="ogMusicRoleTimeline" style="white-space:pre-wrap;font:inherit;font-size:.85em;line-height:1.65;max-height:240px;overflow:auto"></pre></details></details><details class="uiGenCandidates" id="ogCandidates"><summary>候補を選ぶ・採用する</summary><p class="uiGenLead">「採用」を押すとプレイする譜面が切り替わります。</p><div id="ogCases"></div><small id="ogHelp"></small><div class="ogLine"><button id="ogSave">採用した譜面を端末に保存</button></div></details><details id="ogOpen"><summary>さらに細かく調整（上級者向け）</summary><div class="ogLine"><button id="ogModelMake" type="button">現在の設定で候補を再生成</button></div>
 <label>配置の傾向<select id="ogStyle"><option>バランス</option><option>交互</option><option>長押し</option><option>テクニック</option></select></label>
 <label>自作パターン<select id="ogPattern"><option value="">使わない</option></select></label>
 <div class="ogKnobs">${['density','pairs','flicks','holds'].map((key,i)=>'<div><label for="og'+key+'">'+['密度','同時押し','フリック','長押し'][i]+'<span id="og'+key+'Value"></span></label><input type="range" min="'+(i?0:60)+'" max="'+(i?200:145)+'" step="5" value="100" id="og'+key+'"></div>').join('')}</div>
@@ -4587,7 +4587,7 @@ function diagnostics(){
 function show(){
  root.hidden=!enabled()
  if(root.hidden)return
- let state=ensure()
+ let state=ensure();if(roleDetailOwner&&roleDetailOwner!==state)clearRoleDetails();
  if(lastModel!==state){
   lastModel=state;activePart=0
   el('From').value=Math.max(0,(state.a.sections?.[0]?.start||1)-1).toFixed(2)
@@ -4709,8 +4709,20 @@ el('ModelMake').onclick=()=>{
 function normalizeAnalysisPCM(pcm){if(!(pcm instanceof Float32Array)||pcm.length<1024)throw Error('音声データが不正');let peak=0;for(const x of pcm){if(!Number.isFinite(x))throw Error('音声データが不正');peak=Math.max(peak,Math.abs(x))}const gain=peak>1.01?.98/peak:1;if(gain!==1)for(let i=0;i<pcm.length;i++)pcm[i]*=gain;return gain;}
 
 // Opt-in local feature and beat analysis, sequential workers. User chooses whether to adopt.
+let roleDetailOwner=null;
+function clearRoleDetails(){roleDetailOwner=null;el('MusicRoleDetails').hidden=true;el('MusicRoleTimeline').textContent='';}
+function renderRoleDetails(owner,info){
+ if(!info)return;const fmt=t=>{let n=Math.floor(t+.00001);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')},pct=x=>Math.round(x*100)+'%';
+ const text=['音響的な傾向のみ。歌声・特定楽器・サビの確定ではありません。','区間内訳（8秒ごと、無音を除いて集計）'];
+ for(let i=0;i<info.blocks.length;i+=4){const part=info.blocks.slice(i,i+4),active=part.filter(b=>!b.quiet),avg=k=>active.reduce((n,b)=>n+b[k],0)/Math.max(1,active.length);text.push(`${fmt(part[0].start)}〜${fmt(part.at(-1).end)}　${active.length?'持続 '+pct(avg('harmonic'))+'・打撃 '+pct(avg('percussive'))+'・低域 '+pct(avg('low')):'無音候補'}`)}
+ text.push('','反復候補（音響の類似、サビ未確定）');if(!info.structure.repeats.length)text.push('明確な反復候補なし');else for(const r of info.structure.repeats.slice(0,6))text.push(`${fmt(r.a)}〜${fmt(r.a+r.seconds)} と ${fmt(r.b)}〜${fmt(r.b+r.seconds)}　類似目安 ${pct(r.similarity)}`);
+ text.push('','区間変化候補（打点・BPMは変更しません）');if(!info.structure.boundaries.length)text.push('明確な変化候補なし');else for(const b of info.structure.boundaries.slice(0,12))text.push(`${fmt(b.t)}　${{entry:'音の入り',quiet:'無音への移行',rising:'強まり',settling:'落ち着き'}[b.kind]||'変化'}・変化目安 ${pct(b.score)}`);
+ roleDetailOwner=owner;el('MusicRoleTimeline').textContent=text.join('\n');el('MusicRoleDetails').hidden=false;
+}
+
 let musicJob=null,musicRevision=0;
 function musicCancel(){
+ clearRoleDetails();
  musicRevision++;if(musicJob){const job=musicJob;musicJob=null;job.abort()}
  el('MusicRun').disabled=false;el('MusicCancel').disabled=true;
 }
@@ -4765,7 +4777,7 @@ async function musicGenerate(){
   const b=x.beatSummary,extra=b?` ／ 独立拍 ${b.externalCount}、40ms一致 ${Math.round(100*b.agreement40)}%・${b.tempoMode==='direct'?'拍補助採用':b.tempoMode==='octave'?'倍/半テンポの解釈差・共有拍だけ補助':b.tempoMode==='local'?'区間ごとの共有拍だけ補助':'拍補助不採用'}${b.meterPlausible?'・小節候補あり':'・小節未確定'}${b.tempoRange?'・独立推定BPM '+b.tempoRange.join('～'):''}・共有拍 ${b.commonBeatCount}${b.phaseHint?`・推定位相差 ${b.phaseHint.signedMs>0?"+":""}${b.phaseHint.signedMs}ms（補正未適用）`:""}`:'';
   const r=x.roleSummary,roleText=r?` ／ 音響成分：持続 ${Math.round(r.harmonicShare*100)}%・打撃 ${Math.round(r.percussiveShare*100)}%・測定打点一致 ${r.matched}・反復候補 ${r.recurrenceCandidates}・区間変化候補 ${r.transitionCandidates}・${r.applied?'成分補助を候補に反映':'成分補助は不採用'}（楽器・サビ未確定）`:'';
   const summary=`${usePitch?(d.backend==='wasm'?'高速AI：':'音高AI：'):''}音響区間 ${x.blocks}、発音証拠 ${x.matches}箇所、候補ノーツ ${x.notesBefore}→${x.notesAfter}${extra}${inputGain!==1?` ／ AI入力のみ振幅調整 ${Math.round(inputGain*100)}%`:``}${beatFailure}${roleText}${roleFailure}`;
-  musicCancel();
+  musicCancel();if(roleInfo)renderRoleDetails(m,roleInfo);
   if(!x.gate.accept||x.same){status.textContent=summary+'。'+(x.same?'従来と同一':'安全比較で不採用')+'。元譜面はそのまま。';return}
   x.after.musicProfileName=r?.applied?'音響成分・独立解析補助':b?.advisoryEligible?(usePitch?'音高・強弱・拍AI補助':'音響強弱・拍AI補助'):(usePitch?'音高・強弱AI補助':'音響強弱補助');
   x.after.learnedComparison=learnedComparison(m.current,x.after);m.pool=[m.current,x.before,x.after];el('Candidates').open=true;
