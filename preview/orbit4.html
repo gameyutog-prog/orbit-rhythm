@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.21</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.22</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -345,6 +345,33 @@ input[type=range]{height:27px}
 #home .cover[data-song-type="custom"][data-jacket="yes"] h1{max-width:76%;z-index:1}
 @media(max-width:480px){#uiImportDialog{padding:12px}#uiImportDialog .uiImportArtBox{grid-template-columns:98px minmax(0,1fr);gap:10px;padding:8px}#uiImportDialog #uiImportPlaceholder{font-size:36px}}
 
+#uiAudioGuideDialog{width:min(760px,95vw);max-width:none;max-height:92dvh;overflow:auto;text-align:left;border:1px solid #71698f;border-radius:16px;background:#18172a;padding:18px;box-shadow:0 14px 60px #000a}
+#uiAudioGuideDialog button{min-height:42px;transform:none;border-radius:8px}
+#uiAudioGuideDialog .uiGuideLead{border:1px solid #517f7c;background:#173239;border-radius:12px;padding:14px;margin:8px 0}
+#uiAudioGuideDialog .uiGuideLead b{font-size:17px;color:#9affeb}
+#uiAudioGuideDialog p,#uiAudioGuideDialog li{font-size:14px;line-height:1.75;color:#e3dff1;margin:8px 0;letter-spacing:0}
+#uiAudioGuideDialog a{color:#92ffeb;text-decoration:underline;overflow-wrap:anywhere}
+#uiAudioGuideDialog .uiGuideJump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#uiAudioGuideDialog .uiGuideJump a{padding:8px;border-radius:8px;border:1px solid #625a81;background:#232039;font-size:12px}
+#uiAudioGuideDialog .uiGuidePart{background:#111225;border:1px solid #4c4768;box-shadow:none;border-radius:12px;margin:13px 0;padding:15px;scroll-margin-top:65px}
+#uiAudioGuideDialog h3{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+#uiAudioGuideDialog h3 span{font-size:12px;font-weight:900;padding:5px;border-radius:6px;background:#2e5559;color:#a8fff1}
+#uiAudioGuideDialog h4{margin:12px 0 7px;color:#c9b9ff;font-size:15px}
+#uiAudioGuideDialog ol{padding-left:22px}
+#uiAudioGuideDialog .uiGuideSteps li{padding:6px 0;border-bottom:1px solid #39364f}
+#uiAudioGuideDialog .uiGuideSteps li:last-child{border:0}
+#uiAudioGuideDialog .uiGuideSteps b{color:#a6ffec}
+#uiAudioGuideDialog .uiGuideExamples{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#uiAudioGuideDialog .uiGuideExamples div{padding:12px;border-radius:8px;background:#26253e}
+#uiAudioGuideDialog .uiGuideExamples small{display:block;letter-spacing:0;line-height:1.5;margin-top:5px}
+#uiAudioGuideDialog .uiGuideNote{padding:10px;border-left:3px solid #ffe461;background:#302c32}
+#uiAudioGuideDialog details{border-top:1px solid #504768;padding:8px 0;margin:0}
+#uiAudioGuideDialog summary{color:#fff;font-size:14px;letter-spacing:0}
+#uiAudioGuideDialog .uiGuideStart{width:100%;background:#71ffdf;color:#161827;font-weight:800;min-height:52px;margin-top:8px}
+#home .uiGuideButton{display:block;margin:12px auto;border:1px solid #83b5ba;color:#bcfff2;background:#1d2e39;font-weight:800;min-height:43px}
+#uiImportDialog .uiGuideButton{display:block;width:100%;margin:7px 0;background:#21343c;border-color:#629c97;color:#b4fff2}
+@media(max-width:480px){#uiAudioGuideDialog{padding:12px}#uiAudioGuideDialog .uiGuidePart{padding:11px}#uiAudioGuideDialog .uiGuideExamples{grid-template-columns:1fr}#uiAudioGuideDialog h3{font-size:15px}#uiAudioGuideDialog li,#uiAudioGuideDialog p{font-size:13px}}
+
 </style>
 <canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
 <div id="uiLanding">
@@ -352,7 +379,7 @@ input[type=range]{height:27px}
  <div class="uiLandingChoices">
   <button type="button" class="uiLandingChoice" onclick="uiShowScreen('songs')"><span class="uiChoiceIcon">♫</span><strong>曲を選ぶ</strong><small>内蔵曲・保存済みの持ち込み曲</small><span class="uiChoiceGo">選曲画面へ　›</span></button>
   <button type="button" class="uiLandingChoice uiNewChoice" onclick="uiImport()"><span class="uiChoiceIcon">＋</span><strong>新しく曲を入れる</strong><small>MP3・WAVなどの音源から自動作成</small><span class="uiChoiceGo">音楽ファイルを選ぶ　›</span></button>
- </div><p class="uiLandingPrivacy">音源と譜面は端末内で扱います。保存した曲は次回も選べます。</p>
+ </div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ 音楽の入れ方（初めての方）</button><p class="uiLandingPrivacy">音源と譜面は端末内で扱います。保存した曲は次回も選べます。</p>
 </div>
 <div id="uiSongShelf" hidden>
  <div class="uiShelfHeading"><button class="uiBack" onclick="uiShowScreen('landing')">‹ ホーム</button><div><h2>曲を選ぶ</h2><small>内蔵曲と持ち込み曲</small></div><button class="uiAdd" onclick="uiImport()">＋ 新規追加</button></div>
@@ -394,9 +421,47 @@ input[type=range]{height:27px}
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.21</small></div></section></article>
+</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.22</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
-<button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>端末内保存データ</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.21</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiAudioGuideDialog" aria-label="音楽の入れ方ガイド">
+ <div class="uiDialogHead"><h2>音楽の入れ方ガイド</h2><button type="button" onclick="$('uiAudioGuideDialog').close()">✕ 閉じる</button></div>
+ <div class="uiGuideLead"><b>初めての人も大丈夫！</b><p>ORBITは、スマホやパソコンに保存した音楽ファイルから、自動で遊べる譜面を作ります。MP3に詳しくなくても使えます。</p></div>
+ <div class="uiGuideJump"><a href="#guideFile">音楽ファイルとは</a><a href="#guideScratch">Scratchの音源</a><a href="#guideImport">ORBITに入れる</a><a href="#guideTrouble">困ったとき</a></div>
+ <section class="uiGuidePart" id="guideFile"><h3><span>01</span> 音楽ファイルって何？</h3>
+ <p>写真を保存すると画像ファイルになるのと同じように、音楽や声を保存したものが「音楽ファイル」です。名前の最後に <strong>.mp3</strong> や <strong>.wav</strong> と付くものを探してください。</p>
+ <div class="uiGuideExamples"><div><b>♫ my-song.mp3</b><small>MP3：小さな容量で音楽を保存しやすい形式。</small></div><div><b>♫ my-song.wav</b><small>WAV：音をそのままに近い形で保存する形式。Scratchからも保存できます。</small></div></div>
+ <p>どちらもそのままORBITで読み込めます。WAVをMP3に変える必要はありません。ファイル名の最後だけ書き換えても別の形式にはなりません。</p>
+ <p><strong>用意する音楽：</strong> 自分で作った音楽・録音、配布者が利用を許可している音楽、または利用できる音源を使用してください。YouTubeや音楽配信アプリのURL、動画ページのリンクは音楽ファイルではありません。</p>
+ </section>
+ <section class="uiGuidePart"><h3><span>02</span> 保存した音楽を見つける</h3>
+ <div class="uiGuideDevice"><h4>パソコン（Windows・Mac）</h4><ol><li>フォルダーのアイコン（Windowsならエクスプローラー、MacならFinder）を開きます。</li><li>「ダウンロード」または音楽を入れたフォルダーを開きます。</li><li>曲名の付いたMP3・WAVを探します。ダブルクリックして音が再生されるか確認できます。</li></ol></div>
+ <div class="uiGuideDevice"><h4>スマホ・iPad・Androidタブレット</h4><ol><li>「ファイル」や「Files」アプリを開きます。</li><li>ダウンロード、端末内、または自分で音楽を保存した場所を選びます。</li><li>ファイルの名前を確認しておきます。クラウドにある場合は、必要に応じて端末に保存しておきます。</li></ol></div>
+ </section>
+ <section class="uiGuidePart" id="guideScratch"><h3><span>03</span> Scratchから音楽・音を保存する</h3>
+ <p>自分が作ったScratchプロジェクト、または利用条件を確認できる音源を使うときの手順です。Scratchに投稿されているだけでは、市販の曲などを自由に利用できるとは限りません。</p>
+ <ol class="uiGuideSteps">
+  <li><b>Scratchを開く。</b> <a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch公式サイト</a>を開き、自分のプロジェクトを編集します。必要なら「作る」で新しいプロジェクトを作ります。</li>
+  <li><b>音を探す。</b> 音を持っているスプライト（キャラクター）またはステージを選び、上の「音」タブを開きます。自分で録音した音、利用条件を確認した音源を選べます。</li>
+  <li><b>音を保存する。</b> 左側に並ぶ音の名前やサムネイルを右クリックし、「エクスポート」（Export）を選びます。タブレットでは長押しでメニューが出る場合があります。出ない場合はパソコンで操作してください。</li>
+  <li><b>保存先を確認する。</b> ダウンロード先に音楽ファイルが保存されます。通常はWAVなどの音声形式です。ブラウザで音だけ開いた場合は、表示される保存ボタンを使います。</li>
+  <li><b>ORBITで選ぶ。</b> 保存したファイルを、次の「ORBITに音楽を入れる」の手順で選択します。</li>
+ </ol>
+ <p class="uiGuideNote">Scratchの音源を使う場合は、音源の権利・利用条件・必要なクレジットを確認してください。ほかの人が無断で投稿した市販曲を取り出す方法としては使わないでください。</p>
+ <a href="https://resources.scratch.mit.edu/www/guides/en/ScratchLearningResource_CreateanAssetPack.pdf#page=9" target="_blank" rel="noopener noreferrer">Scratch公式の音・素材のエクスポート説明（PDF） ↗</a>
+ </section>
+ <section class="uiGuidePart" id="guideImport"><h3><span>04</span> ORBITに音楽を入れる</h3>
+ <ol class="uiGuideSteps"><li><b>ホームで「新しく曲を入れる」</b>を押します。</li><li><b>「音楽ファイル」</b>を押して、先ほど用意したMP3やWAVなどを選択します。</li><li>曲を探しやすくしたい場合は、<b>「ジャケット画像」</b>で自分の画像を選びます。正方形に切り抜くことも、全体を収めることもできます。画像なしでも大丈夫です。</li><li>保存できる音源なら<b>「端末に保存する」</b>をオンにし、<b>「音源を解析して選曲」</b>を押します。解析中は画面を閉じずに待ちます。</li><li><b>難易度を選んで「プレイ開始」</b>。MASTERを選ぶと、自動作成モデルや曲の特徴を調整できます。</li></ol>
+ <p>次回はホームの「曲を選ぶ」から、保存済みの曲名やジャケットで探せます。</p>
+ </section>
+ <section class="uiGuidePart" id="guideTrouble"><h3><span>05</span> 困ったとき</h3>
+ <details><summary>音楽ファイルがどこにあるか分からない</summary><p>ブラウザの「ダウンロード」一覧、または端末のファイルアプリで「ダウンロード」を開きます。曲名で検索してみてください。</p></details>
+ <details><summary>ファイルを入れられない・解析できない</summary><p>音楽ファイルを選んでいるか、ファイルが壊れていないか、ダブルクリックで再生できるか確認してください。まず短いMP3・WAVがおすすめです。</p></details>
+ <details><summary>一度入れた曲が見つからない</summary><p>保存をオフにした場合や、ブラウザのデータを消した場合は、再度音源を入れてください。保存は端末・ブラウザごとで、1曲40MBまで、最大20曲・合計200MBです。</p></details>
+ <details><summary>MP3に変換する必要はある？</summary><p>WAVも読み込めるので通常は変換不要です。拡張子の文字だけを変更しても変換にはなりません。</p></details>
+ </section>
+ <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
+</dialog>
+<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>端末内保存データ</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.22</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -5460,6 +5525,7 @@ function uiInitImportDialog(){
  $('uiImportDialog').addEventListener('close',()=>{++uiImportArtRevision;uiImportArtBusy=false});
 }
 
+function uiOpenAudioGuide(){uiCloseMenu();if(!$("uiAudioGuideDialog").open)$("uiAudioGuideDialog").showModal();$("uiAudioGuideDialog").scrollTop=0}
 function uiOpenMenu(){if(state==='menu'&&!$('uiMainMenuDialog').open)$('uiMainMenuDialog').showModal()}
 function uiCloseMenu(){if($('uiMainMenuDialog').open)$('uiMainMenuDialog').close()}
 function uiCloseSettings(){if($('uiSettingsDialog').open)$('uiSettingsDialog').close()}
