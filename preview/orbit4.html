@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.5</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.6</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -168,12 +168,12 @@ input[type=range]{height:27px}
 <button onclick="resetView()">標準に戻す</button></details>
 <label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
 <div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが最低6拍前（ノーツ表示速度に応じて早め）から次の並びを予告します。長押しは区間境界を越えず、SHIFTでは横移動を抑えます。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
-<label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
+<label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>トレースノーツ（拡張譜面）<input type=checkbox id=traceNotes></label><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。拡張譜面をOFFにすると以前の精密譜面でも遊べます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.5</small></div></section></article>
+<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.6</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -336,8 +336,9 @@ return '<span style="padding:6px;color:#101124;background:'+(clean?mint:done?pin
 return '<p style="color:#ffe461">SHIFT　/　区間別ノーミス</p><footer style="gap:2px;font-size:12px">'+cells.join('')+'</footer>'
 }
 function precisionRules(){return session?.kind==='REPLAY'?session.run?.judgmentProfile==='precision1':cfg.judgeProfile!=='legacy'}
-function extendedNotes(){return precisionRules()&&(session?.kind==='REPLAY'?session.run?.featureProfile==='tail1':cfg.extendedNotes!==false)}
-function key(){let prefix=precisionRules()?'v4bestPrecision1':'v4bestTiming2';if(extendedNotes())prefix+='Tail1';if(isShift())return prefix+'ShiftSafe_'+level+'_'+$('life').selectedIndex
+function extendedNotes(){return precisionRules()&&(session?.kind==='REPLAY'?['tail1','trace1'].includes(session.run?.featureProfile):cfg.extendedNotes!==false)}
+function traceEnabled(){return extendedNotes()&&(session?.kind==='REPLAY'?session.run?.featureProfile==='trace1':cfg.traceNotes!==false)}
+function key(){let prefix=precisionRules()?'v4bestPrecision1':'v4bestTiming2';if(extendedNotes())prefix+='Tail1';if(traceEnabled())prefix+='Trace1';if(isShift())return prefix+'ShiftSafe_'+level+'_'+$('life').selectedIndex
 return prefix+'_'+(songNo===2?(level===3?'phrase3_'+taste()+'_':'')+trackId:songNo)+level+$('life').selectedIndex}
 const songPalettes={mint:'#71ffdf',violet:'#b69aff',amber:'#ffe461',blue:'#79ceff'};
 let activeLook={accent:'#ff74ba',background:'auto'};
@@ -374,6 +375,7 @@ if(i!==0&&$('mode').selectedIndex===3)$('mode').selectedIndex=0
 $('mode').options[3].disabled=i!==0
 $('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').innerHTML='MY<br><em>TRACK</em>';$('meta').textContent=Math.ceil(custom.duration)+' SEC　/　'+chart().length+' NOTES'}
 $('best').textContent=(isShift()?'SHIFT BEST　':'BEST　')+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
+$('traceNotes').checked=cfg.traceNotes!==false;$('traceNotes').onchange=()=>{cfg.traceNotes=$('traceNotes').checked;save();choose(songNo)};
 $('extendedNotes').checked=cfg.extendedNotes!==false;$('extendedNotes').onchange=()=>{cfg.extendedNotes=$('extendedNotes').checked;save();choose(songNo)};
 $('judgeProfile').value=cfg.judgeProfile==='legacy'?'legacy':'precision';$('judgeProfile').onchange=()=>{cfg.judgeProfile=$('judgeProfile').value;save();choose(songNo)};
 for(let [id,v] of Object.entries({speed:6,offset:0,vol:60})){let e=$(id);e.value=cfg[id]??v;e.oninput=()=>{cfg[id]=+e.value;save();motionHint();$('sv').value=(cfg.speed||6).toFixed(1);$('ov').value=(cfg.offset||0)+' ms';if(g)g.gain.value=cfg.vol/100};e.oninput()}
@@ -1178,7 +1180,55 @@ function decorateTailFlicks(list,{local=false,peakRows=[],beatRows=[],period=.5,
   n.tailFlick=true;n.tailDir=(n.dx<-.5?-45:n.dx>.5?45:0)*(mirror?-1:1);last=t;chosen++;
  }return chosen
 }
-const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){stopClip();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
+function decorateTraces(list,{local=false,peakRows=[],beatRows=[],period=.5}={}){
+ const ordered=[...list].sort((a,b)=>a.t-b.t||a.x-b.x),times=ordered.map(n=>n.t);
+ const peaks=peakRows.filter(p=>Number.isFinite(p.t)&&Number.isFinite(p.v)).sort((a,b)=>b.v-a.v),strong=peaks.slice(0,Math.ceil(peaks.length*.3)).map(p=>p.t).sort((a,b)=>a-b);
+ const offbeat=beatRows.filter(b=>Number.isFinite(b.t)&&!b.down).map(b=>b.t).sort((a,b)=>a-b);
+ const starts=ordered.filter(n=>n.d>0).map(n=>n.t),ends=ordered.filter(n=>n.d>0).map(n=>n.t+n.d).sort((a,b)=>a-b);
+ function bound(a,t,eq=false){let lo=0,hi=a.length;while(lo<hi){let m=(lo+hi)>>1;if(a[m]<t||(eq&&a[m]===t))lo=m+1;else hi=m}return lo}
+ function near(a,t,r){let i=bound(a,t-r);return i<a.length&&a[i]<=t+r}
+ let last=-Infinity,count=0;
+ for(let i=1;i<ordered.length&&count<12;i++){
+  const n=ordered[i],prev=ordered[i-1],t=n.t,gap=t-prev.t,center=n.x+n.w/2,prior=prev.x+prev.w/2;
+  if(n.gold||n.f||n.d||n.trace||t-last<Math.max(1.3,period*5)||gap<.09||gap>Math.max(.65,period*1.4)||Math.abs(center-prior)>3||prev.d||prev.f)continue;
+  if(local){if(!near(offbeat,t,.04)||near(strong,t,.035))continue}
+  else {const phase=t/period;if(Math.abs(phase*4-Math.round(phase*4))>.02||Math.abs(phase-Math.round(phase))<.02)continue}
+  if(bound(times,t+.065,true)-bound(times,t-.065)>1||bound(starts,t+.075,true)-bound(ends,t-.075,true)>0)continue;
+  n.trace=true;last=t;count++;
+ }return count
+}
+const traceContacts=new Map(),traceBlocked=new Map();
+let tracePulses=[],traceCursor=0;
+function clearTraceContacts(){traceContacts.clear();traceBlocked.clear()}
+function prepareTracePulses(){tracePulses=notes.filter(n=>n.trace===true).sort((a,b)=>a.t-b.t||a.x-b.x);traceCursor=0;clearTraceContacts()}
+function consumeTraceContact(id,t,kind='regular'){traceBlocked.set(id,{t,kind})}
+function setTraceContact(id,l,t){
+ if(!Number.isFinite(l)||!Number.isFinite(t))return;
+ const old=traceContacts.get(id);traceContacts.set(id,{lane:l,since:old&&Math.abs(old.lane-l)<.001?old.since:t});
+}
+function dropTraceContact(id){traceContacts.delete(id)}
+function tracePass(t){
+ if(state!=='play'||auto||session?.kind==='REPLAY'||!Number.isFinite(t))return;
+ const late=.058334*rate,sim=.075*rate,catchup=.25*rate;
+ for(const [id,at] of traceBlocked)if(t-at.t>catchup)traceBlocked.delete(id);
+ while(traceCursor<tracePulses.length&&tracePulses[traceCursor].s===2)traceCursor++;
+ for(let j=traceCursor;j<tracePulses.length;j++){
+  const n=tracePulses[j];if(n.t>t+.000001)break;if(n.s!==0)continue;
+  const candidates=[];
+  for(const [id,c] of traceContacts){
+   if(held.has(id)||Math.abs(n.t-(traceBlocked.get(id)?.t??-Infinity))<sim)continue;
+   const direct=typeof id==='number'?Math.floor(pos(n,0)/3)===id:c.lane>=n.x&&c.lane<=n.x+n.w;
+   const inside=direct||typeof id!=='number'&&c.lane>=n.x-1&&c.lane<=n.x+n.w+1;
+   if(!inside||c.since>n.t+late||t-n.t>catchup||t-n.t>late&&c.since>n.t)continue;
+   candidates.push({id,score:(direct?0:20)+Math.abs(c.lane-pos(n,0))})
+  }
+  candidates.sort((a,b)=>a.score-b.score||String(a.id).localeCompare(String(b.id)));
+  if(candidates.length){const id=candidates[0].id;consumeTraceContact(id,n.t,'trace');cue(n);judge(n,0,0)}
+  else if(t>n.t+late)judge(n,3,0)
+ }
+ while(traceCursor<tracePulses.length&&tracePulses[traceCursor].s===2)traceCursor++;
+}
+const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){stopClip();clearTraceContacts();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
 if(maker){
 auto=!!maker.autoPlay;practice=false
 if(!recording())notes=maker.row.events.map(n=>({...n,w:n.w||3,s:0,dx:($('mirror').checked?-1:1)*(n.dx||0),dir:($('mirror').checked?-1:1)*(n.dir||0),...(n.tailFlick===true?{tailFlick:true,tailDir:($('mirror').checked?-1:1)*(n.tailDir||0)}:{}),x:$('mirror').checked?12-(n.w||3)-n.x:n.x}))
@@ -1199,8 +1249,9 @@ if(shifting){
  }
 }
 if(!maker&&extendedNotes()&&level>=2&&!shifting)decorateTailFlicks(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
+if(!maker&&traceEnabled()&&level>=2&&!shifting)decorateTraces(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
 if(!setRange())return
-prepareHolds();lastHit=-10}
+prepareHolds();prepareTracePulses();lastHit=-10}
 // Use the presentation timestamp instead of the variable time spent waiting for JS.
 function presentationTime(frameMs,audio){
  // Paint for the current output time, not a stale animation-frame timestamp.
@@ -1221,9 +1272,10 @@ function grade(delta,kind,gold=false){
  let ms=Math.abs(delta)*1000/rate,[p,g,good,bad]=timingWindow(kind,gold,delta>0);
  return ms<=p+1e-6?0:ms<=g+1e-6?1:ms<=good+1e-6?2:ms<=bad+1e-6?4:3
 }
-function noteWeight(n){return n.gold?(precisionRules()&&n.f?3:2):1}
+function noteWeight(n){if(n.trace)return n.gold?.2:.1;return n.gold?(precisionRules()&&n.f?3:2):1}
 function missParts(){return count[3]+(count[4]||0)}
 function inHitWidth(n,l){return Number.isFinite(l)&&l>=n.x-(precisionRules()?(n.d||n.f?1:.5):.32)&&l<=n.x+n.w+(precisionRules()?(n.d||n.f?1:.5):.32)}
+function validTraceNote(n){return n.trace===undefined||n.trace===false||n.trace===true&&n.d===0&&n.dx===0&&!n.f&&!n.tailFlick}
 function validTail(n){return (n.tailFlick===undefined||n.tailFlick===false)&&n.tailDir===undefined||n.tailFlick===true&&n.d>0&&!n.f&&Number.isFinite(n.tailDir)&&Math.abs(n.tailDir)<=180}
 function atHeadKind(n){return n.f?'flick':n.d?'hold':'tap'}
 function inputWindow(n,delta,kind=atHeadKind(n)){return (timingWindow(kind,!!n.gold,delta>0)[3]+.001)*rate/1000}
@@ -1250,7 +1302,7 @@ comboLimit+=parts;weight+=noteWeight(n)*(n.d?2:1)+n.ticks.length*.1
 function award(n,q,e,u,middle=false){
 let value=middle ? .1 : noteWeight(n)
 n.clean=n.clean&&q<2
-count[q]++;points+=value*(precisionRules()?[1,.7,.5,0,0]:[1,.75,.4,0])[q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);if(combo>0&&combo%100===0){milestoneValue=combo;milestoneUntil=now()+.85}if(!combo)milestoneUntil=-10;hp=Math.max(0,Math.min(limit,hp+(precisionRules()?(middle?(q===3?-4:0):[0,0,0,-8,-5][q]):(middle?0:[1,0,0,-10][q]))));logEvent(n,q,e,u,middle);if(q!==3&&!middle)errors.push(e/rate);if(middle)return;message=GRADE_NAMES[q]+(cfg.fast!==false&&q!==3&&Math.abs(e/rate)>=.018?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({w:n.w,colour:n.gold?"#ffe072":n.f?"#ff7ed7":n.d?mint:"#82cfff",gold:n.gold,kind:n.f?"flick":n.d?"hold":"tap",x:pos(n,u),t:now(),q})}
+count[q]++;points+=value*(precisionRules()?[1,.7,.5,0,0]:[1,.75,.4,0])[q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);if(combo>0&&combo%100===0){milestoneValue=combo;milestoneUntil=now()+.85}if(!combo)milestoneUntil=-10;hp=Math.max(0,Math.min(limit,hp+(precisionRules()?(middle||n.trace&&!n.gold?(q===3?-4:0):[0,0,0,-8,-5][q]):(middle?0:[1,0,0,-10][q]))));logEvent(n,q,e,u,middle);if(q!==3&&!middle&&!n.trace)errors.push(e/rate);if(middle)return;message=GRADE_NAMES[q]+(cfg.fast!==false&&!n.trace&&q!==3&&Math.abs(e/rate)>=.018?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({w:n.w,colour:n.gold?"#ffe072":n.f?"#ff7ed7":n.d?mint:"#82cfff",gold:n.gold,kind:n.f?"flick":n.d?"hold":"tap",x:pos(n,u),t:now(),q})}
 function beginHold(n,q,e,id){
 n.s=1;n.id=id;n.off=null;n.retake=false;n.resumeId=undefined
 if(id!==undefined)held.set(id,n)
@@ -1295,15 +1347,16 @@ function pos(n,u){return n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.
 function hit(l,id,f=false,angle=0,stamp){if(auto||!['ready','play'].includes(state))return
 let t=now(stamp)
 let pending=(!f||typeof id==='number')&&!held.has(id)?Array.from(releasedHolds).filter(n=>n.s===1&&n.retake&&t<=n.t+n.d+.150001*rate&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:onRibbon(n,l,t))).sort((a,b)=>Math.abs(l-(typeof id==='number'?Math.floor(pos(a,0)/3):pos(a,(t-a.t)/a.d)))-Math.abs(l-(typeof id==='number'?Math.floor(pos(b,0)/3):pos(b,(t-b.t)/b.d)))||(a.t+a.d)-(b.t+b.d))[0]:null
-if(pending&&regrabHold(pending,id,t))return true
+if(pending&&regrabHold(pending,id,t)){consumeTraceContact(id,t);return true}
 if(held.has(id))return false
+if(traceBlocked.get(id)?.kind==='trace'&&Math.abs(t-traceBlocked.get(id).t)<.075*rate)return false
 if(state==='ready')return
 let n,nearest=.150001*rate,best=Infinity;for(let i=cursor;i<notes.length;i++){let item=notes[i];if(item.t>t+.150001*rate)break;let dt=t-item.t,distance=Math.abs(dt);
 let penalty=precisionRules()&&typeof id==='string'&&(l<item.x||l>item.x+item.w)?.2*rate:0,key=distance+penalty;
 if(distance<=inputWindow(item,dt)&&key<best&&matches(item)){nearest=distance;best=key;n=item}}
-function matches(n){return !n.s&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:inHitWidth(n,l))&&(!n.f?!f||typeof id==='number':f)}if(!n)return false
+function matches(n){return !n.s&&!n.trace&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:inHitWidth(n,l))&&(!n.f?!f||typeof id==='number':f)}if(!n)return false
 if(typeof id==='string'&&!f&&notes.slice(cursor,cursor+8).some(other=>!other.s&&other.f&&inHitWidth(other,l)&&Math.abs(t-other.t)<=inputWindow(other,t-other.t)&&Math.abs(t-other.t)<nearest))return false
-let e=t-n.t;n.e=e;n.q=grade(e,atHeadKind(n),n.gold);flash[l]=t;cue(n)
+let e=t-n.t;n.e=e;n.q=grade(e,atHeadKind(n),n.gold);flash[l]=t;consumeTraceContact(id,t);cue(n)
 if(n.d)beginHold(n,n.q,e,id);else judge(n,n.q,e);return true}
 function tailFlickHit(n,id,l,stamp){
  if(!n?.tailFlick||n.s!==1||held.get(id)!==n||state!=='play'||auto)return false
@@ -1311,7 +1364,7 @@ function tailFlickHit(n,id,l,stamp){
  // End flick is judged from the tail arrival onward, not an early slide or touch.
  if(e<-.000001||e>inputWindow(n,e,'release')||!onRibbon(n,l,t))return false
  ticksThrough(n,n.t+n.d,n.off==null?0:3)
- cue({f:true,gold:n.gold});judge(n,grade(e,'release',n.gold),e);return true
+ consumeTraceContact(id,t);cue({f:true,gold:n.gold});judge(n,grade(e,'release',n.gold),e);return true
 }
 function release(id,stamp,l,cancel=false){
 let n=held.get(id);held.delete(id)
@@ -1329,8 +1382,8 @@ if(e< -window||!valid){detachHold(n);if(cancel)n.resumeId=undefined;return}
 ticksThrough(n,n.t+n.d,3)
 judge(n,grade(e,"release",n.gold),e)}
 function score(){return weight?Math.round(points/weight*1e6):0}
-function menu(){let callback=leaveSession();maker=null;strokes.clear();failedHoldVisuals.clear();$('recStop').hidden=true;document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo);refreshMode();if(callback)callback()}
-function stopAudio(){clockGeneration++;resumePending=false;if(A)A.close();A=null;g=null}
+function menu(){clearTraceContacts();let callback=leaveSession();maker=null;strokes.clear();failedHoldVisuals.clear();$('recStop').hidden=true;document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo);refreshMode();if(callback)callback()}
+function stopAudio(){clearTraceContacts();clockGeneration++;resumePending=false;if(A)A.close();A=null;g=null}
 function graph(){
 if(!errors.length||auto||cfg.stats===false)return ''
 let bins=Array(15).fill(0)
@@ -1359,7 +1412,7 @@ $('v'+id).textContent=id==='speed'?Number(el.value).toFixed(1):el.value+(id==='o
 $('p'+id).value=el.value
 $('sketch').innerHTML=$('preview').innerHTML
 }
-function freeze(){if(!['play','ready'].includes(state))return;closeTrace();savedOutput=outputTime();clockGeneration++;resumePending=false;state='paused';A.suspend().catch(()=>{});for(let id of Array.from(held.keys()))if(typeof id==='string')release(id);fingers.clear();if(recording()){recordPause();return}let rows=[['speed','ノーツ速度'],['line','判定ライン'],['tilt','遠近感'],['offset','判定タイミング'],['se','判定音']]
+function freeze(){if(!['play','ready'].includes(state))return;clearTraceContacts();closeTrace();savedOutput=outputTime();clockGeneration++;resumePending=false;state='paused';A.suspend().catch(()=>{});for(let id of Array.from(held.keys()))if(typeof id==='string')release(id);fingers.clear();if(recording()){recordPause();return}let rows=[['speed','ノーツ速度'],['line','判定ライン'],['tilt','遠近感'],['offset','判定タイミング'],['se','判定音']]
 modal.innerHTML='<b>PAUSE　/　プレイ調整</b><svg id=sketch viewBox="0 0 300 120" style="display:block;width:100%;height:88px;background:#080716;margin-top:8px"></svg>'+rows.map(([id,title])=>{
 let el=$(id);return '<label for="p'+id+'">'+title+'<output id="v'+id+'"></output></label><input type=range id="p'+id+'" min="'+el.min+'" max="'+el.max+'" step="'+(el.step||1)+'" value="'+el.value+'">' }).join('')+'<small>＋で判定が遅くなります。変更は自動保存。</small><nav><button onclick="stopAudio();menu()">選曲へ</button><button onclick="stopAudio();start()">最初から</button>'+ (session?.kind==='練習'&&session.loop?'<button onclick="session.loop=false;this.disabled=true;this.textContent=\'今回で終了\'">ループ終了予約</button>':'') + '<button class=on onclick="resumeGame()">再開 ▷</button></nav>'
 for(let [id] of rows){let el=$('p'+id);el.oninput=()=>tune(id,el.value);el.oninput()}
@@ -1424,8 +1477,8 @@ draft.offset=m;showOffset();$('use').disabled=false
 $('hint').textContent=median(a.map(v=>Math.abs(v-m)))>35?'ばらつきが大きめです。再測定を推奨します。':'手動補正 '+cfg.offset+' → '+m+' ms　試し打ちで確認できます。'
 }
 modal.oncancel=e=>{e.preventDefault();if(state==='paused')resumeGame();else{stopAudio();menu()}}
-document.onkeydown=e=>{if(e.repeat)return;if(e.key==='Escape'&&['play','ready'].includes(state)){e.preventDefault();freeze();return}if(state==='cal'&&e.code==='Space'){e.preventDefault();tap(e)}let l=keys.indexOf(e.key.toLowerCase());if(recording()&&l>=0){strokeStart(l,3*l+1.5,0,e.timeStamp);return}if(l>=0)hit(l,l,true,0,e.timeStamp)}
-document.onkeyup=e=>{let id=keys.indexOf(e.key.toLowerCase());if(recording()){if(strokes.has(id))strokeEnd(id,now(e.timeStamp));return}release(id,e.timeStamp)}
+document.onkeydown=e=>{if(e.repeat)return;if(e.key==='Escape'&&['play','ready'].includes(state)){e.preventDefault();freeze();return}if(state==='cal'&&e.code==='Space'){e.preventDefault();tap(e)}let l=keys.indexOf(e.key.toLowerCase());if(recording()&&l>=0){strokeStart(l,3*l+1.5,0,e.timeStamp);return}if(l>=0){hit(l,l,true,0,e.timeStamp);if(['play','ready'].includes(state)){const t=now(e.timeStamp);setTraceContact(l,3*l+1.5,t);tracePass(t)}}}
+document.onkeyup=e=>{let id=keys.indexOf(e.key.toLowerCase());if(recording()){if(strokes.has(id))strokeEnd(id,now(e.timeStamp));return}if(['play','ready'].includes(state))tracePass(now(e.timeStamp));release(id,e.timeStamp);dropTraceContact(id)}
 let trace=[],traceIds=new Map(),traceNext=0,traceOverflow=false;
 function recordTrace(e,kind){
  if(!roundData||roundData.mode!=='通常'||auto||!['play','ready'].includes(state))return;
@@ -1475,17 +1528,17 @@ function tryFlick(a,e,l){
 $('pause').addEventListener('pointerdown',e=>{
 if(e.pointerType==='touch'&&!e.isPrimary){e.preventDefault();freeze()}
 })
-$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();recordTrace(e,0);let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,localY(e),e.clientX,l,e.timeStamp]);resetFlickAnchor(fingers.get(e.pointerId),e,l);if(recording()){strokeStart('p'+e.pointerId,l,e.clientY,e.timeStamp);return}fingers.get(e.pointerId).done=!!hit(l,'p'+e.pointerId,false,0,e.timeStamp)}
+$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();recordTrace(e,0);let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,localY(e),e.clientX,l,e.timeStamp]);resetFlickAnchor(fingers.get(e.pointerId),e,l);if(recording()){strokeStart('p'+e.pointerId,l,e.clientY,e.timeStamp);return}fingers.get(e.pointerId).done=!!hit(l,'p'+e.pointerId,false,0,e.timeStamp);const t=now(e.timeStamp);setTraceContact('p'+e.pointerId,l,t);tracePass(t)}
 $('c').onpointermove=e=>{
 let a=fingers.get(e.pointerId);if(!a)return
 recordTrace(e,1);a[0]=column(e);a[2]=localY(e);
 if(recording()){strokeMove('p'+e.pointerId,a[0],e.clientY,e.timeStamp);return}
-tryFlick(a,e,a[0])}
+tryFlick(a,e,a[0]);if(['play','ready'].includes(state)){const t=now(e.timeStamp);tracePass(t);setTraceContact('p'+e.pointerId,a[0],t);tracePass(t)}}
 $('c').onpointerup=$('c').onpointercancel=e=>{recordTrace(e,2);let id='p'+e.pointerId
 if(recording()){
 if(strokes.has(id)){strokeMove(id,column(e),e.clientY,e.timeStamp);strokeEnd(id,now(e.timeStamp),e.type==='pointercancel')}
-}else{const a=fingers.get(e.pointerId),l=column(e);if(a&&e.type!=='pointercancel')tryFlick(a,e,l);release(id,e.timeStamp,l,e.type==='pointercancel')}fingers.delete(e.pointerId)}
-$('c').oncontextmenu=e=>e.preventDefault();document.onvisibilitychange=()=>{if(document.hidden){stopClip();freeze()}}
+}else{const a=fingers.get(e.pointerId),l=column(e);if(a&&e.type!=='pointercancel'){tryFlick(a,e,l);if(['play','ready'].includes(state))tracePass(now(e.timeStamp))}release(id,e.timeStamp,l,e.type==='pointercancel')}dropTraceContact(id);fingers.delete(e.pointerId)}
+$('c').onlostpointercapture=e=>{dropTraceContact('p'+e.pointerId);fingers.delete(e.pointerId)}; $('c').oncontextmenu=e=>e.preventDefault();document.onvisibilitychange=()=>{if(document.hidden){stopClip();freeze()}}
 let bg=document.createElement('canvas')
 function resize(){
 const portrait=innerHeight>innerWidth;
@@ -1527,8 +1580,9 @@ if(state==='play'){
 while(songNo!==2&&next<192&&next*beat/2<end&&next*beat/2/rate<A.currentTime-zero+.35){music(next,zero+next*beat/2/rate);next++}
 if(recording()&&t>=end)return endTake()
 if(!ghostFrame(t)){
+tracePass(t);
 while(cursor<notes.length&&notes[cursor].s===2)cursor++
-for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+.16*rate)break;if(n.s===2)continue;if(n.retake&&detachedHoldFrame(n,t))continue
+for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+.16*rate)break;if(n.s===2)continue;if(n.trace&&!auto)continue;if(n.retake&&detachedHoldFrame(n,t))continue
 if(auto&&t>=n.t&&n.s===0){
 cue(n);if(!n.d){judge(n,0,0);continue}
 beginHold(n,0,0)}
@@ -1653,6 +1707,11 @@ const ribbonActive=n.s===1||failed&&t>=n.t
 ctx.globalAlpha=renderAlpha('noteAlpha',50)*(failed?.42:n.retake?.65:1)
 let z=ribbonActive?1:proj(n.t),u=n.d&&ribbonActive?Math.max(0,Math.min(1,(t-n.t)/n.d)):0
 const ribbonInk=failed?'#9ca8c4':n.retake?'#ffd274':n.gold?'#ffd151':mint
+if(n.trace){
+ if(z<0||z>1.16)continue;
+ const x=px(n.x+n.w/2,z),y=py(z),w=Math.max(4,lane*n.w*scale(z)*.46),h=Math.max(3,half*depth*Math.max(.16,scale(z))*.65);
+ ctx.save();ctx.beginPath();ctx.moveTo(x-w,y);ctx.lineTo(x,y-h);ctx.lineTo(x+w,y);ctx.lineTo(x,y+h);ctx.closePath();ctx.fillStyle=n.gold?'#bd7f22':'#205b66';ctx.fill();ctx.strokeStyle=n.gold?'#ffe78c':'#92ffe3';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.moveTo(x-h*.55,y);ctx.lineTo(x,y-h*.55);ctx.lineTo(x+h*.55,y);ctx.lineTo(x,y+h*.55);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.restore();continue;
+}
 if(n.d){
 let capAlpha=ctx.globalAlpha;ctx.globalAlpha*=renderAlpha('holdAlpha',20);
 let last=pos(n,u),prev=z,w=n.w*.49
@@ -1727,7 +1786,7 @@ function difficulty(){return $('diff').children[level].textContent+(level===3&&s
 function noteHash(list){
 let h=1
 for(let n of list){for(let v of [n.t,n.x,n.w,n.d,n.dx,n.dir,+n.f,+n.gold])h=Math.imul(h,31)+Math.round((v||0)*1000)|0
-if(n.tailFlick===true){h=Math.imul(h,31)+2000003|0;h=Math.imul(h,31)+Math.round((n.tailDir||0)*1000)|0}}
+if(n.tailFlick===true){h=Math.imul(h,31)+2000003|0;h=Math.imul(h,31)+Math.round((n.tailDir||0)*1000)|0}if(n.trace===true)h=Math.imul(h,31)+2000007|0}
 return (h>>>0).toString(36)}
 function playSection(from,to,speed=1,loop=false){
 if(state==='play')return
@@ -1792,8 +1851,8 @@ if(s?.kind==='REMIX'){
 if(['SURVIVAL','ENDLESS'].includes(s?.kind)){limit=[100,200,10][s.lifeIndex];hp=Math.min(limit,s.hp??limit)}else if(s?.hp!=null)hp=s.hp
 if(s?.kind==='REPLAY'){auto=true;practice=false}
 let kind=maker?'MAKER':s?.kind||['通常','練習','AUTO','SHIFT'][$('mode').selectedIndex]
-let chartKey=songToken()+'_'+difficulty()+'_'+noteHash(notes)+(precisionRules()?'_P1':'')+(extendedNotes()?'_T1':'')
-roundData={chart:chartKey,judgmentProfile:precisionRules()?'precision1':'legacy',featureProfile:extendedNotes()?'tail1':'base',song:songToken(),difficulty:difficulty(),mode:kind,life:$('life').selectedIndex,date:Date.now(),offset:cfg.offset,startOffset:cfg.offset,startSync:$('sync').checked,speed:cfg.speed,sync:$('sync').checked,rate,from,until:end,hits:hitLog}
+let chartKey=songToken()+'_'+difficulty()+'_'+noteHash(notes)+(precisionRules()?'_P1':'')+(extendedNotes()?'_T1':'')+(traceEnabled()?'_R1':'')
+roundData={chart:chartKey,judgmentProfile:precisionRules()?'precision1':'legacy',featureProfile:traceEnabled()?'trace1':extendedNotes()?'tail1':'base',song:songToken(),difficulty:difficulty(),mode:kind,life:$('life').selectedIndex,date:Date.now(),offset:cfg.offset,startOffset:cfg.offset,startSync:$('sync').checked,speed:cfg.speed,sync:$('sync').checked,rate,from,until:end,hits:hitLog}
 if(s?.kind==='DUEL'){
 const ghosts=loadRuns().filter(r=>validDuelGhost(r,roundData));
 s.ghost=ghosts.sort($('duelOpponent').value==='recent'?(a,b)=>b.date-a.date:(a,b)=>b.score-a.score||b.date-a.date)[0]
@@ -1817,9 +1876,9 @@ session=null;rate=1;roundData=null
 return callback}
 function logEvent(n,q,e,u,middle){
 if(auto||recording()||!roundData)return
-let kind=middle?'tick':n.d?(u?'release':'hold'):n.f?'flick':'tap'
+let kind=middle?'tick':n.d?(u?'release':'hold'):n.f?'flick':n.trace?'trace':'tap'
 let t=middle?n.ticks[n.nextTick-1]:n.t+(kind==='release'?n.d:0)
-let idx=n.index,ms=middle||q===3?null:Math.round(e*1000/rate)
+let idx=n.index,ms=middle||q===3||n.trace?null:Math.round(e*1000/rate)
 hitLog.push({t:+t.toFixed(4),x:n.x,w:n.w,d:n.d,kind,q,ms,idx,at:+now().toFixed(4),points:score(),combo,hp,dir:n.dir||0,gold:!!n.gold})
 if(cfg.vibrate&&q<2&&!middle&&typeof navigator.vibrate==='function'&&now()-lastBuzz>.055){
 lastBuzz=now();navigator.vibrate(n.gold?16:8)}}
@@ -2994,7 +3053,7 @@ function openEditor(source='blank',autoGroup=null){
   function normalize(raw){
     const w=clip(Math.round(raw.w??3),1,12),x=clip(Math.round(raw.x),0,12-w)
     const t=clip(ms(raw.t),0,Math.max(0,duration-.001)),d=clip(ms(raw.d||0),0,duration-t)
-    return {t,x,w,d,f:!d&&!!raw.f,dx:d?clip(raw.dx||0,-x,12-x-w):0,dir:raw.f?(raw.dir||0):0,gold:!!raw.gold,...(d&&raw.tailFlick===true?{tailFlick:true,tailDir:clip(raw.tailDir||0,-180,180)}:{})}
+    return {t,x,w,d,f:!d&&!!raw.f,dx:d?clip(raw.dx||0,-x,12-x-w):0,dir:raw.f?(raw.dir||0):0,gold:!!raw.gold,...(!d&&!raw.f&&raw.trace===true?{trace:true}:{}),...(d&&raw.tailFlick===true?{tailFlick:true,tailDir:clip(raw.tailDir||0,-180,180)}:{})}
   }
   function cleanImport(rows){
     if(!Array.isArray(rows)||rows.length>16000)throw Error('譜面の大きさか形式を確認してください。')
@@ -3002,7 +3061,7 @@ function openEditor(source='blank',autoGroup=null){
       if(!n||!Number.isFinite(n.t)||n.t<0||n.t>=duration||!Number.isFinite(n.d)||n.d<0||n.t+n.d>duration+.002||
         !Number.isInteger(n.x)||!Number.isInteger(n.w)||n.x<0||n.w<1||n.x+n.w>12||
         !Number.isFinite(n.dx)||n.x+n.dx<0||n.x+n.dx+n.w>12||!Number.isFinite(n.dir)||Math.abs(n.dir)>180||
-        typeof n.f!=='boolean'||typeof n.gold!=='boolean'||(n.f&&n.d>0)||!validTail(n))throw Error('範囲外または形式の異なるノーツがあります。')
+        typeof n.f!=='boolean'||typeof n.gold!=='boolean'||(n.f&&n.d>0)||!validTail(n)||!validTraceNote(n))throw Error('範囲外または形式の異なるノーツがあります。')
       return normalize(n)
     }))
   }
@@ -3081,7 +3140,7 @@ function openEditor(source='blank',autoGroup=null){
 </div>
 <div class="oeInspector">
  <b id="oeDetail">ノーツ</b>
- <div class="oePair"><label>開始（秒）<input id="oeTime" type="number" min="0" step=".001"></label><label>種類<select id="oeKind"><option value="tap">タップ</option><option value="hold">ロング</option><option value="tailFlick">ロング終点フリック</option><option value="flick">フリック</option></select></label>
+ <div class="oePair"><label>開始（秒）<input id="oeTime" type="number" min="0" step=".001"></label><label>種類<select id="oeKind"><option value="tap">タップ</option><option value="hold">ロング</option><option value="tailFlick">ロング終点フリック</option><option value="trace">トレース（触れて通過）</option><option value="flick">フリック</option></select></label>
  <label>左端レーン<input id="oeLane" type="number" min="1" max="12" step="1" value="1"></label><label>幅<input id="oeWidth" type="number" min="1" max="12" step="1" value="3"></label>
  <label>長さ（秒）<input id="oeLength" type="number" value="0.5" min=".1" step=".01"></label><label>終点の移動量<input id="oeDx" type="number" min="-11" max="11" step=".5" value="0"></label>
  <label>方向<select id="oeDir"><option value="0">↑</option><option value="180">↓</option><option value="-90">←</option><option value="90">→</option><option value="-45">↖</option><option value="45">↗</option><option value="-135">↙</option><option value="135">↘</option></select></label>
@@ -3215,9 +3274,9 @@ function openEditor(source='blank',autoGroup=null){
         pen.beginPath();pen.moveTo(x,y);pen.lineTo(end,v);pen.lineTo(end,v+dh);pen.lineTo(x,y+dh);pen.closePath();pen.fillStyle='#5be9be88';pen.fill()
         rect(end-2,v,4,dh,n.tailFlick?'#ff86bf':'#a9ffdf');if(n.tailFlick)text('➜',end+3,v+dh*.65,'#ffb9df','bold 13px system-ui')
       }
-      let color=n.gold?'#ffe461':n.d?'#71ffdf':n.f?'#ff86bf':'#e5e1ff'
+      let color=n.gold?'#ffe461':n.trace?'#92ffe3':n.d?'#71ffdf':n.f?'#ff86bf':'#e5e1ff'
       if(selected)rect(x-7,y-2,14,dh+4,'#9d68ff')
-      rect(x-4,y,8,dh,color)
+      if(n.trace){pen.beginPath();pen.moveTo(x-5,y+dh/2);pen.lineTo(x,y);pen.lineTo(x+5,y+dh/2);pen.lineTo(x,y+dh);pen.closePath();pen.fillStyle=color;pen.fill()}else rect(x-4,y,8,dh,color)
       if(E('Sync').checked&&isFile){
         const d=onsetDelta(n.t)
         if(d!==null&&Math.abs(d)<=.12){
@@ -3246,7 +3305,7 @@ function openEditor(source='blank',autoGroup=null){
     let n=events[chosen];E('Detail').textContent=n?'ノーツ '+(chosen+1):'追加するノーツ'
     set('Time',(n?.t??cursorTime).toFixed(3))
     if(n){
-      set('Lane',n.x+1);set('Width',n.w);set('Kind',n.tailFlick?'tailFlick':n.d?'hold':n.f?'flick':'tap')
+      set('Lane',n.x+1);set('Width',n.w);set('Kind',n.trace?'trace':n.tailFlick?'tailFlick':n.d?'hold':n.f?'flick':'tap')
       E('Gold').checked=n.gold;set('Dx',n.dx);set('Length',n.d||ms(atBeat(n.t)))
       set('Dir',n.tailFlick?(n.tailDir===-180?180:n.tailDir):n.dir===-180?180:n.dir)
     }
@@ -3302,7 +3361,7 @@ function openEditor(source='blank',autoGroup=null){
   }
   function readNote(t,lane){
     let kind=E('Kind').value,w=clip(Math.round(num('Width')),1,12)
-    return normalize({t,x:lane==null?num('Lane')-1:Math.floor(lane-(w-1)/2),w,f:kind==='flick',d:['hold','tailFlick'].includes(kind)?Math.max(.1,num('Length')):0,dx:num('Dx'),dir:kind==='flick'?num('Dir'):0,gold:E('Gold').checked,...(kind==='tailFlick'?{tailFlick:true,tailDir:num('Dir')}:{})})
+    return normalize({t,x:lane==null?num('Lane')-1:Math.floor(lane-(w-1)/2),w,f:kind==='flick',d:['hold','tailFlick'].includes(kind)?Math.max(.1,num('Length')):0,dx:num('Dx'),dir:kind==='flick'?num('Dir'):0,gold:E('Gold').checked,...(kind==='trace'?{trace:true}:{}),...(kind==='tailFlick'?{tailFlick:true,tailDir:num('Dir')}:{})})
   }
   function editNode(n,index){
     let rest=events.filter((_,i)=>index!==i)
@@ -3515,7 +3574,7 @@ function openEditor(source='blank',autoGroup=null){
   }
   function share(){
     if(!E('Rights').checked||!events.length)return note('譜面と共有する権利をご確認ください。')
-    const rows=cleanImport(events);const payload={format:'ORBIT-chart',version:rows.some(n=>n.tailFlick)?2:1,track:isFile?'external':track,duration:ms(duration),events:rows.map(({t,x,w,d,dx,dir,f,gold,tailFlick,tailDir})=>({t,x,w,d,dx,dir,f,gold,...(tailFlick?{tailFlick:true,tailDir}:{})}))}
+    const rows=cleanImport(events);const payload={format:'ORBIT-chart',version:rows.some(n=>n.tailFlick||n.trace)?2:1,track:isFile?'external':track,duration:ms(duration),events:rows.map(({t,x,w,d,dx,dir,f,gold,tailFlick,tailDir,trace})=>({t,x,w,d,dx,dir,f,gold,...(trace?{trace:true}:{}),...(tailFlick?{tailFlick:true,tailDir}:{})}))}
     let url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
     let link=document.createElement('a')
     link.href=url;link.download='orbit-chart.json';link.click()
@@ -3528,7 +3587,7 @@ function openEditor(source='blank',autoGroup=null){
     try{
       if(f.size>3000000)throw Error('3 MB 以下の譜面を選んでください。')
       let data=JSON.parse(await f.text())
-      if(!data||data.format!=='ORBIT-chart'||![1,2].includes(data.version)||data.version===1&&data.events?.some(n=>n?.tailFlick===true))throw Error('ORBIT 譜面ファイルを選んでください。')
+      if(!data||data.format!=='ORBIT-chart'||![1,2].includes(data.version)||data.version===1&&data.events?.some(n=>n?.tailFlick===true||n?.trace===true))throw Error('ORBIT 譜面ファイルを選んでください。')
       if(data.track!==(isFile?'external':track)||!Number.isFinite(data.duration)||Math.abs(data.duration-duration)>.12)throw Error('選曲中の曲と譜面が一致しません。')
       let rows=cleanImport(data.events)
       if(!rows.length)throw Error('ノーツのないファイルです。')
@@ -4202,7 +4261,7 @@ const RUN_KEY='orbit.runs.v1';
 let runSaveStatus='';
 function validReplay(r,list){
  if(!eligibleHubRun(r)||!r.hits.length||r.hits.length>32000)return false;
- let prev=-Infinity;for(const h of r.hits){if(!h||!Number.isInteger(h.idx)||h.idx<0||h.idx>=list.length||!Number.isInteger(h.q)||h.q<0||h.q>(r.judgmentProfile==='precision1'?4:3)||!['tap','hold','release','tick','flick'].includes(h.kind)||!Number.isFinite(h.at)||h.at<prev||!Number.isFinite(h.t)||!Number.isFinite(h.points)||!Number.isFinite(h.combo)||!Number.isFinite(h.hp))return false;const n=list[h.idx];if(h.x!==n.x||h.w!==n.w||Math.abs(h.d-n.d)>.001||!Number.isFinite(h.d)||h.at>songLength()+2)return false;prev=h.at}return true;
+ let prev=-Infinity;for(const h of r.hits){if(!h||!Number.isInteger(h.idx)||h.idx<0||h.idx>=list.length||!Number.isInteger(h.q)||h.q<0||h.q>(r.judgmentProfile==='precision1'?4:3)||!['tap','hold','release','tick','flick','trace'].includes(h.kind)||!Number.isFinite(h.at)||h.at<prev||!Number.isFinite(h.t)||!Number.isFinite(h.points)||!Number.isFinite(h.combo)||!Number.isFinite(h.hp))return false;const n=list[h.idx];if((h.kind==='trace')!==!!n.trace||n.trace&&h.q!==0&&h.q!==3)return false;if(h.x!==n.x||h.w!==n.w||Math.abs(h.d-n.d)>.001||!Number.isFinite(h.d)||h.at>songLength()+2)return false;prev=h.at}return true;
 }
 const REPLAY_ARCHIVE='orbit.replay.archive.v1';
 function replayIdentity(r){return JSON.stringify([r.song,r.chart,r.date])}
@@ -4218,12 +4277,12 @@ function validateBackupValue(k,x){
  if(k==='orbit3')need(obj(x)&&Object.values(x).every(v=>v===null||typeof v==='boolean'||typeof v==='string'||Number.isFinite(v)));
  if(k==='orbit.favorites.v1')need(strings(x)&&new Set(x).size===x.length);
  if(k==='orbit.career.v1')need(obj(x)&&['clears','fc','ap','xp','best'].every(n=>nat(x[n]))&&x.ap<=x.fc&&x.fc<=x.clears&&x.best<=1000000&&strings(x.songs)&&Array.isArray(x.last)&&(x.last.length===0||(x.last.length===2&&Number.isFinite(x.last[0])&&typeof x.last[1]==='string')));
- if(k==='orbit.runs.v1'||k==='orbit.replay.archive.v1')need(Array.isArray(x)&&x.every(r=>obj(r)&&typeof r.chart==='string'&&Number.isFinite(r.score)&&r.score>=0&&r.score<=1000000&&Array.isArray(r.hits)&&r.hits.length<=32000&&r.hits.every(h=>obj(h)&&Number.isFinite(h.t)&&Number.isInteger(h.q)&&h.q>=0&&h.q<=(r.judgmentProfile==='precision1'?4:3)&&['tap','flick','hold','tick','release'].includes(h.kind)&&(h.ms===null||Number.isFinite(h.ms)))));
+ if(k==='orbit.runs.v1'||k==='orbit.replay.archive.v1')need(Array.isArray(x)&&x.every(r=>obj(r)&&typeof r.chart==='string'&&Number.isFinite(r.score)&&r.score>=0&&r.score<=1000000&&Array.isArray(r.hits)&&r.hits.length<=32000&&r.hits.every(h=>obj(h)&&Number.isFinite(h.t)&&Number.isInteger(h.q)&&h.q>=0&&h.q<=(r.judgmentProfile==='precision1'?4:3)&&['tap','flick','hold','tick','release','trace'].includes(h.kind)&&(h.ms===null||Number.isFinite(h.ms)))));
  const limits={'orbit.mission.v1':100,'orbit.practice.v1':100,'orbit.remix.v2':50,'orbit.endless.v1':50,'orbit.survival.v1':50,'orbit.duel.v1':50};
  if(Object.hasOwn(limits,k))need(Array.isArray(x)&&x.length<=limits[k]&&x.every(r=>obj(r)&&Number.isFinite(r.date)));
  if(k.startsWith('orbit.look.v1:'))need(obj(x)&&['auto','mint','violet','amber','blue'].includes(x.theme)&&['auto','aurora','plain'].includes(x.background));
  // Drafts are arrays, including the previous-generation copy. Do not reject valid exported drafts.
- const notes=(rows,duration=Infinity)=>Array.isArray(rows)&&rows.length<=16000&&rows.every(n=>obj(n)&&Number.isFinite(n.t)&&n.t>=0&&n.t<duration&&Number.isFinite(n.d)&&n.d>=0&&n.t+n.d<=duration+.002&&Number.isInteger(n.x)&&Number.isInteger(n.w)&&n.x>=0&&n.w>=1&&n.x+n.w<=12&&Number.isFinite(n.dx??0)&&n.x+(n.dx??0)>=0&&n.x+(n.dx??0)+n.w<=12&&Number.isFinite(n.dir??0)&&Math.abs(n.dir??0)<=180&&!(n.f&&n.d>0)&&validTail(n));
+ const notes=(rows,duration=Infinity)=>Array.isArray(rows)&&rows.length<=16000&&rows.every(n=>obj(n)&&Number.isFinite(n.t)&&n.t>=0&&n.t<duration&&Number.isFinite(n.d)&&n.d>=0&&n.t+n.d<=duration+.002&&Number.isInteger(n.x)&&Number.isInteger(n.w)&&n.x>=0&&n.w>=1&&n.x+n.w<=12&&Number.isFinite(n.dx??0)&&n.x+(n.dx??0)>=0&&n.x+(n.dx??0)+n.w<=12&&Number.isFinite(n.dir??0)&&Math.abs(n.dir??0)<=180&&!(n.f&&n.d>0)&&validTail(n)&&validTraceNote(n));
  if(k==='orbit.editor.patterns.v1')need(Array.isArray(x)&&x.every(p=>obj(p)&&typeof p.name==='string'&&Number.isFinite(p.duration)&&p.duration>0&&Number.isFinite(p.period)&&p.period>0&&notes(p.notes,p.duration)));
  if(k.startsWith('orbit.editor.draft.'))need(notes(x));
  if(k.startsWith('orbit.take.'))need(obj(x)&&typeof x.song==='string'&&Number.isFinite(x.created)&&Number.isFinite(x.end)&&x.end>0&&notes(x.events,x.end+.002));
@@ -4279,7 +4338,7 @@ function saveRound(r){
     localStorage.setItem(RUN_KEY,JSON.stringify(rows));runSaveStatus='保存済み';careerRecord(r);
   }catch{runSaveStatus='保存できません（容量・端末設定）'}
 }
-function runTiming(r){let a=r.hits.filter(h=>h.kind!=='tick'&&h.kind!=='release'&&Number.isFinite(h.ms)&&h.q<3).map(h=>h.ms);if(a.length<30)return null;let m=median(a);return {m,mad:median(a.map(x=>Math.abs(x-m))),n:a.length}}
+function runTiming(r){let a=r.hits.filter(h=>h.kind!=='tick'&&h.kind!=='release'&&h.kind!=='trace'&&Number.isFinite(h.ms)&&h.q<3).map(h=>h.ms);if(a.length<30)return null;let m=median(a);return {m,mad:median(a.map(x=>Math.abs(x-m))),n:a.length}}
 // Repeated failures at the same note and descriptive placement categories.
 function repeatedMisses(current,history){
   const starts=r=>{const m=new Map();for(const h of r.hits){if(!['tap','hold','flick'].includes(h.kind)||!Number.isInteger(h.idx)||!Number.isFinite(h.t)||!Number.isFinite(h.x)||!Number.isFinite(h.w)||!Number.isInteger(h.q)||h.q<0||h.q>4)continue;const k=h.idx+'|'+h.t+'|'+h.x+'|'+h.w+'|'+h.kind;if(!m.has(k))m.set(k,h);else m.set(k,null)}return m};
