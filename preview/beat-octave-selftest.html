@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>ORBIT 拍の解釈差テスト</title><style>body{background:#101520;color:white;font:18px system-ui;padding:2rem}button{padding:10px}</style><h1>ORBIT 拍の合議テスト</h1><p>数値の拍・打点だけで検証します。音源や実譜面は使用しません。</p><button id="run">検証開始</button><p id="status" role="status">未実行</p><script>// Independent beat comparison. Half/double-time ambiguity never manufactures
+// missing pulses; only one-to-one locally agreed estimates may bias an existing attack.
+function beatEvidenceSummary(source,info){
+ if(!source||!Number.isFinite(source.duration)||source.duration<=0||!info||!Number.isFinite(info.duration)||info.duration<=0||Math.abs(source.duration-info.duration)>.05||!Array.isArray(info.beats)||!Array.isArray(info.downbeats))throw Error('beat evidence duration/schema mismatch');
+ const valid=a=>a.length<=2400&&a.every((x,i)=>Number.isFinite(x)&&x>=0&&x<source.duration&&(i===0||x>a[i-1]));
+ if(!valid(info.beats)||!valid(info.downbeats)||!info.downbeats.every(t=>info.beats.some(x=>Math.abs(x-t)<1e-5)))throw Error('invalid beat output');
+ const existing=[...new Set((source.beats||[]).map(x=>typeof x==='number'?x:x.t).filter(x=>Number.isFinite(x)&&x>=0&&x<source.duration))].sort((a,b)=>a-b),external=info.beats;
+ const match=(a,b,tol)=>{let i=0,j=0,errors=[],shared=[];while(i<a.length&&j<b.length){const d=b[j]-a[i];if(d< -tol)j++;else if(d>tol)i++;else{errors.push(d);shared.push(b[j]);i++;j++}}const n=errors.length;return {f1:2*n/Math.max(1,a.length+b.length),smallerCoverage:n/Math.max(1,Math.min(a.length,b.length)),n,errors,shared}};
+ const m=match(existing,external,.041),n=match(existing,external,.081);
+ const median=a=>{let q=[...a].sort((a,b)=>a-b);return q.length?q[Math.floor(q.length/2)]:null};
+ const period=a=>median(a.slice(1).map((t,i)=>t-a[i]));
+ const p1=period(existing),p2=period(external),ratio=p1&&p2?p1/p2:null;
+ // Diagnostic only: a stable phase difference can reveal a misaligned beat grid.
+ // A low-spread offset is NOT a confirmed audio/judgment correction.
+ const near=(a,t)=>{if(!a.length)return null;let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m]<t)l=m+1;else h=m}return l===0?a[0]:l===a.length?a.at(-1):t-a[l-1]<=a[l]-t?a[l-1]:a[l]};
+ let phaseHint=null;if(external.length>=16&&existing.length>=16&&ratio!==null&&Math.abs(ratio-1)<=.15){
+  const ds=external.map(t=>(t-near(existing,t))*1000).filter(d=>Math.abs(d)<=p1*480);const md=median(ds),mad=md===null?null:median(ds.map(x=>Math.abs(x-md)));
+  if(ds.length/external.length>=.75&&md!==null&&Math.abs(md)>=20&&mad!==null&&mad<=30)phaseHint={signedMs:Math.round(md),madMs:Math.round(mad),coverage:ds.length/external.length};
+ }
+ const direct=external.length>=8&&existing.length>=8&&m.f1>=.70&&n.f1>=.82&&ratio!==null&&Math.abs(ratio-1)<=.15;
+ // An octave relation alone is insufficient. Require both independent phase
+ // agreement and plausible rate ratio, then keep only actually shared pulses.
+ const octave=external.length>=8&&existing.length>=8&&m.n>=8&&m.smallerCoverage>=.86&&n.smallerCoverage>=.93&&ratio!==null&&([.5,2].some(k=>Math.abs(ratio/k-1)<=.13));
+ // Window-local agreement can survive changes of tempo interpretation in a song.
+ // A window never contributes a fabricated beat, nor one only one tracker saw.
+ const local=[];for(let start=0;start<source.duration;start+=8){const end=Math.min(source.duration,start+8);if(end-start<4)continue;const a=existing.filter(x=>x>=start&&x<end),b=external.filter(x=>x>=start&&x<end);if(a.length<6||b.length<6)continue;const q=match(a,b,.041),w=match(a,b,.081),x=period(a),y=period(b),r=x&&y?x/y:null;const directLocal=q.f1>=.76&&w.f1>=.86&&r!==null&&Math.abs(r-1)<=.12;const octaveLocal=q.n>=6&&q.smallerCoverage>=.86&&w.smallerCoverage>=.93&&r!==null&&[.5,2].some(k=>Math.abs(r/k-1)<=.12);if(directLocal||octaveLocal)local.push({start,end,mode:directLocal?'direct':'octave',shared:q.shared});}
+ const localShared=[...new Set(local.flatMap(q=>q.shared))].sort((a,b)=>a-b);const covered=local.reduce((a,x)=>a+x.end-x.start,0);const localOK=local.length>=2&&localShared.length>=12&&covered/source.duration>=.35;
+ const mode=direct?'direct':octave?'octave':localOK?'local':'conflict';const shared=direct?m.shared:octave?m.shared:localOK?localShared:[];
+ const downIndex=info.downbeats.map(t=>external.findIndex(x=>Math.abs(x-t)<1e-5));const barIntervals=downIndex.slice(1).map((x,i)=>x-downIndex[i]);
+ const meterPlausible=direct&&barIntervals.length>=2&&barIntervals.filter(x=>x>=2&&x<=8).length/barIntervals.length>=.85&&info.downbeats.length/Math.max(1,external.length)<=.55;
+ const tempi=[];for(let i=0;i+8<external.length;i+=8){let p=period(external.slice(i,i+9));if(p>=.2&&p<=1.5)tempi.push(Math.round(60/p))}
+ const tempoRange=tempi.length>=2?[Math.min(...tempi),Math.max(...tempi)]:null;
+ return {meterPlausible,tempoRange,phaseHint,tempoMode:mode,commonBeatCount:shared.length,localAgreedWindows:local.length,localCoverage:covered/source.duration,sharedBeats:shared,sharedDownbeats:meterPlausible?info.downbeats.filter(t=>shared.some(q=>Math.abs(q-t)<1e-5)):[],schema:'orbit-beat-evidence-compare-v3',measuredOnly:true,existingCount:existing.length,externalCount:external.length,downbeatCount:info.downbeats.length,agreement40:m.f1,agreement80:n.f1,medianSignedMs:m.errors.length?median(m.errors)*1000:null,periodRatio:ratio,advisoryEligible:mode!=='conflict',reason:mode};
+}
+function applyBeatAdvisory(source,info){
+ const summary=beatEvidenceSummary(source,info);if(!summary.advisoryEligible)return {source,summary,changed:0};
+ const beats=summary.sharedBeats,downs=summary.sharedDownbeats;let j=0,k=0,changed=0;
+ const rows=source.rows.map(row=>{
+  if(!row.sourceMeasured||!Number.isFinite(row.strength)||!Number.isFinite(row.t)||source.silence?.quiet?.some(q=>row.t>=q.start&&row.t<q.end))return row;
+  while(j+1<beats.length&&Math.abs(beats[j+1]-row.t)<=Math.abs(beats[j]-row.t))j++;
+  while(k+1<downs.length&&Math.abs(downs[k+1]-row.t)<=Math.abs(downs[k]-row.t))k++;
+  const hit=beats.length&&Math.abs(beats[j]-row.t)<=.035,down=downs.length&&Math.abs(downs[k]-row.t)<=.035;
+  if(!hit&&!down)return row;
+  // Ambiguous or local-only evidence gets a weaker preference. No inferred
+  // subdivisions, no new onset, and no BPM/time changes.
+  changed++;return {...row,strength:Math.min(1.3,row.strength+(down?.055:summary.tempoMode==='direct'?.025:.017))};
+ });
+ return {source:{...source,rows},summary,changed};
+}
+
+function check(ok,msg){if(!ok)throw Error(msg)}document.querySelector('#run').onclick=()=>{const s=document.querySelector('#status');try{const beats=Array.from({length:48},(_,i)=>i*.5+.2),duration=25,source={duration,beats,rows:beats.map(t=>({t,sourceMeasured:true,strength:.6}))},info={duration,beats:beats.filter((_,i)=>i%2===0).map(t=>t+.01),downbeats:[]};const x=applyBeatAdvisory(source,info);check(x.summary.tempoMode==='octave'&&x.changed===24,'倍/半テンポ');check(x.source.rows.every((r,i)=>r.t===source.rows[i].t),'時刻変更');const y=applyBeatAdvisory(source,{duration,beats:beats.map(t=>t+.12),downbeats:[]});check(y.summary.tempoMode==='conflict'&&y.summary.phaseHint.signedMs===120&&y.changed===0,'位相差未補正');const z=applyBeatAdvisory(source,{duration,beats:beats.slice(0,16).concat(beats.slice(16,32).filter((_,i)=>i%2===0),beats.slice(32).map(t=>t+.19)),downbeats:[]});check(z.summary.tempoMode==='local'&&z.changed<48&&z.changed>0,'局所合議');check(source.rows.every(r=>r.strength===.6),'元打点変更');s.textContent=`PASS：48拍中共有24拍だけ補助、位相差+120msは補正しない、局所共有${z.summary.commonBeatCount}拍、元時刻・元強度を保持。`;}catch(e){s.textContent='FAIL：'+e.message}};</script>
