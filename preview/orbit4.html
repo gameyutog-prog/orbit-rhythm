@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.13</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.14</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -173,7 +173,7 @@ input[type=range]{height:27px}
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.13</small></div></section></article>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.14</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -2116,11 +2116,40 @@ function resolvedSongAxes(source,settings){
  const selected=normalizeSongAxes(settings),a=analyzeSongAxes(source);
  return Object.fromEntries(Object.keys(selected).map(k=>[k,selected[k]==='auto'?a.detected[k]:selected[k]]));
 }
+// Three-song, leave-one-recording-out Demucs stem energy student.
+// Only the bass contextual weight passed every song vs direct proxy; other
+// predictions are used solely to normalize the four-way energy shares.
+// Anonymous coefficients only, no source material, no API or source timing.
+const ORBIT_BASS_STUDENT={"mean":[0.5665444943474847,0.6852693884911478,0.5220657368222515,0.3183459551328062,0.13615232960739487,0.44258581032823613,0.35658616446523167,0.2536610563220423,0.19293148955563363,0.34958667127115595],"scale":[0.12450914702112084,0.035,0.10282485831339873,0.08989343163744797,0.10498686548138542,0.1330222470213472,0.0995646137458893,0.07675504945015296,0.08802293741730753,0.20138169726930807],"intercept":[-1.1269289165059535,-1.867037486952624,-2.1070971518767236,-1.8488948409465387],"coefficients":[[-0.07301336960169522,0.14585139007943784,0.19577285090050797,-0.04980263197173159],[-0.045880353203664334,0.0194451712393708,-0.11792609346217581,0.059671266901600746],[-0.05546405882715186,0.019577259378599512,0.023647998713347444,0.03627172226539629],[0.09338899641848919,-0.2593545627834215,0.18954864927275328,-0.0334067916602317],[-0.14899873474444894,0.20753857046069185,-0.17212285575957617,0.0635551163059671],[0.021820980236920848,0.07653264345296114,0.18022645085716277,-0.11254700356459997],[0.02920009589898133,0.010201388343038728,-0.14013891158266728,0.04359203549610721],[0.028182384684635322,0.1064423068248143,-0.047303414679717055,-0.009220592655775049],[0.0008934196455105605,-0.026813172881870042,-0.0469126811604851,0.07927612786245446],[0.005594027227375388,-0.16150276569334873,0.07016339181277652,0.002558459974010013]]};
+function softmaxAxis(values){
+ const mx=Math.max(...values),p=values.map(x=>Math.exp(x-mx)),total=p.reduce((a,b)=>a+b,0);
+ return p.map(x=>x/total);
+}
+function studentBassAdvice(source){
+ if(source.studentBassAdvice)return source.studentBassAdvice;
+ if(!Array.isArray(source.rows)||!Array.isArray(source.beats))return source.studentBassAdvice={events:new Map(),eligible:0,total:0};
+ const m=ORBIT_BASS_STUDENT,baseline=softmaxAxis(m.intercept)[2],map=new Map();
+ let eligible=0,total=0,cursor=0;
+ // Same normalized 4-beat features as the private training data.
+ for(const w of styleWindows(source,[4])){
+  total++;
+  if(!Array.isArray(w.feature)||w.feature.length!==10||!w.feature.every(Number.isFinite))continue;
+  const z=w.feature.map((v,i)=>(v-m.mean[i])/m.scale[i]),norm=Math.sqrt(z.reduce((a,b)=>a+b*b,0)/z.length);
+  if(norm>2.6||z.some(v=>Math.abs(v)>5.5))continue; // out-of-domain feature rejection
+  const logits=m.intercept.map((c,k)=>c+z.reduce((v,x,i)=>v+clamp(x,-3,3)*m.coefficients[i][k],0));
+  const bass=softmaxAxis(logits)[2];
+  const reliability=clamp(1-norm/3,0.1,1.0);
+  const multiplier=clamp(1+reliability*.33*(bass-baseline)/Math.max(.10,baseline),.82,1.18);
+  eligible++;
+  for(const e of source.rows){if(e.t<w.t)continue;if(e.t>=w.end)break;map.set(e.t,multiplier)}
+ }
+ return source.studentBassAdvice={events:map,eligible,total};
+}
 function combinedSongPolicy(basePolicy,source,settings){
  if(!basePolicy)return null;
  const a=analyzeSongAxes(source),axes=resolvedSongAxes(source,settings);
  const fast=axes.speed==='fast',contrast=axes.dynamics==='contrast',variable=axes.tempoChange==='variable';
- return {...basePolicy,axes,axisAnalysis:a,
+ return {...basePolicy,axes,axisAnalysis:a,bassAdvisory:studentBassAdvice(source).events,
   spacing:basePolicy.spacing*(fast?.91:1.12),fast:basePolicy.fast*(fast?1.16:.76),
   traffic:basePolicy.traffic*(fast?1.05:.94),holds:basePolicy.holds*(fast?.98:1.13),
   pairs:basePolicy.pairs*(fast?1.04:.92),contrast:contrast?1.18:.30,tempoResponse:variable?1:0};
@@ -2452,7 +2481,7 @@ function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null){
    let lead=(progress<.5)!==(turn%2===1);
    if(!policy)return lead?(e.melodyProxy??0)*.5+(e.voiceBandProxy??0)*.12:(e.drumProxy??0)*.55+(e.bassProxy??0)*.13;
    const vocal=(e.melodyProxy??0)*policy.lead+(e.voiceBandProxy??0)*policy.voice;
-   const percussion=(e.drumProxy??0)*policy.beat+(e.bassProxy??0)*policy.bass;
+   const percussion=(e.drumProxy??0)*policy.beat+(e.bassProxy??0)*policy.bass*(policy.bassAdvisory?.get(e.t)??1);
    // Keep an intentional local lead/drum dialogue, rather than ignoring the other instrument.
    return lead?vocal+.24*percussion:percussion+.24*vocal
   };
@@ -3008,7 +3037,7 @@ function ensure(){
  }else{
   try{
    model.current=localModelCandidate(model.source,{...base(),modelPolicy:0});
-   model.status='3軸自動判定＋AUTOバランスで生成しました（31学習テンプレート・端末内）。';
+   model.status='3軸自動判定＋AUTOバランスで生成しました（31学習テンプレート・低音学習補助・端末内）。';
   }catch{model.current=resolveChart(base());model.status='安全な学習候補が不足したため従来譜面を使用します。'}
  }
  stamp()
