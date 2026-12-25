@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.7</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.8</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -173,7 +173,7 @@ input[type=range]{height:27px}
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.7</small></div></section></article>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.8</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -2195,7 +2195,7 @@ function compile(audio,a,events,parts){
  for(let n of a.notes){
   if(!baseMap.has(n.t))baseMap.set(n.t,[])
   baseMap.get(n.t).push(n)}
- let raw=new Map(events.map(e=>[e.t,e]))
+ let raw=new Map(events.map(e=>[e.t,e])),measured=new Set(events.filter(e=>Number.isFinite(e.t)&&Number.isFinite(e.v)&&Number.isFinite(e.power)).map(e=>e.t))
  for(let n of a.notes)if(!raw.has(n.t))raw.set(n.t,{t:n.t,v:3,power:1})
  let eventsSorted=[...raw.values()].sort((a,b)=>a.t-b.t)
  let index=0,beatIndex=-1,measure=[],meter=4
@@ -2216,9 +2216,9 @@ function compile(audio,a,events,parts){
   let accent=(grid===1&&b?.down?.11:0)+(grid===1?.075:grid===2?.04:0)
   let laneFromTheme=null
   for(let link of a.links||[])if(t>=link.b-.02&&t<link.b+link.length+.05){laneFromTheme=t-link.b+link.a;break}
-  rows.push({t,p:period,bar:Math.max(0,bar),meter,start:measure.at(-1)||0,kind,hot,entry,grid,base:baseMap.get(t),strength:strength+accent,pitch:e.pitch??-1,noise:e.noise||0,tail:e.tail||0,focus:e.focus??.65,laneFromTheme,...Object.fromEntries(roleKeys.filter(k=>Number.isFinite(e[k])).map(k=>[k,clamp(e[k],0,1)]))})
+  rows.push({t,sourceMeasured:measured.has(t),p:period,bar:Math.max(0,bar),meter,start:measure.at(-1)||0,kind,hot,entry,grid,base:baseMap.get(t),strength:strength+accent,pitch:e.pitch??-1,noise:e.noise||0,tail:e.tail||0,focus:e.focus??.65,laneFromTheme,...Object.fromEntries(roleKeys.filter(k=>Number.isFinite(e[k])).map(k=>[k,clamp(e[k],0,1)]))})
  }
- return {rows,duration,events:eventsSorted,beats,a,parts}
+ return {rows,duration,events:eventsSorted,beats,a,parts,audio}
 }
 // Four hand positions on twelve lanes. Select lane order independently from
 // onset selection to keep the source clock intact on rolls and swing.
@@ -2234,6 +2234,77 @@ function registerPattern(row,library){
  if(!near||Math.abs(near.t-local*unit)>.13*unit)return null
  return {k:clamp(Math.floor((near.x+near.w/2)/3),0,3),f:near.f,d:(near.d||0)/unit*row.p}
 }
+// ORBIT local-only arrangement preview. These are acoustic proxies, not the
+// four external analysis models. Only already-detected source attacks are used.
+function pulseSpacing(e){
+ let p=Number(e.p);if(!Number.isFinite(p)||p<=0)p=.35;
+ while(p>.65)p/=2;while(p<.27)p*=2;
+ return Math.max(.105,p*.38)
+}
+function rhythmBudgetRows(rows,rank,seed){
+ const out=[];
+ const buckets=new Map();
+ for(const e of rows)if(e.sourceMeasured===true){
+  const group=Math.floor(e.bar/4);
+  if(!buckets.has(group))buckets.set(group,[]);
+  buckets.get(group).push(e)
+ }
+ const fastQuota=[.08,.14,.23,.29][rank]??.23;
+ for(const [group,set] of buckets){
+  const recurring=set.some(e=>e.laneFromTheme!=null),turn=(group+seed+(recurring?1:0))%4;
+  const role=e=>{
+   let progress=(e.t-set[0].t)/Math.max(.1,set.at(-1).t-set[0].t);
+   let lead=(progress<.5)!==(turn%2===1);
+   return lead?(e.melodyProxy??0)*.5+(e.voiceBandProxy??0)*.12:(e.drumProxy??0)*.55+(e.bassProxy??0)*.13
+  };
+  const ranked=[...set].sort((a,b)=>(b.score+role(b)+(b.grid===1?.18:b.grid===2?.08:0))-(a.score+role(a)+(a.grid===1?.18:a.grid===2?.08:0)));
+  const picked=[];let times=[];
+  const prev=out.at(-1);
+  const near=e=>{let i=0;while(i<times.length&&times[i]<e.t)i++;return [i,picked[i-1]||prev,picked[i]]};
+  const insert=(e,i)=>{picked.splice(i,0,e);times.splice(i,0,e.t)};
+  for(const e of ranked){
+   const [i,p,q]=near(e),gap=Math.max(.105,pulseSpacing(e));
+   if((!p||e.t-p.t>=gap-.001)&&(!q||q.t-e.t>=gap-.001))insert(e,i)
+  }
+  const fast=(a,b)=>b.t-a.t<Math.max(.10,Math.min(.145,Math.min(pulseSpacing(a),pulseSpacing(b))*.84));
+  let count=picked.slice(1).filter((e,j)=>fast(picked[j],e)).length;
+  for(const e of ranked){
+   if(times.includes(e.t))continue;
+   const [i,p,q]=near(e);
+   if((p&&e.t-p.t<.073)||(q&&q.t-e.t<.073))continue;
+   if(!e.entry&&!(e.grid>=2&&role(e)>.16)&&!(e.strength>.72&&role(e)>.14))continue;
+   let change=(p&&fast(p,e)?1:0)+(q&&fast(e,q)?1:0)-(p&&q&&fast(p,q)?1:0);
+   if(count+change>Math.max(1,Math.floor(Math.max(1,picked.length)*fastQuota)))continue;
+   insert(e,i);count+=change
+  }
+  out.push(...picked)
+ }
+ return out.sort((a,b)=>a.t-b.t)
+}
+function measuredHoldEnd(source,e,rows,index){
+ // Local RMS decay plus pitch/attack cues. A hold must end at a measured
+ // energy boundary or another observed phrase attack, never a made-up beat.
+ const audio=source.audio;
+ if(!audio||e.pitch<0||e.tail<.42||e.strength<.42)return null;
+ const rate=audio.sampleRate,l=audio.getChannelData(0),r=audio.numberOfChannels>1?audio.getChannelData(1):l;
+ const step=Math.max(1,Math.round(rate*.02)),start=Math.round(e.t*rate),end=Math.min(audio.length,start+Math.round(rate*3.2));
+ const env=[];
+ for(let p=start;p<end;p+=step){
+  let sum=0,n=0;for(let j=p;j<Math.min(end,p+step);j+=4){sum+=l[j]*l[j]+r[j]*r[j];n+=2}
+  env.push(Math.sqrt(sum/Math.max(1,n)))
+ }
+ if(env.length<32)return null;
+ const head=Math.max(.0001,...env.slice(0,5));if(head<.001)return null;
+ for(let i=30;i+1<env.length;i++)if(env[i]<head*.30&&env[i+1]<head*.30)return (start+i*step)/rate;
+ // Actual observed pitch/phrase transition after a sustained passage.
+ for(let j=index+1;j<rows.length;j++){
+  let p=rows[j];if(p.t-e.t>3.0)break;if(p.t-e.t<.65)continue;
+  const q=Math.floor((p.t-e.t)*rate/step);
+  if(q>0&&q<env.length&&env.slice(0,q).filter(v=>v>=head*.30).length/q>=.80&&p.pitch>=0&&Math.abs(p.pitch-e.pitch)>=3&&p.tail<.72)return p.t;
+ }
+ return null
+}
+
 function fitNotes(source,cfg,pattern=null){
  let {rank:r,variant:seed,style,density,pairs,flicks,holds}=cfg
  let same=Object.keys(base()).every(k=>base()[k]===cfg[k])
@@ -2285,6 +2356,11 @@ function fitNotes(source,cfg,pattern=null){
    if(prev.score>=score||r>=2&&prev.base&&!e.base)continue
    local.pop()}
   local.push({...e,i,score,position})}
+ if(cfg.rhythmBudget===true){
+  const picked=rhythmBudgetRows(local,r,seed);
+  if(!picked.length)return [];
+  local.splice(0,local.length,...picked);
+ }
  if(!local.length)return source.a.notes.map(clean)
  function add(e,k,d=0,f=false,gold=false,dir=0){
   const slide=d>=Math.max(.42,e.p)&&r>0?(k%2?-1:1)*Math.min(2.9,d*4):0
@@ -2411,7 +2487,10 @@ function fitNotes(source,cfg,pattern=null){
   if(r>0&&holds&&jump>Math.max(.65,p*1.4)&&free[1-(k>>1)]<=t){
    let target=e.position?.d||e.base?.find(n=>n.d)?.d
    if(target&&holds<100&&rnd(e.i,seed+11)>holds/100)target=0
-   if(!target&&!(e.base?.length>1)&&e.tail>.33&&e.strength>.48&&rnd(e.i,seed+21)<longChance)
+   if(cfg.rhythmBudget===true){
+    const measured=measuredHoldEnd(source,e,local,i),other=measured==null?0:local.slice(i+1).filter(q=>q.t>e.t+.09&&q.t<measured-.08).length;
+    if(measured&&other>=2&&(e.bar+seed)%3!==1)target=measured-t;
+   }else if(!target&&!(e.base?.length>1)&&e.tail>.33&&e.strength>.48&&rnd(e.i,seed+21)<longChance)
     target=Math.min(p*(r>1?1.55:1.1),.78)
    if(target){
     let safeEnd=Math.min(source.duration-.035,t+target)
@@ -2729,7 +2808,7 @@ root.innerHTML=`<style>
 <div class="ogKnobs">${['density','pairs','flicks','holds'].map((key,i)=>'<div><label for="og'+key+'">'+['密度','同時押し','フリック','長押し'][i]+'<span id="og'+key+'Value"></span></label><input type="range" min="'+(i?0:60)+'" max="'+(i?200:145)+'" step="5" value="100" id="og'+key+'"></div>').join('')}</div>
 <label>この譜面の移動（ms）<input type=number id="ogOffset" value="0" min="-150" max="150" step="1"></label>
 <small>＋で全ノーツを後ろへ移動。端末の判定補正とは別です。初級はタップのみです。</small>
-<div class="ogLine"><button id="ogMake" class="ogAction">3案を比較</button><button id="ogReset">中級に戻す</button><button id="ogLearned">教師パターン生成（試験版）</button><button id="ogAI">AIモデル生成（試験版）</button></div>
+<div class="ogLine"><button id="ogMake" class="ogAction">3案を比較</button><button id="ogReset">中級に戻す</button><button id="ogLearned">教師パターン生成（試験版）</button><button id="ogAI">AIモデル生成（試験版）</button><button id="ogRhythm">主リズム＋ロング変奏（試験版）</button></div>
 <div id="ogCases"></div>
 <small id="ogHelp"></small>
 <div class="ogLine"><button id="ogSave">採用中の譜面を保存</button><button id="ogRecalc">音源を再解析</button></div>
@@ -2876,7 +2955,7 @@ function show(){
  for(let [i,c] of state.pool.entries()){
   let button=document.createElement('button'),desc=document.createElement('span')
   button.setAttribute('aria-pressed',String(c===state.current));button.disabled=!c.report.valid
-  button.textContent=String.fromCharCode(65+i)+'　'+(c===state.current?'採用中':c.report.valid?'採用':'競合')+'　'+c.notes.length+' NOTES ／ 適合目安 '+c.quality+(c.ai?'・AIモデル（未検証）'+(c.aiThreshold!=null?' 閾値'+c.aiThreshold:''):c.learned?'・教師パターン':c.repaired?'・区間修正':'')+(c.learnedStats?` ／ 適用 ${c.learnedStats.applied}/${c.learnedStats.total}区間`:'')
+  button.textContent=String.fromCharCode(65+i)+'　'+(c===state.current?'採用中':c.report.valid?'採用':'競合')+'　'+c.notes.length+' NOTES ／ 適合目安 '+c.quality+(c.rhythmArrangement?'・主リズム変奏（音響推定）':c.ai?'・AIモデル（未検証）'+(c.aiThreshold!=null?' 閾値'+c.aiThreshold:''):c.learned?'・教師パターン':c.repaired?'・区間修正':'')+(c.learnedStats?` ／ 適用 ${c.learnedStats.applied}/${c.learnedStats.total}区間`:'')
   desc.textContent=c.report.summary;button.append(desc)
   if(c.axes){const line=document.createElement('span'),fmt=v=>Number.isFinite(v)?v.toFixed(1)+'%':'情報不足';
    line.textContent=`評価内訳（推定）：同期±20ms ${fmt(c.axes.sync)}／配置多様性 ${fmt(c.axes.variety)}／移動余裕 ${fmt(c.axes.movement)}／区間技術適合 ${fmt(c.axes.structure)}／元譜面類似 ${fmt(c.referenceSimilarity*100)}`;button.append(line);}
@@ -2960,6 +3039,21 @@ el('Make').onclick=()=>{
  model.pool=pool
  say('候補を選ぶと下の PLAY で遊べます。')
  show()}
+el('Rhythm').onclick=()=>{
+ if(!enabled())return;
+ stopClip();
+ try{
+  const cfg={...readConfig(),rank:model.current.config.rank,offset:0,pattern:'',rhythmBudget:true};
+  const rows=[];
+  for(let i=0;i<4;i++){
+   const c=evaluate(model.source,{...cfg,variant:701+i});
+   if(c.notes.length&&c.report.valid){c.repaired=true;c.rhythmArrangement=true;c.learnedComparison=learnedComparison(model.current,c);rows.push(c)}
+  }
+  const unique=[...new Map(rows.map(x=>[noteHash(x.notes),x])).values()];
+  if(!unique.length)throw Error('安全な変奏候補が見つかりません');
+  model.pool=[model.current,...unique];say('主リズム＋ロング変奏 '+unique.length+'案。端末内音響推定のみ（4モデル未使用）。採用までは元譜面を変更しません。');show();
+ }catch(e){say('変奏生成中止：'+e.message+'。従来譜面を維持します。')}
+};
 el('Learned').onclick=()=>{if(enabled()){const group=prompt('現在の楽曲グループID（同曲・別版は同じID）');if(group===null)return;if(!/^[a-zA-Z0-9_-]{1,64}$/.test(group.trim())){alert('有効な楽曲グループIDを入力してください。');return;}stopClip();openEditor('learned',group.trim());}}
 el('AI').onclick=async()=>{
  if(!enabled())return;
