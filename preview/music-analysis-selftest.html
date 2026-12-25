@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><title>ORBIT 音楽解析モデル検証</title><style>body{background:#111;color:#fff;font:18px system-ui;padding:2rem}button{padding:10px}pre{white-space:pre-wrap}</style><h1>ORBIT 音楽解析モデル検証</h1><p>音楽や録画ファイルは送信せず、2秒の数値テスト信号を端末内だけで処理します。</p><button id=run>検証開始</button><pre id=status role=status>未実行</pre>
+<script>
+const rate=22050;let running=false;
+async function probe(amplitude){
+ const pcm=new Float32Array(rate*2);for(let i=5512;i<27562;i++)pcm[i]=amplitude*Math.sin(2*Math.PI*440*i/rate)*Math.min(1,(i-5512)/220,(27562-i)/220);
+ return new Promise((resolve,reject)=>{
+  let w=new Worker('./trial-assets/feature_worker.bundle.js');const timer=setTimeout(()=>{w.terminate();reject(Error('時間上限'))},120000);
+  const done=(err,result)=>{clearTimeout(timer);w.terminate();err?reject(err):resolve(result)};
+  w.onerror=e=>done(Error(e.message||'worker failure'));
+  w.onmessage=e=>{if(e.data.type==='done')done(null,e.data);else if(e.data.type==='error')done(Error(e.data.message))};
+  w.postMessage({pcm,modelURL:new URL('./trial-assets/model/model.json',location.href).href,pitch:true},[pcm.buffer])
+ })
+}
+document.querySelector('#run').onclick=async()=>{
+ if(running)return;running=true;const b=document.querySelector('#run'),s=document.querySelector('#status');b.disabled=true;
+ try{
+  s.textContent='無音の検証中…';let a=await probe(0);
+  s.textContent='440Hzテスト信号の検証中…';let z=await probe(.35);
+  if(a.events.length!==0||a.blocks.length!==1||!a.blocks[0].quiet||z.events.length<1||z.blocks.length!==1||z.blocks[0].quiet||z.blocks[0].valence!==null)throw Error('出力検査不合格');
+  s.textContent='PASS：無音発音0件、音響区間1件。テスト信号発音 '+z.events.length+'件、音響区間1件。端末内解析。感情は未検証。';
+ }catch(e){s.textContent='FAIL：'+e.message}finally{b.disabled=false;running=false}
+}
+</script>
