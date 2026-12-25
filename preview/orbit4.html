@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.17</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.18</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -198,6 +198,33 @@ input[type=range]{height:27px}
  #home #orbitGen{padding:10px}
 }
 
+#home .cover[data-song-type="custom"]{background:linear-gradient(145deg,#192f54,#3b2462 65%,#18142d)}
+#home .cover[data-song-type="custom"]:not([data-jacket="yes"]) .art{visibility:hidden}
+#home .cover[data-song-type="custom"]:not([data-jacket="yes"])::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(124deg,transparent 0 28px,#8cf8df2a 29px 32px,transparent 33px 58px);mask-image:linear-gradient(90deg,transparent,#000)}
+#home .cover[data-song-type="custom"]:not([data-jacket="yes"])::after{content:"♫";position:absolute;top:4%;right:9%;font:900 clamp(60px,11vw,135px)/1 system-ui,sans-serif;color:#8cffe3a0;z-index:-1;transform:rotate(-12deg)}
+#home .cover[data-song-type="custom"] h1{font:800 clamp(21px,3vw,36px)/1.15 system-ui,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;word-break:break-word;padding-right:12px}
+#home .cover[data-song-type="custom"][data-jacket="yes"] h1{background:#080b1e90;border-radius:8px;padding:6px}
+#home #local{white-space:normal;word-break:break-word;text-align:left}
+#audioLibraryDialog{width:min(680px,94vw);max-width:none;max-height:92dvh;overflow:auto;text-align:left;border-radius:15px;border:1px solid #696089;box-shadow:0 12px 70px #000b;padding:16px}
+#audioLibraryDialog h2{margin:0;font-size:21px}
+#audioLibraryDialog p{font-size:12px;color:#d1cde4;margin:8px 0}
+#audioLibraryDialog .audioLibraryTools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#audioLibraryDialog input[type=search],#audioLibraryDialog select,#audioLibraryDialog button{min-height:42px;min-width:0;transform:none;border-radius:8px}
+#audioLibraryDialog input[type=search]{background:#101325;color:white;border:1px solid #71698d;padding:8px;flex:1 1 180px}
+#audioLibraryDialog .audioLibraryList{display:grid;gap:9px}
+#audioLibraryDialog .audioLibraryCard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;min-height:0;margin:0;padding:10px;border-radius:10px;background:#211e37;border:1px solid #50496b}
+#audioLibraryDialog .audioLibraryCard[data-selected="true"]{border:2px solid #71ffdf}
+#audioLibraryDialog .audioLibraryArt{width:64px;height:64px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#4277a4,#664bc1);color:#fff;font-size:36px;font-weight:800}
+#audioLibraryDialog .audioLibraryArt img{width:100%;height:100%;object-fit:cover}
+#audioLibraryDialog .audioLibraryBody{min-width:0}
+#audioLibraryDialog .audioLibraryBody strong{display:block;color:white;overflow-wrap:anywhere;font-size:15px;line-height:1.4}
+#audioLibraryDialog .audioLibraryBody small{display:block;letter-spacing:0;margin:4px 0;color:#c3c3d4}
+#audioLibraryDialog .audioLibraryActions{display:flex;gap:5px;flex-wrap:wrap}
+#audioLibraryDialog .audioLibraryActions button{flex:0 0 auto;font-size:12px;padding:7px 9px}
+#audioLibraryDialog .audioLibraryActions button:first-child{background:#71ffdf;color:#17142c}
+#audioLibraryDialog button[aria-pressed=true]{color:#ffe461}
+@media(max-width:420px){#audioLibraryDialog{padding:12px}#audioLibraryDialog .audioLibraryCard{grid-template-columns:48px minmax(0,1fr);padding:8px}#audioLibraryDialog .audioLibraryArt{width:48px;height:48px;font-size:25px}#home .cover[data-song-type="custom"] h1{font-size:22px}}
+
 </style>
 <canvas id=c></canvas><main id=home><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><small>VOL. 04　/　12 LANES</small></header>
 <article><aside><div class="uiStep"><span>01</span><h2>選曲</h2><small>遊びたい曲を選ぶ</small></div><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
@@ -220,7 +247,7 @@ input[type=range]{height:27px}
 </g><path fill="#ffe461" stroke="#100e1a" stroke-width="5" d="M10 38L106 92 65 108 130 159 20 117 55 97Z"/>
 </svg><h1 id=song></h1><b id=meta></b></div>
 <nav id=tracks aria-label="楽曲選択"><button onclick="choose(0)">PRISM DRIVE</button><button onclick="choose(1)">LUNAR TIDE</button><button onclick="$('file').click()">＋ 自分の曲</button></nav>
-<input id=file type=file accept="audio/*" hidden><small id=status role=status>MASTER は曲の変化に合わせて自動生成。端末内で処理します。</small><div class="uiLibrary"><button onclick="openAudioLibrary()">保存した曲</button><button hidden id=local onclick="choose(2)">読み込んだ曲</button><button type="button" onclick="openSongLibrary()">楽曲検索・お気に入り</button></div><button id=makerOpen onclick="makerHome()"><b>● MAKER</b>譜面メーカー　▷</button><p id=best></p><details class="uiMore"><summary>記録・プロフィール・バックアップ</summary><div class="uiHub"><button type="button" onclick="openPlayerHub()">プロフィール・ローカルランキング</button><small id="hubSummary"></small><button type="button" onclick="openReplayHub()">リプレイ履歴</button><button type="button" onclick="openBackupHub()">バックアップ</button><button type="button" onclick="openProgressHub()">スコア推移・苦手分析</button></div></details><details id=songLook class="uiMore"><summary>楽曲別テーマ・背景</summary><label>テーマ<select id=songTheme onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="mint">ミント</option><option value="violet">紫</option><option value="amber">金</option><option value="blue">青</option></select></label><label>背景<select id=songBackdrop onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="aurora">オーロラ</option><option value="plain">暗色・低負荷</option></select></label><label>ジャケット（自作・利用許可済み画像のみ）<input id=jacketFile type=file accept="image/png,image/jpeg,image/webp" onchange="importJacket(this)"></label><button type=button onclick="removeJacket()">ジャケットを解除</button><small id=songLookStatus role=status></small></details></aside>
+<input id=file type=file accept="audio/*" hidden><small id=status role=status>MASTER は曲の変化に合わせて自動生成。端末内で処理します。</small><div class="uiLibrary"><button onclick="openAudioLibrary()">持ち込み曲一覧</button><button hidden id=local onclick="choose(2)">読み込んだ曲</button><button type="button" onclick="openSongLibrary()">楽曲検索・お気に入り</button></div><button id=makerOpen onclick="makerHome()"><b>● MAKER</b>譜面メーカー　▷</button><p id=best></p><details class="uiMore"><summary>記録・プロフィール・バックアップ</summary><div class="uiHub"><button type="button" onclick="openPlayerHub()">プロフィール・ローカルランキング</button><small id="hubSummary"></small><button type="button" onclick="openReplayHub()">リプレイ履歴</button><button type="button" onclick="openBackupHub()">バックアップ</button><button type="button" onclick="openProgressHub()">スコア推移・苦手分析</button></div></details><details id=songLook class="uiMore"><summary>楽曲別テーマ・背景</summary><label>テーマ<select id=songTheme onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="mint">ミント</option><option value="violet">紫</option><option value="amber">金</option><option value="blue">青</option></select></label><label>背景<select id=songBackdrop onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="aurora">オーロラ</option><option value="plain">暗色・低負荷</option></select></label><label>ジャケット（自作・利用許可済み画像のみ）<input id=jacketFile type=file accept="image/png,image/jpeg,image/webp" onchange="importJacket(this)"></label><button type=button onclick="removeJacket()">ジャケットを解除</button><small id=songLookStatus role=status></small></details></aside>
 <section><div class="uiStep"><span>02</span><h2>プレイ準備</h2><small>難易度・速度を決める</small></div><nav id=diff aria-label="難易度"><button>EASY</button><button>NORMAL</button><button>EXPERT</button><button>MASTER</button></nav>
 
 
@@ -249,8 +276,8 @@ input[type=range]{height:27px}
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-</details><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.17</small></div></section></article>
+<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>打鍵演出の量<select id=hitEffectLevel><option value="low">控えめ（おすすめ）</option><option value="high">多め（光・粒子）</option><option value="off">なし</option></select></label><small>演出のみを変更。ノーツのタイミング・判定は変わりません。</small><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
+</details><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.18</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -263,7 +290,7 @@ let maker=null
 const strokes=new Map(),takeLibrary=new Map()
 const recording=()=>maker?.record===true
 const songKey=()=>songNo===2?'file:'+trackId:'builtin:'+songNo
-const songTitle=()=>songNo===2?trackName:['PRISM DRIVE','LUNAR TIDE'][songNo]
+const songTitle=()=>songNo===2?displayTrackName(trackName):['PRISM DRIVE','LUNAR TIDE'][songNo]
 function makerPanel(html){
 state='maker'
 modal.innerHTML='<div class="studio"><div class="recTitle">●　ORBIT　/　MAKER</div><h3 id="makerSong"></h3>'+html+'</div>'
@@ -424,7 +451,7 @@ function applySongLook(){
  const theme=Object.hasOwn(songPalettes,row?.theme)?row.theme:'auto',background=['auto','aurora','plain'].includes(row?.background)?row.background:'auto';
  activeLook={accent:songPalettes[theme]||(songNo?'#79ceff':pink),background};
  $('songTheme').value=theme;$('songBackdrop').value=background;
- const cover=document.querySelector('.cover');cover.style.setProperty('--song-accent',activeLook.accent);cover.dataset.theme=theme==='auto'?'auto':'custom';
+ const cover=document.querySelector('.cover');cover.style.setProperty('--song-accent',activeLook.accent);cover.dataset.theme=theme==='auto'?'auto':'custom';cover.dataset.songType=songNo===2?'custom':'builtin';
  let jacket=null;try{jacket=localStorage.getItem('orbit.jacket.v1:'+songToken())}catch{}
  const img=$('songJacket');const valid=typeof jacket==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(jacket);img.hidden=!valid;if(valid)img.src=jacket;else img.removeAttribute('src');cover.dataset.jacket=valid?'yes':'no';
  $('songLookStatus').textContent='この楽曲専用・端末内保存';
@@ -448,9 +475,9 @@ $('diff').children[3].hidden=false
 
 $('masterInfo').hidden=level!==3
 if(level===3)$('masterInfo').textContent=i===2?analysis.info:'MASTER　'+masterNotes(i,60/[128,156][i],false).length+' NOTES　／　16分連打・同時押し・片手スライド'
-if(i!==0&&$('mode').selectedIndex===3)$('mode').selectedIndex=0
+if(i!==2)$('song').removeAttribute('title');if(i!==0&&$('mode').selectedIndex===3)$('mode').selectedIndex=0
 $('mode').options[3].disabled=i!==0
-$('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').innerHTML='MY<br><em>TRACK</em>';$('meta').textContent=Math.ceil(custom.duration)+' SEC　/　'+chart().length+' NOTES'}
+$('shiftCard').hidden=!isShift();Array.from($('tracks').children).forEach((b,j)=>b.className=i===j?'on':'');beat=60/[128,156][i];$('song').innerHTML=['PRISM<br><em>DRIVE</em>','LUNAR<br><em>TIDE</em>'][i];$('meta').textContent='0'+(i+1)+'　/　'+[128,156][i]+' BPM　 •　'+Math.ceil(96*beat)+' SEC';if(i===2){beat=.5;$('song').textContent=displayTrackName(trackName);$('song').title=trackName;$('local').textContent='♪ '+displayTrackName(trackName);$('local').title=trackName;$('meta').textContent=[trackDuration(custom.duration),trackBpm(analysis),chart().length+' NOTES'].filter(Boolean).join(' ／ ')}
 $('best').textContent=(isShift()?'SHIFT BEST　':'BEST　')+String(cfg[key()]||0).padStart(7,'0');[...$('diff').children].forEach((b,j)=>{b.className=j===level?'on':'';b.onclick=()=>{level=j;choose(i)}})}
 $('layoutMode').value=['auto','tablet','phone','native'].includes(cfg.layoutMode)?cfg.layoutMode:'auto';$('layoutMode').onchange=()=>{cfg.layoutMode=$('layoutMode').value;save();resize()};
 $('traceNotes').checked=cfg.traceNotes!==false;$('traceNotes').onchange=()=>{cfg.traceNotes=$('traceNotes').checked;save();choose(songNo)};
@@ -462,6 +489,40 @@ $('mode').onchange=()=>choose(songNo);choose(0);$('life').onchange=()=>choose(so
 for(let id of ['mirror','fx']){
 let el=$(id);el.checked=!!cfg[id];el.onchange=()=>{cfg[id]=el.checked;save()}}
 for(const [id,k,def] of [['hitGlow','glow',true],['comboGlow','comboFx',true],['hitVibrate','vibrate',false],['fastLabel','fast',true],['statsLabel','stats',true],['apIndicator','apIndicator',true]]){const el=$(id);el.checked=cfg[k]??def;el.onchange=()=>{cfg[k]=el.checked;save()}}
+// Visual-only feedback, independent from note clocks and scoring.
+function hitEffectPolicy(level,lowRender=false,reduced=false){
+ const mode=['low','high','off'].includes(level)?level:'low';
+ if(mode==='off')return {duration:0,particles:0,beam:0,shadow:0};
+ if(lowRender||reduced)return {duration:.13,particles:reduced?0:3,beam:.28,shadow:0};
+ return mode==='high'?{duration:.32,particles:12,beam:.85,shadow:14}:{duration:.20,particles:5,beam:.48,shadow:5};
+}
+function comboPulseScale(t,last,rate,enabled=true){
+ if(!enabled||!Number.isFinite(t)||!Number.isFinite(last)||!(rate>0))return 1;
+ const delta=(t-last)/rate;if(delta<0||delta>=.15)return 1;
+ return 1-.18*Math.pow(1-delta/.15,3);
+}
+function paintHitEffect(ctx,b,t,Y,lane,px,depth,policy,opacity,clockRate=1){
+ if(!policy.duration||!opacity||!(clockRate>0))return;
+ const u=(t-b.t)/clockRate/policy.duration;if(u<0||u>=1)return;
+ const x=px(b.x,1),r=Math.max(4,lane*b.w*.48),h=Math.min(depth*.20,r*.9)*(policy.beam+.15),fade=1-u;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ // Short bright judge-line flash and fine expanding outline.
+ ctx.globalAlpha=opacity*(.75*fade*fade);ctx.shadowColor=b.colour;ctx.shadowBlur=policy.shadow;
+ ctx.fillStyle=b.colour;ctx.fillRect(x-r,Y-2.3,r*2,4.6);ctx.shadowBlur=0;
+ ctx.strokeStyle=b.gold?'#ffe9a2':'#ffffff';ctx.lineWidth=Math.max(1,2.4*fade);
+ ctx.beginPath();ctx.ellipse(x,Y,r*(.6+.32*u),Math.max(2,5+10*u),0,0,Math.PI*2);ctx.stroke();
+ ctx.globalAlpha=opacity*.5*fade;ctx.fillStyle=b.colour;
+ const ray=Math.max(2,Math.min(9,r*.09));ctx.fillRect(x-ray/2,Y-h*fade,ray,h*fade);
+ for(let j=0;j<Math.min(policy.particles,b.q===0?12:b.q===1?7:3);j++){
+  const f=(j+1)/(policy.particles+1),xx=x+Math.sin(j*2.4+1.7)*r*(.24+.8*u),yy=Y-h*(.25+.7*f)*u;
+  const size=Math.max(1,Math.min(4,lane*.055)*fade);
+  ctx.save();ctx.translate(xx,yy);ctx.rotate(Math.PI/4);ctx.fillStyle=j%2?'#fff':b.colour;ctx.fillRect(-size/2,-size/2,size,size);ctx.restore();
+ }
+ ctx.restore();
+}
+
+$('hitEffectLevel').value=['low','high','off'].includes(cfg.hitEffectLevel)?cfg.hitEffectLevel:'low';
+$('hitEffectLevel').onchange=()=>{cfg.hitEffectLevel=$('hitEffectLevel').value;save()};
 function renderAlpha(k,min=0){let v=Number(cfg[k]??100);return Math.max(min,Math.min(100,Number.isFinite(v)?v:100))/100}
 for(const [k,min] of [['backAlpha',0],['roadAlpha',30],['noteAlpha',50],['holdAlpha',20],['effectAlpha',0]]){let el=$(k);el.value=renderAlpha(k,min)*100;$(k+'Val').value=el.value+'%';el.oninput=()=>{cfg[k]=+el.value;$(k+'Val').value=el.value+'%';save()}}
 $('lowRender').checked=cfg.lowRender===true;$('lowRender').onchange=()=>{cfg.lowRender=$('lowRender').checked;save();resize()}
@@ -1257,8 +1318,75 @@ finally{$('makerOpen').disabled=document.querySelector('.go').disabled=false;dec
 // Private audio library: IndexedDB, separate from JSON backups.
 function audioLibraryDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('orbit.audio.library.v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('tracks',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('別タブを閉じてください'))})}
 async function audioLibraryOp(mode,fn){let db=await audioLibraryDB();try{return await new Promise((resolve,reject)=>{let tx=db.transaction('tracks',mode),result;tx.oncomplete=()=>resolve(result);tx.onabort=tx.onerror=()=>reject(tx.error||Error('保存処理失敗'));try{fn(tx.objectStore('tracks'),v=>result=v,tx)}catch(e){tx.abort();reject(e)}})}finally{db.close()}}
-function storeLocalAudio(file){if(file.size>40*1024*1024)throw Error('1曲40MBまで');let id=file.name+file.size+file.lastModified;return audioLibraryOp('readwrite',(st,done,tx)=>{let r=st.getAll();r.onsuccess=()=>{let others=r.result.filter(x=>x.id!==id);if(others.length>=20||others.reduce((a,x)=>a+x.size,0)+file.size>200*1024*1024){tx.abort();return}st.put({id,name:file.name,size:file.size,modified:file.lastModified,type:file.type,blob:file});done(id)}})}
-async function openAudioLibrary(){if(state!=='menu'||$('file').disabled)return;let d=document.createElement('dialog');document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});let h=document.createElement('h2');h.textContent='端末内楽曲ライブラリ';d.append(h);let info=document.createElement('p');info.textContent='最大20曲・合計200MB。音源はバックアップ対象外です。';d.append(info);let close=document.createElement('button');close.textContent='閉じる';close.onclick=()=>d.close();d.append(close);d.showModal();try{let rows=await audioLibraryOp('readonly',(st,done)=>{let r=st.getAll();r.onsuccess=()=>done(r.result)});if(!d.open)return;for(let r of rows){let p=document.createElement('p'),name=document.createElement('span');name.textContent=r.name+' / '+(r.size/1048576).toFixed(1)+'MB ';p.append(name);let b=document.createElement('button');b.textContent='選択・解析';b.onclick=()=>{d.close();loadLocalAudio(new File([r.blob],r.name,{type:r.type,lastModified:r.modified}))};let del=document.createElement('button');del.textContent='音源を削除';del.onclick=async()=>{if(!confirm('保存音源のみ削除しますか？ 成績・譜面は残ります。'))return;del.disabled=true;try{await audioLibraryOp('readwrite',st=>st.delete(r.id));p.remove()}catch{del.disabled=false;info.textContent='削除できませんでした'}};p.append(b,del);d.append(p)}if(!rows.length)info.textContent+=' 保存曲なし。'}catch{info.textContent='ライブラリを開けませんでした。'}}
+function storeLocalAudio(file){if(file.size>40*1024*1024)throw Error('1曲40MBまで');let id=file.name+file.size+file.lastModified;return audioLibraryOp('readwrite',(st,done,tx)=>{let r=st.getAll();r.onsuccess=()=>{let others=r.result.filter(x=>x.id!==id);if(others.length>=20||others.reduce((a,x)=>a+x.size,0)+file.size>200*1024*1024){tx.abort();return}st.put({id,name:file.name,size:file.size,modified:file.lastModified,type:file.type,blob:file,savedAt:Date.now(),...(id===trackId?currentAudioSummary():{})});done(id)}})}
+function displayTrackName(name){
+ const title=String(name||'').replace(/\.(mp3|wav|m4a|aac|flac|ogg|opus|webm|mp4|wma|aif|aiff)$/i,'').trim();
+ return title||'持ち込み曲';
+}
+function audioTrackToken(id){
+ let h=0;for(const c of String(id))h=Math.imul(h,31)+c.charCodeAt(0)|0;
+ return 'MY-'+(h>>>0).toString(36);
+}
+function trackBpm(a){
+ const bpms=(a?.blocks||[]).map(b=>Math.round(60/b.period)).filter(v=>Number.isFinite(v)&&v>=25&&v<=500);
+ if(!bpms.length)return '';
+ const low=Math.min(...bpms),high=Math.max(...bpms);return low+(low===high?'':'–'+high)+' BPM';
+}
+function trackDuration(s){
+ if(!Number.isFinite(s)||s<=0)return '';
+ let n=Math.round(s);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+function currentAudioSummary(){
+ return {duration:custom?.duration||null,bpm:trackBpm(analysis)};
+}
+async function openAudioLibrary(){
+ if(state!=='menu'||$('file').disabled)return;
+ let d=document.createElement('dialog');d.id='audioLibraryDialog';d.setAttribute('aria-label','持ち込み曲一覧');
+ const add=(tag,text,parent=d)=>{const item=document.createElement(tag);if(text)item.textContent=text;parent.append(item);return item};
+ const heading=add('h2','持ち込み曲一覧');const info=add('p','音源はこの端末に保存。最大20曲・合計200MB。');
+ const controls=add('div','');controls.className='audioLibraryTools';
+ const search=add('input','',controls);search.type='search';search.placeholder='曲名で検索';search.setAttribute('aria-label','持ち込み曲を検索');
+ const sort=add('select','',controls);sort.setAttribute('aria-label','並べ替え');
+ for(const [value,label] of [['recent','最近保存した曲'],['name','曲名順'],['favorite','お気に入り優先']]){const o=add('option',label,sort);o.value=value}
+ const list=add('div','');list.className='audioLibraryList';const status=add('p','読み込み中…');status.setAttribute('role','status');
+ const bar=add('div','');bar.className='audioLibraryTools';
+ const importButton=add('button','＋ 曲を追加',bar);importButton.onclick=()=>{d.close();$('file').click()};
+ const close=add('button','閉じる',bar);close.onclick=()=>d.close();
+ document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+ let rows=[];
+ const norm=x=>String(x||'').normalize('NFKC').toLocaleLowerCase('ja');
+ function render(){
+  list.replaceChildren();let fav=songFavorites(),q=norm(search.value);
+  let visible=rows.filter(r=>norm(displayTrackName(r.name)).includes(q));
+  if(sort.value==='name')visible.sort((a,b)=>displayTrackName(a.name).localeCompare(displayTrackName(b.name),'ja'));
+  else if(sort.value==='favorite')visible.sort((a,b)=>Number(fav.includes(audioTrackToken(b.id)))-Number(fav.includes(audioTrackToken(a.id)))||(b.savedAt||b.modified||0)-(a.savedAt||a.modified||0));
+  else visible.sort((a,b)=>(b.savedAt||b.modified||0)-(a.savedAt||a.modified||0));
+  for(const r of visible){
+   const card=add('article','',list);card.className='audioLibraryCard';card.dataset.selected=String(r.id===trackId&&songNo===2);
+   const art=add('div','♫',card);art.className='audioLibraryArt';art.setAttribute('aria-hidden','true');
+   const token=audioTrackToken(r.id);try{const jacket=localStorage.getItem('orbit.jacket.v1:'+token);if(typeof jacket==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(jacket)){art.textContent='';const image=add('img','',art);image.alt='';image.src=jacket}}catch{}
+   const body=add('div','',card);body.className='audioLibraryBody';
+   const title=add('strong',displayTrackName(r.name),body);title.title=r.name;
+   const detail=[trackDuration(r.duration),typeof r.bpm==='string'?r.bpm:'',Number.isFinite(r.size)?(r.size/1048576).toFixed(1)+' MB':''].filter(Boolean);
+   if(!r.duration)detail.unshift('選択後に解析');
+   add('small',detail.join(' ／ ')+(r.id===trackId&&songNo===2?' ／ 選択中':''),body);
+   const buttons=add('div','',body);buttons.className='audioLibraryActions';
+   const play=add('button',r.id===trackId&&custom?'選曲':'選択・解析',buttons);
+   play.onclick=async()=>{d.close();if(r.id===trackId&&custom)choose(2);else await loadLocalAudio(new File([r.blob],r.name,{type:r.type,lastModified:r.modified}));
+    if(r.id===trackId&&custom&&songNo===2)try{const meta=currentAudioSummary();await audioLibraryOp('readwrite',st=>{let req=st.get(r.id);req.onsuccess=()=>{if(req.result)st.put({...req.result,...meta})}})}catch{}
+   };
+   const star=add('button',fav.includes(token)?'★':'☆',buttons);star.setAttribute('aria-label',displayTrackName(r.name)+' お気に入り');star.setAttribute('aria-pressed',String(fav.includes(token)));
+   star.onclick=()=>{try{const f=songFavorites(),next=f.includes(token)?f.filter(x=>x!==token):[...f,token];if(next.length>10000)throw Error('limit');localStorage.setItem('orbit.favorites.v1',JSON.stringify(next));render()}catch{status.textContent='お気に入りを保存できませんでした'}};
+   const del=add('button','削除',buttons);
+   del.onclick=async()=>{if(!confirm('保存音源のみ削除しますか？ 成績・譜面は残ります。'))return;del.disabled=true;try{await audioLibraryOp('readwrite',st=>st.delete(r.id));rows=rows.filter(x=>x.id!==r.id);render()}catch{del.disabled=false;status.textContent='削除できませんでした'}};
+  }
+  status.textContent=visible.length+' / '+rows.length+' 曲'+(!rows.length?'　曲を追加してください。':'');
+ }
+ search.oninput=sort.onchange=render;
+ try{rows=await audioLibraryOp('readonly',(st,done)=>{let r=st.getAll();r.onsuccess=()=>done(r.result)});if(d.open)render()}
+ catch{status.textContent='ライブラリを開けませんでした。'}
+}
+
 // Four sixteenth-note cells per beat. Uppercase letters are chord accents.
 function masterNotes(song,seconds,shift){
 const bars=[
@@ -1588,7 +1716,7 @@ const replay=session?.kind==='REPLAY', complete=!fail&&comboLimit>0&&count.reduc
 const ap=complete&&count[0]===comboLimit,fc=complete&&maxCombo===comboLimit;
 const title=replay?(session.mismatch?'REPLAY / 再現差あり':'REPLAY / 記録一致'):auto?'AUTO':fail?'FAILED':ap?'ALL PERFECT':fc?'FULL COMBO':'CLEAR';
 const celebration=!replay&&!auto&&!maker&&!practice&&!session&&cfg.comboFx!==false&&$('fx').checked&&(ap||fc);
-modal.innerHTML='<section class="resultHero '+(celebration?(ap?'resultAP':'resultFC'):'')+'"><b>'+['PRISM DRIVE','LUNAR TIDE','MY TRACK'][songNo]+' / '+(maker?'MY CHART':$('diff').children[level].textContent)+'</b><h2>'+title+'</h2><small>'+(precisionRules()?'精密判定':'旧ORBIT判定')+'</small><div class="resultScore">'+s.toLocaleString()+'</div><p>MAX COMBO　'+maxCombo+' / '+comboLimit+'</p></section><div class="resultCounts">'+(precisionRules()?[0,1,2,4,3]:[0,1,2,3]).map(i=>'<div><small>'+GRADE_NAMES[i]+'</small><strong>'+count[i]+'</strong></div>').join('')+'</div>' +resultMode()+shiftSummary()+graph()+suggestion()+resultExtras()+'<p>'+(maker?'自作譜面 ／ 通常成績には含まれません':auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p>'+(maker?'<button onclick="takeReview(maker.row)">自作譜面へ</button> ':'')+'<button onclick="menu()">選曲へ</button> <button onclick="retryRound()">リトライ</button>';modal.showModal()}
+modal.innerHTML='<section class="resultHero '+(celebration?(ap?'resultAP':'resultFC'):'')+'"><b id="resultSongTitle"></b><h2>'+title+'</h2><small>'+(precisionRules()?'精密判定':'旧ORBIT判定')+'</small><div class="resultScore">'+s.toLocaleString()+'</div><p>MAX COMBO　'+maxCombo+' / '+comboLimit+'</p></section><div class="resultCounts">'+(precisionRules()?[0,1,2,4,3]:[0,1,2,3]).map(i=>'<div><small>'+GRADE_NAMES[i]+'</small><strong>'+count[i]+'</strong></div>').join('')+'</div>' +resultMode()+shiftSummary()+graph()+suggestion()+resultExtras()+'<p>'+(maker?'自作譜面 ／ 通常成績には含まれません':auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p>'+(maker?'<button onclick="takeReview(maker.row)">自作譜面へ</button> ':'')+'<button onclick="menu()">選曲へ</button> <button onclick="retryRound()">リトライ</button>';$('resultSongTitle').textContent=songTitle()+' / '+(maker?'MY CHART':$('diff').children[level].textContent);modal.showModal()}
 function tune(id,value){
 if(roundData&&['offset','speed'].includes(id)&&Number($(id).value)!==Number(value))roundData.settingsChanged=true;
 let el=$(id);el.value=value;el.oninput()
@@ -1841,31 +1969,6 @@ ctx.shadowBlur=0
 for(let i=0;i<=12;i++)strip(i-.012,i+.012,1-half,1+half,'#ebc8ff80')
 }else {ctx.shadowBlur=15;ctx.shadowColor=mint;strip(0,12,.996,1.006,mint);ctx.shadowBlur=0}
 for(let i=0;i<4;i++)label(keys[i].toUpperCase(),px(i*3+1.5,1.065),Y+H*.093,Math.min(19,H*.04),'#ccdafd')
-if(cinematic&&cfg.glow!==false&&!cfg.lowRender){
-ctx.save();ctx.globalCompositeOperation='lighter'
-for(let b of burst){
-let u=(t-b.t)/.32;if(u<0||u>=1)continue
-let x=px(b.x,1),radius=lane*b.w*.56,h=Math.min(depth*.44,radius*1.6)
-let light=ctx.createLinearGradient(0,Y-h,0,Y+half*depth)
-light.addColorStop(0,b.colour+'00');light.addColorStop(.82,b.colour+'6a');light.addColorStop(1,b.colour+'00')
-ctx.globalAlpha=renderAlpha('effectAlpha')*.68*(1-u)**2
-rect(x-radius,Y-h,radius*2,h+half*depth,light)
-ctx.shadowBlur=18;ctx.shadowColor=b.colour
-rect(x-radius,Y-2,radius*2,4,b.colour)
-ctx.shadowBlur=0
-if(b.q===0){ctx.globalAlpha=renderAlpha('effectAlpha')*.65*(1-u);ctx.strokeStyle=b.gold?'#ffe461':'#ffffff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,Y,radius*(.7+u),Math.max(2,12*u),0,0,Math.PI*2);ctx.stroke();}
-if(b.kind==='flick'){ctx.globalAlpha=renderAlpha('effectAlpha')*.7*(1-u);ctx.strokeStyle=b.colour;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-radius*.35,Y-h*u);ctx.lineTo(x,Y-h*u-10);ctx.lineTo(x+radius*.35,Y-h*u);ctx.stroke();}
-if(b.kind==='hold'){ctx.globalAlpha=renderAlpha('effectAlpha')*.5*(1-u);rect(x-radius*.12,Y-h*u,radius*.24,h*u,b.colour);}
-ctx.globalAlpha=renderAlpha('effectAlpha')*.68*(1-u)**2;
-for(let j=0;j<(b.q===0?12:b.q===1?7:3);j++){
-ctx.save()
-ctx.translate(x+radius*Math.sin(j*7.7)*(.55+.48*u),Y-h*(.3+.7*(j%5)/4)*u)
-ctx.rotate(j+u*4);let r=(1-u)*Math.min(5,lane*.12)
-rect(-r/2,-r,r,r*2,j%2?'white':b.colour);ctx.restore()
-}
-}
-ctx.restore()
-}
 function cap(x,w,z,col,f,dir=0,gold=false){
 let size=cinematic?Math.max(.12,scale(z)):.38+.62*scale(z),h=cinematic?half*size:(7+2*scale(z))/depth
 if(cinematic&&z<0)return
@@ -1933,15 +2036,18 @@ ctx.save();ctx.beginPath();ctx.arc(cx,Y,r,0,Math.PI*2);ctx.strokeStyle=n.retake|
 if(n.retake)label('押し直す',cx,Y-r-11,13,'#ffd274');else if(u>=1)label(n.tailFlick?'フリック':'離す',cx,Y-r-11,13,'#ffe46b')
 ctx.restore()}}
 cap(pos(n,u),n.w,z,n.d?ribbonInk:n.gold?'#ffce32':n.f?pink:'#dceaff',n.f||!!(n.tailFlick&&ribbonActive&&u>=1),n.tailFlick&&ribbonActive&&u>=1?n.tailDir:n.dir,n.gold&&!failed)}
-ctx.globalAlpha=1;burst=burst.filter(b=>t-b.t<.34)
+ctx.globalAlpha=1;burst=burst.filter(b=>t-b.t<.34*rate)
 for(let [l,,y] of fingers.values()){
 let x=px(l,1)
 ctx.globalAlpha=.22;strip(l-.55,l+.55,.65,1.4,mint);ctx.globalAlpha=1
 ctx.strokeStyle=mint;ctx.lineWidth=2
 for(let [a,b,r] of [[x,Y,15],[x,y,27]]){ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.stroke()}
 }
-if((!cinematic||cfg.lowRender)&&cfg.glow!==false)for(let b of burst){let u=Math.max(0,t-b.t)/.34;ctx.globalAlpha=renderAlpha('effectAlpha')*(1-u)
-for(let j=0;j<(cfg.lowRender?4:b.q===0?14:b.q===1?8:3);j++){let a=j*2.4;rect(px(b.x,1)+Math.cos(a)*u*lane*1.6,Y-u*(60+j*7),4,9,b.gold?'#ffe461':j%2?accent:mint)}ctx.globalAlpha=1}
+if(cfg.glow!==false){
+ const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const p=hitEffectPolicy(cfg.hitEffectLevel,cfg.lowRender,reduced);
+ for(const b of burst)paintHitEffect(ctx,b,t,Y,lane,px,depth,p,renderAlpha('effectAlpha'),rate);
+}
 drawGhostTrace(t);
 if(recording()){drawRecording(t,C,Y,px);return}
 let openHUD=cinematic&&W>=540&&!shifting&&!portraitPlay
@@ -1951,17 +2057,19 @@ if(shifting)drawShift(t);label(String(score()).padStart(7,'0'),portraitPlay?Math
 let wide=W>=(shifting?540:580)&&W>H,len=wide?Math.min(210,W*.5-200):Math.min(210,W*.36),left=W-69-len
 label((auto?'AUTO':practice?'FREE':'LIFE')+'   '+hp+' / '+limit,left+len/2,24,12)
 rect(left,32,len,8,'#363654');rect(left,32,len*hp/limit,8,hp/limit<=.3?pink:mint)
-if(combo&&cfg.comboFx!==false){
+if(combo){
 let rank=Math.min(3,Math.floor(combo/20)),color=cfg.apIndicator!==false&&!auto&&!practice&&!count.slice(1).some(Boolean)?'#ffe461':cfg.apIndicator!==false&&!auto&&!practice&&!count.slice(2).some(Boolean)?mint:['white',mint,'#ff95ce','#ffe461'][rank]
-let pop=Math.max(0,1-(t-lastHit)*7)
-if(rank&&$('fx').checked&&activeLook.background!=='plain'&&!cfg.lowRender){ctx.globalAlpha=.45+pop*.4
+let pop=Math.max(0,1-(t-lastHit)/rate*7),comboScale=comboPulseScale(t,lastHit,rate,cfg.comboFx!==false&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))
+if(rank&&cfg.comboFx!==false&&$('fx').checked&&activeLook.background!=='plain'&&!cfg.lowRender){ctx.globalAlpha=.45+pop*.4
 for(let j=0;j<rank;j++)for(let side of [-1,1]){
 let x=side<0?j*7:W-5-j*7;rect(x,H*.56-H*.11*rank,4,H*.12*rank,color)}
 ctx.globalAlpha=1}
-if(openHUD){label('COMBO',W*.855,H*.40,Math.min(17,H*.038),'#e4cdff');label(combo,W*.855,H*.49,Math.min(55,H*.081)+pop*3,color)}
-else if(portraitPlay){label(combo+' COMBO',C,Math.max(100,Y-65),Math.min(22,W*.055),color)}else if(W<540){label(combo+' COMBO',W*.5,Math.min(H-5,Y+H*.23),13,color)}else if(wide)label(combo+' COMBO',C-56,35,15+pop*2,color);else{label(combo,C,H*.34,36+rank*2+pop*3,color);label('COMBO',C,H*.34+17,12,color)}}
+if(openHUD){label('COMBO',W*.855,H*.39,Math.min(19,H*.038),'#e4cdff');label(combo,W*.855,H*.49,Math.min(70,H*.092)*comboScale,color)}
+else if(portraitPlay){label('COMBO',C,Math.max(72,Y-113),Math.min(15,W*.042),'#e4cdff');label(combo,C,Math.max(94,Y-78),Math.min(42,W*.095)*comboScale,color)}
+else if(W<540){label(combo+' COMBO',C,Math.min(H-8,Y+H*.23),Math.min(22,W*.052)*comboScale,color)}
+else if(wide){label(combo+' COMBO',C-75,37,Math.min(26,W*.045)*comboScale,color)}
+else{label(combo,C,H*.34,Math.min(54,W*.078)*comboScale,color);label('COMBO',C,H*.34+22,13,color)}}
 if(combo&&cfg.comboFx!==false&&$('fx').checked&&t<milestoneUntil&&t>=milestoneUntil-.85){label(milestoneValue+' COMBO!',C,Math.max(75,H*.18),Math.min(25,W*.055),'#ffe461')}
-if(combo&&cfg.comboFx===false)label(combo+' COMBO',C,48,13)
 if(t<until&&portraitPlay)label(message,C,Y-35,Math.min(22,W*.055),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
 else if(t<until&&W<540)label(message,C,Y+H*.16,13,message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
 else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint);ctx.shadowBlur=0}
@@ -4903,7 +5011,7 @@ function openSongLibrary(){
  add('h3','楽曲ライブラリ');const search=add('input','');search.type='search';search.placeholder='曲名・ファイル名で検索';search.setAttribute('aria-label','楽曲検索');
  const sort=add('select','');sort.setAttribute('aria-label','並べ替え');for(const [v,t] of [['default','標準順'],['name','曲名順'],['favorite','お気に入り優先'],['score','最高得点順']]){const o=add('option',t,sort);o.value=v;}
  const label=add('label','');const only=add('input','',label);only.type='checkbox';label.append(' お気に入りのみ');const list=add('div',''),status=add('small','');status.setAttribute('role','status');
- const rows=[{i:0,id:'PRISM',name:'PRISM DRIVE'},{i:1,id:'LUNAR',name:'LUNAR TIDE'}];if(custom){let h=0;for(const c of trackId)h=Math.imul(h,31)+c.charCodeAt(0)|0;rows.push({i:2,id:'MY-'+(h>>>0).toString(36),name:trackName});}
+ const rows=[{i:0,id:'PRISM',name:'PRISM DRIVE'},{i:1,id:'LUNAR',name:'LUNAR TIDE'}];if(custom){let h=0;for(const c of trackId)h=Math.imul(h,31)+c.charCodeAt(0)|0;rows.push({i:2,id:'MY-'+(h>>>0).toString(36),name:displayTrackName(trackName)});}
  const runs=hubRuns();for(const r of rows)r.best=Math.max(0,...runs.filter(x=>x.song===r.id).map(x=>x.score));
  const norm=x=>x.normalize('NFKC').toLocaleLowerCase('ja');
  function render(){list.replaceChildren();const fav=songFavorites(),q=norm(search.value.trim());let visible=rows.filter(r=>norm(r.name).includes(q)&&(!only.checked||fav.includes(r.id)));if(sort.value==='name')visible.sort((a,b)=>a.name.localeCompare(b.name,'ja'));if(sort.value==='favorite')visible.sort((a,b)=>Number(fav.includes(b.id))-Number(fav.includes(a.id))||a.i-b.i);if(sort.value==='score')visible.sort((a,b)=>b.best-a.best||a.i-b.i);for(const r of visible){const line=add('div','',list),play=add('button',r.name+(r.i===songNo?'（選択中）':'')+' / BEST '+r.best.toLocaleString(),line);play.onclick=()=>{if(state!=='menu'||(r.i===2&&!custom))return;d.close();choose(r.i)};const star=add('button',fav.includes(r.id)?'★ 解除':'☆ 登録',line);star.setAttribute('aria-pressed',String(fav.includes(r.id)));star.setAttribute('aria-label',r.name+' お気に入り'+(fav.includes(r.id)?'解除':'登録'));star.onclick=()=>{try{const f=songFavorites();const next=f.includes(r.id)?f.filter(x=>x!==r.id):[...f,r.id];if(next.length>10000)throw Error('limit');localStorage.setItem('orbit.favorites.v1',JSON.stringify(next));status.textContent='保存しました';render()}catch{status.textContent='お気に入りを保存できませんでした'}};}if(!visible.length)add('p','該当する楽曲がありません。',list);}
