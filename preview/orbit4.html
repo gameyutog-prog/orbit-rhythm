@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.23</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.24</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -373,8 +373,61 @@ input[type=range]{height:27px}
 @media(max-width:480px){#uiAudioGuideDialog{padding:12px}#uiAudioGuideDialog .uiGuidePart{padding:11px}#uiAudioGuideDialog .uiGuideExamples{grid-template-columns:1fr}#uiAudioGuideDialog h3{font-size:15px}#uiAudioGuideDialog li,#uiAudioGuideDialog p{font-size:13px}}
 
 #uiPackDialog{width:min(720px,95vw);max-width:none;max-height:92dvh;overflow:auto;border:1px solid #71698f;border-radius:16px;background:#18172a;padding:18px;text-align:left}#uiPackDialog button{transform:none;border-radius:8px;min-height:42px}#uiPackDialog p{line-height:1.6;font-size:13px;color:#d6d3e8}#uiPackDialog #uiPackRows{max-height:270px;overflow:auto;display:grid;gap:6px;margin:12px 0}#uiPackDialog #uiPackRows label{display:flex;justify-content:flex-start;align-items:center;gap:8px;padding:10px;margin:0;background:#25233c;border-radius:8px;overflow-wrap:anywhere}#uiPackDialog input[type=file]{max-width:100%}#uiPackDialog #uiPackExport,#uiPackDialog #uiPackApply{width:100%;background:#71ffdf;color:#151429;margin:8px 0}#uiPackDialog button:disabled{opacity:.45}#uiPackDialog #uiPackStatus{padding:10px;background:#272f3c;border-radius:8px;color:#a3ffec}
+/* Three-column jacket library + large song preview and difficulty controls. */
+#home .uiShelfLayout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+#home .uiShelfLeft{min-width:0}
+#home #uiShelfGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#home .uiSongCard{border-radius:10px;transition:transform .16s,border-color .16s,box-shadow .16s}
+#home .uiSongCard[data-selected=true]{outline:2px solid #71ffdf;outline-offset:1px;box-shadow:0 0 20px #71ffdf30}
+#home .uiSongPick{height:100%;min-height:0}
+#home .uiShelfArt{aspect-ratio:1}
+#home .uiShelfArt strong{font-size:clamp(15px,2.7vw,29px)}
+#home .uiSongCardText{min-height:82px;padding:8px;width:100%}
+#home .uiSongCardText h3{font-size:13px;line-height:1.25;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home .uiSongCardText small{font-size:9px;line-height:1.2;display:block}
+#home .uiSongCardText p{font-size:10px;margin:0;line-height:1.3}
+#home .uiSongCardText .uiRankChips{display:none}
+#home .uiSongStar{top:5px;right:5px;min-height:34px;min-width:34px;font-size:18px}
+#home #uiShelfDetail{min-width:0;border:1px solid #716692;border-radius:18px;background:linear-gradient(150deg,#24203d,#17172a 65%);padding:18px;box-shadow:0 10px 35px #0006;position:sticky;top:14px}
+#home #uiShelfHeroArt{width:100%;max-width:352px;margin:0 auto;aspect-ratio:1;border-radius:13px;box-shadow:0 12px 30px #0007;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#31518b,#604da1);position:relative}
+#home #uiShelfHeroArt[data-art="PRISM"]{background:linear-gradient(135deg,#493087,#ae5595 65%,#87eddf)}
+#home #uiShelfHeroArt[data-art="LUNAR"]{background:linear-gradient(135deg,#252862,#5e7fbc 65%,#98e3ff)}
+#home #uiShelfHeroArt strong{font:italic 900 clamp(35px,6vw,64px)/1 Arial;color:#fff;text-shadow:3px 3px #19142c66}
+#home #uiShelfHeroArt img{width:100%;height:100%;object-fit:cover}
+#home #uiShelfHeroTitle{color:white;font:800 clamp(18px,3vw,28px)/1.3 system-ui;margin:16px 0 4px;text-align:center;overflow-wrap:anywhere}
+#home #uiShelfHeroMeta{font-size:12px;text-align:center;margin:0 0 14px;color:#c5bfd7;line-height:1.5}
+#home .uiShelfDetailLabel{color:#8affeb;font-size:12px;font-weight:800;margin:11px 0 8px;letter-spacing:.07em}
+#home #uiShelfDiff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#home #uiShelfDiff button{font:800 12px system-ui;min-height:46px;color:#fff;border-color:#746c92;padding:4px 2px}
+#home #uiShelfDiff button.on{background:#71ffdf;color:#16172a;outline:2px solid #fff;outline-offset:-4px}
+#home #uiShelfDiff button:last-child.on{background:#cba7ff}
+#home #uiShelfRankHint{font-size:12px;color:#c9c4dc;line-height:1.5;margin:8px 0 12px}
+#home #uiShelfDecide{width:100%;min-height:57px;font-size:19px;font-weight:850;background:linear-gradient(100deg,#ffe461,#ffbc75);color:#191827;box-shadow:0 4px 0 #a76b39;border:0}
+#home #uiShelfDecide:disabled{opacity:.45}
+#home .uiScreenEnter{animation:orbitScreenEnter .26s cubic-bezier(.2,.8,.2,1) both}
+#home .uiDetailEnter{animation:orbitDetailEnter .18s ease-out both}
+body:not(.playing) dialog[open]{animation:orbitDialogEnter .22s cubic-bezier(.2,.8,.2,1) both}
+body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-out both}
+#home button:active,body:not(.playing) dialog button:active{transform:scale(.965);transition:transform .08s ease-out}
+@keyframes orbitScreenEnter{from{opacity:0;translate:9px 10px;scale:.99}to{opacity:1;translate:0 0;scale:1}}
+@keyframes orbitDetailEnter{from{opacity:.65;translate:7px 0}to{opacity:1;translate:0 0}}
+@keyframes orbitDialogEnter{from{opacity:0;scale:.975;translate:0 9px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes orbitBackdropEnter{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){
+ #home .uiShelfLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+ #home #uiShelfGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #home .uiSongCardText{min-height:70px;padding:6px}
+ #home .uiSongCardText h3{font-size:11px}
+ #home .uiSongCardText p{font-size:9px}
+ #home #uiShelfDetail{padding:12px;position:static}
+ #home #uiShelfHeroArt{max-width:220px}
+ #home #uiShelfDiff button{min-height:44px;font-size:11px}
+ #home #uiShelfDecide{min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){#home .uiScreenEnter,#home .uiDetailEnter,body:not(.playing) dialog[open],body:not(.playing) dialog[open]::backdrop{animation:none}#home button:active,body:not(.playing) dialog button:active{transform:none}}
+
 </style>
-<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.25.23</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
+<canvas id=c></canvas><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.25.24</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
 <div id="uiLanding">
  <div class="uiLandingHero"><div class="uiLandingKicker">RHYTHM GAME / ORBIT</div><h1>音楽を選んで、<br>リズムに乗ろう。</h1><p>内蔵曲から遊ぶか、自分の曲で自動譜面を作ろう。</p></div>
  <div class="uiLandingChoices">
@@ -385,7 +438,7 @@ input[type=range]{height:27px}
 <div id="uiSongShelf" hidden>
  <div class="uiShelfHeading"><button class="uiBack" onclick="uiShowScreen('landing')">‹ ホーム</button><div><h2>曲を選ぶ</h2><small>内蔵曲と持ち込み曲</small></div><button class="uiAdd" onclick="uiImport()">＋ 新規追加</button></div>
  <div class="uiShelfTools"><input type="search" id="uiShelfSearch" aria-label="曲名検索" placeholder="曲名で検索"><select id="uiShelfFilter" aria-label="曲の種類"><option value="all">すべての曲</option><option value="builtin">内蔵曲</option><option value="custom">持ち込み曲</option><option value="favorite">お気に入り</option></select><select id="uiShelfSort" aria-label="曲の並び順"><option value="default">標準順</option><option value="name">曲名順</option><option value="favorite">お気に入り優先</option></select></div>
- <p id="uiShelfStatus" role="status"></p><div id="uiShelfGrid"></div><button class="uiManage" onclick="openAudioLibrary()">保存した音源を管理　›</button> <button class="uiManage" onclick="openLibraryPack()">曲・譜面をまとめて引き継ぐ　›</button>
+ <div class="uiShelfLayout"><div class="uiShelfLeft"><p id="uiShelfStatus" role="status"></p><div id="uiShelfGrid" role="group" aria-label="ジャケット曲一覧"></div><button class="uiManage" onclick="openAudioLibrary()">保存した音源を管理　›</button> <button class="uiManage" onclick="openLibraryPack()">曲・譜面をまとめて引き継ぐ　›</button></div><div id="uiShelfDetail" aria-label="選択した曲の詳細"><div id="uiShelfHeroArt" data-art="CUSTOM"></div><h3 id="uiShelfHeroTitle">曲を選んでください</h3><p id="uiShelfHeroMeta"></p><div class="uiShelfDetailLabel">DIFFICULTY ／ 難易度</div><nav id="uiShelfDiff" aria-label="曲の難易度"><button onclick="pickShelfDifficulty(0)" aria-pressed="false">EASY</button><button onclick="pickShelfDifficulty(1)" aria-pressed="false">NORMAL</button><button onclick="pickShelfDifficulty(2)" aria-pressed="false">EXPERT</button><button onclick="pickShelfDifficulty(3)" aria-pressed="false">MASTER</button></nav><p id="uiShelfRankHint">曲と難易度を選んで決定。</p><button id="uiShelfDecide" onclick="decideShelfSong()" disabled>決定　▶</button></div></div>
 </div>
 <article id="uiPreparation"><aside><button type="button" class="uiBack uiPrepBack" onclick="uiShowScreen('songs')">‹ 曲一覧へ</button><div class="uiStep"><span>01</span><h2>選択した曲</h2><small>曲を変更できます</small></div><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
 <svg class=art viewBox="0 0 500 450" preserveAspectRatio="xMaxYMid meet" aria-label="ヘッドホンを着けた黒猫の切り絵">
@@ -422,7 +475,7 @@ input[type=range]{height:27px}
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.23</small></div></section></article>
+</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.24</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiPackDialog" aria-label="曲・譜面の引き継ぎ"><div class="uiDialogHead"><h2>曲・譜面の引き継ぎ</h2><button type="button" onclick="$('uiPackDialog').close()">✕ 閉じる</button></div><p>保存された複数の音楽、ジャケット、採用・保存譜面、自作譜面をまとめて一つのファイルにします。音源は外部に送信されません。新しいパソコンや端末で同じファイルを読み込むと、保存曲が追加されます。</p><h3>1. この端末から書き出す</h3><nav><button id="uiPackAll">すべて選択</button><button id="uiPackNone">選択解除</button></nav><div id="uiPackRows"></div><button id="uiPackExport" type="button" disabled>選んだ曲を引き継ぎファイルに保存</button><h3>2. 新しい端末で読み込む</h3><p>作成した .orbitpack をUSBメモリなど自分の使える方法で移動し、新しい端末のORBITで選びます。既に保存済みの曲は上書きしません。</p><label>引き継ぎファイル<input id="uiPackInput" type="file" accept=".orbitpack,application/x-orbit-library"></label><button id="uiPackApply" type="button" disabled>検査済みの曲を追加する</button><p id="uiPackStatus" role="status" aria-live="polite"></p><small>設定や成績の移行は別の「バックアップ」を使用。本機能は音源・ジャケット・譜面を移す機能です。</small></dialog><dialog id="uiAudioGuideDialog" aria-label="音楽の入れ方ガイド">
  <div class="uiDialogHead"><h2>音楽の入れ方ガイド</h2><button type="button" onclick="$('uiAudioGuideDialog').close()">✕ 閉じる</button></div>
@@ -462,7 +515,7 @@ input[type=range]{height:27px}
  </section>
  <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
 </dialog>
-<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.23</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAVの用意、Scratchから音を取る方法</button><h3>1. 音楽ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*" aria-label="音楽ファイル"><p id="uiImportAudioName"></p></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button></div><small>ORBIT Rhythm Lab / 2026.12.25.24</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -5517,12 +5570,44 @@ function resultExtras(){
 }
 // Screen/navigation presentation only. Existing chart engine and controls are reused.
 let orbitShelfRows=[],orbitShelfRequest=0;
+let shelfSelectionKey='',shelfDifficulty=1,shelfSelectedRow=null;
+function shelfRowKey(r){return r.kind==='builtin'?r.token:'file:'+r.id}
+function paintShelfArt(box,r,large=false){
+ box.replaceChildren();box.dataset.art=r.kind==='builtin'?r.token:'CUSTOM';
+ let jacket=null;try{const x=localStorage.getItem('orbit.jacket.v1:'+r.token);if(typeof x==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x))jacket=x}catch{}
+ if(jacket){const img=document.createElement('img');img.alt=large?r.title+'のジャケット':'';img.src=jacket;box.append(img)}
+ else{const mark=document.createElement('strong');mark.textContent=r.side;box.append(mark)}
+}
+function renderShelfDetail(r){
+ shelfSelectedRow=r||null;const pane=$('uiShelfDetail'),art=$('uiShelfHeroArt');
+ $('uiShelfDecide').disabled=!r;
+ if(!r){$('uiShelfHeroTitle').textContent='曲を選んでください';$('uiShelfHeroMeta').textContent='';art.replaceChildren();art.dataset.art='CUSTOM';return}
+ $('uiShelfHeroTitle').textContent=r.title;$('uiShelfHeroMeta').textContent=[r.kind==='builtin'?'内蔵曲':r.saved?'持ち込み曲・保存済み':'持ち込み曲・未保存',r.bpm,r.duration].filter(Boolean).join(' ／ ');
+ $('uiShelfRankHint').textContent=r.kind==='custom'&&shelfDifficulty===3?'MASTER：音源に合わせた自動譜面・上級設定を利用できます。':'難易度を選んで決定するとプレイ準備に進みます。';
+ paintShelfArt(art,r,true);
+ for(let i=0;i<4;i++){const b=$('uiShelfDiff').children[i];b.classList.toggle('on',i===shelfDifficulty);b.setAttribute('aria-pressed',String(i===shelfDifficulty))}
+ pane.classList.remove('uiDetailEnter');void pane.offsetWidth;pane.classList.add('uiDetailEnter');
+}
+function pickShelfDifficulty(i){if(!Number.isInteger(i)||i<0||i>3)return;shelfDifficulty=i;if(shelfSelectedRow)renderShelfDetail(shelfSelectedRow)}
+async function decideShelfSong(){
+ const r=shelfSelectedRow;if(!r||state!=='menu'||$('file').disabled)return;
+ level=shelfDifficulty;uiShowScreen('prepare');
+ if(r.i!==2||r.id===trackId&&custom){choose(r.i);return}
+ if(!r.raw?.blob){$('status').textContent='音源を開けませんでした。';return}
+ await loadLocalAudio(new File([r.raw.blob],r.raw.name,{type:r.raw.type,lastModified:r.raw.modified}));
+ if(r.id===trackId&&songNo===2&&custom)try{const meta=currentAudioSummary();await audioLibraryOp('readwrite',st=>{let req=st.get(r.id);req.onsuccess=()=>{if(req.result)st.put({...req.result,...meta})}})}catch{}
+}
+function pageEntrance(node){
+ if(!node)return;node.classList.remove('uiScreenEnter');void node.offsetWidth;node.classList.add('uiScreenEnter');
+}
+
 function uiShowScreen(screen){
  if(state!=='menu'||!['landing','songs','prepare'].includes(screen))return;
  if($('file').disabled&&screen!=='prepare')return;
  homeEl.dataset.screen=screen;
  $('uiLanding').hidden=screen!=='landing';$('uiSongShelf').hidden=screen!=='songs';
- if(screen==='songs')uiRefreshShelf();
+ if(screen==='songs'){shelfDifficulty=level;shelfSelectionKey=songNo===2&&custom?'file:'+trackId:songNo===1?'LUNAR':'PRISM';uiRefreshShelf()}
+ pageEntrance(screen==='landing'?$('uiLanding'):screen==='songs'?$('uiSongShelf'):$('uiPreparation'));
  window.scrollTo({top:0,behavior:'instant'});
 }
 async function squareJacketData(file,fit='crop'){
@@ -5613,13 +5698,13 @@ function uiRenderShelf(){
   (filter==='all'||filter==='favorite'&&fav.includes(r.token)||filter==='builtin'&&r.kind==='builtin'||filter==='custom'&&r.kind==='custom'));
  if(sort==='name')rows.sort((a,b)=>a.title.localeCompare(b.title,'ja'));
  else if(sort==='favorite')rows.sort((a,b)=>Number(fav.includes(b.token))-Number(fav.includes(a.token)));
+ if(!rows.some(r=>shelfRowKey(r)===shelfSelectionKey))shelfSelectionKey=rows.length?shelfRowKey(rows[0]):'';
  const add=(tag,text,parent)=>{const x=document.createElement(tag);if(text)x.textContent=text;parent.append(x);return x};
  for(const r of rows){
-  const card=add('div','',grid);card.className='uiSongCard';card.dataset.kind=r.kind;card.dataset.selected=String(songNo===r.i&&(r.i!==2||r.id===trackId));
-  const pick=add('button','',card);pick.className='uiSongPick';pick.setAttribute('aria-label',r.title+' を選曲');
+  const card=add('div','',grid);card.className='uiSongCard';card.dataset.kind=r.kind;card.dataset.selected=String(shelfRowKey(r)===shelfSelectionKey);
+  const pick=add('button','',card);pick.className='uiSongPick';pick.setAttribute('aria-label',r.title+' を選曲');pick.setAttribute('aria-pressed',String(shelfRowKey(r)===shelfSelectionKey));
   const art=add('div','',pick);art.className='uiShelfArt';art.dataset.art=r.kind==='builtin'?r.token:'CUSTOM';
-  let hasJacket=false;try{const jacket=localStorage.getItem('orbit.jacket.v1:'+r.token);if(typeof jacket==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(jacket)){const im=add('img','',art);im.alt='';im.src=jacket;hasJacket=true}}catch{}
-  if(!hasJacket)add('strong',r.side,art);
+  paintShelfArt(art,r);
   const body=add('div','',pick);body.className='uiSongCardText';
   add('small',r.kind==='builtin'?'ORBIT オリジナル':r.saved?'端末に保存済み':'読み込み中の曲（未保存）',body);
   add('h3',r.title,body);
@@ -5627,18 +5712,9 @@ function uiRenderShelf(){
   const ranks=add('div','',body);ranks.className='uiRankChips';for(const label of ['EASY','NORMAL','EXPERT','MASTER'])add('span',label,ranks);
   const star=add('button',fav.includes(r.token)?'★':'☆',card);star.className='uiSongStar';star.setAttribute('aria-label',r.title+' お気に入り');star.setAttribute('aria-pressed',String(fav.includes(r.token)));
   star.onclick=()=>{try{let f=songFavorites(),next=f.includes(r.token)?f.filter(x=>x!==r.token):[...f,r.token];if(next.length>10000)throw Error('limit');localStorage.setItem('orbit.favorites.v1',JSON.stringify(next));uiRenderShelf()}catch{$('uiShelfStatus').textContent='お気に入りを保存できませんでした。'}};
-  pick.onclick=async()=>{
-   if(state!=='menu'||$('file').disabled)return;
-   uiShowScreen('prepare');
-   if(r.i!==2||r.id===trackId&&custom){choose(r.i);return}
-   if(!r.raw?.blob){$('status').textContent='音源を開けませんでした。';return}
-   await loadLocalAudio(new File([r.raw.blob],r.raw.name,{type:r.raw.type,lastModified:r.raw.modified}));
-   if(r.id===trackId&&songNo===2&&custom)try{
-    const meta=currentAudioSummary();await audioLibraryOp('readwrite',st=>{let req=st.get(r.id);req.onsuccess=()=>{if(req.result)st.put({...req.result,...meta})}});
-   }catch{}
-  };
+  pick.onclick=()=>{if(state!=='menu'||$('file').disabled)return;shelfSelectionKey=shelfRowKey(r);uiRenderShelf();if(matchMedia('(max-width:720px)').matches)$('uiShelfDetail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})};
  }
- $('uiShelfStatus').textContent=rows.length+' / '+orbitShelfRows.length+' 曲'+(rows.length?'':'　条件に合う曲はありません。');
+ $('uiShelfStatus').textContent=rows.length+' / '+orbitShelfRows.length+' 曲'+(rows.length?'':'　条件に合う曲はありません。');renderShelfDetail(rows.find(r=>shelfRowKey(r)===shelfSelectionKey));
 }
 function uiInitNavigation(){
  $('file').addEventListener('change',e=>{if(e.target.files?.length)uiShowScreen('prepare')},true);
@@ -5648,7 +5724,7 @@ function uiInitNavigation(){
 }
 
 // ORBIT portable song pack v1. Audio payload stays binary; no network calls.
-const ORBIT_VERSION='2026.12.25.23',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
+const ORBIT_VERSION='2026.12.25.24',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
 let currentAudioSha='';
 const packHashPattern=/^[0-9a-f]{64}$/;
 async function packSHA(bytes){if(!globalThis.crypto?.subtle)throw Error('HTTPS版で引き継ぎを使ってください。');const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')}
