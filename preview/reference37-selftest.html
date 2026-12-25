@@ -1,0 +1,1503 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>ORBIT 基準譜面の検証</title><style>body{background:#13151b;color:#fff;font:17px system-ui;padding:2rem}button{padding:10px}pre{white-space:pre-wrap}</style><h1>ORBIT 基準譜面の統計比較・合成データ試験</h1><p>既存曲・外部譜面は使用しません。架空の検証データを使って、固定基準と独自候補の違い、採用前に元譜面が変わらないことを確認します。</p><button id="run">検証開始</button><pre id="status" role="status">未実行</pre><div hidden><input id="ogReferenceRights" type="checkbox" checked><button id="ogReferenceImport"></button><input id="ogReferenceFile" type="file"><button id="ogReferenceUse"></button><button id="ogReferenceGenerate"></button><button id="ogReferenceClear"></button><details id="ogCandidates"></details><small id="ogReferenceStatus"></small></div><script>
+const activeDevGenerator=()=>null;const songNo=2,level=3,analysis={},custom={};let state='menu';const currentAudioSha='0'.repeat(64),packHashPattern=/^[0-9a-f]{64}$/;const precisionRules=()=>true,extendedNotes=()=>false,traceEnabled=()=>false,ORBIT_VERSION='test37';const el=id=>document.getElementById('og'+id);
+function noteHash(list){
+let h=1
+for(let n of list){for(let v of [n.t,n.x,n.w,n.d,n.dx,n.dir,+n.f,+n.gold])h=Math.imul(h,31)+Math.round((v||0)*1000)|0
+if(n.tailFlick===true){h=Math.imul(h,31)+2000003|0;h=Math.imul(h,31)+Math.round((n.tailDir||0)*1000)|0}if(n.trace===true)h=Math.imul(h,31)+2000007|0}
+return (h>>>0).toString(36)}
+function validTraceNote(n){return n.trace===undefined||n.trace===false||n.trace===true&&n.d===0&&n.dx===0&&!n.f&&!n.tailFlick}
+function validTail(n){return (n.tailFlick===undefined||n.tailFlick===false)&&n.tailDir===undefined||n.tailFlick===true&&n.d>0&&!n.f&&Number.isFinite(n.tailDir)&&Math.abs(n.tailDir)<=180}
+const chartSilenceCache=new WeakMap();
+function chartSilenceProfile(buffer){
+ const cached=chartSilenceCache.get(buffer);if(cached)return cached;
+ const sr=buffer.sampleRate,step=Math.max(1,Math.round(sr*.01)),hop=step/sr,duration=buffer.duration;
+ const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+ const rms=[],peak=[];
+ for(let i=0;i<buffer.length;i+=step){
+  const end=Math.min(i+step,buffer.length);let sum=0,top=0;
+  for(const c of channels)for(let j=i;j<end;j++){const s=Math.abs(c[j]);sum+=s*s;if(s>top)top=s}
+  rms.push(Math.sqrt(sum/Math.max(1,(end-i)*channels.length)));peak.push(top);
+ }
+ const levels=rms.filter(x=>x>1e-8).sort((a,b)=>a-b),ref=levels[Math.floor(Math.max(0,levels.length-1)*.85)]||0;
+ const threshold=Math.max(.000025,Math.min(.0005,ref*.0035)),quiet=[];
+ let start=-1;
+ for(let i=0;i<=rms.length;i++){
+  const silent=i<rms.length&&rms[i]<threshold&&peak[i]<threshold*3.2;
+  if(silent&&start<0)start=i;
+  if(!silent&&start>=0){
+   const a=start*hop,b=Math.min(duration,i*hop),edge=start===0||i===rms.length;
+   if(b-a>=(edge?.06:.115)-1e-8)quiet.push({start:a,end:b,leading:start===0,trailing:i===rms.length});
+   start=-1;
+  }
+ }
+ const result={quiet,threshold,hop,duration,terminal:quiet.at(-1)?.trailing?quiet.at(-1).start:duration};
+ chartSilenceCache.set(buffer,result);return result;
+}
+function chartQuietAt(profile,t){
+ if(!profile||!Number.isFinite(t))return false;
+ // Quiet runs are ordered and disjoint. No grace interval at a terminal silence.
+ let lo=0,hi=profile.quiet.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(profile.quiet[m].end<=t)lo=m+1;else hi=m}
+ const q=profile.quiet[lo];
+ return !!q&&t>=q.start-1e-8&&t<q.end-1e-8;
+}
+function chartActiveEvents(events,profile){return events.filter(e=>!chartQuietAt(profile,e.t))}
+function guardAutomaticChart(notes,profile){
+ if(!profile)return {notes,removed:0,shortened:0};
+ let removed=0,shortened=0;const out=[];
+ for(const raw of notes){
+  if(chartQuietAt(profile,raw.t)){removed++;continue}
+  let n={...raw};
+  if(n.d>0){
+   let lo=0,hi=profile.quiet.length;
+   while(lo<hi){const m=(lo+hi)>>1;if(profile.quiet[m].start<=n.t)lo=m+1;else hi=m}
+   const q=profile.quiet[lo];
+   if(q&&q.start<n.t+n.d-1e-8){
+    const original=n.d,d=Math.max(0,Math.floor((q.start-n.t)*1000+1e-7)/1000);
+    if(d<.15){n.d=0;n.dx=0;n.f=false}
+    else{n.d=d;n.dx=(n.dx||0)*(.5-.5*Math.cos(Math.PI*d/original))}
+    delete n.tailFlick;delete n.tailDir;
+    shortened++;
+   }
+  }
+  out.push(n);
+ }
+ return {notes:out,removed,shortened};
+}
+function chartSilenceSummary(profile){
+ if(!profile)return '';
+ const breaks=profile.quiet.filter(q=>!q.leading&&!q.trailing);
+ return '無音検出：途中 '+breaks.length+'区間'+(profile.terminal<profile.duration?' ／ 曲末 '+(profile.duration-profile.terminal).toFixed(2)+'秒はノーツなし':' ／ 曲末の音まで使用');
+}
+
+const names=['初級','中級','上級','超上級'],sections=['イントロ','Aメロ','Bメロ','サビ','間奏','ラスサビ','アウトロ']
+const ink=['#75a3ee','#7bdbd9','#c497fd','#ff83bc','#98abeb','#ffce58','#a9a2c4']
+const base=()=>({rank:1,style:0,density:100,pairs:100,flicks:100,holds:100,offset:0,variant:0,pattern:''})
+let model=null,styleBank=null
+// Only k-anonymous aggregate features from four user-provided recordings;
+// no song names, exact timestamps, lanes, chart sequences, audio or lyrics.
+const BUILTIN_STYLE_BANK={"schema":"orbit-style-template-v1","kind":"aggregate_style_only","timing_ground_truth":false,"source_groups":4,"prototypes":[{"span":1,"count":41,"center":[0.212,0.766,0.353,0.303,0.213,0.441,0.986,0.0,0.0,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":164,"center":[0.473,0.658,0.682,0.364,0.089,0.494,0.201,0.267,0.318,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":208,"center":[0.921,0.656,0.515,0.359,0.084,0.501,0.27,0.19,0.207,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":57,"center":[0.271,0.703,0.545,0.212,0.29,0.262,0.291,0.659,0.01,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":185,"center":[0.49,0.697,0.38,0.433,0.075,0.67,0.494,0.126,0.22,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":362,"center":[0.685,0.668,0.541,0.378,0.09,0.534,0.314,0.22,0.201,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":109,"center":[0.458,0.668,0.326,0.237,0.215,0.282,0.377,0.264,0.171,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":1,"count":161,"center":[0.525,0.709,0.67,0.174,0.273,0.241,0.426,0.287,0.16,0.0],"target":{"short":0.0,"pulse":1.0,"rest":0.0,"ribbon":1.0,"relative_density":1.0}},{"span":2,"count":59,"center":[0.433,0.695,0.357,0.393,0.087,0.567,0.46,0.193,0.222,0.55],"target":{"short":0.0,"pulse":0.8,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":140,"center":[0.782,0.656,0.544,0.372,0.093,0.519,0.273,0.203,0.212,0.244],"target":{"short":0.0,"pulse":0.7,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":46,"center":[0.406,0.73,0.613,0.132,0.376,0.175,0.426,0.295,0.175,0.395],"target":{"short":0.0,"pulse":0.95,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":107,"center":[0.691,0.661,0.528,0.358,0.087,0.494,0.288,0.215,0.194,0.77],"target":{"short":0.0,"pulse":0.762,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":24,"center":[0.349,0.7,0.384,0.225,0.244,0.266,0.538,0.249,0.082,0.28],"target":{"short":0.0,"pulse":0.7,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":142,"center":[0.583,0.675,0.5,0.397,0.077,0.58,0.368,0.179,0.228,0.183],"target":{"short":0.0,"pulse":0.95,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":70,"center":[0.505,0.686,0.641,0.302,0.128,0.432,0.351,0.306,0.184,0.33],"target":{"short":0.0,"pulse":0.95,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":2,"count":61,"center":[0.534,0.69,0.532,0.223,0.241,0.315,0.346,0.302,0.194,0.078],"target":{"short":0.0,"pulse":0.95,"rest":0.0,"ribbon":0.833,"relative_density":1.0}},{"span":4,"count":14,"center":[0.341,0.72,0.46,0.189,0.303,0.23,0.484,0.315,0.073,0.325],"target":{"short":0.0,"pulse":0.857,"rest":0.143,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":81,"center":[0.735,0.657,0.526,0.382,0.084,0.533,0.293,0.193,0.206,0.276],"target":{"short":0.0,"pulse":0.857,"rest":0.0,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":4,"center":[0.644,0.609,0.521,0.263,0.142,0.233,0.263,0.183,0.261,0.88],"target":{"short":0.0,"pulse":0.857,"rest":0.0,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":50,"center":[0.534,0.675,0.461,0.394,0.076,0.564,0.392,0.176,0.221,0.235],"target":{"short":0.0,"pulse":0.857,"rest":0.0,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":48,"center":[0.7,0.665,0.553,0.376,0.08,0.542,0.283,0.211,0.207,0.62],"target":{"short":0.0,"pulse":0.857,"rest":0.111,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":62,"center":[0.573,0.684,0.561,0.287,0.154,0.413,0.341,0.28,0.188,0.217],"target":{"short":0.0,"pulse":0.857,"rest":0.0,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":28,"center":[0.454,0.713,0.594,0.166,0.337,0.229,0.412,0.287,0.205,0.287],"target":{"short":0.0,"pulse":0.857,"rest":0.143,"ribbon":0.818,"relative_density":1.0}},{"span":4,"count":37,"center":[0.486,0.684,0.486,0.357,0.103,0.502,0.392,0.227,0.214,0.538],"target":{"short":0.0,"pulse":0.857,"rest":0.0,"ribbon":0.818,"relative_density":1.0}},{"span":8,"count":23,"center":[0.454,0.713,0.557,0.185,0.308,0.261,0.431,0.292,0.171,0.289],"target":{"short":0.017,"pulse":0.829,"rest":0.067,"ribbon":0.8,"relative_density":1.0}},{"span":8,"count":49,"center":[0.684,0.661,0.526,0.375,0.089,0.536,0.3,0.191,0.217,0.252],"target":{"short":0.105,"pulse":0.789,"rest":0.067,"ribbon":0.8,"relative_density":1.0}},{"span":8,"count":30,"center":[0.687,0.665,0.546,0.372,0.079,0.532,0.287,0.212,0.201,0.545],"target":{"short":0.064,"pulse":0.785,"rest":0.067,"ribbon":0.8,"relative_density":1.0}},{"span":8,"count":58,"center":[0.533,0.68,0.505,0.336,0.116,0.463,0.373,0.242,0.201,0.367],"target":{"short":0.105,"pulse":0.8,"rest":0.067,"ribbon":0.8,"relative_density":1.0}},{"span":16,"count":17,"center":[0.454,0.705,0.534,0.235,0.249,0.331,0.425,0.274,0.188,0.294],"target":{"short":0.1,"pulse":0.806,"rest":0.062,"ribbon":0.8,"relative_density":1.0}},{"span":16,"count":62,"center":[0.635,0.668,0.526,0.358,0.098,0.505,0.318,0.216,0.206,0.371],"target":{"short":0.1,"pulse":0.806,"rest":0.062,"ribbon":0.8,"relative_density":1.0}},{"span":32,"count":38,"center":[0.595,0.676,0.528,0.33,0.132,0.463,0.34,0.23,0.201,0.354],"target":{"short":0.105,"pulse":0.787,"rest":0.062,"ribbon":0.8,"relative_density":1.0}}]};
+const GENERATION_MODELS=[
+ {name:'AUTOバランス',desc:'曲の主リズム・歌声・打楽器を交互に反映',spacing:1,fast:1,lead:.50,beat:.55,bass:.13,voice:.12,pairs:1,flicks:1,holds:1,traffic:1},
+ {name:'VOCAL メロディ',desc:'歌声・旋律とフレーズの息継ぎを優先',spacing:1.05,fast:.72,lead:.94,beat:.15,bass:.06,voice:.35,pairs:.76,flicks:.72,holds:1.4,traffic:.96},
+ {name:'BEAT グルーヴ',desc:'ドラム・ベースの主拍と実際の裏拍を強調',spacing:1.05,fast:1.14,lead:.14,beat:.96,bass:.38,voice:.03,pairs:1.15,flicks:1.15,holds:.72,traffic:1.03},
+ {name:'HOLD デュエット',desc:'実際の持続音を片手で保持し、反対の手で別リズム',spacing:1.18,fast:.68,lead:.75,beat:.55,bass:.12,voice:.25,pairs:.70,flicks:.75,holds:1.65,traffic:.96},
+ {name:'TECHNICAL マスター',desc:'曲の高密度区間・裏拍・同時押し・フリックを強化',spacing:.88,fast:1.32,lead:.56,beat:.74,bass:.25,voice:.15,pairs:1.34,flicks:1.4,holds:1.05,traffic:1.12}
+];
+const genPolicy=i=>Number.isInteger(i)&&i>=0&&i<GENERATION_MODELS.length?GENERATION_MODELS[i]:null;
+function adviceFor(source,bank=BUILTIN_STYLE_BANK){
+ if(source.styleBankRef!==bank){source.styleAdvice=styleAdvice(source,bank);source.styleBankRef=bank}
+ return source.styleAdvice;
+}
+// Three orthogonal song characteristics. These are local estimates and
+// generation-policy controls, NOT playback speed or note timestamp transforms.
+const SONG_AXIS_AUTO=Object.freeze({speed:'auto',dynamics:'auto',tempoChange:'auto'});
+const SONG_AXIS_CHOICES={speed:['auto','fast','slow'],dynamics:['auto','uniform','contrast'],tempoChange:['auto','variable','stable']};
+const SONG_AXIS_LABELS={auto:'自動',fast:'速い系',slow:'遅い系',uniform:'強弱が少なく均一',contrast:'強弱・盛り上がり重視',variable:'急なBPM変化に対応',stable:'BPM変化が少ない'};
+function normalizeSongAxes(raw){
+ const out={};
+ for(const [k,values] of Object.entries(SONG_AXIS_CHOICES))out[k]=values.includes(raw?.[k])?raw[k]:'auto';
+ return out;
+}
+const axisMedian=x=>{if(!x.length)return null;let a=[...x].sort((a,b)=>a-b),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2};
+function analyzeSongAxes(source){
+ // Each existing analysis block is two seconds of measured local RMS/tempo.
+ // Omit uninformative silence/tails, and avoid false octave/BPM-doubling jumps.
+ if(source.songAxisAnalysis)return source.songAxisAnalysis;
+ let raw=(source.a?.blocks||[]).filter(b=>Number.isFinite(b.start)&&b.start>=0&&b.start<source.duration&&Number.isFinite(b.period)&&b.period>=.22&&b.period<=1.25&&Number.isFinite(b.energy)&&b.energy>=0)
+ .map(b=>({t:b.start,bpm:60/b.period,energy:b.energy}));
+ const peak=raw.length?Math.max(...raw.map(b=>b.energy)):0;
+ let active=raw.filter(b=>peak>0&&b.energy>=peak*.075&&source.duration-b.t>=.65);
+ const mid=axisMedian(active.map(b=>b.bpm));
+ const reference=active.length?active.reduce((best,b)=>Math.abs(b.bpm-mid)<Math.abs(best.bpm-mid)?b:best,active[0]).bpm:null;
+ let octaveAmbiguity=0;
+ let blocks=active.map(b=>{
+  let bpm=b.bpm;
+  // Half/double ambiguity is explicitly flagged, not interpreted as a true
+  // tempo change without independent beat annotations.
+  if(reference&&Math.abs(bpm/reference-2)<.13){bpm/=2;octaveAmbiguity++}
+  else if(reference&&Math.abs(bpm/reference-.5)<.035){bpm*=2;octaveAmbiguity++}
+  return {...b,bpm}
+ });
+ const bpm=axisMedian(blocks.map(b=>b.bpm)),medianEnergy=axisMedian(blocks.map(b=>b.energy));
+ const quantile=(x,q)=>{if(!x.length)return null;const a=[...x].sort((a,b)=>a-b),i=(a.length-1)*q,j=Math.floor(i);return a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j)};
+ const low=quantile(blocks.map(b=>b.energy),.10),high=quantile(blocks.map(b=>b.energy),.90);
+ const dynamicDb=low>0&&high>0?20*Math.log10(high/low):null;
+ const changes=[];
+ for(let i=2;i+1<blocks.length;i++){
+  const a=blocks.slice(i-2,i),b=blocks.slice(i,i+2);
+  if(b[1].t-a[0].t>6.25||b[0].t-a[1].t>2.25)continue;
+  const old=axisMedian(a.map(x=>x.bpm)),next=axisMedian(b.map(x=>x.bpm));
+  if(Math.abs(a[1].bpm/a[0].bpm-1)>.065||Math.abs(b[1].bpm/b[0].bpm-1)>.065)continue;
+  const delta=next/old-1;
+  if(Math.abs(delta)>=.12&&(!changes.length||b[0].t-changes.at(-1).t>=4))changes.push({t:b[0].t,before:old,after:next,delta});
+ }
+ const bpms=blocks.map(x=>x.bpm),span=bpms.length>2?quantile(bpms,.90)/Math.max(1,quantile(bpms,.10))-1:null;
+ const result={bpm,medianEnergy,dynamicDb,tempoSpread:span,changes,blocks,octaveAmbiguity,
+  uncertain:blocks.length<4,
+  detected:{speed:bpm==null?'slow':bpm>=150?'fast':'slow',dynamics:dynamicDb!=null&&dynamicDb>=6?'contrast':'uniform',tempoChange:changes.length?'variable':'stable'}};
+ source.songAxisAnalysis=result;return result;
+}
+function resolvedSongAxes(source,settings){
+ const selected=normalizeSongAxes(settings),a=analyzeSongAxes(source);
+ return Object.fromEntries(Object.keys(selected).map(k=>[k,selected[k]==='auto'?a.detected[k]:selected[k]]));
+}
+// Three-song, leave-one-recording-out Demucs stem energy student.
+// Only the bass contextual weight passed every song vs direct proxy; other
+// predictions are used solely to normalize the four-way energy shares.
+// Anonymous coefficients only, no source material, no API or source timing.
+const ORBIT_BASS_STUDENT={"mean":[0.5665444943474847,0.6852693884911478,0.5220657368222515,0.3183459551328062,0.13615232960739487,0.44258581032823613,0.35658616446523167,0.2536610563220423,0.19293148955563363,0.34958667127115595],"scale":[0.12450914702112084,0.035,0.10282485831339873,0.08989343163744797,0.10498686548138542,0.1330222470213472,0.0995646137458893,0.07675504945015296,0.08802293741730753,0.20138169726930807],"intercept":[-1.1269289165059535,-1.867037486952624,-2.1070971518767236,-1.8488948409465387],"coefficients":[[-0.07301336960169522,0.14585139007943784,0.19577285090050797,-0.04980263197173159],[-0.045880353203664334,0.0194451712393708,-0.11792609346217581,0.059671266901600746],[-0.05546405882715186,0.019577259378599512,0.023647998713347444,0.03627172226539629],[0.09338899641848919,-0.2593545627834215,0.18954864927275328,-0.0334067916602317],[-0.14899873474444894,0.20753857046069185,-0.17212285575957617,0.0635551163059671],[0.021820980236920848,0.07653264345296114,0.18022645085716277,-0.11254700356459997],[0.02920009589898133,0.010201388343038728,-0.14013891158266728,0.04359203549610721],[0.028182384684635322,0.1064423068248143,-0.047303414679717055,-0.009220592655775049],[0.0008934196455105605,-0.026813172881870042,-0.0469126811604851,0.07927612786245446],[0.005594027227375388,-0.16150276569334873,0.07016339181277652,0.002558459974010013]]};
+function softmaxAxis(values){
+ const mx=Math.max(...values),p=values.map(x=>Math.exp(x-mx)),total=p.reduce((a,b)=>a+b,0);
+ return p.map(x=>x/total);
+}
+function studentBassAdvice(source){
+ if(source.studentBassAdvice)return source.studentBassAdvice;
+ if(!Array.isArray(source.rows)||!Array.isArray(source.beats))return source.studentBassAdvice={events:new Map(),eligible:0,total:0};
+ const m=ORBIT_BASS_STUDENT,baseline=softmaxAxis(m.intercept)[2],map=new Map();
+ let eligible=0,total=0,cursor=0;
+ // Same normalized 4-beat features as the private training data.
+ for(const w of styleWindows(source,[4])){
+  total++;
+  if(!Array.isArray(w.feature)||w.feature.length!==10||!w.feature.every(Number.isFinite))continue;
+  const z=w.feature.map((v,i)=>(v-m.mean[i])/m.scale[i]),norm=Math.sqrt(z.reduce((a,b)=>a+b*b,0)/z.length);
+  if(norm>2.6||z.some(v=>Math.abs(v)>5.5))continue; // out-of-domain feature rejection
+  const logits=m.intercept.map((c,k)=>c+z.reduce((v,x,i)=>v+clamp(x,-3,3)*m.coefficients[i][k],0));
+  const bass=softmaxAxis(logits)[2];
+  const reliability=clamp(1-norm/3,0.1,1.0);
+  const multiplier=clamp(1+reliability*.33*(bass-baseline)/Math.max(.10,baseline),.82,1.18);
+  eligible++;
+  for(const e of source.rows){if(e.t<w.t)continue;if(e.t>=w.end)break;map.set(e.t,multiplier)}
+ }
+ return source.studentBassAdvice={events:map,eligible,total};
+}
+function combinedSongPolicy(basePolicy,source,settings){
+ if(!basePolicy)return null;
+ const a=analyzeSongAxes(source),axes=resolvedSongAxes(source,settings);
+ const fast=axes.speed==='fast',contrast=axes.dynamics==='contrast',variable=axes.tempoChange==='variable';
+ return {...basePolicy,axes,axisAnalysis:a,bassAdvisory:studentBassAdvice(source).events,
+  spacing:basePolicy.spacing*(fast?.91:1.12),fast:basePolicy.fast*(fast?1.16:.76),
+  traffic:basePolicy.traffic*(fast?1.05:.94),holds:basePolicy.holds*(fast?.98:1.13),
+  pairs:basePolicy.pairs*(fast?1.04:.92),contrast:contrast?1.18:.30,tempoResponse:variable?1:0};
+}
+function songAxisLocal(policy,t){
+ if(!policy?.axisAnalysis)return {energy:0,tempo:0,transition:false};
+ const a=policy.axisAnalysis;
+ let lo=0,hi=a.blocks.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(a.blocks[m].t<=t)lo=m+1;else hi=m}
+ const b=a.blocks[Math.max(0,lo-1)];
+ if(!b||t-b.t>2.25||t<b.t)return {energy:0,tempo:0,transition:false};
+ const energy=a.medianEnergy>0?clamp(Math.log2(b.energy/a.medianEnergy),-1,1):0;
+ const tempo=a.bpm>0?clamp(Math.log2(b.bpm/a.bpm),-.5,.5):0;
+ const transition=policy.tempoResponse>0&&a.changes.some(c=>Math.abs(t-c.t)<=1.75);
+ return {energy,tempo,transition};
+}
+function songAxisSummary(source,settings){
+ const a=analyzeSongAxes(source),selected=normalizeSongAxes(settings),effective=resolvedSongAxes(source,selected);
+ const labels=Object.keys(selected).map(k=>SONG_AXIS_LABELS[effective[k]]+(selected[k]==='auto'?'（自動）':'（指定）'));
+ const measured=[a.bpm==null?'BPM不明':'推定 '+Math.round(a.bpm)+' BPM',a.dynamicDb==null?'強弱不明':'区間強弱幅 '+a.dynamicDb.toFixed(1)+' dB',a.changes.length?'BPM切替推定 '+a.changes.length+'箇所':'明確な急変なし'];
+ if(a.uncertain||a.octaveAmbiguity)measured.push('短曲・倍半テンポの推定は不確か');
+ return labels.join(' × ')+' ／ '+measured.join('・')+'。音源とノーツ落下速度は変えません。';
+}
+
+function phraseCandidateGate(candidate,old){
+ const good=c=>c.notes.length>0&&c.report.valid;
+ if(!good(candidate))return {accept:false,reason:'invalid'};
+ if(!good(old))return {accept:true,reason:'only-valid'};
+ const a=candidate.report,b=old.report;
+ const strain=r=>(r.handLoad.rapid+2*r.handLoad.fastTravel)/Math.max(1,r.handLoad.transitions);
+ const maxChange=old.notes.length<20?3:Math.ceil(old.notes.length*.14);
+ if(Math.abs(candidate.notes.length-old.notes.length)>maxChange)return {accept:false,reason:'density'};
+ if(candidate.quality<old.quality-2)return {accept:false,reason:'heuristic-quality'};
+ if(strain(a)>strain(b)+.055)return {accept:false,reason:'finger-strain'};
+ if(b.syncStats&&(!a.syncStats||a.syncStats.within20+.015<b.syncStats.within20||a.syncStats.p90>b.syncStats.p90+4))
+  return {accept:false,reason:'sync'};
+ return {accept:true,reason:'quality-guard'};
+}
+// Compare two independent beat trackers. Preserve original measured attack times.
+// No source recording, notes, or beat list are persisted here.
+function beatEvidenceSummary(source,info){
+ if(!source||!Number.isFinite(source.duration)||!info||!Number.isFinite(info.duration)||Math.abs(source.duration-info.duration)>.05||!Array.isArray(info.beats)||!Array.isArray(info.downbeats))throw Error('beat evidence duration/schema mismatch');
+ const valid=(a,max=2400)=>a.length<=max&&a.every((x,i)=>Number.isFinite(x)&&x>=0&&x<source.duration&&(i===0||x>a[i-1]));
+ if(!valid(info.beats)||!valid(info.downbeats)||!info.downbeats.every(t=>info.beats.some(x=>Math.abs(x-t)<1e-5)))throw Error('invalid beat output');
+ const existing=(source.beats||[]).map(x=>typeof x==='number'?x:x.t).filter(Number.isFinite).sort((a,b)=>a-b);
+ const external=info.beats;
+ const match=(a,b,tol)=>{let i=0,j=0,n=0,errors=[];while(i<a.length&&j<b.length){const d=b[j]-a[i];if(d< -tol)j++;else if(d>tol)i++;else{n++;errors.push(d);i++;j++}}return {f1:2*n/Math.max(1,a.length+b.length),n,errors}};
+ const m=match(existing,external,.041),n=match(existing,external,.081);
+ const median=a=>{let q=[...a].sort((a,b)=>a-b);return q.length?q[Math.floor(q.length/2)]:null};
+ const period=a=>median(a.slice(1).map((t,i)=>t-a[i]));
+ const p1=period(existing),p2=period(external);
+ const ratio=p1&&p2?p1/p2:null;
+ const adequate=external.length>=8&&existing.length>=8&&m.f1>=.70&&n.f1>=.82&&ratio!==null&&Math.abs(ratio-1)<=.15;
+ const downIndex=info.downbeats.map(t=>external.findIndex(x=>Math.abs(x-t)<1e-5));
+ const barIntervals=downIndex.slice(1).map((x,i)=>x-downIndex[i]);
+ const meterPlausible=barIntervals.length>=2&&barIntervals.filter(x=>x>=2&&x<=8).length/barIntervals.length>=.85&&info.downbeats.length/Math.max(1,external.length)<=.55;
+ const tempi=[];for(let i=0;i+8<external.length;i+=8){let p=period(external.slice(i,i+9));if(p>=.2&&p<=1.5)tempi.push(Math.round(60/p))}
+ const tempoRange=tempi.length>=2?[Math.min(...tempi),Math.max(...tempi)]:null;
+ return {meterPlausible,tempoRange,schema:'orbit-beat-evidence-compare-v2',measuredOnly:true,existingCount:existing.length,externalCount:external.length,downbeatCount:info.downbeats.length,agreement40:m.f1,agreement80:n.f1,medianSignedMs:m.errors.length?median(m.errors)*1000:null,periodRatio:ratio,advisoryEligible:adequate,reason:adequate?'independent-trackers-agree':'insufficient-or-conflicting-beat-evidence'};
+}
+function applyBeatAdvisory(source,info){
+ const summary=beatEvidenceSummary(source,info);if(!summary.advisoryEligible)return {source,summary,changed:0};
+ let j=0,k=0,changed=0;
+ const rows=source.rows.map(row=>{
+  if(!row.sourceMeasured||!Number.isFinite(row.strength)||!Number.isFinite(row.t)||source.silence?.quiet?.some(q=>row.t>=q.start&&row.t<q.end))return row;
+  while(j+1<info.beats.length&&Math.abs(info.beats[j+1]-row.t)<=Math.abs(info.beats[j]-row.t))j++;
+  while(k+1<info.downbeats.length&&Math.abs(info.downbeats[k+1]-row.t)<=Math.abs(info.downbeats[k]-row.t))k++;
+  const hit=Math.abs(info.beats[j]-row.t)<=.035,down=summary.meterPlausible&&info.downbeats.length&&Math.abs(info.downbeats[k]-row.t)<=.035;
+  if(!hit&&!down)return row;
+  // Small bounded preference, never move or create an attack.
+  changed++;return {...row,strength:Math.min(1.3,row.strength+(down?.055:.025))};
+ });
+ return {source:{...source,rows},summary,changed};
+}
+
+
+// Measured-attack-only evidence, bounded. Never recalculate timing or write saves.
+function musicTrialCompareSource(source,info,config){
+ if(!info||!Array.isArray(info.blocks)||!Array.isArray(info.events)||Math.abs(info.duration-source.duration)>.05)throw Error('選曲と音楽解析の長さが異なります');
+ const validBlock=b=>Number.isFinite(b.start)&&Number.isFinite(b.end)&&b.start>=0&&b.end>b.start&&b.end<=source.duration+.05&&Number.isFinite(b.energy)&&b.energy>=0&&b.energy<=1&&typeof b.quiet==='boolean';
+ const validEvent=e=>Number.isFinite(e.t)&&Number.isFinite(e.end)&&e.t>=0&&e.end>e.t&&e.end<=source.duration+.05&&Number.isFinite(e.confidence)&&e.confidence>=0&&e.confidence<=1;
+ if(info.blocks.length>160||info.events.length>60000||!info.blocks.every(validBlock)||!info.events.every(validEvent))throw Error('解析の形式が不正');
+ const blocks=[...info.blocks].sort((a,b)=>a.start-b.start),events=[...info.events].sort((a,b)=>a.t-b.t);
+ const before=localModelCandidate(source,config);
+ let bi=0,ei=0,matches=0,changed=0;
+ const rows=source.rows.map(row=>{
+  while(bi+1<blocks.length&&blocks[bi+1].start<=row.t)bi++;
+  while(ei<events.length&&events[ei].t<row.t-.045)ei++;
+  if(!row.sourceMeasured)return row;
+  const b=blocks[bi];if(!b||row.t<b.start||row.t>=b.end||b.quiet)return row;
+  let best=0;for(let j=ei;j<events.length&&events[j].t<=row.t+.045;j++)best=Math.max(best,events[j].confidence);
+  if(best>0)matches++;
+  // Both analysis tracks are uncalibrated; modest, independent preference only.
+  const bonus=Math.min(.085,best*.06+(b.energy-.5)*.035);
+  if(Math.abs(bonus)<.003)return row;
+  changed++;
+  return {...row,strength:Math.max(0,Math.min(1.3,row.strength+bonus))};
+ });
+ const trial={...source,rows};const beat=info.beatInfo?applyBeatAdvisory(trial,info.beatInfo):{source:trial,summary:null,changed:0};
+ const after=localModelCandidate(beat.source,config);
+ const gate=phraseCandidateGate(after,before);
+ return {before,after,gate,matches,changed,beatSummary:beat.summary,beatChanged:beat.changed,blocks:blocks.length,notesBefore:before.notes.length,notesAfter:after.notes.length,same:noteHash(before.notes)===noteHash(after.notes)};
+}
+
+function localModelCandidate(source,cfg,variant=0){
+ const policy=genPolicy(cfg.modelPolicy);
+ if(!policy)return evaluate(source,cfg,patternFor(cfg));
+ const a=adviceFor(source);
+ const next={...cfg,songAxes:normalizeSongAxes(cfg.songAxes),rhythmBudget:true,phrasePlannerV2:true,salienceV3:true,templateMode:a.matches>0&&a.coverage>=.15,offset:0,pattern:'',variant:900+cfg.modelPolicy*20+variant};
+ let c=evaluate(source,next,null);
+ // Compare V3 against the previously published V2 selection. V2 itself
+ // keeps the verified V1 fallback; never force more attacks into the chart.
+ const prevConfig={...next,salienceV3:false},v2=evaluate(source,prevConfig,null),v1=evaluate(source,{...prevConfig,phrasePlannerV2:false},null);
+ const pg=phraseCandidateGate(v2,v1),old=pg.accept?v2:v1;
+ let gate=phraseCandidateGate(c,old);
+ const before=salientAttackCoverage(source,old.notes),after=salientAttackCoverage(source,c.notes);
+ if(gate.accept&&old.report.valid&&before!==null&&after!==null){
+  if(after+.01<before)gate={accept:false,reason:'salience-proxy'};
+  else{
+   const unique=c=>new Set(c.notes.map(n=>n.t)).size;
+   if(unique(c)>unique(old)*1.03+1&&(after-before<.012||before>0&&after/Math.max(1,unique(c))<.97*before/Math.max(1,unique(old))))gate={accept:false,reason:'avoid-extra-attacks'};
+  }
+ }
+ if(gate.accept&&old.report.valid){
+  const occupancy=x=>{let end=-1,span=0;for(const n of x.notes)if(n.d>0){span+=Math.max(0,n.t+n.d-Math.max(end,n.t));end=Math.max(end,n.t+n.d)}return span/Math.max(.1,source.duration)};
+  const prior=occupancy(old),next=occupancy(c),a=old.report.handLoad.holdOther,b=c.report.handLoad.holdOther;
+  if(prior>=.15&&prior-next>.035&&next<prior*.90||a>=8&&b<a*.85)gate={accept:false,reason:'hold-continuity'};
+ }
+ if(!gate.accept)c=old;
+ if(!c.notes.length||!c.report.valid)throw Error('安全な生成モデル候補が見つかりません');
+ c.phraseGate={...gate,selected:gate.accept?'salience-v3':pg.accept?'phrase-v2':'legacy',salienceBefore:before,salienceAfter:after};
+ c.repaired=true;c.builtinModel=true;c.modelName=policy.name;c.songAxes=resolvedSongAxes(source,next.songAxes);return c;
+}
+const enabled=()=>songNo===2&&level===3&&!!analysis&&!!custom
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const rnd=(i,s)=>{let h=Math.imul(i+127,374761393)^Math.imul(s+31,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296}
+const nearest=(arr,t)=>{
+ if(!arr.length)return null
+ let i=0,j=arr.length-1
+ while(i<j){let m=(i+j)>>1;if(arr[m].t<t)i=m+1;else j=m}
+ return i&&Math.abs(arr[i-1].t-t)<Math.abs(arr[i].t-t)?arr[i-1]:arr[i]}
+function at(arr,t){
+ let i=0,j=arr.length
+ while(i<j){let m=(i+j)>>1;if(arr[m].t<=t)i=m+1;else j=m}
+ return arr[Math.max(i-1,0)]}
+const pctl=(arr,x)=>arr.length?[...arr].sort((a,b)=>a-b)[Math.min(arr.length-1,Math.floor(x*arr.length))]:0
+const time=t=>Math.floor(t/60)+'分'+String(Math.floor(t%60)).padStart(2,'0')+'秒'
+const clean=n=>({t:n.t,x:n.x,w:n.w,d:n.d||0,dx:n.dx||0,f:!!n.f,gold:!!n.gold,dir:n.dir||0,s:0})
+function diagnose(items,duration,period=.5,sounds=[],beats=[]){
+ let issues=[],j=0,windowPeak=0,twins=0,holds=0,flicks=0,movement=0,moves=0,prev=-1,rolls=0,labels=new Set(),active=[],last=[null,null],timing=[],phase=[],byPart=[[],[],[]]
+ let warn=(index,t,reason,severe=false)=>issues.push({index,t,reason,severe})
+ let handCounts=[0,0],rapidHand=0,fastTravel=0,handTransitions=0,holdOther=0
+ let handParts=Array.from({length:Math.max(1,Math.ceil(duration/8))},(_,i)=>({t:i*8,counts:[0,0],rapid:0,fastTravel:0,transitions:0}))
+ let contact=(n)=>n.x+n.w/2
+ for(let [index,n] of items.entries()){
+  let t=n?.t,d=n?.d??0,w=n?.w,dx=n?.dx??0
+  if(![t,d,w,dx,n?.x,n?.dir??0].every(Number.isFinite)){warn(index,0,'数値が不正',true);continue}
+  if(t<0||t>=duration||t+d>duration+.001||d<0||w<=0||n.x<0||n.x+w>12||n.x+dx<0||n.x+dx+w>12||d&&n.f)warn(index,t,'曲・レーン範囲外または種別が重複',true)
+  let p=nearest(beats,t)?.block?.period||period||.5
+  let gap=t-prev,x=contact(n),h=x>=6?1:0
+  if(index&&gap<-.00001)warn(index,t,'時刻が逆順',true)
+  if(index&&gap>.001){
+   if(gap>Math.max(4,p*8)&&sounds.some(e=>e.t>prev+.3&&e.t<t-.3))warn(index,t,'音のある区間が空白')
+   if(gap<.065)warn(index,t,'打点が密集')
+   rolls+=gap<p*.37?1:0
+   labels.add(Math.round(gap/p*12))}
+  if(index&&Math.abs(gap)<.001)twins++
+  if(d>0)holds++
+  if(n.f)flicks++
+  handCounts[h]++
+  let hp=handParts[Math.max(0,Math.min(handParts.length-1,Math.floor(t/8)))];hp.counts[h]++
+  if(active.some(a=>a.d>0&&a.t<t&&a.t+a.d>t&&(contact(a)>=6?1:0)!==h))holdOther++
+  let prevHand=last[h]
+  if(prevHand&&t>prevHand.t+.002){
+   let jump=Math.abs(x-contact(prevHand)-(prevHand.dx||0))
+   movement+=jump;moves++;handTransitions++;hp.transitions++
+   let free=t-prevHand.t-(prevHand.d||0)
+   if(free<Math.max(.09,p*.20)){rapidHand++;hp.rapid++}
+   if(jump>2&&free<.16){fastTravel++;hp.fastTravel++}
+   if(jump>2.8&&t-prevHand.t-(prevHand.d||0)<.095)warn(index,t,'片手の移動が急')}
+  active=active.filter(a=>a.t+(a.d||0)>t+.00001||Math.abs(a.t-t)<.00001)
+  if(active.length>1)warn(index,t,'3本以上の指が必要',true)
+  for(let a of active){
+   let u=a.d?clamp((t-a.t)/a.d,0,1):0,c=contact(a)+(a.dx||0)*(.5-.5*Math.cos(Math.PI*u))
+   if(Math.abs(c-x)<(a.w+w)/2-.001)warn(index,t,t===a.t?'同時押しの重なり':'長押しの競合',true)
+   if(a.d&&d&&Math.abs(c-x)>=.1){
+    let finish=Math.min(a.t+a.d,t+d)
+    let far=contact(a)+(a.dx||0)*(.5-.5*Math.cos(Math.PI*(finish-a.t)/a.d))
+    let other=x+dx*(.5-.5*Math.cos(Math.PI*(finish-t)/d))
+    if((c-x)*(far-other)<=0||Math.abs(far-other)<(a.w+w)/2-.001)warn(index,t,'長押しの軌道が交差',true)}
+  }
+  active.push(n);last[h]=n
+  while(j<index&&t-items[j]?.t>=1)j++
+  windowPeak=Math.max(windowPeak,index-j+1)
+  if(index-j===13)warn(index,t,'1秒に14打以上')
+  if(!index||gap>.001){
+   let anchor=nearest(sounds,t),clock=nearest(beats,t)
+   if(anchor){let e=(t-anchor.t)*1000;timing.push(e);byPart[Math.min(2,Math.max(0,Math.floor(t*3/duration)))]?.push(e)}
+   if(clock){
+    let q=(t-clock.t)/p
+    phase.push(Math.min(Math.abs(q-Math.round(q*4)/4),Math.abs(q-Math.round(q*3)/3))*p*1000)}
+  }
+  prev=t}
+ if(!items.length)warn(0,0,'ノーツがありません',true)
+ let N=items.length||1,density=items.length/Math.max(.1,duration),travel=movement/(moves||1)
+ let rating=clamp(Math.round(4+1.6*density+.60*windowPeak+7*twins/N+4*holds/N+5*flicks/N+1.9*travel+5*rolls/N+.23*Math.min(12,labels.size)),1,40)
+ let valid=!issues.some(x=>x.severe),offset=Math.round(pctl(timing,.5)),drift=byPart.map(a=>a.length?Math.round(pctl(a,.5)):null)
+ let timingStats=a=>a.length?{count:a.length,median:Math.round(pctl(a,.5)),absMedian:Math.round(pctl(a.map(Math.abs),.5)),p90:Math.round(pctl(a.map(Math.abs),.9)),within20:a.filter(e=>Math.abs(e)<=20).length/a.length}:null
+ let syncStats=timingStats(timing),partStats=byPart.map(timingStats)
+ let medianGrid=Math.round(pctl(phase,.5)),overGrid=phase.length?phase.filter(e=>e>33).length/phase.length:0
+ if(phase.length>10&&overGrid>.45)warn(-1,0,'拍の位置を確認。裏拍・揺れの可能性もあります')
+ let handLoad={counts:handCounts,imbalance:Math.abs(handCounts[0]-handCounts[1])/N,rapid:rapidHand,fastTravel,holdOther,transitions:handTransitions,parts:handParts}
+ // Compare adjacent equal-length windows; report changes, not automatic errors.
+ let difficultyParts=handParts.map((h,i)=>{let span=Math.min(8,Math.max(0,duration-h.t)),count=h.counts[0]+h.counts[1];return {t:h.t,span,count,density:count/Math.max(.1,span),load:(h.rapid+2*h.fastTravel)/Math.max(1,h.transitions)}})
+ let difficultyChanges=[]
+ for(let i=1;i<difficultyParts.length;i++){
+  let a=difficultyParts[i-1],b=difficultyParts[i];if(a.span<6||b.span<6||a.count+b.count<16)continue
+  let delta=b.density-a.density,ratio=(Math.max(a.density,b.density)+.5)/(Math.min(a.density,b.density)+.5)
+  if(Math.abs(delta)>=1.5&&ratio>=1.8)difficultyChanges.push({t:b.t,delta,ratio,from:a.density,to:b.density})
+ }
+ const widthKinds=new Set(items.map(n=>n.w)),narrow=items.filter(n=>n.w<3).length,wide=items.filter(n=>n.w>3).length,movingHold=items.filter(n=>n.d>0&&Math.abs(n.dx||0)>.05).length;
+ let summary='目安 Lv.'+rating+' ／ '+density.toFixed(1)+'打/秒（最大'+windowPeak+'） ／ 同時'+twins+'・長押し'+holds+'・フリック'+flicks+(widthKinds.size>1?' ／ 細幅'+narrow+'・広幅'+wide+'・移動ロング'+movingHold:'')
+ return {valid,issues,rating,density,peak:windowPeak,summary,twins,holds,flicks,narrow,wide,movingHold,travel,diversity:labels.size,offset,drift,medianGrid,overGrid,syncStats,partStats,handLoad,difficultyParts,difficultyChanges}
+}
+function structure(a,seconds){
+ let out=[{t:0,kind:0}],bars=a.beats.filter(b=>b.down),hooks=a.sections||[]
+ function mark(t,kind){
+  if(t<0||t>=seconds)return
+  out.push({t:+t.toFixed(3),kind})}
+ // A final hook is a reprise only when a previous hook shares a phrase.
+ const reprise=(h)=>hooks.some(other=>other.start<h.start&&((a.links||[]).some(l=>l.count>=9&&l.length>=3&&l.a>=other.start-1&&l.a<other.end&&l.b>=h.start-1&&l.b<h.end)||
+  (a.phraseLinks||[]).some(l=>l&&l.span>=8&&l.confidence>=.82&&l.a>=other.start-1&&l.a<other.end&&l.b>=h.start-1&&l.b<h.end)))
+ let previous=0
+ for(let i=0;i<=hooks.length;i++){
+  let h=hooks[i],next=h?.start??seconds,len=next-previous
+  let local=bars.filter(b=>b.t>=previous&&b.t<next),beat=at(a.beats,previous),barTime=(beat?.block?.period||.5)*(beat?.meter||4),verseStart=null
+  if(!i&&len>4){verseStart=local[2]?.t&&local[2].t<next-.5*barTime?local[2].t:Math.min(len*.25,barTime*2);mark(verseStart,1)}
+  if(i&&h){
+   // Transfer verse boundaries only from a matching earlier non-hook phrase.
+   let matches=(a.links||[]).filter(l=>l.count>=9&&l.length>=3&&l.a<previous&&l.b>=previous&&l.b<next-barTime&&l.b+l.length<=next+.25&& !hooks.some(q=>l.a<q.end&&l.a+l.length>q.start))
+   let verse=matches.sort((x,y)=>y.count-x.count||x.b-y.b)[0]
+   let start=verse?local.find(b=>b.t>=verse.b-barTime*.35)?.t:undefined
+   if(len>barTime*3){
+    // Without a recurring phrase, distinguish a contrasting instrumental
+    // passage from a verse that resumes immediately after the hook.
+    let blocks=(a.blocks||[]).filter(b=>b.start>=previous&&b.start<next)
+    let contrast=blocks.find((b,j)=>j>0&&b.repeat>=.65&&b.energy>blocks[j-1].energy*1.15&&b.density>=blocks[j-1].density)
+    let inferred=contrast?local.find(b=>b.t>=contrast.start)?.t:undefined
+    let candidate=start??inferred??local[1]?.t??previous+barTime
+    if(candidate>=previous&&candidate<next-barTime*.5)verseStart=candidate
+   }
+   if(verseStart!==null&&verseStart-previous<barTime*.75){mark(previous,1);verseStart=previous}
+   else {mark(previous,4);if(verseStart!==null)mark(verseStart,1)}
+  }
+  if(h&&len>3*barTime){
+   // Prefer a sustained rise before the hook rather than a fixed bar count.
+   let candidates=(a.blocks||[]).filter(b=>b.start>=previous+barTime&&b.start<next-barTime*.5&&b.lift)
+   let rise=candidates.sort((x,y)=>y.rank-x.rank)[0]
+   let boundary=rise?local.find(b=>b.t>=rise.start)?.t:undefined
+   let earliest=(verseStart??previous)+barTime
+   let latest=next-barTime*.5
+   let valid=local.filter(b=>b.t>=earliest&&b.t<=latest)
+   let target=boundary??local.at(-Math.min(4,Math.floor(local.length/2)))?.t??next-2*barTime
+   if(verseStart!==null&&valid.length){
+    let chosen=valid.reduce((best,b)=>Math.abs(b.t-target)<Math.abs(best.t-target)?b:best)
+    mark(chosen.t,2)
+   }
+  }
+  if(!h){
+   if(i&&len>0)mark(previous,6)
+   else if(!i&&len>12)mark(local.at(-2)?.t??seconds-2*barTime,6)
+   break}
+  mark(h.start,i===hooks.length-1&&i>0&&reprise(h)?5:3)
+  previous=h.end}
+ return out.sort((a,b)=>a.t-b.t).filter((s,i,a)=>i===a.length-1||a[i+1].t-s.t>.05)
+}
+function phraseThemeMapper(beats,links,measured){
+ const times=[];for(const b of beats||[])if(Number.isFinite(b.t)&&(!times.length||b.t-times.at(-1)>=.15))times.push(b.t);
+ const valid=Array.isArray(links)?links.filter(l=>l&&Number.isInteger(l.aIndex)&&Number.isInteger(l.bIndex)&&Number.isInteger(l.span)&&l.span>=8&&l.span<=32&&l.aIndex>=0&&l.aIndex+l.span<=l.bIndex&&l.bIndex+l.span<times.length&&Number.isFinite(l.confidence)&&l.confidence>=.79&&l.confidence<=1):[];
+ return (t,p)=>{
+  for(const l of valid){
+   if(t<times[l.bIndex]||t>=times[l.bIndex+l.span])continue;
+   let j=l.bIndex;while(j+1<l.bIndex+l.span&&times[j+1]<=t)j++;
+   const phase=(t-times[j])/(times[j+1]-times[j]),i=l.aIndex+j-l.bIndex;
+   const expected=times[i]+phase*(times[i+1]-times[i]),e=nearest(measured,expected);
+   if(e&&Number.isFinite(e.t)&&e.t<t-.12&&Math.abs(e.t-expected)<=Math.min(.045,Math.max(.015,p*.12)))return e.t;
+  }
+  return null;
+ }
+}
+function compile(audio,a,events,parts){
+ const beats=a.beats||[],duration=audio.duration,silence=chartSilenceProfile(audio)
+ let t=-1,bar=-1,rows=[],baseMap=new Map()
+ for(let n of a.notes){
+  if(!baseMap.has(n.t))baseMap.set(n.t,[])
+  baseMap.get(n.t).push(n)}
+ let raw=new Map(events.map(e=>[e.t,e])),measured=new Set(events.filter(e=>Number.isFinite(e.t)&&Number.isFinite(e.v)&&Number.isFinite(e.power)).map(e=>e.t))
+ for(let n of a.notes)if(!raw.has(n.t))raw.set(n.t,{t:n.t,v:3,power:1})
+ let eventsSorted=chartActiveEvents([...raw.values()],silence).sort((a,b)=>a.t-b.t);const rhythmThemeAt=phraseThemeMapper(beats,a.phraseLinks,eventsSorted.filter(e=>measured.has(e.t)))
+ let index=0,beatIndex=-1,measure=[],meter=4
+ for(let e of eventsSorted){
+  if(e.t<0||e.t>=duration)continue
+  t=e.t
+  while(index<beats.length&&beats[index].t<t+.035){
+   if(beats[index].down||bar<0){bar++;measure.push(beats[index].t);beatIndex=0;meter=beats[index].meter||4}
+   else beatIndex++
+   index++}
+  let b=nearest(beats,t),period=b?.block?.period||a.blocks[Math.floor(t/2)]?.period||.5
+  let q=b?(t-b.t)/period:0
+  let gap=Math.abs(q),dist=n=>Math.abs(q-Math.round(q*n)/n)
+  let grid=dist(1)<.095?1:dist(2)<.076?2:dist(3)<.064?3:dist(4)<.06?4:0
+  let section=at(parts,t),kind=section?.kind??1
+  let hot=kind===3||kind===5,entry=hot&&t-section.t<period
+  let strength=clamp((e.focus??.6)*.34+Math.min(1,(e.relative??.7))*.28+Math.min(1,(e.v||0)/8)*.23+(e.tone||0)*.15,0,1)
+  let accent=(grid===1&&b?.down?.11:0)+(grid===1?.075:grid===2?.04:0)
+  let laneFromTheme=null
+  for(let link of a.links||[])if(t>=link.b-.02&&t<link.b+link.length+.05){laneFromTheme=t-link.b+link.a;break}
+  rows.push({t,sourceMeasured:measured.has(t),p:period,bar:Math.max(0,bar),meter,start:measure.at(-1)||0,kind,hot,entry,grid,base:baseMap.get(t),strength:strength+accent,pitch:e.pitch??-1,noise:e.noise||0,tail:e.tail||0,focus:e.focus??.65,laneFromTheme,rhythmTheme:measured.has(t)?rhythmThemeAt(t,period):null,...Object.fromEntries(roleKeys.filter(k=>Number.isFinite(e[k])).map(k=>[k,clamp(e[k],0,1)]))})
+ }
+ return {rows,duration,events:eventsSorted,beats,a,parts,audio,silence}
+}
+// Four hand positions on twelve lanes. Select lane order independently from
+// onset selection to keep the source clock intact on rolls and swing.
+const motifs=[
+ [0,2,1,3,1,2,0,3],[0,1,2,3,2,1,0,2],[1,2,1,2,0,3,0,3],
+ [3,1,2,0,1,3,1,2],[0,2,0,3,1,3,1,2],[2,1,0,1,2,3,2,1],
+ [1,3,2,0,3,1,2,0],[2,0,2,1,3,1,3,0]]
+function registerPattern(row,library){
+ if(!library?.notes?.length)return null
+ let unit=library.period||row.p,beat=(row.t-row.start)/row.p
+ let length=library.duration/unit,local=(beat%length+length)%length
+ let near=nearest(library.notes,local*unit)
+ if(!near||Math.abs(near.t-local*unit)>.13*unit)return null
+ return {k:clamp(Math.floor((near.x+near.w/2)/3),0,3),f:near.f,d:(near.d||0)/unit*row.p}
+}
+// ORBIT local-only arrangement preview. These are acoustic proxies, not the
+// four external analysis models. Only already-detected source attacks are used.
+function pulseSpacing(e){
+ let p=Number(e.p);if(!Number.isFinite(p)||p<=0)p=.35;
+ while(p>.65)p/=2;while(p<.27)p*=2;
+ return Math.max(.105,p*.38)
+}
+// Beat-normalized, aggregate-only style retrieval. No chart timestamps, pitches,
+// lane sequences, song IDs, audio payloads, network requests or API key.
+const STYLE_SPANS=[1,2,4,8,16,32];
+const STYLE_FEATURES=['events_per_beat','strength','sustain','drums','melody','bass','on_beat','half_beat','off_grid','density_change'];
+function styleNumber(x,lo=0,hi=1){return Number.isFinite(x)&&x>=lo&&x<=hi}
+function validateStyleBank(bank){
+ if(!bank||bank.schema!=='orbit-style-template-v1'||bank.kind!=='aggregate_style_only'||bank.timing_ground_truth!==false||
+  !Array.isArray(bank.prototypes)||bank.prototypes.length<1||bank.prototypes.length>96)throw Error('テンプレート形式が不正');
+ const exact=(obj,keys)=>obj&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+ if(!exact(bank,['schema','kind','timing_ground_truth','source_groups','prototypes'])||!Number.isInteger(bank.source_groups)||bank.source_groups<1||bank.source_groups>100000)throw Error('テンプレート属性が不正');
+ for(const p of bank.prototypes){
+  if(!exact(p,['span','count','center','target'])||!STYLE_SPANS.includes(p.span)||!Number.isInteger(p.count)||p.count<4||p.count>1e6||
+   !Array.isArray(p.center)||p.center.length!==STYLE_FEATURES.length||!p.center.every(v=>styleNumber(v))||
+   !exact(p.target,['short','pulse','rest','ribbon','relative_density'])||
+   !['short','pulse','rest','ribbon'].every(k=>styleNumber(p.target[k]))||!styleNumber(p.target.relative_density,.1,3)||
+   p.target.short+p.target.pulse+p.target.rest>1.01)throw Error('テンプレートの特徴量が不正');
+ }
+ return bank;
+}
+function styleFeatures(rows,beatTimes){
+ if(!rows.length||beatTimes.length<2)return null;
+ const start=beatTimes[0],end=beatTimes.at(-1),beats=beatTimes.length-1;
+ const selected=rows.filter(e=>e.sourceMeasured===true&&e.t>=start&&e.t<end);
+ if(!selected.length)return null;
+ const avg=fn=>selected.reduce((n,e)=>n+fn(e),0)/selected.length;
+ const val=(e,k)=>styleNumber(e[k])?e[k]:0;
+ const counts=new Array(beats).fill(0);
+ let j=0;for(const e of selected){while(j+1<beats&&e.t>=beatTimes[j+1])j++;counts[j]++}
+ const variation=counts.length>1?counts.slice(1).reduce((a,v,i)=>a+Math.abs(v-counts[i]),0)/(counts.length-1):0;
+ // Ratios only: changing BPM while preserving beat-relative evidence is invariant.
+ return [Math.min(1,selected.length/beats/8),avg(e=>Math.min(1,Math.max(0,e.strength??0))),avg(e=>val(e,'tail')),
+  avg(e=>val(e,'drumProxy')),avg(e=>val(e,'melodyProxy')),avg(e=>val(e,'bassProxy')),avg(e=>+(e.grid===1)),
+  avg(e=>+(e.grid===2)),avg(e=>+(e.grid===0)),Math.min(1,variation/5)];
+}
+function styleWindows(source,spans=STYLE_SPANS){
+ const times=(source.beats||[]).map(b=>b.t).filter((t,i,a)=>Number.isFinite(t)&&t>=0&&t<=source.duration&&(!i||t>a[i-1]));
+ const rows=source.rows.filter(e=>e.sourceMeasured===true),out=[];
+ for(const span of spans){
+  let cursor=0;
+  for(let i=0;i+span<times.length;i+=span){
+   const t=times[i],end=times[i+span];
+   if(end<=t||end-t>span*2)continue;
+   while(cursor<rows.length&&rows[cursor].t<t)cursor++;
+   let j=cursor;while(j<rows.length&&rows[j].t<end)j++;
+   const feature=styleFeatures(rows.slice(cursor,j),times.slice(i,i+span+1));
+   if(feature)out.push({span,t,end,feature,period:(end-t)/span});
+  }
+ }
+ return out;
+}
+function styleMatch(bank,window){
+ const supported=bank.prototypes.filter(p=>p.span===window.span);
+ const weights=[2,1,1.2,1,1,1,.8,.7,.7,.6],sum=weights.reduce((a,b)=>a+b,0);
+ let best=null;
+ for(const p of supported){
+  const d=Math.sqrt(p.center.reduce((a,v,i)=>a+weights[i]*(v-window.feature[i])**2,0)/sum);
+  if(d<=.23&&(!best||d<best.distance))best={p,distance:d,confidence:Math.max(0,1-d/.23)*Math.min(1,p.count/12)};
+ }
+ return best;
+}
+function styleAdvice(source,bank){
+ validateStyleBank(bank);
+ const windows=styleWindows(source),matched=windows.map(w=>({...w,match:styleMatch(bank,w)})).filter(w=>w.match&&w.match.confidence>=.20);
+ const events=new Map();
+ for(const w of matched){
+  for(const e of source.rows){
+   if(e.t<w.t)continue;if(e.t>=w.end)break;
+   const prior=events.get(e.t)||{total:0,short:0,pulse:0,rest:0,ribbon:0,relative_density:0};
+   const weight=w.match.confidence*(w.span<=2?.5:w.span<=8?1:.8),t=w.match.p.target;
+   prior.total+=weight;
+   for(const k of ['short','pulse','rest','ribbon','relative_density'])prior[k]+=t[k]*weight;
+   events.set(e.t,prior);
+  }
+ }
+ for(const v of events.values())for(const k of ['short','pulse','rest','ribbon','relative_density'])v[k]/=v.total;
+ return {events,matches:matched.length,windows:windows.length,coverage:events.size/Math.max(1,source.rows.length)};
+}
+
+// Phrase-aware original onset selection. The source's measured attacks are the
+// sole timing candidates; never manufacture a beat, quantize or stretch time.
+// Role estimates are on-device acoustic proxies, not separated stems or lyrics.
+function phraseRhythmPlan(set,prior,seed,policy){
+ const plan=new Map(),bars=new Map();
+ for(const e of set){if(!bars.has(e.bar))bars.set(e.bar,[]);bars.get(e.bar).push(e)}
+ const v=(e,k)=>Number.isFinite(e[k])?clamp(e[k],0,1):0;
+ const parts=[...bars.values()];
+ function strengths(e){
+  const vocal=v(e,'melodyProxy')*(policy?.lead??.50)+v(e,'voiceBandProxy')*(policy?.voice??.12);
+  const drum=v(e,'drumProxy')*(policy?.beat??.55)+v(e,'bassProxy')*(policy?.bass??.13)*(policy?.bassAdvisory?.get(e.t)??1);
+  return {vocal,drum};
+ }
+ function support(e){return Math.max(v(e,'melodyProxy'),v(e,'voiceBandProxy')*.75,v(e,'drumProxy'),v(e,'bassProxy')*.75)}
+ function activity(e){return {lead:.74*v(e,'melodyProxy')+.26*v(e,'voiceBandProxy'),drum:.74*v(e,'drumProxy')+.26*v(e,'bassProxy')}}
+ const nearestPrior=t=>{
+  let lo=0,hi=prior.length;
+  while(lo<hi){const m=(lo+hi)>>1;if(prior[m].t<t)lo=m+1;else hi=m;}
+  const a=prior[lo-1],b=prior[lo];
+  return !a?b:!b?a:Math.abs(a.t-t)<=Math.abs(b.t-t)?a:b;
+ };
+ // Choose which sound is actually dominant within each half-bar.
+ // Only mix roles where both have evidence; single-role phrases retain that role.
+ for(let b=0;b<parts.length;b++){
+  const rows=parts[b],first=rows[0],p=Number.isFinite(first.p)&&first.p>0?first.p:.5;
+  const start=Number.isFinite(first.start)?first.start:first.t,span=p*(first.meter||4);
+  const halves=[[],[]];for(const e of rows)halves[e.t>=start+span*.5?1:0].push(e);
+  let evidence=halves.map(h=>{
+   const mean=k=>h.length?h.reduce((s,e)=>s+activity(e)[k],0)/h.length:0;
+   return {lead:mean('lead'),drum:mean('drum'),count:h.length};
+  });
+  const cadence=b===parts.length-1&&parts.length>=3;
+  for(let i=0;i<rows.length;i++){
+   const e=rows[i],half=e.t>=start+span*.5?1:0,here=evidence[half],other=evidence[1-half],a=activity(e),s=strengths(e);
+   const dominant=here.lead-here.drum;
+   let mix=dominant>.12?.8:dominant<-.12?.2:.5;
+   // Call and response only when the two sources actually coexist.
+   if(Math.abs(dominant)<=.12&&here.lead>=.22&&here.drum>=.22&&other.count&&here.count>=2&&other.lead>=.16&&other.drum>=.16)
+    mix=((first.bar+seed+half)%2===0)?.67:.33;
+   if(!here.count||Math.max(here.lead,here.drum)<.10)mix=.5;
+   const role=mix*s.vocal+(1-mix)*s.drum+.22*Math.max(s.vocal,s.drum);
+   let bias=0,match=false;
+   // Preserve a recognizable rhythmic backbone in a detected recurrence, but
+   // reward measured alternate accents near the cadence instead of copying it.
+   const theme=Number.isFinite(e.rhythmTheme)?e.rhythmTheme:e.laneFromTheme;
+   if(Number.isFinite(theme)&&theme<e.t-.12){
+    const old=nearestPrior(theme);
+    if(old&&Math.abs(old.t-theme)<=Math.min(.043,p*.10)&&old.sourceMeasured===true){
+     const oldRole=activity(old),similar=1-Math.min(1,Math.abs(a.lead-oldRole.lead)+Math.abs(a.drum-oldRole.drum));
+     if(similar>=.52&&e.strength>=.38&&e.focus>=.28){bias+=(cadence&&half===1?.035:.14)*similar;match=true}
+    }
+    if(cadence&&half===1&&!match&&support(e)>=.45&&e.strength>=.48&&e.focus>=.35)bias+=.09;
+   }
+   // Measured phrase punctuation. A large local gap is meaningful, not a
+   // reason to insert notes in the silence. Protect its following salient head.
+   const prev=rows[i-1],next=rows[i+1],before=prev?e.t-prev.t:Infinity,after=next?next.t-e.t:Infinity;
+   if(e.strength>=.62&&e.focus>=.40&&(before>=p*.70||after>=p*.70))bias+=.07;
+   if(e.entry&&e.strength>=.45)bias+=.06;
+   // Give a clearly audible offbeat an opportunity without over-weighting weak noise.
+   if(e.grid!==1&&e.strength>=.60&&e.focus>=.45&&support(e)>=.42)bias+=.045;
+   plan.set(e.t,{role,bias:clamp(bias,0,.23),match,mix,cadence});
+  }
+ }
+ return plan;
+}
+
+// Beat-local importance estimate, not a human label. Real attack candidates
+// remain unmodified; support in several descriptors raises confidence.
+function salienceEvidence(set,phrase,policy){
+ const scores=new Map(),bins=new Map(),v=(e,k)=>Number.isFinite(e[k])?clamp(e[k],0,1):0;
+ for(const e of set){
+  const p=Number.isFinite(e.p)&&e.p>0?e.p:.5,phase=Math.max(0,Math.floor((e.t-e.start)/p+.05));
+  const key=e.bar+':'+phase;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(e);
+ }
+ const pct=(a,q)=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.floor((s.length-1)*q)]??0};
+ for(const e of set){
+  const p=Number.isFinite(e.p)&&e.p>0?e.p:.5,key=e.bar+':'+Math.max(0,Math.floor((e.t-e.start)/p+.05)),bin=bins.get(key)||[e];
+  const confidence=e.sourceMeasured===true?1:0;
+  const local=pct(bin.map(q=>Number.isFinite(q.strength)?q.strength:0),.65);
+  const relative=clamp((e.strength-local+.16)/.32,0,1),focused=v(e,'focus');
+  const vocal=.62*v(e,'melodyProxy')+.38*v(e,'voiceBandProxy'),percussion=.72*v(e,'drumProxy')+.28*v(e,'bassProxy');
+  const mix=phrase?.get(e.t)?.mix??.5;
+  const support=mix*vocal+(1-mix)*percussion,dominant=Math.max(vocal,percussion);
+  // Clearly articulated lower/upper band attacks and foreground signal support.
+  const articulation=Math.max(v(e,'attackLow'),v(e,'attackMid'),v(e,'attackHigh'));
+  const strong=clamp(.34*relative+.29*focused+.20*dominant+.12*support+.05*articulation,0,1);
+  const plausible=focused>=.35&&(dominant>=.22||relative>=.62||articulation>=.5);
+  const isolatedNoise=focused<.30&&dominant<.23&&e.strength<local;
+  let bonus=confidence*clamp((strong-.5)*.40,-.12,.18);
+  if(plausible&&relative>=.63)bonus+=.055;
+  if(isolatedNoise)bonus-=.12;
+  if(e.base&&!plausible)bonus-=.04;
+  scores.set(e.t,{quality:strong,bonus:clamp(bonus,-.22,.20),plausible});
+ }
+ return scores;
+}
+function salientAttackCoverage(source,notes){
+ // Same denominator for A/B: top quarter of actual detected attack strength
+ // within each two-second region. A proxy, not ground-truth musical relevance.
+ const bins=new Map(),times=new Set(notes.map(n=>n.t));
+ for(const e of source.rows)if(e.sourceMeasured===true&&Number.isFinite(e.strength)){
+  const k=Math.floor(e.t/2);if(!bins.has(k))bins.set(k,[]);bins.get(k).push(e);
+ }
+ let total=0,hit=0;
+ for(const rows of bins.values()){if(rows.length<3)continue;const ranked=rows.slice().sort((a,b)=>b.strength-a.strength||a.t-b.t);
+  for(const e of ranked.slice(0,Math.ceil(rows.length*.25))){total++;if(times.has(e.t))hit++}
+ }
+ return total?hit/total:null;
+}
+
+function rhythmBudgetRows(rows,rank,seed,advice=null,policy=null,phraseV2=true,salienceV3=false){
+ const out=[];
+ const buckets=new Map();let previousGroup=-1;
+ for(const e of rows)if(e.sourceMeasured===true){
+  // Split actual section boundaries as well as four-bar windows.
+  const window=Math.floor(e.bar/4),last=previousGroup;
+  const lastSet=buckets.get(last),group=phraseV2?(lastSet&&lastSet[0].kind===e.kind&&Math.floor(lastSet[0].bar/4)===window?last:(last??-1)+1):window;
+  if(!buckets.has(group))buckets.set(group,[]);
+  buckets.get(group).push(e);previousGroup=group;
+ }
+ const defaultQuota=[.08,.14,.23,.29][rank]??.23;
+ for(const [group,set] of buckets){
+  const guides=set.map(e=>advice?.get(e.t)).filter(Boolean);
+  const mean=k=>guides.length?guides.reduce((v,e)=>v+e[k],0)/guides.length:null;
+  const short=mean('short'),restShare=mean('rest');
+  const axis=songAxisLocal(policy,set[Math.floor(set.length/2)].t);
+  const axisQuota=policy?1+axis.energy*.15*policy.contrast+axis.tempo*.10*policy.tempoResponse:1;
+  const fastQuota=Math.max(.04,Math.min(.34,(short==null?defaultQuota:Math.max(.04,Math.min(.32,defaultQuota+Math.max(-.06,Math.min(.05,(short-.16)*.35)))))*(policy?.fast??1)*axisQuota));
+  const styleBias=e=>{
+   const a=advice?.get(e.t);if(!a)return 0;
+   return Math.max(-.13,Math.min(.13,(a.pulse-.45)*(e.grid===2?.23:e.grid===1?.12:-.10)+(a.short-.16)*(e.grid>=3?.26:-.06)+(a.ribbon-.40)*(e.tail-.45)*.18));
+  };
+  const recurring=set.some(e=>e.laneFromTheme!=null),turn=(group+seed+(recurring?1:0))%4;
+  const phrase=phraseV2?phraseRhythmPlan(set,out,seed,policy):null;
+  const salient=salienceV3?salienceEvidence(set,phrase,policy):null;
+  const role=e=>{
+   if(phrase)return phrase.get(e.t).role;
+   let progress=(e.t-set[0].t)/Math.max(.1,set.at(-1).t-set[0].t);
+   let lead=(progress<.5)!==(turn%2===1);
+   if(!policy)return lead?(e.melodyProxy??0)*.5+(e.voiceBandProxy??0)*.12:(e.drumProxy??0)*.55+(e.bassProxy??0)*.13;
+   const vocal=(e.melodyProxy??0)*policy.lead+(e.voiceBandProxy??0)*policy.voice;
+   const percussion=(e.drumProxy??0)*policy.beat+(e.bassProxy??0)*policy.bass*(policy.bassAdvisory?.get(e.t)??1);
+   // Keep an intentional local lead/drum dialogue, rather than ignoring the other instrument.
+   return lead?vocal+.24*percussion:percussion+.24*vocal
+  };
+  const weight=e=>e.score+role(e)+styleBias(e)+(e.grid===1?.18:e.grid===2?.08:0)+(phrase?.get(e.t)?.bias??0)+(salient?.get(e.t)?.bonus??0);
+  const ranked=[...set].sort((a,b)=>weight(b)-weight(a)||a.t-b.t);
+  const picked=[];let times=[];
+  const prev=out.at(-1);
+  const near=e=>{let i=0;while(i<times.length&&times[i]<e.t)i++;return [i,picked[i-1]||prev,picked[i]]};
+  const insert=(e,i)=>{picked.splice(i,0,e);times.splice(i,0,e.t)};
+  for(const e of ranked){
+   const [i,p,q]=near(e),gap=Math.max(.105,pulseSpacing(e)*(policy?.spacing??1)*(policy?1-axis.energy*.08*policy.contrast-axis.tempo*.07*policy.tempoResponse:1)*(restShare==null?1:1+Math.max(-.06,Math.min(.12,(restShare-.12)*.30))));
+   if((!p||e.t-p.t>=gap-.001)&&(!q||q.t-e.t>=gap-.001))insert(e,i)
+  }
+  const fast=(a,b)=>b.t-a.t<Math.max(.10,Math.min(.145,Math.min(pulseSpacing(a),pulseSpacing(b))*.84));
+  let count=picked.slice(1).filter((e,j)=>fast(picked[j],e)).length+(phraseV2&&prev&&picked.length&&fast(prev,picked[0])?1:0);
+  for(const e of ranked){
+   if(times.includes(e.t))continue;
+   const [i,p,q]=near(e);
+   if((p&&e.t-p.t<.073)||(q&&q.t-e.t<.073))continue;
+   if(!e.entry&&!(e.grid>=2&&role(e)>.16)&&!(e.strength>.72&&role(e)>.14))continue;
+   let change=(p&&fast(p,e)?1:0)+(q&&fast(e,q)?1:0)-(p&&q&&fast(p,q)?1:0);
+   if(count+change>Math.max(1,Math.floor(Math.max(1,picked.length)*fastQuota)))continue;
+   insert(e,i);count+=change
+  }
+  out.push(...picked)
+ }
+ return out.sort((a,b)=>a.t-b.t)
+}
+function measuredHoldEnd(source,e,rows,index){
+ // Local RMS decay plus pitch/attack cues. A hold must end at a measured
+ // energy boundary or another observed phrase attack, never a made-up beat.
+ const audio=source.audio;
+ if(!audio||e.pitch<0||e.tail<.42||e.strength<.42)return null;
+ const rate=audio.sampleRate,l=audio.getChannelData(0),r=audio.numberOfChannels>1?audio.getChannelData(1):l;
+ const step=Math.max(1,Math.round(rate*.02)),start=Math.round(e.t*rate),end=Math.min(audio.length,start+Math.round(rate*3.2));
+ const env=[];
+ for(let p=start;p<end;p+=step){
+  let sum=0,n=0;for(let j=p;j<Math.min(end,p+step);j+=4){sum+=l[j]*l[j]+r[j]*r[j];n+=2}
+  env.push(Math.sqrt(sum/Math.max(1,n)))
+ }
+ if(env.length<32)return null;
+ const head=Math.max(.0001,...env.slice(0,5));if(head<.001)return null;
+ for(let i=30;i+1<env.length;i++)if(env[i]<head*.30&&env[i+1]<head*.30)return (start+i*step)/rate;
+ // Actual observed pitch/phrase transition after a sustained passage.
+ for(let j=index+1;j<rows.length;j++){
+  let p=rows[j];if(p.t-e.t>3.0)break;if(p.t-e.t<.65)continue;
+  const q=Math.floor((p.t-e.t)*rate/step);
+  if(q>0&&q<env.length&&env.slice(0,q).filter(v=>v>=head*.30).length/q>=.80&&p.pitch>=0&&Math.abs(p.pitch-e.pitch)>=3&&p.tail<.72)return p.t;
+ }
+ return null
+}
+
+// Select sparse, high-salience flick accents per musical phrase.
+function rhythmFlickPlan(rows,rank,flicks){
+ const selected=new Set(),groups=new Map();
+ if(!rank||!flicks)return selected;
+ for(const [i,e] of rows.entries()){
+  if(!e.sourceMeasured)continue;
+  const rest=e.t-(rows[i-1]?.t??-5),gap=(rows[i+1]?.t??e.t+1)-e.t;
+  if(rest<.11||gap<.12||e.strength<.48||e.focus<.30)continue;
+  const p=Number.isFinite(e.p)&&e.p>0?e.p:.35;
+  const accent=e.strength*.65+e.focus*.18+(e.attackHigh??0)*.14+(e.drumProxy??0)*.10;
+  const phrase=e.entry||gap>=p*.86;
+  const score=accent+(phrase?.17:0)+(e.grid===1?.055:0)+(e.base?.some(n=>n.f)?.12:0);
+  const g=Math.floor(e.bar/4);
+  if(!groups.has(g))groups.set(g,[]);
+  groups.get(g).push({e,score});
+ }
+ const last=[];const q=[0,.04,.067,.09][rank]*Math.min(1.5,flicks/100);
+ const spacing=[1,.70,.52,.40][rank];
+ for(const [g,list] of groups){
+  const all=rows.filter(e=>Math.floor(e.bar/4)===g).length;
+  const cap=Math.round(all*q),perBar=new Map();
+  if(!cap||!list.length)continue;
+  list.sort((a,b)=>b.score-a.score||a.e.t-b.e.t);
+  const floor=list[Math.floor((list.length-1)*.45)].score;
+  let count=0;
+  for(const {e,score} of list){
+   if(count>=cap||score<Math.max(.40,floor))break;
+   if(last.some(t=>Math.abs(t-e.t)<spacing)||(perBar.get(e.bar)||0)>=(rank===3?2:1))continue;
+   selected.add(e.i);last.push(e.t);perBar.set(e.bar,(perBar.get(e.bar)||0)+1);count++;
+  }
+ }
+ return selected;
+}
+// Independent original geometry policy. Actual attacks/hold duration remain
+// unchanged. All geometry stays within the assigned hand half, and initial
+// center stays in the same keyboard group. No learned/captured chart sequence.
+function adaptiveShapeGeometry(e,k,d,f,gold,policy,context,previous,seed,rank){
+ const lo=(k>>1)*6,hi=lo+6,center=k*3+1.5;
+ const gap=Math.min(context?.rest??1,context?.gap??1),pair=!!context?.pair;
+ const melody=e.melodyProxy??0,drum=e.drumProxy??0,bass=e.bassProxy??0;
+ const strong=e.strength>=.66&&e.focus>=.42&&e.grid===1;
+ let width=3;
+ if(rank>0&&policy){
+  if(d){
+   if(d>=.64&&e.tail>=.52&&gold&&strong&&melody<.40)width=4;
+   else if(d>=.48&&melody>=.28&&e.tail>=.44)width=2;
+  }else if(!pair&&!f&&strong&&gap>=Math.max(.17,e.p*.46)&&(bass>=.30||gold||e.entry)){
+   width=4;
+  }else if((f&&rank>=2)||gap<Math.max(.15,e.p*.36)&&drum>=.31||melody>=.37&&e.grid>=2){
+   width=2;
+  }
+ }
+ const possibilities=[];
+ for(const w of [width,3]){
+  if(possibilities.some(z=>z.w===w))continue;
+  let x=clamp(Math.round(center-w/2),lo,hi-w);
+  if(w===2&&rnd(e.i??0,seed+117)<.5)x=clamp(Math.floor(center-w/2),lo,hi-w);
+  const cx=x+w/2;
+  if(Math.floor(cx/3)!==k)continue;
+  if(previous&&e.t-previous.end<.16&&Math.abs(cx-previous.center)>2)continue;
+  possibilities.push({x,w,cx});
+ }
+ // Nominal three-cell geometry was already admitted by the lane planner.
+ let pos=possibilities[0]??{x:k*3,w:3,cx:center};
+ let dx=0;
+ if(d>=Math.max(.42,e.p)&&rank>0){
+  const desired=(k%2?-1:1)*Math.min(2.9,d*4);
+  const melodic=melody>=.30||Math.abs(context?.pitchTurn??0)>=2;
+  const sustainedAccent=pos.w===4||bass>=.49&&melody<.22;
+  if(!sustainedAccent&&(melodic||e.tail>.45||rnd(e.i??0,seed+119)<.45)){
+   dx=clamp(desired,lo-pos.x,hi-pos.x-pos.w);
+  }
+ }
+ return {x:pos.x,w:pos.w,dx};
+}
+
+function fitNotes(source,cfg,pattern=null){
+ let {rank:r,variant:seed,style,density,pairs,flicks,holds}=cfg
+ const trial=activeDevGenerator();if(trial){const m=trial.multipliers;density=clamp(density*m.density,60,145);pairs=clamp(pairs*m.pairs,0,200);flicks=clamp(flicks*m.flicks,0,200);holds=clamp(holds*m.holds,0,200)}
+ const policy=combinedSongPolicy(genPolicy(cfg.modelPolicy),source,cfg.songAxes);
+ if(policy){
+  density=clamp(density*policy.traffic,60,145);pairs=clamp(pairs*policy.pairs,0,200);flicks=clamp(flicks*policy.flicks,0,200);holds=clamp(holds*policy.holds,0,200);
+ }
+ let same=Object.keys(base()).every(k=>base()[k]===cfg[k])
+ if(same&&!source.changed&&!trial)return source.a.notes.map(clean)
+ const traffic=density/100
+ // Final-chorus progression: use actual contiguous section bounds, not song-end guesses.
+ const finaleProgress=new Map();
+ if(r>=2&&style===0){
+  for(let i=0;i<source.rows.length;){
+   if(source.rows[i].kind!==5){i++;continue;}
+   let j=i+1;while(j<source.rows.length&&source.rows[j].kind===5)j++;
+   const a=source.rows[i].t,b=source.rows[j-1].t,span=b-a;
+   if(span>=Math.max(4,source.rows[i].p*8)){
+    for(let k=i;k<j;k++)finaleProgress.set(k,clamp((source.rows[k].t-a)/span,0,1));
+   }
+   i=j;
+  }
+ }
+ const out=[],local=[],groups=[]
+ const last=[-5,-5,-5,-5],free=[-5,-5],laneByTime=[],rhythmHandLast=[null,null]
+ let hand=seed%2,seq=0,bar=-1,prior=-1,lastPattern=-1,lastChord=-3,lastHold=-3,lastFlick=-3
+ for(let [i,e] of source.rows.entries()){
+  let noise=e.focus<.24&&e.strength<.36&&!e.base
+  let position=registerPattern(e,pattern)
+  if(noise&&!position&&(r<3||!e.grid||!e.hot||e.focus<.15))continue
+  const axis=songAxisLocal(policy,e.t),contrast=policy?.contrast??1;
+  let score=e.strength+(e.base?.length?.21:0)+(e.hot?.065*contrast:0)+(position?.18:0);
+  if(policy)score+=axis.energy*.045*contrast+(axis.transition?.055:0)+(policy.tempoResponse?axis.tempo*.025:0)
+  if(e.kind===2)score+=.02
+  if([0,6].includes(e.kind)&&!e.base)score-=.075
+  // Recover only confident detected subdivisions as the final chorus develops.
+  const rise=finaleProgress.get(i);
+  if(rise!==undefined&&!position&&e.laneFromTheme==null&&e.grid>=2&&e.focus>=.55&&e.strength>=.48&&rise>=.33)
+   score+=(r===3?.045:.025)*Math.min(1,(rise-.33)/.47)*contrast;
+  let gate=[.72,.56,.39,.235][r]-(traffic-1)*.56
+  if(!r&&!position&&e.grid!==1&&(!e.hot||e.grid!==2))gate+=.38
+  if(e.grid===3&&r>1)score+=.04
+  // Advanced ranks only: contrast sections using detected attacks, not invented grid notes.
+  if(r>=2&&!position){
+   if([0,1,4,6].includes(e.kind)&&!e.base&&!e.grid)score-=.045
+   if(e.kind===2&&e.grid>=2&&e.focus>=.45)score+=.035
+   if(e.kind===3&&e.grid&&e.focus>=.42)score+=.035*contrast
+   if(e.kind===5&&e.grid&&e.focus>=.42)score+=(r===3?.075:.05)*contrast
+  }
+  if(score<gate&&!position)continue
+  // Retain close *measured* alternatives until acoustic roles and phrase
+  // importance have been scored. The downstream spacing/fast quota still applies.
+  if(cfg.rhythmBudget===true&&cfg.salienceV3===true&&e.sourceMeasured===true){local.push({...e,i,score,position});continue}
+  // Keep a real event even in a sparse passage. Never fill a rest with
+  // an interpolated 16th-note grid.
+  let minGap=Math.max([.21,.096,.08,.073][r],e.p*[.47,.215,.192,.16][r]/traffic)
+  let prev=local.at(-1)
+  if(prev&&e.t-prev.t<minGap){
+   if(prev.score>=score||r>=2&&prev.base&&!e.base)continue
+   local.pop()}
+  local.push({...e,i,score,position})}
+ if(cfg.rhythmBudget===true){
+  const picked=rhythmBudgetRows(local,r,seed,cfg.templateMode===true?source.styleAdvice?.events:null,policy,cfg.phrasePlannerV2!==false,cfg.salienceV3===true);
+  if(!picked.length)return [];
+  local.splice(0,local.length,...picked);
+ }
+ if(!local.length)return source.a.notes.map(clean)
+ const plannedFlicks=cfg.rhythmBudget===true?rhythmFlickPlan(local,r,flicks):null
+ function add(e,k,d=0,f=false,gold=false,dir=0,context=null){
+  const oldSlide=d>=Math.max(.42,e.p)&&r>0?(k%2?-1:1)*Math.min(2.9,d*4):0
+  const varied=policy&&r>0?adaptiveShapeGeometry(e,k,d,f,gold,policy,context,rhythmHandLast[k>>1],seed,r):{x:k*3,w:3,dx:oldSlide};
+  let {x,w,dx:slide}=varied,t=e.t
+  out.push({t,x,w,d,f,gold,dx:slide,dir,s:0})
+  if(cfg.rhythmBudget===true)rhythmHandLast[k>>1]={end:t+d,center:x+w/2+slide}
+  free[k>>1]=t+(d?d+.105:f?.158:.096)
+  last[k]=t+d
+ }
+ // Plan coherent phrases from selected real attacks, without adding timestamps.
+ const phrasePlan=new Map();
+ if(r>=2&&style===0){
+  const bars=new Map();
+  for(const e of local){if(!bars.has(e.bar))bars.set(e.bar,[]);bars.get(e.bar).push(e);}
+  let previous=null,sectionStart=null,sectionKind=null;
+  const recentShapes=[];
+  for(const [b,rows] of bars){
+   const usable=rows.filter(e=>!e.position&&e.laneFromTheme==null);
+   if(usable.length<4||usable.length!==rows.length){previous=null;continue;}
+   const mean=k=>usable.reduce((a,e)=>a+(e[k]??0),0)/usable.length;
+   const kind=rows[0].kind,hot=rows[0].hot;
+   if(sectionStart===null||sectionKind!==kind||!previous||previous.bar!==b-1){sectionStart=b;sectionKind=kind;recentShapes.length=0;}
+   const phraseBar=b-sectionStart,phase=phraseBar%4,cycle=Math.floor(phraseBar/4)%2;
+   const fast=usable.slice(1).filter((e,j)=>e.t-usable[j].t<=e.p*.35).length/(usable.length-1);
+   let type=mean('drumProxy')>=.38&&fast>=.5?'alternate':mean('melodyProxy')>=.30?'stairs':'mixed';
+   const paired=hot&&previous&&previous.bar===b-1&&previous.kind===kind&&previous.type===type&&!previous.paired;
+   const mirror=paired?!previous.mirror:((b+seed+cycle)%2===1);
+   const variants=type==='alternate'?[[1,2,0,3,1,2,0,3],[0,2,1,3,1,2,0,3]]:type==='stairs'?[[0,1,2,3,2,1,0,1],[1,2,3,2,1,0,1,2]]:[[0,2,1,3,2,0,3,1],[1,3,0,2,3,1,2,0]];
+   // Four-bar response and eight-bar variation; preserve intentional chorus pairs.
+   let variant=paired?previous.variant:Number(phase>=2)^cycle;
+   let signature=type+':'+variant+':'+mirror;
+   if(!paired&&recentShapes.filter(x=>x===signature).length>=2){variant=1-variant;signature=type+':'+variant+':'+mirror;}
+   const shape=variants[variant];
+   recentShapes.push(signature);if(recentShapes.length>8)recentShapes.shift();
+   // Beat-local percussion response using detected beat boundaries, not synthetic notes.
+   let beatCursor=0;
+   const beatTimes=(source.beats||[]).filter(v=>v.t>=rows[0].start-.001&&v.t<=rows.at(-1).t+.001).map(v=>v.t);
+   let beatGroup=[];
+   function planBeat(group){
+    const percussion=beatTimes.length>0&&!hot&&!paired&&group.length>=3&&group.every(e=>Number.isFinite(e.drumProxy))&&group.reduce((a,e)=>a+e.drumProxy,0)/group.length>=.48;
+    let priorLane=null;
+    for(const {e,j} of group){
+     const raw=shape[j%shape.length];let k=mirror?3-raw:raw;
+     if(percussion&&priorLane!==null&&(k>>1)===(priorLane>>1))k^=2;
+     phrasePlan.set(e.i,k);priorLane=k;
+    }
+   }
+   for(const [j,e] of usable.entries()){
+    while(beatCursor+1<beatTimes.length&&e.t>=beatTimes[beatCursor+1]){planBeat(beatGroup);beatGroup=[];beatCursor++;}
+    beatGroup.push({e,j});
+   }
+   planBeat(beatGroup);
+   previous={bar:b,kind,type,mirror,variant,paired:!!paired};
+  }
+ }
+ for(let [i,e] of local.entries()){
+  let {t,p,kind,hot,entry,pitch}=e,rest=t-(local[i-1]?.t??-5),gap=(local[i+1]?.t??source.duration)-t
+  let deliberate=e.grid===1&&e.strength>.56,emphasis=1+((hot?kind===5?1.52:1.29:kind===2?.91:[0,6].includes(kind)?.72:1)-1)*(policy?.contrast??1)
+  if(e.bar!==bar){
+   bar=e.bar;seq=0
+   let id=style===1?0:(bar*3+kind+seed+(r===3?1:0))%motifs.length
+   if(style!==1&&id===lastPattern)id=(id+1)%motifs.length
+   if(r>=2&&style===0){
+    // Verse: alternating hands; build: stairs; chorus: broader movement.
+    const palette=kind===1?[0,2,4]:kind===2?[1,5]:kind===3?[3,6,1]:kind===5?[5,7,6,3]:[0,2,4,7]
+    id=palette[(bar+seed)%palette.length]
+    if(id===lastPattern)id=palette[(palette.indexOf(id)+1)%palette.length]
+   }
+   lastPattern=id}
+  let k=motifs[lastPattern][seq++%8],pitchTurn=e.pitch>=0&&prior>=0?pitch-prior:0
+  if(seed%2)k=3-k
+  if(style===1||r===0)k=hand*2+((seq>>1)%2)
+  if(style!==1&&Math.abs(pitchTurn)>=2)k=(k&2)+Number(pitchTurn>0)
+  if(e.base?.length&&r===1&&!seed&&!style)k=clamp(Math.floor(e.base[0].x/3),0,3)
+  if(e.laneFromTheme!=null){
+   let m=nearest(laneByTime,e.laneFromTheme)
+   if(m&&Math.abs(m.t-e.laneFromTheme)<.043)k=m.k}
+  if(e.position)k=seed%2?3-e.position.k:e.position.k
+  let can=k=>{
+   if(free[k>>1]>t||last[k]>=t-.14)return false;
+   if(cfg.rhythmBudget===true){
+    const h=rhythmHandLast[k>>1];
+    if(h&&t-h.end<.16&&Math.abs(k*3+1.5-h.center)>2)return false;
+   }
+   return true;
+  }
+  // Fast detected subdivisions: alternate available hands before applying fallback.
+  if(r>=2&&!e.position&&style!==2&&rest>=.073&&rest<=p*.29){
+   let alternate=[hand*2+(k%2),hand*2+1-(k%2)].find(can)
+   if(alternate!==undefined)k=alternate
+  }
+  // Acoustic-guided lane motifs, advanced default style only. Preserve learned reprises.
+  if(r>=2&&style===0&&!e.position&&e.laneFromTheme==null&&rest>=.073&&rest<=p*.65){
+   const prevLane=laneByTime.at(-1)?.k,older=laneByTime.at(-2)?.k;
+   const drum=e.drumProxy??0,melody=e.melodyProxy??0,bass=e.bassProxy??0;
+   if(prevLane!==undefined){
+    let target;
+    // Fast percussion: alternate hands, with compact lane movement.
+    if(drum>=.48&&rest<=p*.32){
+     target=[prevLane^2,prevLane^3].sort((a,b)=>Math.abs(a-prevLane)-Math.abs(b-prevLane)).find(can);
+    }else if(melody>=.35&&Math.abs(pitchTurn)>=1){
+     // Follow melodic direction one lane at a time; reverse at edges via fallback.
+     const step=prevLane+Math.sign(pitchTurn);
+     if(step>=0&&step<4&&can(step))target=step;
+    }else if(bass>=.45&&e.grid===1&&rest>=.16&&older!==prevLane&&can(prevLane)){
+     // Isolated bass accents may repeat a lane, never a sustained same-lane run.
+     target=prevLane;
+    }
+    if(target!==undefined&&rnd(e.i,seed+47)<(hot?.82:.65))k=target;
+   }
+  }
+  // Phrase continuity takes priority over isolated acoustic choices, but not safety.
+  const planned=phrasePlan.get(e.i);
+  if(planned!==undefined&&can(planned)&&!e.position&&e.laneFromTheme==null)k=planned;
+  // During an active hold, keep the free hand's motion compact.
+  if(r>=2&&!e.position){
+   const active=out.length&&out.slice(-12).find(n=>n.d>0&&n.t<t&&n.t+n.d>t)
+   if(active){
+    const h=1-(Math.floor(active.x/3)>>1),a=h*2,b=a+1
+    const previous=laneByTime.at(-1)?.k
+    const choices=previous===a?[b,a]:previous===b?[a,b]:[a,b]
+    const available=choices.find(can)
+    if(available!==undefined)k=available
+   }
+  }
+  if(!can(k))k=[k^2,k^1,k^3].find(can)
+  if(k===undefined)continue
+  let next=local[i+1],jump=t-lastHold
+  let longChance=[0,.11,.14,.17][r]*(holds/100)*(style===2?2:1)
+  if(r>=2&&!e.position&&Number.isFinite(e.melodyProxy))longChance*=1+.20*e.melodyProxy;
+  let d=0
+  if(r>0&&holds&&jump>Math.max(cfg.modelPolicy===3?.50:.65,p*(cfg.modelPolicy===3?1.2:1.4))&&free[1-(k>>1)]<=t){
+   let target=e.position?.d||e.base?.find(n=>n.d)?.d
+   if(cfg.modelPolicy===2&&target&&e.tail<.55)target=0
+   if(target&&holds<100&&rnd(e.i,seed+11)>holds/100)target=0
+   if(cfg.rhythmBudget===true){
+    const measured=measuredHoldEnd(source,e,local,i),other=measured==null?0:local.slice(i+1).filter(q=>q.t>e.t+.09&&q.t<measured-.08).length;
+    const h=cfg.templateMode===true?source.styleAdvice?.events.get(e.t):null;
+    const planHold=h?h.ribbon>=.55?(e.bar+seed)%5!==1:h.ribbon<.22?(e.bar+seed)%3===0:(e.bar+seed)%3!==1:(e.bar+seed)%3!==1;
+    if(measured&&other>=2&&(planHold||cfg.modelPolicy===1||cfg.modelPolicy===3)&&!(cfg.modelPolicy===2&&e.tail<.58))target=measured-t;
+   }else if(!target&&!(e.base?.length>1)&&e.tail>.33&&e.strength>.48&&rnd(e.i,seed+21)<longChance)
+    target=Math.min(p*(r>1?1.55:1.1),.78)
+   if(target){
+    let safeEnd=Math.min(source.duration-.035,t+target)
+    for(let j=i+1;j<local.length&&local[j].t<safeEnd+.11;j++){
+     let a=local[j],space=local[j+1]?.t-a.t
+     // Advanced charts may sustain a hold while the opposite hand plays
+     // detected attacks, but reserve recovery time for that single hand.
+     const singleHandGap=r>=2&&!e.position?Math.max(.145,a.p*.30):.127
+     const nextInside=j+1<local.length&&local[j+1].t<safeEnd+.11
+     if(a.entry||a.kind!==kind||(r<2?space<.127:nextInside&&space<singleHandGap)){
+      safeEnd=Math.min(safeEnd,a.t-.115);break
+     }
+     if(r>=2&&!e.position&&j===i+1&&free[1-(k>>1)]>a.t){safeEnd=Math.min(safeEnd,a.t-.115);break}
+     if(Math.abs(a.t-safeEnd)<.095)safeEnd=a.t-.11}
+    d=Math.max(0,safeEnd-t)
+    if(d<.255)d=0}}
+  let pairRate=[.045,.13,.30,.41][r]*emphasis*(pairs/100)*(style===3?1.2:1)*(entry?1.7:1)
+  if(r>=2){
+   if([3,5].includes(kind)&&e.grid===1&&e.focus>=.48)pairRate*=kind===5?1.25:1.15
+   if(!e.position&&Number.isFinite(e.drumProxy))pairRate*=1+.18*e.drumProxy;
+   if(Math.min(rest,gap)<p*.32)pairRate*=.45
+  }
+  const rise=finaleProgress.get(e.i);
+  const climax=rise!==undefined&&!e.position&&e.laneFromTheme==null&&e.focus>=.55&&e.grid===1&&Math.min(rest,gap)>=p*.45;
+  // Peak before the ending; do not force a last-second burst or override hand limits.
+  const arc=climax?clamp(Math.min((rise-.25)/.5,(1-rise)/.12),0,1):0;
+  pairRate*=1+arc*(r===3?.18:.10);
+  let eligible=deliberate||entry||e.score>.71||e.base?.length>1
+  let pair=!d&&pairs>0&&eligible&&rest>.123&&gap>.122&&t-lastChord>[1.4,.55,.275,.186][r]&&
+    (rnd(e.i,seed+5)<pairRate||e.base?.length>1&&r>0&&rnd(e.i,seed+24)<pairs/100)
+  let second=pair?[3-k,k^2].find(can):null
+  if(second==null)pair=false
+  let flickRate=[0,.115,.165,.21][r]*emphasis*(flicks/100)*(style===3?1.6:1)
+  if(r>=2&&!e.position&&Number.isFinite(e.attackHigh))flickRate*=1+.15*e.attackHigh;
+  if(r>=2&&kind===5&&hot&&e.focus>=.48&&gap>=p*.45)flickRate*=r===3?1.3:1.15
+  flickRate*=1+arc*(r===3?.15:.08);
+  let f=!!(!d&&r&&flicks&&gap>.103&&rest>.093&&t-lastFlick>[.7,.45,.31,.17][r]&&
+   (e.position?.f||e.base?.some(n=>n.f)&&rnd(e.i,seed+18)<flicks/103||
+   e.strength>.49&&rnd(e.i,seed+9)<flickRate*(e.noise>.18?1.35:1)))
+  if(cfg.rhythmBudget===true){
+   f=!!(!d&&r&&flicks&&gap>.12&&rest>.11&&plannedFlicks.has(e.i)&&t-lastFlick>[1,.70,.52,.40][r]);
+  }
+  if(pair&&r<3)f=false
+  let gold=!f&&(entry||deliberate&&rnd(e.i,seed+3)<.21*emphasis)
+  let dir=f&&r>=2&&rnd(e.i,seed+8)<.58?(k<2?-45:45):0
+  add(e,k,d,f,gold,dir,{rest,gap,pair,pitchTurn})
+  if(pair){add(e,second,0,false,gold,0,{rest,gap,pair:true,pitchTurn});lastChord=t}
+  if(d)lastHold=t+d
+  if(f)lastFlick=t
+  prior=pitch;hand=1-(k>>1)
+  laneByTime.push({t,k})
+ }
+ return out
+}
+function evaluate(source,config,pattern){
+ let notes=fitNotes(source,config,pattern),offset=config.offset/1000
+ if(offset)for(let n of notes)n.t=clamp(n.t+offset,0,Math.max(0,source.duration-n.d-.001))
+ const guarded=guardAutomaticChart(notes,source.silence);notes=guarded.notes;
+ let report=diagnose(notes,source.duration,.5,source.events,source.beats)
+ return {notes,config,report,quality:scoreCandidate(source,config,notes,report),silenceGuard:{removed:guarded.removed,shortened:guarded.shortened},...(activeDevGenerator()?{trialVersion:activeDevGenerator().version,trialName:activeDevGenerator().name}:{})}
+}
+function scoreCandidate(source,config,notes,report){
+ let sync=1-Math.min(.75,Math.abs(report.offset)/100)
+ let target=[2.2,4,5.5,7.5][config.rank]*config.density/100
+ let variety=Math.min(1,report.diversity/9)
+ let hits=0,hooks=0
+ for(let part of source.parts)if([3,5].includes(part.kind)){
+  hooks++
+  let note=nearest(notes,part.t)
+  if(note&&Math.abs(note.t-part.t)<.35)hits++}
+ let quality=report.valid?Math.round(100*(.25*sync+.20*variety+.15*(hooks?hits/hooks:1)+.25*Math.exp(-Math.abs(report.density-target)/target)+.15*Math.max(0,1-report.issues.length/Math.max(1,notes.length)))):0
+ if(config.rank>=2&&report.valid){
+  let h=report.handLoad,n=Math.max(1,h.transitions),rank=config.rank
+  let load=clamp(1-1.5*Math.max(0,h.imbalance-.25)-2*Math.max(0,h.rapid/n-(rank===3?.28:.18))-3*Math.max(0,h.fastTravel/n-(rank===3?.10:.06)),0,1)
+  let local=(h.parts||[]).filter(p=>p.transitions>=8).map(p=>clamp(1-2*Math.max(0,p.rapid/p.transitions-(rank===3?.28:.18))-3*Math.max(0,p.fastTravel/p.transitions-(rank===3?.10:.06)),0,1))
+  if(local.length)load=.75*load+.25*pctl(local,.2)
+  quality=Math.round(.80*quality+20*load)
+  // Penalize only upward density jumps with corroborating local strain and opposing audio evidence.
+  let excess=0
+  for(let c of report.difficultyChanges||[]){
+   if(c.delta<=0||!source.parts?.length||!source.events?.length)continue
+   if(source.parts.some(p=>p.t>0&&Math.abs(p.t-c.t)<=4&&[2,3,5].includes(p.kind)))continue
+   let localPart=(h.parts||[]).find(p=>p.t===c.t)
+   if(!localPart||localPart.transitions<8)continue
+   let strain=(localPart.rapid+2*localPart.fastTravel)/localPart.transitions
+   if(strain<=(rank===3?.38:.24))continue
+   let a=source.events.filter(e=>e.t>=c.t-8&&e.t<c.t&&Number.isFinite(e.level)&&e.level>=0)
+   let b=source.events.filter(e=>e.t>=c.t&&e.t<c.t+8&&Number.isFinite(e.level)&&e.level>=0)
+   if(c.t<8||c.t+8>source.duration||a.length<4||b.length<4)continue
+   let mean=x=>x.reduce((v,e)=>v+e.level,0)/x.length
+   if((b.length+2)/(a.length+2)<=.8&&(mean(b)+1e-6)/(mean(a)+1e-6)<=.8)excess++
+  }
+  quality=Math.max(0,quality-Math.min(4,excess*2))
+ }
+ return quality
+}
+function closeGaps(source,entry,pool){
+ let issues=entry.report.issues.filter(e=>e.severe||e.reason.includes('密集')||e.reason.includes('移動'))
+  const original=entry;
+ const strainRate=h=>(h.rapid+2*h.fastTravel)/Math.max(1,h.transitions);
+ // Guard independent quality axes, including windows outside the edited region.
+ const safeRepair=(before,after,from,to)=>{
+  if(!after.valid)return false;
+  if(before.syncStats&&(!after.syncStats||after.syncStats.within20+0.02<before.syncStats.within20||after.syncStats.p90>before.syncStats.p90+5))return false;
+  if(after.diversity<before.diversity||strainRate(after.handLoad)>strainRate(before.handLoad)+.01)return false;
+  for(const a of before.handLoad.parts||[]){
+   if(a.t<to&&a.t+8>from)continue;
+   const b=after.handLoad.parts.find(x=>x.t===a.t);
+   if(a.transitions>=8&&(!b||strainRate(b)>strainRate(a)+.01))return false;
+  }
+  return true;
+ };
+ let revised=entry.notes
+ for(let issue of issues.slice(0,12)){
+  let t=issue.t,b=nearest(source.beats,t),p=b?.block?.period||.5
+  let from=Math.max(0,t-2*p),to=Math.min(source.duration,t+2*p)
+  if(revised.some(n=>n.t<from&&n.t+n.d>from||n.t<to&&n.t+n.d>to))continue
+  let keep=revised.filter(n=>n.t<from||n.t>=to)
+  for(let option of pool){
+   if(option===entry)continue
+   let fill=option.notes.filter(n=>n.t>=from&&n.t+n.d<to)
+   if(!fill.length)continue
+   let combined=keep.concat(fill).sort((a,b)=>a.t-b.t)
+   let check=diagnose(combined,source.duration,.5,source.events,source.beats)
+   let quality=scoreCandidate(source,entry.config,combined,check)
+   if(check.valid&&check.issues.length<entry.report.issues.length&&(entry.config.rank<2||!entry.report.valid||quality>=entry.quality&&safeRepair(entry.report,check,from,to))){revised=combined;entry={...entry,notes:combined,report:check,quality,repaired:true};break}
+  }}
+ // For advanced charts, try alternate lane layouts in the worst local strain windows.
+ // Preserve every onset, duration and note type; accept only a valid improvement.
+ if(entry.config.rank>=2&&entry.report.valid){
+  const strain=p=> (p.rapid+2*p.fastTravel)/Math.max(1,p.transitions)
+  let windows=(entry.report.handLoad.parts||[]).filter(p=>p.transitions>=8&&strain(p)>(entry.config.rank===3?.38:.24)).sort((a,b)=>strain(b)-strain(a)).slice(0,3)
+  for(let window of windows){
+   let from=window.t,to=Math.min(source.duration,from+8)
+   let best=entry
+   for(let option of pool){
+    let combined=entry.notes.map(n=>{
+     if(n.t<from||n.t>=to||n.d>0)return n
+     let alt=nearest(option.notes,n.t)
+     if(!alt||Math.abs(alt.t-n.t)>.001||alt.d>0||alt.w!==n.w||!!alt.f!==!!n.f)return n
+     return {...n,x:alt.x}
+    })
+    let check=diagnose(combined,source.duration,.5,source.events,source.beats)
+    let quality=scoreCandidate(source,entry.config,combined,check)
+    let before=entry.report.handLoad.parts.find(p=>p.t===from),after=check.handLoad.parts.find(p=>p.t===from)
+    if(before&&after&&check.valid&&check.issues.length<=entry.report.issues.length&&strain(after)<strain(before)&&quality>best.quality&&safeRepair(entry.report,check,from,to))best={...entry,notes:combined,report:check,quality,repaired:true}
+   }
+   entry=best
+  }
+ }
+ if(entry!==original)entry={...entry,repairDelta:{quality:entry.quality-original.quality,warnings:entry.report.issues.length-original.report.issues.length,notes:entry.notes.length-original.notes.length}};
+ return entry
+}
+function signature(value){
+ let h=2166136261
+ for(let i=0;i<value.length;i++)h=Math.imul(h^value.charCodeAt(i),16777619)
+ return (h>>>0).toString(36)}
+function fingerprint(id,buf){
+ let data=buf.getChannelData(0),sample=''
+ for(let i=0;i<data.length;i+=Math.max(1,Math.floor(data.length/1200)))sample+=String.fromCharCode(32768+Math.round(32767*data[i]))
+ return 'orbit.chart2.'+signature(id)+'_'+signature(Math.round(buf.duration*1000)+sample)}
+const ANALYSIS_CACHE_VERSION=15; // optional beat-normalized recurrence evidence
+function store(){
+ let source=model.source,a=analysis,s=model.current
+ let eventKeys=['t','v','power','focus','tone','relative','noise','tail','level','pitch',...roleKeys]
+ let pack=peaks.map(e=>eventKeys.map(k=>e[k]??null))
+ let cache={version:ANALYSIS_CACHE_VERSION,duration:custom.duration,eventKeys,pack,parts:source.parts,base:a.notes.map(clean),taste:a.taste,
+  blocks:a.blocks.map(b=>[b.start,b.period,b.energy,b.bright,b.density,b.rank,b.hot,b.lift,b.repeat??0]),beats:a.beats.map(b=>[b.t,b.v,b.meter,b.down]),
+  links:a.links,phraseLinks:a.phraseLinks||[],sections:a.sections,info:a.info,chosen:s.notes.map(clean),config:s.config,changed:!!source.changed}
+ try{
+  // Keep authored/selected notes independent of disposable analysis data.
+  localStorage.setItem(model.id+'.saved',JSON.stringify({version:1,duration:cache.duration,chosen:cache.chosen,config:cache.config,parts:cache.parts,changed:cache.changed}));
+  localStorage.setItem(model.id,JSON.stringify(cache));try{void packUpdateCurrentChart(portableSnapshot())}catch{}return true
+ }catch{return false}
+}
+function restoreSaved(id,duration){
+ try{
+  let raw=localStorage.getItem(id+'.saved')||localStorage.getItem(id),d=JSON.parse(raw);
+  if(!d||Math.abs(d.duration-duration)>.001||!Array.isArray(d.chosen)||!d.chosen.length||!diagnose(d.chosen,duration).valid)return null;
+  return {chosen:d.chosen,config:d.config,parts:Array.isArray(d.parts)&&d.parts.every(b=>Number.isInteger(b.kind)&&b.kind>=0&&b.kind<7&&Number.isFinite(b.t))?d.parts:null,changed:!!d.changed};
+ }catch{return null}
+}
+function restore(file,buf){
+ try{
+  let id=fingerprint(file.name+file.size+file.lastModified,buf)
+  let data=JSON.parse(localStorage.getItem(id))
+  if(!data||data.version!==ANALYSIS_CACHE_VERSION||Math.abs(buf.duration-data.duration)>.001||!data.chosen.length||data.taste!==taste())return null
+  if(!diagnose(data.chosen,buf.duration).valid||!data.base.length||!data.pack.length)return null
+  if(!data.parts.every(b=>Number.isInteger(b.kind)&&b.kind>=0&&b.kind<7&&Number.isFinite(b.t)))return null
+  let list=data.pack.map(row=>Object.fromEntries(data.eventKeys.map((k,i)=>[k,row[i]])))
+  if(!list.every(e=>Number.isFinite(e.t)&&e.t>=0&&e.t<buf.duration))return null
+  let blocks=data.blocks.map(([start,period,energy,bright,density,rank,hot,lift,repeat])=>({start,period,energy,bright,density,rank,hot,lift,repeat:Number.isFinite(repeat)?clamp(repeat,0,1):0}))
+  if(!blocks.every(b=>b.period>.10&&b.period<2))return null
+  let beats=data.beats.map(([t,v,meter,down])=>({t,v,meter,down,block:blocks[Math.floor(t/2)]||blocks.at(-1)}))
+  let full=null
+  let prior={notes:data.base.map(clean),beats,blocks,sections:data.sections,links:data.links,phraseLinks:Array.isArray(data.phraseLinks)?data.phraseLinks.slice(0,64).filter(l=>l&&Number.isInteger(l.aIndex)&&Number.isInteger(l.bIndex)&&Number.isInteger(l.span)&&l.span>=8&&l.span<=32&&l.aIndex>=0&&l.aIndex+l.span<=l.bIndex&&[l.a,l.b,l.length,l.confidence].every(Number.isFinite)&&l.a>=0&&l.b>l.a&&l.length>0&&l.b+l.length<=data.duration+.002&&l.confidence>=.79&&l.confidence<=1):[],taste:data.taste,info:data.info,
+   arrange(t){if(!full)full=mapSong(buf,list,t);return full.arrange(t)},saved:{...data,pack:null,id}}
+  return {peaks:list,analysis:prior}
+ }catch{return null}
+}
+function listPatterns(){
+ let rows=typeof editorPatterns==='function'?editorPatterns():[]
+ return Array.isArray(rows)?rows.filter(r=>r&&r.duration>0&&Array.isArray(r.notes)):[]
+}
+function patternFor(config){
+ return config.pattern?listPatterns().find(p=>p.name===config.pattern):null}
+function resolveChart(config){
+ let s=model.source
+ let candidate=genPolicy(config.modelPolicy)?localModelCandidate(s,config,config.variant??0):evaluate(s,config,patternFor(config))
+ return candidate}
+function ensure(){
+ if(!custom||!analysis)return null
+ if(model?.audio===custom&&model.a===analysis)return model
+ let saved=restoreSaved(fingerprint(trackId,custom),custom.duration)||analysis.saved;const portable=analysis.portableSaved;if(portable&&(!saved||noteHash(saved.chosen)===portable.hash))saved={chosen:portable.notes,config:portable.config,portable};
+ let parts=(saved?.changed?saved.parts:null)||structure(analysis,custom.duration)
+ model={audio:custom,a:analysis,id:fingerprint(trackId,custom),source:compile(custom,analysis,peaks,parts),pool:[],history:[],status:''}
+ model.source.changed=!!saved?.changed
+ if(saved){
+  let config={...base(),...saved.config},notes=saved.chosen.map(clean),report=diagnose(notes,custom.duration,.5,model.source.events,analysis.beats)
+  model.current={notes,config,report,quality:null,...(saved.portable?{frozen:saved.portable.frozen,frozenFeature:saved.portable.feature,portableSourceVersion:saved.portable.createdWith,frozenLevels:saved.portable.levels,frozenWith:saved.portable.frozenWith}:{})}
+  const oldGuard=guardAutomaticChart(notes,model.source.silence);model.status=(saved.portable?'引き継ぎ譜面を復元しました（作成版 '+saved.portable.createdWith+'）。':'保存済みの譜面を復元しました。')+(oldGuard.removed||oldGuard.shortened?' 無音対応を適用するには新しい候補を生成してください（保存譜面は維持）。':'')
+ }else{
+  try{
+   model.current=localModelCandidate(model.source,{...base(),modelPolicy:0});
+   model.status='3軸自動判定＋AUTOバランスで生成しました。'+(model.current.phraseGate?.selected==='salience-v3'?' 重要打点を音響根拠で選択。':model.current.phraseGate?.selected==='phrase-v2'?' 曲の反復・変奏・音の掛け合いを考慮。':' 安全比較で従来の選択方式を採用。')+'（端末内）';
+  }catch{model.current=resolveChart(base());model.status='安全な学習候補が不足したため従来譜面を使用します。'}
+ }
+ stamp()
+ return model
+}
+function stamp(){
+ let c=model.current
+ let original=!model.source.changed&&Object.keys(base()).every(k=>c.config[k]===base()[k])&&!c.repaired
+ model.suffix=original?'':'_generated_'+signature(JSON.stringify(c.notes.map(n=>[n.t,n.x,n.w,n.d,n.dx,n.f,n.dir,n.gold]))+c.config.rank)
+}
+function learnedContext(){if(!enabled())return null;let m=ensure();return {model:m,source:m.source,current:m.current}}
+// Compare against the exact source chart, not whichever candidate is currently selected.
+function learnedComparison(base,c){
+ const a=base.report,b=c.report,delta=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)?y-x:null;
+ return {quality:delta(base.quality,c.quality),notes:c.notes.length-base.notes.length,
+  density:delta(a.density,b.density),warnings:b.issues.length-a.issues.length,
+  absMedian:delta(a.syncStats?.absMedian,b.syncStats?.absMedian),p90:delta(a.syncStats?.p90,b.syncStats?.p90),
+  within20:delta(a.syncStats?.within20,b.syncStats?.within20),
+  rapid:delta(a.handLoad?.rapid,b.handLoad?.rapid),travel:delta(a.handLoad?.fastTravel,b.handLoad?.fastTravel)};
+}
+function addLearned(ctx,rows,stats=null){
+ if(!ctx||!custom||!analysis||songNo!==2||ensure()!==ctx.model||model.source!==ctx.source||model.current!==ctx.current)throw Error('元の生成条件が変わりました。開き直してください。')
+ let notes=rows.map(clean),config={...ctx.current.config};if(stats)notes=guardAutomaticChart(notes,model.source.silence).notes;
+ if(!notes.length||JSON.stringify(notes)===JSON.stringify(ctx.current.notes.map(clean)))throw Error('元譜面と異なるノーツが必要です。')
+ let report=diagnose(notes,model.source.duration,.5,model.source.events,model.source.beats);
+ if(!report.valid)throw Error('重大な配置問題があるため候補に追加できません。');
+ let c={notes,config,report,quality:scoreCandidate(model.source,config,notes,report),learned:true,repaired:true,learnedStats:stats};
+ c.learnedComparison=learnedComparison(ctx.current,c);
+ model.pool=[...new Set([ctx.current,...model.pool])].filter(x=>!x.learned).slice(0,4).concat(c);
+ model.status='教師パターン候補を追加しました。通常譜面は採用中のままです。'+(stats?` 適用 ${stats.applied}/${stats.total}区間（${Math.round(100*stats.applied/stats.total)}%）。未適用: 境界 ${stats.boundary}、検索 ${stats.noMatch}、反復 ${stats.repetition}、接続 ${stats.context}、同期 ${stats.sync}。`: '');
+}
+function portableLowGrades(){
+ const levels={};
+ for(let difficulty=0;difficulty<3;difficulty++){
+  const gap=[.49,.28,.165][difficulty],cells=new Map(),out=[];
+  for(const p of peaks){const k=Math.floor(p.t/gap);if([k-1,k,k+1].some(j=>Math.abs(cells.get(j)-p.t)<gap))continue;cells.set(k,p.t);out.push(p)}
+  let notes=out.sort((a,b)=>a.t-b.t).map((p,i)=>({t:p.t,x:[0,2,1,3,1,2,0,3,2,1,3,0][i%12]*3,w:3,s:0,d:0,dx:0,dir:0,f:false,gold:p.v>=peaks[Math.floor(peaks.length*.12)].v&&i%3===0}));
+  if(difficulty===2&&extendedNotes())decorateTailFlicks(notes,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+  if(difficulty===2&&traceEnabled())decorateTraces(notes,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+  notes=packNoteRows(notes,custom.duration);levels[difficulty]={notes,hash:noteHash(notes)};
+ }
+ return levels
+}
+function portableSnapshot(){
+ if(!custom||!analysis||songNo!==2||!packHashPattern.test(currentAudioSha))return null;
+ const m=ensure(),chosen=packNoteRows(m.current.notes,custom.duration);
+ const feature={judgement:precisionRules()?'precision1':'legacy',extended:extendedNotes(),trace:traceEnabled()};
+ const reused=!!m.current.frozen&&JSON.stringify(feature)===JSON.stringify(m.current.frozenFeature);let frozen=reused?m.current.frozen.map(n=>({...n})):chosen.map(n=>({...n,s:0}));
+ if(!reused){
+  if(precisionRules())for(const n of frozen)if(n.f&&analysis.beats.some(b=>b.down&&Math.abs(n.t-b.t)<.045))n.gold=true;
+  if(extendedNotes())decorateTailFlicks(frozen,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+  if(traceEnabled())decorateTraces(frozen,{local:true,peakRows:peaks,beatRows:analysis.beats,period:.5});
+ }
+ frozen=packNoteRows(frozen,custom.duration);
+ return packChart({schema:'orbit-portable-chart-v1',audioSha:currentAudioSha,createdWith:m.current.portableSourceVersion||ORBIT_VERSION,duration:custom.duration,notes:chosen,hash:noteHash(chosen),config:m.current.config,frozen,frozenHash:noteHash(frozen),feature,frozenWith:reused?m.current.frozenWith||ORBIT_VERSION:ORBIT_VERSION,levels:reused&&m.current.frozenLevels?m.current.frozenLevels:portableLowGrades()},currentAudioSha)
+}
+async function findSavedPortable(id,blob,sha){
+ if(!blob||!packHashPattern.test(sha))return null;
+ let decoder;try{
+  decoder=new AudioContext();const buf=await decoder.decodeAudioData(await blob.arrayBuffer());
+  const old=restoreSaved(fingerprint(id,buf),buf.duration);if(!old)return null;
+  const notes=packNoteRows(old.chosen,buf.duration);
+  return packChart({schema:'orbit-portable-chart-v1',audioSha:sha,createdWith:'旧保存譜面（作成版不明）',duration:buf.duration,notes,hash:noteHash(notes),config:old.config},sha);
+ }catch{return null}finally{decoder?.close()}
+}
+function frozenChart(){
+ if(songNo!==2||!custom||!analysis)return null;
+ const c=ensure().current;
+ const features={judgement:precisionRules()?'precision1':'legacy',extended:extendedNotes(),trace:traceEnabled()};
+ if(!c.frozen||JSON.stringify(features)!==JSON.stringify(c.frozenFeature))return null;
+ const mirror=$('mirror').checked;
+ const seq=level===3?c.frozen:c.frozenLevels?.[level]?.notes;if(!seq)return null;return seq.map(n=>({...n,s:0,x:mirror?12-n.w-n.x:n.x,dx:mirror?-n.dx:n.dx,dir:mirror?-n.dir:n.dir,...(n.tailFlick?{tailDir:mirror?-n.tailDir:n.tailDir}:{})}))
+}
+
+function current(){
+ if(!custom||!analysis)return []
+ return ensure().current.notes.map(clean)}
+function range(from,to,variant=1){
+ if(!custom||!analysis||songNo!==2)return []
+ let c={...ensure().current.config,variant}
+ let res=resolveChart(c)
+ return res.notes.filter(n=>n.t>=from&&n.t<to&&n.t+n.d<=to).map(clean)}
+function variations(config){
+ ensure()
+ let pool=[0,1,2].map(variant=>resolveChart({...config,variant}))
+ return genPolicy(config.modelPolicy)?pool:pool.map(c=>closeGaps(model.source,c,pool))
+}
+function reset(){
+ if(!custom||!analysis)return
+ ensure()
+ model.source=compile(custom,analysis,peaks,structure(analysis,custom.duration))
+ model.pool=[];model.history=[];try{model.current=localModelCandidate(model.source,{...base(),modelPolicy:0})}catch{model.current=resolveChart(base())}model.status='中級に戻しました。保存済み譜面は変更していません。';stamp()
+ if(enabled())choose(songNo)}
+function progress(percent,text){
+ let p=$('orbitGenBar')
+ if(!p){
+  p=document.createElement('progress');p.id='orbitGenBar';p.max=100;p.style.cssText='width:100%;height:10px;accent-color:#71ffdf';$('status').after(p)}
+ p.hidden=percent===0||percent===100;p.value=percent;p.setAttribute('aria-label','解析の進捗')
+ if(percent>0&&percent<100)$('status').textContent=percent+'%　'+text
+ return new Promise(resolve=>setTimeout(resolve,24))
+}
+
+function packNoteRows(rows,duration){
+ if(!Array.isArray(rows)||!rows.length||rows.length>16000||!Number.isFinite(duration)||duration<=0||duration>3600)throw Error('譜面の長さ・形式が不正です。');
+ let old=-1;
+ return rows.map(n=>{
+  if(!n||typeof n!=='object'||!Number.isFinite(n.t)||n.t<0||n.t>=duration||!Number.isFinite(n.d)||n.d<0||n.t+n.d>duration+.002||
+   !Number.isInteger(n.x)||!Number.isInteger(n.w)||n.x<0||n.w<1||n.x+n.w>12||!Number.isFinite(n.dx)||n.x+n.dx<0||n.x+n.w+n.dx>12||!n.d&&n.dx!==0||
+   !Number.isFinite(n.dir)||Math.abs(n.dir)>180||typeof n.f!=='boolean'||typeof n.gold!=='boolean'||n.f&&n.d||!validTail(n)||!validTraceNote(n)||Object.hasOwn(n,'traceFlick'))throw Error('譜面に不正なノーツがあります。');
+  if(n.t<old)throw Error('譜面の順番が不正です。');old=n.t;
+  return {t:n.t,x:n.x,w:n.w,d:n.d,dx:n.dx,dir:n.dir,f:n.f,gold:n.gold,...(n.trace===true?{trace:true}:{}),...(n.tailFlick===true?{tailFlick:true,tailDir:n.tailDir}:{})}
+ });
+}
+function packConfig(c){
+ const n=(key,min,max,def)=>Number.isFinite(c?.[key])&&c[key]>=min&&c[key]<=max?c[key]:def;
+ const a=c?.songAxes||{};
+ return {rank:Math.trunc(n('rank',0,3,1)),style:Math.trunc(n('style',0,3,0)),density:n('density',60,145,100),pairs:n('pairs',0,200,100),flicks:n('flicks',0,200,100),holds:n('holds',0,200,100),offset:n('offset',-150,150,0),variant:Math.trunc(n('variant',0,10000,0)),pattern:'',modelPolicy:Math.trunc(n('modelPolicy',-1,4,-1)),songAxes:{speed:['auto','fast','slow'].includes(a.speed)?a.speed:'auto',dynamics:['auto','uniform','contrast'].includes(a.dynamics)?a.dynamics:'auto',tempoChange:['auto','variable','stable'].includes(a.tempoChange)?a.tempoChange:'auto'}};
+}
+function packChart(c,sha){
+ if(c==null)return null;
+ if(!c||c.schema!=='orbit-portable-chart-v1'||c.audioSha!==sha||!packHashPattern.test(sha)||typeof c.createdWith!=='string'||c.createdWith.length>64)throw Error('譜面の音源識別情報が不正です。');
+ const notes=packNoteRows(c.notes,c.duration);if(noteHash(notes)!==c.hash)throw Error('譜面のハッシュが一致しません。');
+ let frozen=null,feature=null;
+ if(c.frozen!=null){frozen=packNoteRows(c.frozen,c.duration);if(noteHash(frozen)!==c.frozenHash)throw Error('固定譜面のハッシュが一致しません。');if(!c.feature||!['legacy','precision1'].includes(c.feature.judgement)||typeof c.feature.extended!=='boolean'||typeof c.feature.trace!=='boolean'||c.feature.trace&&!c.feature.extended)throw Error('固定譜面の判定方式が不正です。');feature={judgement:c.feature.judgement,extended:c.feature.extended,trace:c.feature.trace}}
+ let levels=null;
+ if(c.levels!=null){if(!feature||!c.levels||Object.keys(c.levels).sort().join(',')!=='0,1,2')throw Error('難易度別譜面が不正です。');levels={};for(const k of ['0','1','2']){const r=c.levels[k],seq=packNoteRows(r?.notes,c.duration);if(noteHash(seq)!==r.hash)throw Error('難易度別譜面のハッシュ不一致');levels[k]={notes:seq,hash:r.hash}}}
+ const frozenWith=typeof c.frozenWith==='string'&&c.frozenWith.length<=64?c.frozenWith:c.createdWith;
+ return {schema:'orbit-portable-chart-v1',audioSha:sha,createdWith:c.createdWith,duration:c.duration,notes,hash:c.hash,config:packConfig(c.config),...(frozen?{frozen,frozenHash:c.frozenHash,feature,frozenWith}:{}),...(levels?{levels}:{})}
+}
+
+function fixture(type='dialogue'){
+ const rows=[],beats=[],blocks=[],parts=[{t:0,kind:1},{t:8,kind:2},{t:16,kind:3},{t:32,kind:5},{t:40,kind:6}];
+ let t=0;
+ for(let bar=0;bar<24;bar++){
+  let p=type==='variable'&&bar>=12?.38:.5,kind=bar<4?1:bar<8?2:bar<16?3:bar<20?5:6;
+  for(let beat=0;beat<4;beat++)beats.push({t:t+beat*p,down:beat===0,meter:4,block:{period:p}});
+  for(let n=0;n<16;n++){
+   let when=Math.round((t+n*p/4)*1000)/1000;
+   if(type==='break'&&when>=12&&when<14||type==='break'&&when>=40)continue;
+   const vocal=type==='drums'?.05:type==='vocal'?.84:n<8?(n%2?.88:.20):(n%2?.24:.14);
+   const drum=type==='vocal'?.05:type==='drums'?.84:n>=8?(n%2?.25:.9):(n%2?.12:.26);
+   const accent=n%4===0, strength=accent?.76:n%2?.65:.61;
+   const r={t:when,i:rows.length,p,bar,meter:4,start:t,kind,hot:kind===3||kind===5,entry:(bar===8||bar===16)&&n===0,grid:n%4===0?1:n%2===0?2:4,strength,focus:.76,pitch:12+n%5,noise:.16,tail:0,sourceMeasured:true,score:strength,melodyProxy:vocal,voiceBandProxy:vocal*.8,drumProxy:drum,bassProxy:drum*.6,attackHigh:drum*.7,laneFromTheme:bar>=16&&bar<20?when-16:null};
+   rows.push(r);
+  }
+  if(bar%1===0)blocks.push({start:t,period:p,energy:.5+(kind===3||kind===5?.35:0),density:6,rank:.7});t+=p*4;
+ }
+ const duration=t;
+ return {rows,events:rows,beats,parts:parts.filter(p=>p.t<duration),duration,a:{notes:[],blocks},silence:type==='break'?{quiet:[{start:12,end:14},{start:40,end:duration}],duration}:null,changed:true};
+}
+
+// User-supplied reference only. No external chart fetching. Reference notes remain
+// separate; new charts learn aggregate traits, not exact positions or timestamp strings.
+function referenceInput(data,duration,sha){
+ if(!data||typeof data!=='object')throw Error('ORBIT譜面JSONを選択してください。');
+ let rows;if(data.format==='ORBIT-chart'&&[1,2].includes(data.version)&&data.track==='external'){rows=data.events;}
+ else if(data.schema==='orbit-portable-chart-v1'){if(data.audioSha!==sha)throw Error('音源ハッシュが一致しません。');rows=packChart(data,sha).notes;}
+ else throw Error('ORBIT-chart または orbit-portable-chart-v1形式が必要です。');
+ if(!Number.isFinite(data.duration)||Math.abs(data.duration-duration)>.12)throw Error('音源の長さが一致しません。');
+ return packNoteRows(rows,duration);
+}
+function refTraits(rows,duration){
+ const n=rows.length,bins=Array(8).fill(0),width=Array(12).fill(0);let hold=0,flick=0,pairs=0,span=0;
+ const ts=new Map();for(const r of rows){bins[Math.min(7,Math.floor(r.t/duration*8))]++;width[r.w-1]++;hold+=+(r.d>0);flick+=+r.f;span+=r.d;const k=Math.round(r.t*1000);ts.set(k,(ts.get(k)||0)+1)}
+ for(const v of ts.values())pairs+=Math.max(0,v-1);
+ return {n,density:n/duration,hold:hold/n,flick:flick/n,pairs:pairs/n,holdSpan:span/duration,bins:bins.map(v=>v/n),width:width.map(v=>v/n)};
+}
+function refTraitDistance(a,b){const l1=(x,y)=>x.reduce((s,v,i)=>s+Math.abs(v-y[i]),0);return 1.3*Math.abs(Math.log(Math.max(.01,a.density)/Math.max(.01,b.density)))+2*Math.abs(a.hold-b.hold)+2*Math.abs(a.flick-b.flick)+1.5*Math.abs(a.pairs-b.pairs)+.25*Math.abs(a.holdSpan-b.holdSpan)+.7*l1(a.bins,b.bins)+.3*l1(a.width,b.width);}
+function referenceTiming(a,b){let i=0,j=0,k=0,exact=0;while(i<a.length&&j<b.length){const x=a[i],y=b[j],dt=y.t-x.t;if(dt<-.0201)j++;else if(dt>.0201)i++;else{k++;if(Math.abs(dt)<=.001&&x.x===y.x&&x.w===y.w&&Math.abs(x.d-y.d)<=.001&&x.f===y.f&&x.gold===y.gold&&x.dx===y.dx)exact++;i++;j++;}}return {f1:2*k/Math.max(1,a.length+b.length),exact:exact/Math.max(a.length,b.length,1)};}
+let referenceRevision=0,referenceBusy=false;
+function referenceState(){return enabled()&&state==='menu'?ensure():null;}
+function referenceRefresh(){const m=referenceState(),r=m?.reference;el('ReferenceImport').disabled=!m||referenceBusy;el('ReferenceUse').disabled=!r?.report?.valid||referenceBusy;el('ReferenceGenerate').disabled=!r||referenceBusy;el('ReferenceClear').disabled=!r;if(!r)el('ReferenceStatus').textContent='基準譜面なし。音源と同じ曲の、利用できるORBIT譜面JSONを選択してください。';}
+async function referenceRead(file){if(!file||referenceBusy)return;const m=referenceState(),id=m?.id,sha=currentAudioSha;if(!m||!el('ReferenceRights').checked){el('ReferenceStatus').textContent='利用できる譜面か確認してチェックしてください。';return}try{
+ if(file.size>4*1024*1024)throw Error('JSONは4MB以下');const data=JSON.parse(await file.text());if(referenceState()!==m||m.id!==id||sha!==currentAudioSha)throw Error('曲が変更されました。');const rows=referenceInput(data,m.source.duration,sha),report=diagnose(rows,m.source.duration,.5,m.source.events,m.source.beats);m.reference={rows,report,traits:refTraits(rows,m.source.duration),hash:noteHash(rows)};referenceRefresh();el('ReferenceStatus').textContent=`基準 ${rows.length}ノーツ ／ 配置${report.valid?'有効':'競合あり'} ／ 参照ハッシュ ${m.reference.hash}。未採用、元譜面はそのまま。`;
+ }catch(e){el('ReferenceStatus').textContent='読み込み失敗：'+e.message}}
+function referenceUse(){const m=referenceState(),r=m?.reference;if(!r?.report?.valid)return;const notes=r.rows.map(n=>({...n})),feature={judgement:precisionRules()?'precision1':'legacy',extended:extendedNotes(),trace:traceEnabled()},c={notes,report:r.report,quality:scoreCandidate(m.source,m.current.config,notes,r.report),config:{...m.current.config},frozen:notes.map(n=>({...n})),frozenFeature:feature,frozenWith:'利用者提供の基準譜面',portableSourceVersion:ORBIT_VERSION,musicProfileName:'基準譜面（利用者提供・固定）'};m.pool=[m.current,c];el('Candidates').open=true;show();el('ReferenceStatus').textContent='基準譜面を候補に追加。採用ボタンを押すと固定譜面を通常プレイできます。';}
+async function referenceGenerate(){const m=referenceState(),r=m?.reference;if(!r||referenceBusy)return;referenceBusy=true;const rev=++referenceRevision,current=m.current;referenceRefresh();try{const c0=readConfig(),configKey=JSON.stringify(c0),candidates=[];for(let policy=0;policy<5;policy++)for(let rank=0;rank<4;rank++){
+ if(rev!==referenceRevision||referenceState()!==m||m.reference!==r||m.current!==current||JSON.stringify(readConfig())!==configKey)throw Error('曲または設定が変更されました');
+ el('ReferenceStatus').textContent=`独自候補を比較中 ${policy*4+rank+1}/20`;await new Promise(resolve=>setTimeout(resolve,0));
+ if(rev!==referenceRevision||referenceState()!==m||m.reference!==r||m.current!==current||JSON.stringify(readConfig())!==configKey)throw Error('曲または設定が変更されました');
+ const c=localModelCandidate(m.source,{...c0,modelPolicy:policy,rank});if(!c.report.valid||noteHash(c.notes)===r.hash)continue;const metrics=referenceTiming(r.rows,c.notes);if(metrics.exact>=.8)continue;const traits=refTraits(c.notes,m.source.duration),distance=refTraitDistance(r.traits,traits);candidates.push({c,metrics,distance});}
+ if(!candidates.length)throw Error('独自候補を作成できませんでした');const best=candidates.sort((a,b)=>a.distance-b.distance||b.c.quality-a.c.quality)[0],c=best.c;c.musicProfileName='基準の統計で選んだ独自譜面';c.learnedComparison=learnedComparison(m.current,c);m.pool=[m.current,c];el('Candidates').open=true;show();el('ReferenceStatus').textContent=`独自候補 ${c.notes.length}ノーツ／基準 ${r.rows.length}／20ms打点一致 ${Math.round(best.metrics.f1*100)}%／同一配置 ${Math.round(best.metrics.exact*100)}%。基準の密度・長押し・フリック・展開を参考に、位置・時刻列はコピーしていません。採用待ち。`;
+ }catch(e){if(rev===referenceRevision)el('ReferenceStatus').textContent='比較停止：'+e.message}finally{if(rev===referenceRevision){referenceBusy=false;referenceRefresh()}}}
+el('ReferenceImport').onclick=()=>{if(el('ReferenceRights').checked)el('ReferenceFile').click();else el('ReferenceStatus').textContent='利用できる譜面か確認してください。'};
+el('ReferenceFile').onchange=e=>{const file=e.target.files?.[0];e.target.value='';void referenceRead(file)};
+el('ReferenceUse').onclick=referenceUse;el('ReferenceGenerate').onclick=referenceGenerate;el('ReferenceClear').onclick=()=>{referenceRevision++;referenceBusy=false;const m=referenceState();if(m){m.reference=null;referenceRefresh()}};
+
+
+const A={base,localModelCandidate};
+let testConfig={...base(),rank:1,modelPolicy:0};const readConfig=()=>({...testConfig});function show(){referenceRefresh()}
+function assert(x,m){if(!x)throw Error(m)}
+let running=false;document.querySelector('#run').onclick=async()=>{if(running)return;running=true;const status=document.querySelector('#status'),button=document.querySelector('#run');button.disabled=true;try{
+ const source=fixture('dialogue'),normal=localModelCandidate(source,testConfig),reference=localModelCandidate(source,{...base(),rank:3,modelPolicy:4});model={audio:custom,a:analysis,id:'synthetic-001',source,current:normal,pool:[],reference:null};const hash=noteHash(normal.notes);
+ const data={format:'ORBIT-chart',version:2,track:'external',duration:source.duration,events:reference.notes};
+ await referenceRead(new File([JSON.stringify(data)],'synthetic-reference.json',{type:'application/json'}));assert(model.reference?.rows.length===reference.notes.length,'基準JSON読み込み失敗');assert(noteHash(model.current.notes)===hash,'元譜面が変わった');
+ referenceUse();assert(model.pool.length===2&&noteHash(model.pool[1].frozen)===model.reference.hash,'固定譜面候補が不一致');assert(noteHash(model.current.notes)===hash,'元譜面が変わった');
+ await referenceGenerate();assert(model.pool.length===2,'独自候補が不足');const candidate=model.pool[1],metrics=referenceTiming(model.reference.rows,candidate.notes);assert(candidate.report.valid&&noteHash(candidate.notes)!==model.reference.hash&&metrics.exact<.8,'独自候補検査失敗');assert(noteHash(model.current.notes)===hash,'元譜面が変わった');
+ status.textContent=`PASS：基準${reference.notes.length}、独自${candidate.notes.length}、同一配置率${Math.round(metrics.exact*100)}%、20ms一致${Math.round(metrics.f1*100)}%。基準の固定候補・独自生成・採用前の元譜面保持。合成データのみ。`;
+ el('ReferenceClear').click();assert(!model.reference,'基準解除失敗');
+ }catch(e){status.textContent='FAIL：'+e.message}finally{running=false;button.disabled=false}};
+</script>
