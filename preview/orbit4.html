@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.2</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.3</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -172,8 +172,8 @@ input[type=range]{height:27px}
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は配点2倍のタップ。フリックは矢印に関係なく、短く素早く指を滑らせた時刻で判定します。長押しを途中で離してMISSした場合も、残りの帯は終点まで薄く表示します。曲の再生時刻と入力時刻の差で判定。PERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.2</small></div></section></article>
+<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は配点2倍のタップ。フリックは矢印に関係なく、短く素早く指を滑らせた時刻で判定します。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。PERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.3</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -1216,13 +1216,33 @@ let value=middle ? .1 : (n.gold?2:1)
 n.clean=n.clean&&q<2
 count[q]++;points+=value*[1,.75,.4,0][q];if(q<2)lastHit=now();combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);if(combo>0&&combo%100===0){milestoneValue=combo;milestoneUntil=now()+.85}if(!combo)milestoneUntil=-10;hp=Math.max(0,Math.min(limit,hp+(middle?0:[1,0,0,-10][q])));logEvent(n,q,e,u,middle);if(q!==3&&!middle)errors.push(e/rate);if(middle)return;message=['PERFECT','GREAT','GOOD','MISS'][q]+(cfg.fast!==false&&q<3&&Math.abs(e/rate)>=.018?(e<0?'  FAST':'  LATE'):'');until=now()+.38;if(q<3)burst.push({w:n.w,colour:n.gold?"#ffe072":n.f?"#ff7ed7":n.d?mint:"#82cfff",gold:n.gold,kind:n.f?"flick":n.d?"hold":"tap",x:pos(n,u),t:now(),q})}
 function beginHold(n,q,e,id){
-n.s=1;n.id=id;n.off=null
+n.s=1;n.id=id;n.off=null;n.retake=false;n.resumeId=undefined
 if(id!==undefined)held.set(id,n)
 award(n,q,e,0)}
-function ticksThrough(n,t){
+function ticksThrough(n,t,q=0){
 while(n.nextTick<n.ticks.length&&n.ticks[n.nextTick]<=t+.000001){
 let at=n.ticks[n.nextTick++]
-award(n,0,0,(at-n.t)/n.d,true)}}
+award(n,q,0,(at-n.t)/n.d,true)}}
+function detachHold(n){
+ if(held.get(n.id)===n)held.delete(n.id)
+ n.resumeId=n.id;n.id=undefined;n.retake=true;n.off=null;releasedHolds.add(n)
+}
+function regrabHold(n,id,t){
+ if(n.s!==1||!n.retake||held.has(id)||t>n.t+n.d+.150001*rate)return false
+ if(state==='play')ticksThrough(n,t-.000002,3)
+ n.off=null;n.retake=false;n.resumeId=undefined;releasedHolds.delete(n);n.id=id;held.set(id,n);return true
+}
+function detachedHoldFrame(n,t){
+ // A finger that drifted off a moving ribbon may return without lifting.
+ const id=n.resumeId
+ if(typeof id==='string'&&!held.has(id)){
+  const l=fingers.get(+id.slice(1))?.[0]
+  if(onRibbon(n,l,t)&&regrabHold(n,id,t))return false
+ }
+ ticksThrough(n,Math.min(t,n.t+n.d),3)
+ if(t>n.t+n.d+.150001*rate)judge(n,3,t-n.t-n.d)
+ return true
+}
 function judge(n,q,e){
 if(n.s===2)return
 // Keep a failed ribbon visible independently of its terminal score state.
@@ -1230,7 +1250,7 @@ if(n.d&&q===3&&now()<n.t+n.d)failedHoldVisuals.add(n)
 if(n.d&&q===3){
 let remaining=n.ticks.length-n.nextTick+(n.s===0?1:0)
 count[3]+=remaining;n.nextTick=n.ticks.length}
-releasedHolds.delete(n)
+releasedHolds.delete(n);n.retake=false;n.resumeId=undefined
 if(held.get(n.id)===n)held.delete(n.id)
 n.s=2;award(n,q,e,1)}
 function onRibbon(n,l,t){
@@ -1238,8 +1258,9 @@ return Number.isFinite(l)&&Math.abs(l-pos(n,(t-n.t)/n.d))<=n.w/2+.45}
 function pos(n,u){return n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,u))))}
 function hit(l,id,f=false,angle=0,stamp){if(auto||!['ready','play'].includes(state))return
 let t=now(stamp)
-let pending=Array.from(releasedHolds).find(n=>n.s===1&&n.retake&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:Math.abs(l-pos(n,(t-n.t)/n.d))<=n.w/2+.55))
-if(pending){pending.off=null;releasedHolds.delete(pending);pending.retake=false;pending.id=id;held.set(id,pending);return true}
+let pending=(!f||typeof id==='number')&&!held.has(id)?Array.from(releasedHolds).filter(n=>n.s===1&&n.retake&&t<=n.t+n.d+.150001*rate&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:onRibbon(n,l,t))).sort((a,b)=>Math.abs(l-(typeof id==='number'?Math.floor(pos(a,0)/3):pos(a,(t-a.t)/a.d)))-Math.abs(l-(typeof id==='number'?Math.floor(pos(b,0)/3):pos(b,(t-b.t)/b.d)))||(a.t+a.d)-(b.t+b.d))[0]:null
+if(pending&&regrabHold(pending,id,t))return true
+if(held.has(id))return false
 if(state==='ready')return
 let n,nearest=.150001*rate;for(let i=cursor;i<notes.length;i++){let item=notes[i];if(item.t>t+.150001*rate)break;let distance=Math.abs(t-item.t);if(distance<nearest&&distance<=.150001*rate&&matches(item)){nearest=distance;n=item}}function matches(n){return !n.s&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:l>=n.x-.32&&l<=n.x+n.w+.32)&&(!n.f?!f||typeof id==='number':f)}if(!n)return false
 if(typeof id==='string'&&!f&&notes.slice(cursor,cursor+8).some(other=>!other.s&&other.f&&l>=other.x-.32&&l<=other.x+other.w+.32&&Math.abs(t-other.t)<nearest))return false
@@ -1248,13 +1269,15 @@ if(n.d)beginHold(n,n.q,e,id);else judge(n,n.q,e);return true}
 function release(id,stamp,l,cancel=false){
 let n=held.get(id);held.delete(id)
 if(n?.s!==1)return
-if(state==='paused'||state==='ready'){releasedHolds.add(n);n.retake=true;n.off=null;return}
+if(state==='paused'||state==='ready'){detachHold(n);return}
 if(state!=='play')return
-let t=now(stamp),e=t-n.t-n.d,delta=Math.abs(e)
-let inside=typeof id==='number'||onRibbon(n,l,t)
-if(!cancel&&inside&&n.off==null)ticksThrough(n,Math.min(t,n.t+n.d))
-if(cancel||!inside||delta>.150001*rate||n.off!=null&&t-n.off>.105){judge(n,3,e);return}
-if(n.nextTick<n.ticks.length){count[3]+=n.ticks.length-n.nextTick;n.nextTick=n.ticks.length;combo=0;n.clean=false}
+let t=now(stamp),e=t-n.t-n.d,window=.150001*rate
+let inside=typeof id==='number'||onRibbon(n,l,t),valid=!cancel&&inside&&(n.off==null||t-n.off<=.105)
+ticksThrough(n,Math.min(t,n.t+n.d),valid&&n.off==null?0:3)
+if(e>window){judge(n,3,e);return}
+if(e< -window||!valid){detachHold(n);if(cancel)n.resumeId=undefined;return}
+// A legitimate tail release can still have unplayed ticks. Count each once.
+ticksThrough(n,n.t+n.d,3)
 judge(n,grade(e,"release"),e)}
 function score(){return weight?Math.round(points/weight*1e6):0}
 function menu(){let callback=leaveSession();maker=null;strokes.clear();failedHoldVisuals.clear();$('recStop').hidden=true;document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo);refreshMode();if(callback)callback()}
@@ -1451,14 +1474,14 @@ while(songNo!==2&&next<192&&next*beat/2<end&&next*beat/2/rate<A.currentTime-zero
 if(recording()&&t>=end)return endTake()
 if(!ghostFrame(t)){
 while(cursor<notes.length&&notes[cursor].s===2)cursor++
-for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+.16*rate)break;if(n.s===2)continue;if(n.retake){n.off??=t;if(t-n.off>.18||t>n.t+n.d+.15)judge(n,3,0);continue}
+for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+.16*rate)break;if(n.s===2)continue;if(n.retake&&detachedHoldFrame(n,t))continue
 if(auto&&t>=n.t&&n.s===0){
 cue(n);if(!n.d){judge(n,0,0);continue}
 beginHold(n,0,0)}
 if(n.s===1){
 if(!auto&&typeof n.id==='string'){
 let x=fingers.get(+n.id.slice(1))?.[0]
-if(!onRibbon(n,x,t)){n.off??=t;if(t-n.off>.105)judge(n,3,0);continue}
+if(!onRibbon(n,x,t)){n.off??=t;ticksThrough(n,Math.min(t,n.t+n.d),3);if(t>n.t+n.d+.150001*rate)judge(n,3,t-n.t-n.d);else if(t-n.off>.105)detachHold(n);continue}
 n.off=null}
 ticksThrough(n,t)
 if(auto&&t>=n.t+n.d)judge(n,0,0)
@@ -1573,9 +1596,9 @@ ctx.restore()}}
 ctx.globalAlpha=renderAlpha('noteAlpha',50)
 for(const {n,failed} of visibleRenderNotes(t,travel)){
 const ribbonActive=n.s===1||failed&&t>=n.t
-ctx.globalAlpha=renderAlpha('noteAlpha',50)*(failed?.42:1)
+ctx.globalAlpha=renderAlpha('noteAlpha',50)*(failed?.42:n.retake?.65:1)
 let z=ribbonActive?1:proj(n.t),u=n.d&&ribbonActive?Math.max(0,Math.min(1,(t-n.t)/n.d)):0
-const ribbonInk=failed?'#9ca8c4':mint
+const ribbonInk=failed?'#9ca8c4':n.retake?'#ffd274':mint
 if(n.d){
 let last=pos(n,u),prev=z,w=n.w*.44
 let segments=cfg.lowRender?12:32;for(let j=1;j<=segments&&u<1;j++){let v=u+(1-u)*j/segments,x=pos(n,v),zz=Math.min(1,proj(n.t+n.d*v))
@@ -1595,8 +1618,8 @@ ctx.save();ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2)
 ctx.fillStyle='#143954';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
 if(n.s===1){
 let cx=px(pos(n,u),1),r=Math.max(6,lane*.21)
-ctx.save();ctx.beginPath();ctx.arc(cx,Y,r,0,Math.PI*2);ctx.strokeStyle=n.off!=null?pink:u>=1?'#ffe46b':'#fff';ctx.lineWidth=3;ctx.stroke()
-if(u>=1)label('離す',cx,Y-r-11,13,'#ffe46b')
+ctx.save();ctx.beginPath();ctx.arc(cx,Y,r,0,Math.PI*2);ctx.strokeStyle=n.retake||n.off!=null?pink:u>=1?'#ffe46b':'#fff';ctx.lineWidth=3;ctx.stroke()
+if(n.retake)label('押し直す',cx,Y-r-11,13,'#ffd274');else if(u>=1)label('離す',cx,Y-r-11,13,'#ffe46b')
 ctx.restore()}}
 cap(pos(n,u),n.w,z,n.d?ribbonInk:n.f?pink:n.gold?'#ffce32':'#dceaff',n.f,n.dir,n.gold)}
 ctx.globalAlpha=1;burst=burst.filter(b=>t-b.t<.34)
@@ -1755,8 +1778,12 @@ let h=hits[s.pos++],n=notes[h.idx]
 if(!n){s.mismatch=true;continue}
 if(h.q<3&&h.kind!=='tick')cue(n)
 if(h.kind==='hold'&&h.q!==3)beginHold(n,h.q,(h.ms||0)*rate/1000)
-else if(h.kind==='tick')ticksThrough(n,h.t+.001)
-else judge(n,h.q,(h.ms||0)*rate/1000);
+else if(h.kind==='tick')ticksThrough(n,h.t+.001,h.q)
+else{
+ // Legacy successful early releases could omit direct remaining-tick MISS records.
+ if(h.kind==='release'&&h.q<3&&n.nextTick<n.ticks.length){count[3]+=n.ticks.length-n.nextTick;n.nextTick=n.ticks.length;combo=0;n.clean=false}
+ judge(n,h.q,(h.ms||0)*rate/1000)
+}
 if(score()!==h.points||combo!==h.combo||hp!==h.hp)s.mismatch=true}
 while(cursor<notes.length&&notes[cursor].s===2)cursor++
 if(t>Math.max(end+.45,hits[hits.length-1].at+.01)&&s.pos===hits.length){s.mismatch=s.mismatch||score()!==s.run.score||count.some((v,i)=>v!==s.run.counts[i]);finish(false)}
