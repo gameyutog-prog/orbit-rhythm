@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.1</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.2</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -172,8 +172,8 @@ input[type=range]{height:27px}
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
-<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は配点2倍のタップ。フリックは矢印に関係なく、どの方向へ動かしても判定します。曲の再生時刻と入力時刻の差で判定。PERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.1</small></div></section></article>
+<details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は配点2倍のタップ。フリックは矢印に関係なく、短く素早く指を滑らせた時刻で判定します。長押しを途中で離してMISSした場合も、残りの帯は終点まで薄く表示します。曲の再生時刻と入力時刻の差で判定。PERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。配点は100%、75%、40%。GOOD と MISS でコンボが途切れます。MISS でライフ −10、PERFECT で +1。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.2</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -1157,7 +1157,7 @@ put(j,k,c===c.toUpperCase())}
 }
 return out
 }
-const releasedHolds=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){stopClip();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=[0,0,0,0];errors=[];until=-10
+const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){stopClip();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=[0,0,0,0];errors=[];until=-10
 if(maker){
 auto=!!maker.autoPlay;practice=false
 if(!recording())notes=maker.row.events.map(n=>({...n,w:n.w||3,s:0,dx:($('mirror').checked?-1:1)*(n.dx||0),dir:($('mirror').checked?-1:1)*(n.dir||0),x:$('mirror').checked?12-(n.w||3)-n.x:n.x}))
@@ -1225,6 +1225,8 @@ let at=n.ticks[n.nextTick++]
 award(n,0,0,(at-n.t)/n.d,true)}}
 function judge(n,q,e){
 if(n.s===2)return
+// Keep a failed ribbon visible independently of its terminal score state.
+if(n.d&&q===3&&now()<n.t+n.d)failedHoldVisuals.add(n)
 if(n.d&&q===3){
 let remaining=n.ticks.length-n.nextTick+(n.s===0?1:0)
 count[3]+=remaining;n.nextTick=n.ticks.length}
@@ -1255,7 +1257,7 @@ if(cancel||!inside||delta>.150001*rate||n.off!=null&&t-n.off>.105){judge(n,3,e);
 if(n.nextTick<n.ticks.length){count[3]+=n.ticks.length-n.nextTick;n.nextTick=n.ticks.length;combo=0;n.clean=false}
 judge(n,grade(e,"release"),e)}
 function score(){return weight?Math.round(points/weight*1e6):0}
-function menu(){let callback=leaveSession();maker=null;strokes.clear();$('recStop').hidden=true;document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo);refreshMode();if(callback)callback()}
+function menu(){let callback=leaveSession();maker=null;strokes.clear();failedHoldVisuals.clear();$('recStop').hidden=true;document.body.className="";modal.close();state='menu';homeEl.hidden=false;$('pause').hidden=true;held.clear();choose(songNo);refreshMode();if(callback)callback()}
 function stopAudio(){clockGeneration++;resumePending=false;if(A)A.close();A=null;g=null}
 function graph(){
 if(!errors.length||auto||cfg.stats===false)return ''
@@ -1370,22 +1372,42 @@ function validTrace(a){return Array.isArray(a)&&a.length<=12000&&a.every((v,i)=>
 function drawGhostTrace(t){const s=session;if(!s||!['REPLAY','DUEL'].includes(s.kind))return;const a=(s.kind==='REPLAY'?s.run:s.ghost)?.trace;if(s.traceValid===undefined){s.traceValid=validTrace(a);s.tracePos=0;s.traceActive=new Map()}if(!s.traceValid)return;while(s.tracePos<a.length&&a[s.tracePos][0]<=t*1000){const v=a[s.tracePos++];if(v[2]===2)s.traceActive.delete(v[1]);else s.traceActive.set(v[1],v)}ctx.save();ctx.strokeStyle=s.kind==='DUEL'?'#ff95ce':'#71ffdf';ctx.globalAlpha=.65;ctx.lineWidth=2;for(const v of s.traceActive.values()){if(t*1000-v[0]>10000)continue;ctx.beginPath();ctx.arc(v[3]*W/1000,v[4]*H/1000,Math.max(8,W*.025),0,Math.PI*2);ctx.stroke()}ctx.restore()}
 let fingers=new Map(),lane,portraitPlay=false;function column(e){const r=$('c').getBoundingClientRect();return ((e.clientX-r.left)*W/r.width-W/2)/lane+6}
 function localY(e){const r=$('c').getBoundingClientRect();return (e.clientY-r.top)*H/r.height}
+ // Short, directional-agnostic flick segment; timestamp the movement, not touch-down.
+function resetFlickAnchor(a,e,l){a.gestureX=e.clientX;a.gestureY=e.clientY;a.gestureLane=l;a.gestureAt=e.timeStamp;a.lastX=e.clientX;a.lastY=e.clientY;a.lastLane=l;a.lastAt=e.timeStamp}
+function tryFlick(a,e,l){
+ if(state!=='play'||a.done||held.get('p'+e.pointerId)?.s===1||!Number.isFinite(e.timeStamp))return false
+ if(!Number.isFinite(a.gestureAt)||e.timeStamp<a.lastAt){resetFlickAnchor(a,e,l);return false}
+ if(e.timeStamp-a.gestureAt>100){
+  // A finger can rest before flicking. Use the last sampled position, not the original touch-down.
+  a.gestureX=a.lastX;a.gestureY=a.lastY;a.gestureLane=a.lastLane;a.gestureAt=Math.max(a.lastAt,e.timeStamp-70)
+ }
+ let dx=e.clientX-a.gestureX,dy=a.gestureY-e.clientY,dt=e.timeStamp-a.gestureAt,dist=Math.hypot(dx,dy)
+ const prevAt=a.lastAt,prevDist=Math.hypot(a.lastX-a.gestureX,a.lastY-a.gestureY)
+ a.lastX=e.clientX;a.lastY=e.clientY;a.lastLane=l;a.lastAt=e.timeStamp
+ const cssHeight=$('c').getBoundingClientRect().height||H,threshold=Math.max(7,Math.min(14,cssHeight*.018))
+ if(dist<threshold||dist/Math.max(16,dt)<.12)return false
+ const from=a.gestureLane,angle=Math.atan2(dx,dy)*180/Math.PI
+ // Use threshold crossing for nearby samples, never backdate to a distant touch-down.
+ let stamp=e.timeStamp
+ if(prevAt>=a.gestureAt&&e.timeStamp-prevAt<=40&&prevDist<threshold&&dist>prevDist)stamp=Math.max(e.timeStamp-25,prevAt+(e.timeStamp-prevAt)*(threshold-prevDist)/(dist-prevDist))
+ resetFlickAnchor(a,e,l)
+ a.done=!!hit(from,'p'+e.pointerId,true,angle,stamp)
+ return a.done
+}
 // Secondary touches do not generate a click. Keep the primary click for keyboard and mouse.
 $('pause').addEventListener('pointerdown',e=>{
 if(e.pointerType==='touch'&&!e.isPrimary){e.preventDefault();freeze()}
 })
-$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();recordTrace(e,0);let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,localY(e),e.clientX,l,e.timeStamp]);if(recording()){strokeStart('p'+e.pointerId,l,e.clientY,e.timeStamp);return}fingers.get(e.pointerId).done=!!hit(l,'p'+e.pointerId,false,0,e.timeStamp)}
+$('c').onpointerdown=e=>{if(!['ready','play'].includes(state))return;e.preventDefault();recordTrace(e,0);let l=column(e);$('c').setPointerCapture(e.pointerId);fingers.set(e.pointerId,[l,e.clientY,localY(e),e.clientX,l,e.timeStamp]);resetFlickAnchor(fingers.get(e.pointerId),e,l);if(recording()){strokeStart('p'+e.pointerId,l,e.clientY,e.timeStamp);return}fingers.get(e.pointerId).done=!!hit(l,'p'+e.pointerId,false,0,e.timeStamp)}
 $('c').onpointermove=e=>{
 let a=fingers.get(e.pointerId);if(!a)return
 recordTrace(e,1);a[0]=column(e);a[2]=localY(e);
 if(recording()){strokeMove('p'+e.pointerId,a[0],e.clientY,e.timeStamp);return}
-let dx=e.clientX-a[3],dy=a[1]-e.clientY
-if(!a.done&&held.get('p'+e.pointerId)?.s!==1&&Math.hypot(dx,dy)>Math.min(14,H*.021)){
-a.done=hit(a[4],'p'+e.pointerId,true,Math.atan2(dx,dy)*180/Math.PI,e.timeStamp-a[5]<=120?a[5]:e.timeStamp)}}
+tryFlick(a,e,a[0])}
 $('c').onpointerup=$('c').onpointercancel=e=>{recordTrace(e,2);let id='p'+e.pointerId
 if(recording()){
 if(strokes.has(id)){strokeMove(id,column(e),e.clientY,e.timeStamp);strokeEnd(id,now(e.timeStamp),e.type==='pointercancel')}
-}else release(id,e.timeStamp,column(e),e.type==='pointercancel');fingers.delete(e.pointerId)}
+}else{const a=fingers.get(e.pointerId),l=column(e);if(a&&e.type!=='pointercancel')tryFlick(a,e,l);release(id,e.timeStamp,l,e.type==='pointercancel')}fingers.delete(e.pointerId)}
 $('c').oncontextmenu=e=>e.preventDefault();document.onvisibilitychange=()=>{if(document.hidden){stopClip();freeze()}}
 let bg=document.createElement('canvas')
 function resize(){
@@ -1413,6 +1435,12 @@ x.fillStyle=grad(h,H,['#442464','#08091d']);x.fillRect(0,h,W,H);x.strokeStyle='#
 onresize=resize;resize()
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
 function label(str,x,y,size,color='white'){ctx.fillStyle=color;ctx.font='italic bold '+size+'px Arial';ctx.textAlign='center';ctx.fillText(str,x,y)}
+function visibleRenderNotes(t,travel){
+ const visible=[];
+ for(const n of failedHoldVisuals){if(t>=n.t+n.d){failedHoldVisuals.delete(n);continue}if(n.t<=t+travel)visible.push({n,failed:true})}
+ for(let idx=cursor;idx<notes.length;idx++){const n=notes[idx];if(n.t>t+travel)break;if(n.s!==2)visible.push({n,failed:false})}
+ return visible
+}
 function frame(frameMs){requestAnimationFrame(frame);if(state==='cal'){paintCheck(frameMs);return}
 if(!['play','paused','ready'].includes(state))return
 if(state==='ready'&&performance.now()>=resumeAt)resumeAudioClock()
@@ -1543,13 +1571,16 @@ ctx.strokeStyle='#260c38';ctx.lineWidth=6;ctx.stroke()
 ctx.fillStyle=j?ink:'#fff';ctx.fill();ctx.strokeStyle=j?'#ffdcef':ink;ctx.lineWidth=2;ctx.stroke()}
 ctx.restore()}}
 ctx.globalAlpha=renderAlpha('noteAlpha',50)
-for(let idx=cursor;idx<notes.length;idx++){let n=notes[idx];if(n.t>t+travel)break;if(n.s===2)continue
-let z=n.s===1?1:proj(n.t),u=n.d&&n.s===1?Math.max(0,Math.min(1,(t-n.t)/n.d)):0
+for(const {n,failed} of visibleRenderNotes(t,travel)){
+const ribbonActive=n.s===1||failed&&t>=n.t
+ctx.globalAlpha=renderAlpha('noteAlpha',50)*(failed?.42:1)
+let z=ribbonActive?1:proj(n.t),u=n.d&&ribbonActive?Math.max(0,Math.min(1,(t-n.t)/n.d)):0
+const ribbonInk=failed?'#9ca8c4':mint
 if(n.d){
 let last=pos(n,u),prev=z,w=n.w*.44
 let segments=cfg.lowRender?12:32;for(let j=1;j<=segments&&u<1;j++){let v=u+(1-u)*j/segments,x=pos(n,v),zz=Math.min(1,proj(n.t+n.d*v))
-band(last-w,last+w,prev,x-w,x+w,zz,'#27dabb98')
-for(let k of [-w,w])band(last+k-.04,last+k+.04,prev,x+k-.04,x+k+.04,zz,mint)
+band(last-w,last+w,prev,x-w,x+w,zz,failed?'#67769098':'#27dabb98')
+for(let k of [-w,w])band(last+k-.04,last+k+.04,prev,x+k-.04,x+k+.04,zz,ribbonInk)
 last=x;prev=zz;if(zz<=0)break}
 for(let j=n.nextTick;j<n.ticks.length;j++){
 let at=n.ticks[j],v=proj(at);if(v<0)break;if(v>1)continue
@@ -1558,7 +1589,7 @@ ctx.save();ctx.translate(px(pos(n,(at-n.t)/n.d),v),py(v));ctx.rotate(Math.PI/4)
 rect(-side,-side,side*2,side*2,'#07565c')
 rect(-side*.65,-side*.65,side*1.3,side*1.3,'#ebfffc');ctx.restore()}
 if(prev>=0&&prev<1){
-cap(last,n.w,prev,mint,false)
+cap(last,n.w,prev,ribbonInk,false)
 let x=px(last,prev),y=py(prev),radius=Math.max(2,Math.min(8,lane*.17)*scale(prev))
 ctx.save();ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2)
 ctx.fillStyle='#143954';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
@@ -1567,7 +1598,7 @@ let cx=px(pos(n,u),1),r=Math.max(6,lane*.21)
 ctx.save();ctx.beginPath();ctx.arc(cx,Y,r,0,Math.PI*2);ctx.strokeStyle=n.off!=null?pink:u>=1?'#ffe46b':'#fff';ctx.lineWidth=3;ctx.stroke()
 if(u>=1)label('離す',cx,Y-r-11,13,'#ffe46b')
 ctx.restore()}}
-cap(pos(n,u),n.w,z,n.d?mint:n.f?pink:n.gold?'#ffce32':'#dceaff',n.f,n.dir,n.gold)}
+cap(pos(n,u),n.w,z,n.d?ribbonInk:n.f?pink:n.gold?'#ffce32':'#dceaff',n.f,n.dir,n.gold)}
 ctx.globalAlpha=1;burst=burst.filter(b=>t-b.t<.34)
 for(let [l,,y] of fingers.values()){
 let x=px(l,1)
