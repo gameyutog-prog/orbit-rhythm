@@ -4518,7 +4518,7 @@ function auditIndependentSync(source,notes,info,roleInfo){
  const spectra=info.events.map((e,i)=>({...e,i})).filter(e=>Number.isFinite(e.t)&&e.t>=0&&e.t<duration+.001&&Number.isFinite(e.strength)&&e.strength>0&&Number.isFinite(e.contrast)&&e.contrast>=2.5).sort((a,b)=>a.t-b.t);
  if(spectra.length>15000)return null;
  const clamp=x=>Number.isFinite(x)?Math.max(0,Math.min(1,x)):0,roles=Array.isArray(roleInfo?.events)?roleInfo.events.filter(e=>Number.isFinite(e.t)&&e.t>=0&&e.t<duration+.001&&['harmonic','percussive','low','support'].every(k=>Number.isFinite(e[k])&&e[k]>=0&&e[k]<=1)).sort((a,b)=>a.t-b.t):[];
- const rows=new Map((source.rows||[]).filter(r=>r.sourceMeasured===true&&Number.isFinite(r.t)).map(r=>[Math.round(r.t*1000),r]));
+ const rows=[...new Map((source.rows||[]).filter(r=>r.sourceMeasured===true&&Number.isFinite(r.t)).map(r=>[Math.round(r.t*1000),r])).values()].sort((a,b)=>a.t-b.t);
  const lower=(a,t)=>{let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m].t<t)l=m+1;else h=m;}return l;};
  const close=(a,t,r)=>{let l=lower(a,t-r),out=[];for(;l<a.length&&a[l].t<=t+r;l++)out.push({item:a[l],d:Math.abs(a[l].t-t)});return out.sort((x,y)=>x.d-y.d||x.item.t-y.item.t)};
  const radius=.055,margin=.012;
@@ -4534,7 +4534,11 @@ function auditIndependentSync(source,notes,info,roleInfo){
   const ambiguous=candidates[1]&&candidates[1].d-chosen.d<margin||!reciprocal[0]||reciprocal[0].item!==head||reciprocal[1]&&reciprocal[1].d-reciprocal[0].d<margin||used.has(ev.i);
   if(ambiguous){categories.ambiguous++;bin.ambiguous++;continue;}
   used.add(ev.i);
-  const row=rows.get(head.key),roleCandidates=close(roles,ev.t,.035),rc=roleCandidates[0]?.item;
+  // Corroborate the independent onset's acoustic neighborhood, not an
+  // exact generated-head timestamp. Otherwise a genuinely shifted chart
+  // loses its role evidence precisely when we most need to measure it.
+  const rowCandidates=close(rows,ev.t,.055),row=rowCandidates[0]&&(!rowCandidates[1]||rowCandidates[1].d-rowCandidates[0].d>=.012)?rowCandidates[0].item:null;
+  const roleCandidates=close(roles,ev.t,.035),rc=roleCandidates[0]?.item;
   const agreement=row&&rc?Math.max(Math.min(clamp(row.melodyProxy),rc.harmonic),Math.min(clamp(row.drumProxy),rc.percussive),Math.min(clamp(row.bassProxy),rc.low)):0;
   const corroborated=!!rc&&rc.support>=.38&&agreement>=.30,physical=ev.refined===true;
   // Refined: a local waveform onset refinement, or a distinct acoustic
