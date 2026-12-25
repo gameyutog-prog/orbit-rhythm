@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.15</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.16</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -121,9 +121,86 @@ input[type=range]{height:27px}
 .resultAP{border-color:#ffe461;color:#ffe461;background:linear-gradient(145deg,#483a20,#211a38);animation:resultReveal .65s ease-out both}.resultFC{border-color:#71ffdf;color:#71ffdf;background:linear-gradient(145deg,#17403e,#211a38);animation:resultReveal .65s ease-out both}
 @keyframes resultReveal{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.resultAP,.resultFC{animation:none}}
+/* Menu clarity: presentation only, never applied to the play canvas. */
+#home{width:min(1120px,94%);max-width:1120px;padding:22px 0 36px}
+#home article{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:20px;align-items:start;min-height:0;margin:22px 0}
+#home article>aside,#home article>section{min-width:0;background:#181627;border:1px solid #524b70;border-radius:18px;padding:18px;box-shadow:0 10px 26px #0006}
+#home .uiStep{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+#home .uiStep span{display:grid;place-items:center;background:#263f45;color:#8affea;min-width:34px;height:32px;border:1px solid #71ffdf70;border-radius:8px;font-size:14px;font-weight:800}
+#home .uiStep h2{font-size:19px;margin:0;line-height:1.2;color:#fff}
+#home .uiStep small{margin-left:auto;color:#c0bdd3;letter-spacing:0;font-size:12px}
+#home .cover{height:clamp(150px,24vh,230px);margin:0 0 12px;background:#221e3d;justify-content:flex-end}
+#home .cover h1{font:italic 900 clamp(27px,4vw,46px)/1.05 Arial,sans-serif;transform:none;margin:0 12px 10px;letter-spacing:-.03em;text-shadow:2px 2px #181627,0 0 14px #181627;overflow-wrap:anywhere}
+#home #meta{margin:0 12px 9px;transform:none;font-size:11px}
+#home #tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#home #tracks button{font-size:13px;white-space:normal;min-height:46px;border:1px solid #796e98;line-height:1.35}
+#home #tracks button:last-child{grid-column:1/-1;background:#3e2e64;border-color:#aa9cfa;color:#fff}
+#home #tracks button.on{background:#71ffdf;color:#131324;border-color:#71ffdf;box-shadow:none}
+#home #status{margin:7px 0 10px;font-size:12px;letter-spacing:0;color:#d0cce4}
+#home .uiLibrary,#home .uiHub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#home .uiLibrary button,#home .uiHub button{font-size:12px;line-height:1.4;white-space:normal}
+#home .uiHub #hubSummary{grid-column:1/-1}
+#home #best{padding:6px 10px;margin:10px 0 0;transform:none;box-shadow:none;font-size:12px;border-radius:7px}
+#home #makerOpen{margin:12px 0 0;min-height:47px}
+#home #diff button{min-height:48px;font-size:clamp(11px,1.5vw,15px);border-color:#71698d}
+#home #diff .on{outline:2px solid #fff;outline-offset:-4px;box-shadow:none;background:#71ffdf;color:#151324}
+#home #diff button:last-child.on{background:#d3b1ff}
+#home .uiQuick{margin:18px 0 0;background:#111124;padding:12px;border:1px solid #403b59;border-radius:12px}
+#home .uiQuick label{display:flex;flex-wrap:wrap;font-size:13px;margin:0 0 6px}
+#home .uiQuick label:has(#mode){display:block}
+#home #mode{display:block;max-width:100%;width:100%;margin-top:6px}
+#home #modeHint{display:block;letter-spacing:0;margin:7px 0;color:#c3c8e0;line-height:1.45}
+#home .uiQuick label:has(#sv){margin-top:12px}
+#home .uiQuick #sv{font-size:16px;font-variant-numeric:tabular-nums}
+#home .go{margin-top:14px;min-height:58px;font:800 21px/1.2 system-ui,sans-serif;letter-spacing:.04em;border:0;box-shadow:0 4px 0 #a76b39;background:linear-gradient(110deg,#ffe461,#ffc074)}
+#home .uiTip{font-size:12px;color:#c5bedb;margin:10px 0 4px;text-align:center;line-height:1.45}
+#home .uiMore{border:1px solid #514a6a;border-radius:10px;padding:10px 12px;margin:12px 0 0;background:#111124}
+#home .uiMore summary{color:#f1edff;letter-spacing:0;font-size:14px;padding:4px 1px}
+#home .uiMore label{gap:8px;flex-wrap:wrap;white-space:normal}
+#home .uiMore select{max-width:100%;min-width:0}
+#home .uiMore label:has(#layoutMode) select{width:100%}
+#home .uiMore input[type=file]{max-width:100%;font-size:12px}
+#home .uiSub{color:#c0bdd3;font-size:12px;margin:4px 0}
+#home #orbitGen{border:1px solid #527b79;border-radius:12px;background:#111e29;padding:14px;margin:16px 0}
+#home #orbitGen .uiGenerate{margin-bottom:6px}
+#home #orbitGen .uiGenLead{color:#d9dfeb;font-size:12px;line-height:1.6;margin:6px 0 10px}
+#home #orbitGen .uiGenTitle{font-size:14px;margin:14px 0 7px;color:#fff}
+#home #orbitGen #ogSongAxes{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0}
+#home #orbitGen #ogSongAxes label{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1.15fr);gap:8px;background:#20313f;border:1px solid #4b6272;border-radius:8px;padding:8px;margin:0;font-size:13px;align-items:center}
+#home #orbitGen #ogSongAxes select,#home #orbitGen #ogGenerationModel{width:100%;height:42px;font-size:13px;border-radius:6px}
+#home #orbitGen .uiModelSelect label{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1.15fr);gap:8px;width:100%;font-size:13px}
+#home #orbitGen button{min-height:44px;font-size:13px;border-radius:7px}
+#home #orbitGen #ogAxisMake{width:100%;flex:1 0 100%;font-size:15px;min-height:48px}
+#home #orbitGen #ogAxisAuto,#home #orbitGen #ogModelAll{font-size:13px}
+#home #orbitGen #ogMessage{background:#202d32;padding:8px;border-radius:6px;line-height:1.5}
+#home #orbitGen .uiGenCandidates{border-top:1px solid #53716f}
+#home #orbitGen #ogCases button{white-space:normal;overflow-wrap:anywhere}
+#home #orbitGen #ogCases input{max-width:100%;min-width:0}
+#home #orbitGen #ogCases button[aria-pressed=true]{outline:2px solid #71ffdf}
+#home footer{gap:12px;flex-wrap:wrap}
+@media(max-width:720px){
+ #home{width:94%;padding:12px 0 26px}
+ #home article{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
+ #home article>aside,#home article>section{padding:12px;margin:0;border-radius:13px}
+ #home .uiStep{margin-bottom:8px}
+ #home .uiStep h2{font-size:16px}
+ #home .uiStep small{font-size:10px}
+ #home .cover{height:132px;margin-bottom:8px}
+ #home .cover h1{font-size:29px}
+ #home #tracks{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #home #tracks button:last-child{grid-column:auto}
+ #home #tracks button{font-size:11px;padding:6px 3px}
+ #home #status{font-size:11px;margin:6px 0;line-height:1.35}
+ #home .uiLibrary button,#home .uiHub button{min-height:40px}
+ #home #makerOpen{min-height:40px;padding:8px}
+ #home .uiQuick{margin-top:12px;padding:9px}
+ #home .go{min-height:52px}
+ #home #orbitGen{padding:10px}
+}
+
 </style>
 <canvas id=c></canvas><main id=home><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><small>VOL. 04　/　12 LANES</small></header>
-<article><aside><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
+<article><aside><div class="uiStep"><span>01</span><h2>選曲</h2><small>遊びたい曲を選ぶ</small></div><div class=cover><img id=songJacket alt="楽曲ジャケット" hidden>
 <svg class=art viewBox="0 0 500 450" preserveAspectRatio="xMaxYMid meet" aria-label="ヘッドホンを着けた黒猫の切り絵">
 <defs><pattern id=dots width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#100e1a"/></pattern></defs>
 <path fill="#895bff" d="M0 80L495 12 436 410 24 436 80 343Z"/>
@@ -142,10 +219,15 @@ input[type=range]{height:27px}
 <path stroke="#100e1a" stroke-width="8" d="M133 195v50m302-65v50"/>
 </g><path fill="#ffe461" stroke="#100e1a" stroke-width="5" d="M10 38L106 92 65 108 130 159 20 117 55 97Z"/>
 </svg><h1 id=song></h1><b id=meta></b></div>
-<button type="button" onclick="openPlayerHub()">プロフィール・ローカルランキング</button><small id="hubSummary"></small><button type="button" onclick="openReplayHub()">リプレイ履歴</button><button type="button" onclick="openBackupHub()">バックアップ</button><button type="button" onclick="openProgressHub()">スコア推移・苦手分析</button><button type="button" onclick="openSongLibrary()">楽曲検索・お気に入り</button><nav id=tracks><button onclick="choose(0)">01 PRISM</button><button onclick="choose(1)">02 LUNAR</button><button onclick="$('file').click()">＋ 曲を追加</button></nav>
-<input id=file type=file accept="audio/*" hidden><small id=status role=status>MASTER は曲の変化に合わせて自動生成。端末内で処理します。</small><button onclick="openAudioLibrary()">端末内楽曲ライブラリ</button><button hidden id=local onclick="choose(2)">読み込んだ曲を選択</button><button id=makerOpen onclick="makerHome()"><b>● MAKER</b>譜面メーカー　▷</button><p id=best></p><details id=songLook><summary>楽曲別テーマ・背景</summary><label>テーマ<select id=songTheme onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="mint">ミント</option><option value="violet">紫</option><option value="amber">金</option><option value="blue">青</option></select></label><label>背景<select id=songBackdrop onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="aurora">オーロラ</option><option value="plain">暗色・低負荷</option></select></label><label>ジャケット（自作・利用許可済み画像のみ）<input id=jacketFile type=file accept="image/png,image/jpeg,image/webp" onchange="importJacket(this)"></label><button type=button onclick="removeJacket()">ジャケットを解除</button><small id=songLookStatus role=status></small></details></aside>
-<section><nav id=diff><button>EASY</button><button>NORMAL</button><button>EXPERT</button><button>MASTER</button></nav><small id=masterInfo hidden></small>
-<details id="compare" hidden>
+<nav id=tracks aria-label="楽曲選択"><button onclick="choose(0)">PRISM DRIVE</button><button onclick="choose(1)">LUNAR TIDE</button><button onclick="$('file').click()">＋ 自分の曲</button></nav>
+<input id=file type=file accept="audio/*" hidden><small id=status role=status>MASTER は曲の変化に合わせて自動生成。端末内で処理します。</small><div class="uiLibrary"><button onclick="openAudioLibrary()">保存した曲</button><button hidden id=local onclick="choose(2)">読み込んだ曲</button><button type="button" onclick="openSongLibrary()">楽曲検索・お気に入り</button></div><button id=makerOpen onclick="makerHome()"><b>● MAKER</b>譜面メーカー　▷</button><p id=best></p><details class="uiMore"><summary>記録・プロフィール・バックアップ</summary><div class="uiHub"><button type="button" onclick="openPlayerHub()">プロフィール・ローカルランキング</button><small id="hubSummary"></small><button type="button" onclick="openReplayHub()">リプレイ履歴</button><button type="button" onclick="openBackupHub()">バックアップ</button><button type="button" onclick="openProgressHub()">スコア推移・苦手分析</button></div></details><details id=songLook class="uiMore"><summary>楽曲別テーマ・背景</summary><label>テーマ<select id=songTheme onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="mint">ミント</option><option value="violet">紫</option><option value="amber">金</option><option value="blue">青</option></select></label><label>背景<select id=songBackdrop onchange="setSongLook()"><option value="auto">楽曲標準</option><option value="aurora">オーロラ</option><option value="plain">暗色・低負荷</option></select></label><label>ジャケット（自作・利用許可済み画像のみ）<input id=jacketFile type=file accept="image/png,image/jpeg,image/webp" onchange="importJacket(this)"></label><button type=button onclick="removeJacket()">ジャケットを解除</button><small id=songLookStatus role=status></small></details></aside>
+<section><div class="uiStep"><span>02</span><h2>プレイ準備</h2><small>難易度・速度を決める</small></div><nav id=diff aria-label="難易度"><button>EASY</button><button>NORMAL</button><button>EXPERT</button><button>MASTER</button></nav>
+
+
+<div class="uiQuick"><label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
+<div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが最低6拍前（ノーツ表示速度に応じて早め）から次の並びを予告します。長押しは区間境界を越えず、SHIFTでは横移動を抑えます。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
+<label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1>
+</div><button class=go onclick="start()">▶ プレイ開始</button><p class="uiTip">PC：D F J K　／　スマホ・タブレット：画面タッチ</p><small id=masterInfo hidden></small><details id="compare" hidden>
 <summary>音の選び方を聴き比べる <span id="tasteName"></span></summary>
 <small id="clipHint"></small>
 <div class="take"><button id="hearA">▶ A　旋律寄り</button><button id="pickA">A を採用</button></div>
@@ -153,10 +235,7 @@ input[type=range]{height:27px}
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details>
-
-<label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1>
-<label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+</details><details class="uiMore uiSettings"><summary>設定：音ズレ・画面・判定・音量</summary><p class="uiSub">必要な項目だけ開いて調整できます。</p><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -166,14 +245,12 @@ input[type=range]{height:27px}
 <label>判定ラインの位置 <output id=lineVal></output></label><input id=line type=range step=.5 min=62 max=90>
 <label>遠近感 <output id=tiltVal></output></label><input id=tilt type=range min=0 max=100>
 <button onclick="resetView()">標準に戻す</button></details>
-<label>プレイモード<select id=mode><option>通常</option><option>練習（ライフ無制限）</option><option>AUTO（お手本）</option><option>SHIFT / チャレンジ</option></select></label>
-<div id=shiftCard hidden style="margin:10px 0;padding:10px;background:#302350;border-left:5px solid #ffe461;font-size:13px;line-height:1.65"><strong style="color:#ffe461">SHIFT　/　PRISM限定</strong><br>16拍ごとに4列のノーツ配置が変化。数字は通常の左から1〜4列目。黄色のNEXTが最低6拍前（ノーツ表示速度に応じて早め）から次の並びを予告します。長押しは区間境界を越えず、SHIFTでは横移動を抑えます。キー位置は固定。見えた位置で叩こう！<br>6区間のノーミスを目指そう。記録は通常と別です。</div>
 <label>判定方式<select id=judgeProfile><option value=precision>精密（5段階・推奨）</option><option value=legacy>旧ORBIT（4段階）</option></select></label><label>拡張譜面（ロング終点フリック）<input type=checkbox id=extendedNotes></label><label>トレースノーツ（拡張譜面）<input type=checkbox id=traceNotes></label><label>連続トレースの点線ガイド（描画のみ）<input type=checkbox id=traceGuides></label><label>プレイ画面の比率<select id=layoutMode><option value=auto>自動（PCはiPad比率・スマホは画面比率）</option><option value=tablet>iPad 4:3（縦横対応）</option><option value=phone>スマホ 19.5:9（縦横対応）</option><option value=native>画面全体の比率</option></select></label><small id=layoutHint></small><label>ライフ設定<select id=life><option>標準　100</option><option>やさしい　200</option><option>サドンデス　10</option></select></label><details><summary>音量・ミラー・演出・判定の仕組み</summary>
 <label>全体音量<input type=range id=vol></label>
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.15</small></div></section></article>
+</details><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.16</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -3173,17 +3250,17 @@ root.innerHTML=`<style>
 #orbitGen #ogProblems{max-height:8em;overflow:auto}
 #orbitGen #ogProblems button{margin:2px 0;width:100%;text-align:left;font-size:11px}
 </style>
-<div class="ogTabs" id="ogRank" role="group" aria-label="自動譜面の難易度">${names.map((s,i)=>'<button data-og="'+i+'">'+s+'</button>').join('')}</div>
+<div class="uiStep uiGenerate"><span>03</span><h2>自動譜面作成</h2><small>自分の曲向け</small></div><p class="uiGenLead">難しさと曲の特徴を選ぶ → 候補を作る → 採用して遊ぶ</p><div class="ogTabs" id="ogRank" role="group" aria-label="自動譜面の難易度">${names.map((s,i)=>'<button data-og="'+i+'">'+s+'</button>').join('')}</div>
 <output id="ogInfo"></output>
-<small id="ogMessage" role="status"></small><div class="ogLine"><label>内蔵生成モデル<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label><button id="ogModelMake" type="button">選んだモデルで生成</button><button id="ogModelAll" type="button">5モデル比較</button></div>
+<small id="ogMessage" role="status" aria-live="polite"></small><div class="ogLine uiModelSelect"><label>譜面の傾向<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label></div>
 <small id="ogModelInfo">4曲・31テンプレートを内蔵。JSON・API・音源の外部送信は不要。</small>
-<div id="ogSongAxes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px;margin:7px 0">
+<h3 class="uiGenTitle">曲の特徴（自動でも手動でもOK）</h3><div id="ogSongAxes">
  <label>① 曲の速さ<select id="ogAxisSpeed"><option value="auto">自動判定</option><option value="fast">速い系</option><option value="slow">遅い系</option></select></label>
  <label>② 音の強弱<select id="ogAxisDynamics"><option value="auto">自動判定</option><option value="uniform">ほぼ均一</option><option value="contrast">強弱・盛り上がり</option></select></label>
  <label>③ BPM変化<select id="ogAxisChange"><option value="auto">自動判定</option><option value="variable">急変に対応</option><option value="stable">ほぼ変わらない</option></select></label>
 </div><small id="ogAxisInfo" role="status" style="display:block;white-space:normal"></small>
-<div class="ogLine"><button id="ogAxisMake" type="button" class="ogAction">3軸を組み合わせて生成</button><button id="ogAxisAuto" type="button">3軸すべて自動</button></div>
-<details id="ogOpen"><summary>自動譜面を調整・比較する</summary>
+<div class="ogLine"><button id="ogAxisMake" type="button" class="ogAction">この設定で候補を作る</button><button id="ogAxisAuto" type="button">すべて自動に戻す</button></div>
+<div class="ogLine"><button id="ogModelAll" type="button">5モデルを比較</button></div><details class="uiGenCandidates" id="ogCandidates"><summary>候補を選ぶ・採用する</summary><p class="uiGenLead">「採用」を押すとプレイする譜面が切り替わります。</p><div id="ogCases"></div><small id="ogHelp"></small><div class="ogLine"><button id="ogSave">採用した譜面を端末に保存</button></div></details><details id="ogOpen"><summary>さらに細かく調整（上級者向け）</summary><div class="ogLine"><button id="ogModelMake" type="button">現在の設定で候補を再生成</button></div>
 <label>配置の傾向<select id="ogStyle"><option>バランス</option><option>交互</option><option>長押し</option><option>テクニック</option></select></label>
 <label>自作パターン<select id="ogPattern"><option value="">使わない</option></select></label>
 <div class="ogKnobs">${['density','pairs','flicks','holds'].map((key,i)=>'<div><label for="og'+key+'">'+['密度','同時押し','フリック','長押し'][i]+'<span id="og'+key+'Value"></span></label><input type="range" min="'+(i?0:60)+'" max="'+(i?200:145)+'" step="5" value="100" id="og'+key+'"></div>').join('')}</div>
@@ -3191,9 +3268,7 @@ root.innerHTML=`<style>
 <small>＋で全ノーツを後ろへ移動。端末の判定補正とは別です。初級はタップのみです。</small>
 <div class="ogLine"><button id="ogMake" class="ogAction">3案を比較</button><button id="ogReset">中級に戻す</button><button id="ogLearned">教師パターン生成（試験版）</button><button id="ogAI">AIモデル生成（試験版）</button><button id="ogRhythm">主リズム＋ロング変奏（試験版）</button>
 <button id="ogStyleBankOpen" type="button">追加テンプレート読込（任意）</button><input id="ogStyleBankFile" type="file" accept=".json,application/json" hidden><button id="ogStyleBankGenerate" type="button" disabled>テンプレートで生成（API不要）</button></div>
-<div id="ogCases"></div>
-<small id="ogHelp"></small>
-<div class="ogLine"><button id="ogSave">採用中の譜面を保存</button><button id="ogRecalc">音源を再解析</button></div>
+<div class="ogLine"><button id="ogRecalc">音源を再解析</button></div>
 <small>この端末に1曲1枠。再度保存すると上書きします。音の好みが同じ場合、同じファイルの読み込み時に解析を省略します。</small>
 </details>
 <details id="ogDetail"><summary>曲の構成・同期・指の動きを確認</summary>
@@ -3344,6 +3419,7 @@ function show(){
  el('Info').textContent=state.current.report.summary
  el('Message').textContent=state.status
  el('Cases').replaceChildren()
+ if(state.pool.length>1)el('Candidates').open=true
  for(let [i,c] of state.pool.entries()){
   let button=document.createElement('button'),desc=document.createElement('span')
   button.setAttribute('aria-pressed',String(c===state.current));button.disabled=!c.report.valid
@@ -3428,7 +3504,7 @@ el('Open').ontoggle=()=>{if(enabled()&&el('Open').open)setPattern(el('Pattern').
 el('Detail').ontoggle=()=>{if(enabled()&&el('Detail').open)diagnostics()}
 el('Make').onclick=()=>{
  if(!enabled())return
- try{let pool=variations(readConfig());model.pool=pool;say('候補を選ぶと下の PLAY で遊べます。');show()}catch(e){say('生成できません：'+e.message)}
+ try{let pool=variations(readConfig());model.pool=pool;say('候補を採用して、上の「プレイ開始」で遊べます。');show()}catch(e){say('生成できません：'+e.message)}
 }
 el('GenerationModel').onchange=()=>{const p=genPolicy(Number(el('GenerationModel').value));el('ModelInfo').textContent=p?p.desc+' ／ 生成補正0（従来方式で全体移動可）':'従来方式';el('Offset').disabled=!!p;setPattern(el('Pattern').value);axisDisplay()};
 for(const key of ['AxisSpeed','AxisDynamics','AxisChange'])el(key).onchange=axisDisplay;
