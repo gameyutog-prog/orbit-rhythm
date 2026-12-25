@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.12</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.25.13</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -173,7 +173,7 @@ input[type=range]{height:27px}
 <label>判定音 <output id=seVal></output></label><input id=se type=range min=0 max=100>
 <nav id=samples><button onclick="sample(0)">白 ▸</button><button onclick="sample(1)">◆ 金 ▸</button><button onclick="sample(2)">➜ フリック ▸</button></nav><label>左右反転<input type=checkbox id=mirror></label>
 <details><summary>透明度・描画負荷</summary><label>背景の明るさ <output id=backAlphaVal></output></label><input id=backAlpha type=range min=0 max=100 step=5><label>レーン透明度 <output id=roadAlphaVal></output></label><input id=roadAlpha type=range min=30 max=100 step=5><label>ノーツ透明度 <output id=noteAlphaVal></output></label><input id=noteAlpha type=range min=50 max=100 step=5><label>ロング帯の透明度 <output id=holdAlphaVal></output></label><input type=range id=holdAlpha min=20 max=100 step=5><label>判定光の強さ <output id=effectAlphaVal></output></label><input id=effectAlpha type=range min=0 max=100 step=5><label>低負荷描画<input id=lowRender type=checkbox></label><button type=button onclick="resetRender()">描画設定を標準に戻す</button><small>低負荷は描画のみ変更。判定・音楽速度は維持します。</small></details><label>背景エフェクト<input type=checkbox id=fx></label><label>FAST / LATE 表示<input type=checkbox id=fastLabel></label><label>判定統計<input type=checkbox id=statsLabel></label><label>AP・FCインジケーター<input type=checkbox id=apIndicator></label><label>判定の光<input type=checkbox id=hitGlow></label><label>コンボ演出<input type=checkbox id=comboGlow></label><label>振動（対応端末）<input type=checkbox id=hitVibrate></label><p><b>精密判定</b>：通常タップは±41.67 / 83.33 / 108.33 / 125ms（PERFECT / GREAT / GOOD / BAD）。金・フリック・ロング終点は個別調整。参考計測値に基づくORBIT独自設定。旧成績は旧方式と分けて保持します。トレースはひし形が判定ラインに来た時に触れていればPERFECT（タップ不要）。金トレースは2倍。拡張譜面・トレースをOFFにすると以前の譜面に戻せます。</p><p><b>フリック方向自由</b>：自作譜面を含む全モードで上下・左右・斜めの8方向に対応。</p><p>金色は強調ノーツ（タップ・ロング端点2倍、フリック3倍。旧方式は全て2倍）。フリックは矢印に関係なく短く素早く指を滑らせた時刻で判定します。終点矢印付きロングは終点の到達後にフリック（PCはキーを離す）。長押しは途中で離しても、帯に押し直せば復帰できます。離している間の中間判定だけMISSになり、終点は通常どおり判定します。曲の再生時刻と入力時刻の差で判定。旧ORBIT方式のPERFECT／GREAT はタップ ±55／105 ms、長押し始点 ±60／110 ms、フリックと終点 ±65／115 ms。GOOD は全種 ±150 ms まで。旧方式の配点は100%、75%、40%、MISSでLIFE−10・PERFECTで+1。精密方式は100%、70%、50%、BAD／MISS 0%、BADでLIFE−5、MISSで−8（中間MISSは−4）。どちらもGOOD以下でコンボが切れます。速度は落下の速さだけを変えます。シネマでは手前ほど速く、等速表示では縦方向の速度を一定に維持します。</p></details>
-<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.12</small></div></section></article>
+<button class=go onclick="start()">PLAY　▷</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.25.13</small></div></section></article>
 <footer><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog>
 
@@ -2241,8 +2241,9 @@ function diagnose(items,duration,period=.5,sounds=[],beats=[]){
   let delta=b.density-a.density,ratio=(Math.max(a.density,b.density)+.5)/(Math.min(a.density,b.density)+.5)
   if(Math.abs(delta)>=1.5&&ratio>=1.8)difficultyChanges.push({t:b.t,delta,ratio,from:a.density,to:b.density})
  }
- let summary='目安 Lv.'+rating+' ／ '+density.toFixed(1)+'打/秒（最大'+windowPeak+'） ／ 同時'+twins+'・長押し'+holds+'・フリック'+flicks
- return {valid,issues,rating,density,peak:windowPeak,summary,twins,holds,flicks,travel,diversity:labels.size,offset,drift,medianGrid,overGrid,syncStats,partStats,handLoad,difficultyParts,difficultyChanges}
+ const widthKinds=new Set(items.map(n=>n.w)),narrow=items.filter(n=>n.w<3).length,wide=items.filter(n=>n.w>3).length,movingHold=items.filter(n=>n.d>0&&Math.abs(n.dx||0)>.05).length;
+ let summary='目安 Lv.'+rating+' ／ '+density.toFixed(1)+'打/秒（最大'+windowPeak+'） ／ 同時'+twins+'・長押し'+holds+'・フリック'+flicks+(widthKinds.size>1?' ／ 細幅'+narrow+'・広幅'+wide+'・移動ロング'+movingHold:'')
+ return {valid,issues,rating,density,peak:windowPeak,summary,twins,holds,flicks,narrow,wide,movingHold,travel,diversity:labels.size,offset,drift,medianGrid,overGrid,syncStats,partStats,handLoad,difficultyParts,difficultyChanges}
 }
 function structure(a,seconds){
  let out=[{t:0,kind:0}],bars=a.beats.filter(b=>b.down),hooks=a.sections||[]
@@ -2536,6 +2537,49 @@ function rhythmFlickPlan(rows,rank,flicks){
  }
  return selected;
 }
+// Independent original geometry policy. Actual attacks/hold duration remain
+// unchanged. All geometry stays within the assigned hand half, and initial
+// center stays in the same keyboard group. No learned/captured chart sequence.
+function adaptiveShapeGeometry(e,k,d,f,gold,policy,context,previous,seed,rank){
+ const lo=(k>>1)*6,hi=lo+6,center=k*3+1.5;
+ const gap=Math.min(context?.rest??1,context?.gap??1),pair=!!context?.pair;
+ const melody=e.melodyProxy??0,drum=e.drumProxy??0,bass=e.bassProxy??0;
+ const strong=e.strength>=.66&&e.focus>=.42&&e.grid===1;
+ let width=3;
+ if(rank>0&&policy){
+  if(d){
+   if(d>=.64&&e.tail>=.52&&gold&&strong&&melody<.40)width=4;
+   else if(d>=.48&&melody>=.28&&e.tail>=.44)width=2;
+  }else if(!pair&&!f&&strong&&gap>=Math.max(.17,e.p*.46)&&(bass>=.30||gold||e.entry)){
+   width=4;
+  }else if((f&&rank>=2)||gap<Math.max(.15,e.p*.36)&&drum>=.31||melody>=.37&&e.grid>=2){
+   width=2;
+  }
+ }
+ const possibilities=[];
+ for(const w of [width,3]){
+  if(possibilities.some(z=>z.w===w))continue;
+  let x=clamp(Math.round(center-w/2),lo,hi-w);
+  if(w===2&&rnd(e.i??0,seed+117)<.5)x=clamp(Math.floor(center-w/2),lo,hi-w);
+  const cx=x+w/2;
+  if(Math.floor(cx/3)!==k)continue;
+  if(previous&&e.t-previous.end<.16&&Math.abs(cx-previous.center)>2)continue;
+  possibilities.push({x,w,cx});
+ }
+ // Nominal three-cell geometry was already admitted by the lane planner.
+ let pos=possibilities[0]??{x:k*3,w:3,cx:center};
+ let dx=0;
+ if(d>=Math.max(.42,e.p)&&rank>0){
+  const desired=(k%2?-1:1)*Math.min(2.9,d*4);
+  const melodic=melody>=.30||Math.abs(context?.pitchTurn??0)>=2;
+  const sustainedAccent=pos.w===4||bass>=.49&&melody<.22;
+  if(!sustainedAccent&&(melodic||e.tail>.45||rnd(e.i??0,seed+119)<.45)){
+   dx=clamp(desired,lo-pos.x,hi-pos.x-pos.w);
+  }
+ }
+ return {x:pos.x,w:pos.w,dx};
+}
+
 function fitNotes(source,cfg,pattern=null){
  let {rank:r,variant:seed,style,density,pairs,flicks,holds}=cfg
  const policy=combinedSongPolicy(genPolicy(cfg.modelPolicy),source,cfg.songAxes);
@@ -2600,11 +2644,12 @@ function fitNotes(source,cfg,pattern=null){
  }
  if(!local.length)return source.a.notes.map(clean)
  const plannedFlicks=cfg.rhythmBudget===true?rhythmFlickPlan(local,r,flicks):null
- function add(e,k,d=0,f=false,gold=false,dir=0){
-  const slide=d>=Math.max(.42,e.p)&&r>0?(k%2?-1:1)*Math.min(2.9,d*4):0
-  let x=k*3,t=e.t
-  out.push({t,x,w:3,d,f,gold,dx:slide,dir,s:0})
-  if(cfg.rhythmBudget===true)rhythmHandLast[k>>1]={end:t+d,center:x+1.5+slide}
+ function add(e,k,d=0,f=false,gold=false,dir=0,context=null){
+  const oldSlide=d>=Math.max(.42,e.p)&&r>0?(k%2?-1:1)*Math.min(2.9,d*4):0
+  const varied=policy&&r>0?adaptiveShapeGeometry(e,k,d,f,gold,policy,context,rhythmHandLast[k>>1],seed,r):{x:k*3,w:3,dx:oldSlide};
+  let {x,w,dx:slide}=varied,t=e.t
+  out.push({t,x,w,d,f,gold,dx:slide,dir,s:0})
+  if(cfg.rhythmBudget===true)rhythmHandLast[k>>1]={end:t+d,center:x+w/2+slide}
   free[k>>1]=t+(d?d+.105:f?.158:.096)
   last[k]=t+d
  }
@@ -2785,8 +2830,8 @@ function fitNotes(source,cfg,pattern=null){
   if(pair&&r<3)f=false
   let gold=!f&&(entry||deliberate&&rnd(e.i,seed+3)<.21*emphasis)
   let dir=f&&r>=2&&rnd(e.i,seed+8)<.58?(k<2?-45:45):0
-  add(e,k,d,f,gold,dir)
-  if(pair){add(e,second,0,false,gold);lastChord=t}
+  add(e,k,d,f,gold,dir,{rest,gap,pair,pitchTurn})
+  if(pair){add(e,second,0,false,gold,0,{rest,gap,pair:true,pitchTurn});lastChord=t}
   if(d)lastHold=t+d
   if(f)lastFlick=t
   prior=pitch;hand=1-(k>>1)
