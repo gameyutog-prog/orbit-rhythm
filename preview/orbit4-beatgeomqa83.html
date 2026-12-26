@@ -10035,11 +10035,11 @@ document.getElementById('run115qa').onclick=async()=>{
    for(let v of [false,true]){
     const {b,beats}=fixture(v,0),silence=chartSilenceProfile(b),ev=chartActiveEvents(analyze(b),silence),a=mapSong(b,ev,0);
     let source=q.compile(b,a,ev,q.structure(a,b.duration));
-    let controlled=q.compile(b,{...a,notes:[],beats},ev,[{t:0,kind:1}]);
+    let controlled=q.compile(b,{...a,beats},ev,q.structure({...a,beats},b.duration));
     let count=0,invalid=0,offsource=0,empty=0,geometry=controlled.geometryStats||null,qualities=[];
-    for(let policy=0;policy<6;policy++)for(let rank=0;rank<4;rank++){
-     const c=q.localModelCandidate(source,{...q.base(),rank,modelPolicy:policy},0);count++;if(!c.notes.length)empty++;if(!c.report.valid)invalid++;
-     offsource+=c.notes.filter(n=>!source.rows.some(e=>Math.abs(n.t-e.t)<.0011)).length;
+    for(const used of [source,controlled])for(let policy=0;policy<6;policy++)for(let rank=0;rank<4;rank++){
+     const c=q.localModelCandidate(used,{...q.base(),rank,modelPolicy:policy},0);count++;if(!c.notes.length)empty++;if(!c.report.valid)invalid++;
+     offsource+=c.notes.filter(n=>!used.rows.some(e=>Math.abs(n.t-e.t)<.0011)).length;
      qualities.push(c.quality);
     }
     out.push({variable:v,actualEvents:source.rows.length,geometryActual:source.geometryStats||null,geometryControlled:geometry,candidates:count,invalid,empty,offsource,qualityTotal:qualities.reduce((a,b)=>a+b,0)});
@@ -10050,7 +10050,7 @@ document.getElementById('run115qa').onclick=async()=>{
  const problems=out.filter(x=>x.empty||x.invalid||x.offsource);
  if(problems.length)throw Error(JSON.stringify(problems));
  if(errors115)throw Error('runtime '+errors115);
- report115.textContent='ALL 48 GENERATION CASES PASSED\n'+JSON.stringify(out);
+ report115.textContent='ALL 96 GENERATION CASES PASSED\n'+JSON.stringify(out);
  }catch(e){report115.textContent='FAIL '+e.stack}
 };
 </script>
