@@ -3441,6 +3441,7 @@ function normalizeSongAxes(raw){
  return out;
 }
 const axisMedian=x=>{if(!x.length)return null;let a=[...x].sort((a,b)=>a-b),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2};
+window.__orbitBeatQa109={beatEvidenceSummary,applyBeatAdvisory,analyzeSongAxes};
 function analyzeSongAxes(source){
  // Each existing analysis block is two seconds of measured local RMS/tempo.
  // Omit uninformative silence/tails, and avoid false octave/BPM-doubling jumps.
@@ -9982,6 +9983,7 @@ frame()
 <div id="beat109qa" style="position:fixed;z-index:100000;bottom:3px;right:3px;background:#111;color:white;padding:8px;max-width:60vw;font:13px monospace"><button id="run109qa" style="color:white;background:#555">無音と独立拍QAを開始</button><pre id="status109qa">開始前</pre></div><script>
 const report109=document.getElementById('status109qa');
 document.getElementById('run109qa').onclick=async()=>{
+ const {beatEvidenceSummary,applyBeatAdvisory,analyzeSongAxes}=window.__orbitBeatQa109;
  const steps=[];let errs=0;
  const log=x=>{steps.push(x);report109.textContent=steps.join('\n')};
  const check=(v,msg)=>{if(!v)throw Error(msg);log('PASS '+msg)};
