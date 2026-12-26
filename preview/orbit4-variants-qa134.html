@@ -6979,7 +6979,7 @@ root.innerHTML=`<style>
 #orbitGen #ogProblems{max-height:8em;overflow:auto}
 #orbitGen #ogProblems button{margin:2px 0;width:100%;text-align:left;font-size:11px}
 </style>
-<div id="ogVariantPanel" hidden><h2>別MASTER譜面（保存済み）</h2><small id="ogVariantStatus" role="status" aria-live="polite"></small><div class="ogLine"><select id="ogVariantSelect" aria-label="別MASTER譜面"></select><button id="ogVariantUse" type="button" disabled>別譜面で遊ぶ</button></div><button id="ogVariantFeature" type="button" hidden>保存時の判定設定で遊ぶ</button><button id="ogVariantBack" type="button" hidden>元の譜面へ戻る</button><small>別版の成績は分離。引継ぎファイルへの書き出しは従来の元譜面のみです。</small></div><div id="ogEditWrap"><div class="uiStep uiGenerate"><span>03</span><h2 id="ogPrepTitle">自動譜面作成</h2><small>自分の曲向け</small></div><p id="ogPrepLead" class="uiGenLead">難しさと曲の特徴を選ぶ → 候補を作る → 採用して遊ぶ</p><div class="ogTabs" id="ogRank" role="group" aria-label="自動譜面の難易度">${names.map((s,i)=>'<button data-og="'+i+'">'+s+'</button>').join('')}</div>
+<div id="ogVariantPanel" hidden><h2>別MASTER譜面（保存済み）</h2><small id="ogVariantStatus" role="status" aria-live="polite"></small><div class="ogLine"><select id="ogVariantSelect" aria-label="別MASTER譜面"></select><button id="ogVariantUse" type="button" disabled>別譜面で遊ぶ</button></div><button id="ogVariantFeature" type="button" hidden>保存時の判定設定で遊ぶ</button><button id="ogVariantBack" type="button" hidden>元の譜面へ戻る</button><small>別版の成績は分離。引継ぎファイルには元の譜面と別MASTER譜面の両方を保存します。</small></div><div id="ogEditWrap"><div class="uiStep uiGenerate"><span>03</span><h2 id="ogPrepTitle">自動譜面作成</h2><small>自分の曲向け</small></div><p id="ogPrepLead" class="uiGenLead">難しさと曲の特徴を選ぶ → 候補を作る → 採用して遊ぶ</p><div class="ogTabs" id="ogRank" role="group" aria-label="自動譜面の難易度">${names.map((s,i)=>'<button data-og="'+i+'">'+s+'</button>').join('')}</div>
 <output id="ogInfo"></output>
 <small id="ogMessage" role="status" aria-live="polite"></small><small id="ogSilenceInfo" role="status"></small><small id="ogFixedInfo" role="status"></small><small id="ogDevInfo" hidden></small><button id="ogRestoreFeature" type="button" hidden>保存時の判定設定で遊ぶ</button><div class="ogLine uiModelSelect"><label>譜面の傾向<select id="ogGenerationModel"><option value="0">AUTO バランス</option><option value="1">VOCAL メロディ</option><option value="2">BEAT グルーヴ</option><option value="3">HOLD デュエット</option><option value="4">TECHNICAL マスター</option><option value="-1">従来方式</option></select></label></div>
 <small id="ogModelInfo">4曲・31テンプレートを内蔵。JSON・API・音源の外部送信は不要。</small>
@@ -9838,7 +9838,7 @@ async function packEncode(rows,includeChart=true){
    if(!chart)try{chart=await genFindSavedPortable(meta.id,r.blob,sha)}catch{}
   }
   const jacket=packJacket(localStorage.getItem('orbit.jacket.v1:'+audioTrackToken(meta.id)));
-  tracks.push({...meta,sha256:sha,jacket,chart,takes:includeChart?readSavedTakes(meta.id):[]});payload.push(r.blob)
+  const alternateCharts=includeChart?await exportVariants134(sha,chart):[];tracks.push({...meta,sha256:sha,jacket,chart,takes:includeChart?readSavedTakes(meta.id):[],...(alternateCharts.length?{alternateCharts}:{})});payload.push(r.blob)
  }
  const manifest={schema:'orbit-library-pack-v1',created:Date.now(),appVersion:ORBIT_VERSION,tracks};
  const bytes=new TextEncoder().encode(JSON.stringify(manifest));if(bytes.length>PACK_MANIFEST_LIMIT)throw Error('譜面情報が大きすぎます。');
@@ -9859,7 +9859,7 @@ async function packDecode(file){
   total+=meta.size;if(total>PACK_LIMIT||offset+meta.size>file.size)throw Error('音源データが破損しています。');
   const blob=file.slice(offset,offset+meta.size,meta.type);offset+=meta.size;
   if(await packSHA(await blob.arrayBuffer())!==entry.sha256)throw Error('音源のチェックサムが一致しません。');
-  rows.push({...meta,blob,sha256:entry.sha256,portable:packChart(entry.chart,entry.sha256),jacket:packJacket(entry.jacket),takes:packTakes(meta.id,entry.takes)});
+  rows.push({...meta,blob,sha256:entry.sha256,portable:packChart(entry.chart,entry.sha256),alternateCharts:decodeVariantCharts134(entry.alternateCharts,entry.sha256),jacket:packJacket(entry.jacket),takes:packTakes(meta.id,entry.takes)});
  }
  if(offset!==file.size)throw Error('余分なデータがあります。');
  return {version:raw.appVersion,rows}
@@ -9880,18 +9880,19 @@ async function variantOperation134(mode,fn){const db=await variantDB134();return
 async function listVariants134(sha){if(!/^[a-f0-9]{64}$/.test(sha))return [];return variantOperation134('readonly',(st,done)=>{const q=st.index('sourceSha').getAll(sha);q.onsuccess=()=>done(q.result.slice(0,VARIANT_CAP134));});}
 async function importVariants134(rows,existing){
  const map=new Map(existing.map(r=>[r.id,r])),records=[];let mismatched=0,skipped=0;
- for(const r of rows){const o=map.get(r.id);if(!o||!r.portable?.frozen)continue;
-  try{if(!o.blob||o.blob.size!==r.size||await packSHA(await o.blob.arrayBuffer())!==r.sha256){mismatched++;continue;}
-   const v=await makeFixedVariant134(r.portable,r.sha256);let primary=null;try{primary=packChart(o.portable,r.sha256)}catch{}
-   if(primary&&variantFingerprint134(primary)===variantFingerprint134(v.chart)){skipped++;continue;}
-   records.push(v);
-  }catch{mismatched++;}
+ for(const r of rows){const o=map.get(r.id),incoming=[...(o&&r.portable?.frozen?[r.portable]:[]),...(Array.isArray(r.alternateCharts)?r.alternateCharts:[])];if(!incoming.length)continue;
+  try{const source=o||r;if(!source.blob||source.blob.size!==r.size||await packSHA(await source.blob.arrayBuffer())!==r.sha256){mismatched+=incoming.length;continue;}
+   let primary=null;try{primary=packChart(source.portable,r.sha256)}catch{}
+   for(const chart of incoming){try{const v=await makeFixedVariant134(chart,r.sha256);if(primary&&variantFingerprint134(primary)===variantFingerprint134(v.chart)){skipped++;continue;}records.push(v);}catch{mismatched++;}}
+  }catch{mismatched+=incoming.length;}
  }
  if(!records.length)return {added:0,mismatched,skipped};
  const added=await variantOperation134('readwrite',(st,done)=>{const q=st.getAll();q.onsuccess=()=>{const all=q.result,known=new Set(all.map(x=>x.key));let total=all.reduce((s,x)=>s+(Number.isSafeInteger(x.size)?x.size:1500000),0),count=0;
   for(const v of records){if(known.has(v.key)){skipped++;continue}if(all.filter(x=>x.sourceSha===v.sourceSha).length>=VARIANT_CAP134||all.length>=80||total+v.size>16*1024*1024){skipped++;continue}st.add(v);all.push(v);known.add(v.key);total+=v.size;count++;}done(count);};});
  return {added,mismatched,skipped};
 }
+async function exportVariants134(sha,primary){const rows=await listVariants134(sha),out=[];for(const row of rows){const checked=await makeFixedVariant134(row.chart,sha);if(row.key!==checked.key||row.digest!==checked.digest)throw Error('別MASTER譜面の保存情報が不正です。');if(!primary||variantFingerprint134(primary)!==variantFingerprint134(checked.chart))out.push(checked.chart);}return out;}
+function decodeVariantCharts134(raw,sha){if(raw===undefined)return [];if(!Array.isArray(raw)||raw.length>VARIANT_CAP134)throw Error('別MASTERの件数が不正です');const out=[],seen=new Set();for(const x of raw){const chart=packChart(x,sha);if(!chart?.frozen||!chart.feature)throw Error('別MASTERは固定譜面が必要です');const data=variantFingerprint134(chart);if(new TextEncoder().encode(data).length>1500000||seen.has(data))throw Error('別MASTERの容量または重複が不正です');seen.add(data);out.push(chart);}return out;}
 async function verifyVariant134(record,sha,duration,video){
  if(!record||record.sourceSha!==sha||!Number.isFinite(duration)||duration<=0)throw Error('音源が一致しません');const checked=await makeFixedVariant134(record.chart,sha);
  if(record.key!==checked.key||record.digest!==checked.digest||Math.abs(checked.chart.duration-duration)>=(video?.12:.03))throw Error('固定譜面の整合性が一致しません');
@@ -9911,7 +9912,7 @@ async function packImport(decoded){
   await audioLibraryOp('readwrite',(st,done,tx)=>{
    const check=st.getAll();check.onsuccess=()=>{const now=check.result,knownAgain=new Set(now.map(x=>x.id));
     if(fresh.some(r=>knownAgain.has(r.id))||now.length+fresh.length>20||now.reduce((a,r)=>a+r.size,0)+fresh.reduce((a,r)=>a+r.size,0)>PACK_LIMIT){tx.abort();return}
-    for(const {jacket,takes,...r} of fresh)st.add({...r,importedPack:true});done(fresh.length)
+    for(const {jacket,takes,alternateCharts,...r} of fresh)st.add({...r,importedPack:true});done(fresh.length)
    };
   });
  }catch(e){for(const [k,value] of undo)try{if(localStorage.getItem(k)===value)localStorage.removeItem(k)}catch{}throw e}
@@ -10242,7 +10243,7 @@ $('qa134Run').onclick=async()=>{const status=$('qa134Status');$('qa134Run').disa
  const r1=await packImport(a);ck(r1.charts===1&&r1.variants.added===0,'primary imported');
  const r2=await packImport(c);ck(r2.added===0&&r2.variants.added===1,'alternate-only import');const r3=await packImport(c);ck(r3.variants.added===0,'duplicate no extra');
  const stored=(await packExisting()).filter(r=>r.id===id);ck(stored.length===1&&stored[0].portable.hash===primary.hash&&stored[0].size===f.size,'primary intact, one media');
- const vs=await listVariants134(sha);ck(vs.length===1&&vs[0].chart.hash===alternate.hash,'separate variant');
+ const vs=await listVariants134(sha);ck(vs.length===1&&vs[0].chart.hash===alternate.hash,'separate variant');const combined=await packEncode(stored,true);ck(combined.manifest.tracks[0].alternateCharts.length===1,'variant exported');const round=await packDecode(combined.blob);ck(round.rows[0].alternateCharts[0].hash===alternate.hash,'variant roundtrip');const rem=await packImport(round);ck(rem.variants.added===0,'roundtrip duplicate safe');await audioLibraryOp('readwrite',(st,done)=>{st.delete(id);done(true)});await variantOperation134('readwrite',(st,done)=>{st.delete(vs[0].key);done(true)});const restored=await packImport(round);ck(restored.added===1&&restored.variants.added===1&&(await listVariants134(sha)).length===1,'fresh full-pack restore');
  const bad=structuredClone(vs[0]);bad.chart.frozen[0].gold=true;let rejected=false;try{await verifyVariant134(bad,sha,8,false)}catch{rejected=true}ck(rejected,'corrupt chart rejected');
  uiShowScreen('songs');await uiRefreshShelf();const saved=orbitShelfRows.find(r=>r.id===id);shelfSelectionKey=shelfRowKey(saved);uiRenderShelf();pickShelfDifficulty(3);await decideShelfSong();ck(custom&&trackId===id,'audio opened');if(!$('ogRestoreFeature').hidden)$('ogRestoreFeature').click();ck(noteHash(genFrozenChart())===primary.frozenHash,'primary exact');
  const standard=key(),best=cfg[standard];await wait(()=>$('ogVariantSelect').options.length===1&&!$('ogVariantUse').disabled);ck($('ogVariantSelect').options[0].textContent.includes('13ノーツ'),'alternate visible');
@@ -10250,6 +10251,6 @@ $('qa134Run').onclick=async()=>{const status=$('qa134Status');$('qa134Run').disa
  await packUpdateCurrentChart(genPortableSnapshot());ck((await packExisting()).find(r=>r.id===id).portable.hash===primary.hash,'no primary overwrite');
  $('ogVariantBack').click();ck(!genActiveVariant134()&&key()===standard&&noteHash(genFrozenChart())===primary.frozenHash,'restore exact primary');
  ck(errors134===0,'JS runtime errors '+errors134);
- status.textContent='PASS: primary12 / alternate13 exact; separate score, one audio blob, repeat idempotent, corrupt rejected, original preserved; JS0';
+ status.textContent='PASS: primary12 / alternate13 exact; separate score, one audio blob, portable export roundtrip, repeat idempotent, corrupt rejected, original preserved; JS0';
  }catch(e){status.textContent='FAIL '+e.stack}finally{if(id)try{await audioLibraryOp('readwrite',(st,done)=>{st.delete(id);done(true)})}catch{}if(sha)try{await variantOperation134('readwrite',(st,done)=>{const q=st.index('sourceSha').getAllKeys(sha);q.onsuccess=()=>{q.result.forEach(k=>st.delete(k));done(true)}})}catch{}}};
 </script>
