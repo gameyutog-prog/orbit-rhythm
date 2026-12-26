@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.26.93</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ORBIT / Rhythm Lab — 2026.12.26.94</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -428,13 +428,13 @@ body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-
 
 #uiDevDialog,#uiDevPinDialog{width:min(690px,95vw);max-width:none;max-height:92dvh;overflow:auto;border:1px solid #71698f;border-radius:15px;background:#18172a;text-align:left;padding:18px}#uiDevPinDialog{width:min(360px,94vw);text-align:center}#uiDevPinDialog input{width:80%;text-align:center;font-size:24px;background:#0f1125;color:white;padding:10px;border:1px solid #71698f;border-radius:8px}#uiDevDialog button,#uiDevPinDialog button{transform:none;border-radius:8px;min-height:42px}#uiDevDialog section{border-radius:12px;box-shadow:none;border:1px solid #504969;background:#121225;padding:14px;margin:12px 0}#uiDevDialog h3{color:#b7fff0;font-size:16px;margin:0 0 10px}#uiDevDialog p,#uiDevDialog small{font-size:12px;line-height:1.6;letter-spacing:0;color:#d1cde4}#uiDevDialog input:not([type=checkbox]):not([type=range]){max-width:100%;min-width:0;background:#26233c;color:white;border:1px solid #71698f;padding:8px;border-radius:6px}#uiDevDialog label{flex-wrap:wrap;gap:8px}#uiDevDialog .uiDevParams{display:grid;grid-template-columns:1fr 1fr;gap:8px}#uiDevDialog .uiDevParams input{width:88px}#uiDevDialog #uiDevApplyProfile{background:#71ffdf;color:#171827}#uiDevDialog #uiDevProfileStatus{color:#71ffdf}
 </style>
-<canvas id=c></canvas><aside id="devPlayHUD" hidden aria-label="管理者プレイ診断"><div id="devDiagClock"></div><div id="devDiagInput"></div><div id="devDiagGrade"></div><div id="devDiagDetail"></div></aside><style>#devPlayHUD{position:fixed;z-index:7;top:3px;left:50%;transform:translateX(-50%);width:min(81vw,900px);box-sizing:border-box;background:#071020c9;border:1px solid #4fded1;border-radius:6px;color:#e5ffff;font:600 clamp(9px,1.18vw,13px)/1.25 ui-monospace,monospace;pointer-events:none;padding:4px 7px;text-align:left;letter-spacing:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere}#devPlayHUD[hidden],body:not(.playing) #devPlayHUD{display:none!important}#devDiagInput{color:#b0f7ff}#devDiagGrade{color:#fff6b3}#devDiagDetail{color:#efc4ff}@media(max-width:550px){#devPlayHUD{width:79vw;font-size:9px;line-height:1.15;padding:3px}}</style><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.26.93</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
+<canvas id=c></canvas><aside id="devPlayHUD" hidden aria-label="管理者プレイ診断"><div id="devDiagClock"></div><div id="devDiagInput"></div><div id="devDiagGrade"></div><div id="devDiagDetail"></div></aside><style>#devPlayHUD{position:fixed;z-index:7;top:3px;left:50%;transform:translateX(-50%);width:min(81vw,900px);box-sizing:border-box;background:#071020c9;border:1px solid #4fded1;border-radius:6px;color:#e5ffff;font:600 clamp(9px,1.18vw,13px)/1.25 ui-monospace,monospace;pointer-events:none;padding:4px 7px;text-align:left;letter-spacing:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere}#devPlayHUD[hidden],body:not(.playing) #devPlayHUD{display:none!important}#devDiagInput{color:#b0f7ff}#devDiagGrade{color:#fff6b3}#devDiagDetail{color:#efc4ff}@media(max-width:550px){#devPlayHUD{width:79vw;font-size:9px;line-height:1.15;padding:3px}}</style><main id=home data-screen="landing"><header><span>◉ ORBIT　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 2026.12.26.94</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
 <div id="uiLanding">
  <div class="uiLandingHero"><div class="uiLandingKicker">RHYTHM GAME / ORBIT</div><h1>音楽を選んで、<br>リズムに乗ろう。</h1><p>内蔵曲から遊ぶか、自分の曲で自動譜面を作ろう。</p></div>
  <div class="uiLandingChoices">
   <button type="button" class="uiLandingChoice" onclick="uiShowScreen('songs')"><span class="uiChoiceIcon">♫</span><strong>曲を選ぶ</strong><small>内蔵曲・保存済みの持ち込み曲</small><span class="uiChoiceGo">選曲画面へ　›</span></button>
   <button type="button" class="uiLandingChoice uiNewChoice" onclick="uiImport()"><span class="uiChoiceIcon">＋</span><strong>新しく曲を入れる</strong><small>MP3・WAV・MP4から自動作成</small><span class="uiChoiceGo">音楽ファイルを選ぶ　›</span></button>
- </div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ 音楽の入れ方（初めての方）</button><p class="uiLandingPrivacy">音源と譜面は端末内で扱います。保存した曲は次回も選べます。</p>
+ </div><button type="button" class="uiGuideButton" onclick="openDrill149()">⚡ 連打トレーニング（楽曲なし）</button><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ 音楽の入れ方（初めての方）</button><p class="uiLandingPrivacy">音源と譜面は端末内で扱います。保存した曲は次回も選べます。</p>
 </div>
 <div id="uiSongShelf" hidden>
  <div class="uiShelfHeading"><button class="uiBack" onclick="uiShowScreen('landing')">‹ ホーム</button><div><h2>曲を選ぶ</h2><small>内蔵曲と持ち込み曲</small></div><button class="uiAdd" onclick="uiImport()">＋ 新規追加</button></div>
@@ -476,7 +476,7 @@ body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.26.93</small></div></section></article>
+</details><button type="button" class="uiQuickSettings" onclick="openDrill149()">⚡ 連打トレーニング ›</button><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>PREVIEW 2026.12.26.94</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiDevPinDialog" aria-label="暗証番号"><h2>暗証番号</h2><input id="uiDevPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="暗証番号"><p id="uiDevPinStatus" role="status"></p><nav><button onclick="$('uiDevPinDialog').close()">取消</button><button id="uiDevPinSubmit">確認</button></nav></dialog>
 <dialog id="uiDevDialog" aria-label="試験用開発メニュー"><div class="uiDialogHead"><h2>試験用開発メニュー</h2><button type="button" onclick="$('uiDevDialog').close()">✕ 閉じる</button></div><p>この端末で試験機能を開くためのメニューです。公開HTMLの暗証番号はセキュリティ上の認証ではありません。</p><section><h3>プレイ診断・録画用HUD</h3><label><input id="uiDevDiagEnable" type="checkbox">プレイ中の診断データを画面上部に表示</label><p>入力認識・成立/不成立の理由、判定ズレ、フリック、長押し、描画FPS、補正を表示。通常プレイの得点・判定を変えません。</p><button id="uiDevDiagExport" type="button">直前のプレイ診断JSONを出力</button><small id="uiDevDiagStatus"></small></section>
@@ -519,7 +519,7 @@ body:not(.playing) dialog[open]::backdrop{animation:orbitBackdropEnter .2s ease-
  </section>
  <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
 </dialog>
-<dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAV・MP4の用意、Scratchから音を取る方法</button><h3>1. 音楽・動画ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov" aria-label="音楽・動画ファイル"><p id="uiImportAudioName"></p><small id="uiImportMovieHint">MP3・WAVは音楽、MP4は音声から譜面を作り映像を背景にします。</small></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportCanonical" checked>端末間の解析差を抑える（新規曲に推奨）</label><small>解析専用の22.05kHz固定方式。標準では既存曲の解析方式を維持します。ここを変更すると今回だけ指定できます。再生音や既存譜面は変更しません。</small><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・映像・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>ORBIT Rhythm Lab / 2026.12.26.93</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<dialog id="uiDrill149" class="uiDialog" aria-label="連打トレーニング"><div class="uiDialogHead"><h2>連打トレーニング</h2><button type="button" onclick="$('uiDrill149').close()">✕ 閉じる</button></div><p>オリジナルの練習譜面。楽曲なし・判定音だけで、入力を集中練習できます。通常の記録や学習には保存しません。</p><label>パターン<select id="drill149Pattern"></select></label><label>テンポ（BPM）<select id="drill149Bpm"><option value="100">100 / ゆっくり</option><option value="120">120 / 基本</option><option value="140" selected>140 / 標準</option><option value="160">160 / 高速</option><option value="180">180 / 超高速</option></select></label><output id="drill149Info" aria-live="polite"></output><label><input type="checkbox" id="drill149Demo"> AUTOのお手本を見る</label><button type="button" id="drill149Start" class="on">▶ 練習開始</button></dialog><dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAV・MP4の用意、Scratchから音を取る方法</button><h3>1. 音楽・動画ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov" aria-label="音楽・動画ファイル"><p id="uiImportAudioName"></p><small id="uiImportMovieHint">MP3・WAVは音楽、MP4は音声から譜面を作り映像を背景にします。</small></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportCanonical" checked>端末間の解析差を抑える（新規曲に推奨）</label><small>解析専用の22.05kHz固定方式。標準では既存曲の解析方式を維持します。ここを変更すると今回だけ指定できます。再生音や既存譜面は変更しません。</small><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・映像・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')"><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')"><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()"><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()"><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()"><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()"><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()"><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()"><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>ORBIT Rhythm Lab / 2026.12.26.94</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div class="uiDialogHead"><h2>設定</h2><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')">操作設定</button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')">画面・演出</button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')">音声</button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')">判定・譜面</button></nav><p class="uiAutoSave">変更は端末に自動保存されます。</p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -544,7 +544,7 @@ let maker=null
 const strokes=new Map(),takeLibrary=new Map()
 const recording=()=>maker?.record===true
 const songKey=()=>songNo===2?'file:'+trackId:'builtin:'+songNo
-const songTitle=()=>songNo===2?displayTrackName(trackName):['PRISM DRIVE','LUNAR TIDE'][songNo]
+const songTitle=()=>session?.drill?'連打練習：'+session.drill.title:songNo===2?displayTrackName(trackName):['PRISM DRIVE','LUNAR TIDE'][songNo]
 function makerPanel(html){
 state='maker'
 modal.innerHTML='<div class="studio"><div class="recTitle">●　ORBIT　/　MAKER</div><h3 id="makerSong"></h3>'+html+'</div>'
@@ -975,6 +975,73 @@ function burstMetrics142(notes,duration){
   if(e.kind==='flick')flush(); // potential run-ending flick, not ordinary subsequent taps
  }
  flush();return out;
+}
+
+// Original technical drills, no song/audio asset or copied chart. Timing is
+// fixed by the selected BPM. All seven are independent practice-only patterns.
+const DRILL149_TYPES=[
+ {id:'alt',title:'左右交互・8打',desc:'8打の短い連打を休符で区切る。左右の手を交互に。'},
+ {id:'jack',title:'同じ位置・4打',desc:'同じ位置を4回連続で押す。左右の位置を交互に練習。'},
+ {id:'stairs',title:'移動する交互連打',desc:'左右交互のまま、各側で少しずつ位置を変える。'},
+ {id:'flick',title:'連打＋最後のフリック',desc:'短い連打の終わりだけフリック。次の連打まで休符。'},
+ {id:'chord',title:'連打＋同時押し',desc:'4打のあとに両手で同時押し。'},
+ {id:'hold',title:'片手ロング＋別の手',desc:'片側の長押しを維持しながら反対側を叩く。'},
+ {id:'stream',title:'長い交互連打・16打',desc:'16打を連続で叩き、短い休符のあとに繰り返す。'}
+];
+function createDrill149(id,bpm){
+ if(!Number.isInteger(bpm)||bpm<100||bpm>180||!DRILL149_TYPES.some(x=>x.id===id))return null;
+ const period=60/bpm,gap=period/4,ms=t=>Math.round(t*1000)/1000,rows=[],name=DRILL149_TYPES.find(q=>q.id===id);
+ const add=(t,x,{w=2,d=0,f=false,dx=0,dir=0}={})=>rows.push({t:ms(t),x,w,d:ms(d),f,dx,dir,gold:false,s:0});
+ let at=1;
+ if(id==='hold'){
+  for(let q=0;q<4;q++){
+   const left=q%2===0,side=left?1:8,other=left?8:1;
+   add(at,side,{w:3,d:period*2.5});
+   for(let k=1;k<=4;k++)add(at+k*period/2,other);
+   at+=period*3.5;
+  }
+ }else if(id==='stream'){
+  for(let q=0;q<2;q++){for(let k=0;k<16;k++)add(at+k*gap,(k+q)%2?8:1);at+=16*gap+period*1.5;}
+ }else if(id==='jack'){
+  for(let q=0;q<6;q++){for(let k=0;k<4;k++)add(at+k*gap,q%2?8:1);at+=4*gap+period;}
+ }else if(id==='chord'){
+  for(let q=0;q<4;q++){
+   for(let k=0;k<4;k++)add(at+k*gap,(k+q)%2?8:1);
+   add(at+5*gap,1);add(at+5*gap,8);
+   at+=6*gap+period;
+  }
+ }else{
+  for(let q=0;q<4;q++){
+   for(let k=0;k<8;k++){
+    let x=id==='stairs'?[0,6,3,9,3,9,0,6][k]:(k+q)%2?8:1;
+    if(id==='stairs'&&q%2===1)x=10-x;
+    const f=id==='flick'&&k===7;
+    add(at+k*gap,x,{f,dir:f?(q%2?45:-45):0});
+   }
+   at+=8*gap+period;
+  }
+ }
+ rows.sort((a,b)=>a.t-b.t||a.x-b.x);
+ const duration=ms(Math.max(at,rows.at(-1).t+rows.at(-1).d+1));
+ if(!rows.length||rows.length>128||duration>30)return null;
+ return {id,bpm,title:name.title,desc:name.desc,period,duration,notes:rows};
+}
+
+function openDrill149(){
+ if(state!=='menu')return;
+ const d=$('uiDrill149'),list=$('drill149Pattern');if(!d||!list)return;
+ if(!list.options.length)for(const row of DRILL149_TYPES)list.add(new Option(row.title,row.id));
+ function update(){const x=createDrill149(list.value,Number($('drill149Bpm').value));$('drill149Info').textContent=x?x.desc+' ／ '+x.notes.length+'ノーツ・約'+Math.ceil(x.duration)+'秒':'';$('drill149Start').disabled=!x;}
+ list.onchange=update;$('drill149Bpm').onchange=update;
+ $('drill149Start').onclick=()=>{const x=createDrill149(list.value,Number($('drill149Bpm').value));if(!x||state!=='menu')return;d.close();launchDrill149(x,$('drill149Demo').checked);};
+ update();if(!d.open)d.showModal();
+}
+function launchDrill149(pattern,demo=false){
+ if(state!=='menu'||maker||session||!pattern)return false;
+ const x=createDrill149(pattern.id,pattern.bpm);if(!x)return false;
+ stopClip();pauseDevVideo();
+ session={kind:'連打練習',drill:{...x,demo:demo===true},from:0,to:x.duration,pass:1,speed:1,onReturn:()=>openDrill149()};
+ start();return true;
 }
 
 function showTechnique138(seq,duration){const panel=$('uiTech138'),o=$('uiTech138Values');if(!panel||!o||!panel.open)return;showKeyboard139(seq,duration);try{const m=technique138(seq.map(n=>({...n,dx:n.dx||0})),duration),v=technicalVector138(m),burst=m?burstMetrics142(seq,duration):null;o.textContent=v?'物量 '+v.density+' / 100　同時入力 '+v.simultaneous+' / 100\n操作 '+v.control+' / 100　持久力 '+v.endurance+' / 100\n最大1秒 '+m.peak1+'打 ／ 長押し中の別打 '+m.holdOther+' ／ 独立入力の同時接触最大 '+m.maxContacts+'\n同じ側の高速入力 '+m.sameSideRapid+'回 ／ 同じ位置の高速連打 '+m.rapidSameSpot+'回'+(burst?'\n連打区間 '+burst.runs+'箇所（短い '+burst.shortRuns+'／1秒以上 '+burst.sustainedRuns+'）\n最長 '+burst.maxHeads+'打・'+(burst.maxMs/1000).toFixed(2)+'秒 ／ 左右交互 最長 '+burst.maxAlternatingHeads+'打 ／ 同位置 最長 '+burst.maxSameSpotHeads+'打\nフリックで終わる連打 '+burst.endFlickRuns+'箇所':'\n連打区間：未解析'):'検証できない譜面です';}catch{o.textContent='内訳を算出できませんでした';}}
@@ -2450,8 +2517,11 @@ function tracePass(t){
  while(traceCursor<tracePulses.length&&tracePulses[traceCursor].s===2)traceCursor++;
 }
 const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){if(session?.pair&&(!session.pair.valid()||session.pair.settings!==pairPracticeSettings())){stopAudio();menu();notice('比較条件が変わりました。候補比較を開き直してください。');return;}devDiagBegin();inputFeedbackPulses=[];stopClip();clearTraceContacts();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
-const transferredFrozen=session?.pair?pairPracticePlayRows(session.pair,session.side):!maker&&songNo===2?genFrozenChart():null;
-if(maker){
+const transferredFrozen=session?.drill?session.drill.notes:session?.pair?pairPracticePlayRows(session.pair,session.side):!maker&&songNo===2?genFrozenChart():null;
+if(session?.drill){
+ notes=transferredFrozen.map(n=>({...n,s:0,x:$('mirror').checked?12-n.w-n.x:n.x,dx:$('mirror').checked?-n.dx:n.dx,dir:$('mirror').checked?-n.dir:n.dir}));
+ practice=true;auto=session.drill.demo;
+}else if(maker){
 auto=!!maker.autoPlay;practice=false
 if(!recording())notes=maker.row.events.map(n=>({...n,w:n.w||3,s:0,dx:($('mirror').checked?-1:1)*(n.dx||0),dir:($('mirror').checked?-1:1)*(n.dir||0),...(n.tailFlick===true?{tailFlick:true,tailDir:($('mirror').checked?-1:1)*(n.tailDir||0)}:{}),x:$('mirror').checked?12-(n.w||3)-n.x:n.x}))
 }else if(songNo===2)notes=transferredFrozen||chart();else if(level===3)notes=masterNotes(songNo,beat,shifting);else for(let i=0;i<192;i++){let j=i%16;if(i%2&&!(level===2&&[3,7,11].includes(j)))continue;if(!level&&i%4)continue;if(j===14)continue
@@ -2473,6 +2543,7 @@ if(shifting){
 if(!transferredFrozen&&!maker&&extendedNotes()&&level>=2&&!shifting)decorateTailFlicks(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
 if(!transferredFrozen&&!maker&&traceEnabled()&&level>=2&&!shifting)decorateTraces(notes,{local:songNo===2,peakRows:songNo===2?peaks:[],beatRows:songNo===2?analysis.beats:[],period:beat});
 if(!setRange())return
+if(session?.drill){practice=true;auto=session.drill.demo;}
 prepareHolds();prepareTracePulses();lastHit=-10}
 // Use the presentation timestamp instead of the variable time spent waiting for JS.
 function presentationTime(frameMs,audio){
@@ -2510,8 +2581,8 @@ if(n.d){
 // Integrate half-beats from the head, carrying the fractional beat across tempo changes.
 let at=n.t,phase=0,endAt=n.t+n.d
 while(at<endAt-.0001){
-let local=songNo===2&&(level===3||maker)?analysis.blocks[Math.floor(at/2)]:null
-let step=(local?.period||beat)/2
+let local=!session?.drill&&songNo===2&&(level===3||maker)?analysis.blocks[Math.floor(at/2)]:null
+let step=(session?.drill?.period||local?.period||beat)/2
 let boundary=local?local.start+2:Infinity
 let next=at+(1-phase)*step
 if(next>boundary+1e-8){phase+=(boundary-at)/step;at=boundary;continue}
@@ -2679,7 +2750,7 @@ const replay=session?.kind==='REPLAY', complete=!fail&&comboLimit>0&&count.reduc
 const ap=complete&&count[0]===comboLimit,fc=complete&&maxCombo===comboLimit;
 const title=replay?(session.mismatch?'REPLAY / 再現差あり':'REPLAY / 記録一致'):auto?'AUTO':fail?'FAILED':ap?'ALL PERFECT':fc?'FULL COMBO':'CLEAR';
 const celebration=!replay&&!auto&&!maker&&!practice&&!session&&cfg.comboFx!==false&&$('fx').checked&&(ap||fc);
-modal.innerHTML='<section class="resultHero '+(celebration?(ap?'resultAP':'resultFC'):'')+'"><b id="resultSongTitle"></b><h2>'+title+'</h2><small>'+(precisionRules()?'精密判定':'旧ORBIT判定')+'</small><div class="resultScore">'+s.toLocaleString()+'</div><p>MAX COMBO　'+maxCombo+' / '+comboLimit+'</p></section><div class="resultCounts">'+(precisionRules()?[0,1,2,4,3]:[0,1,2,3]).map(i=>'<div><small>'+GRADE_NAMES[i]+'</small><strong>'+count[i]+'</strong></div>').join('')+'</div>' +resultMode()+shiftSummary()+graph()+suggestion(fail,complete)+resultExtras()+'<p>'+(maker?'自作譜面 ／ 通常成績には含まれません':auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p>'+(maker?'<button onclick="takeReview(maker.row)">自作譜面へ</button> ':'')+'<button onclick="menu()">選曲へ</button> <button onclick="retryRound()">リトライ</button>';$('resultSongTitle').textContent=songTitle()+' / '+(maker?'MY CHART':$('diff').children[level].textContent);modal.showModal()}
+modal.innerHTML='<section class="resultHero '+(celebration?(ap?'resultAP':'resultFC'):'')+'"><b id="resultSongTitle"></b><h2>'+title+'</h2><small>'+(precisionRules()?'精密判定':'旧ORBIT判定')+'</small><div class="resultScore">'+s.toLocaleString()+'</div><p>MAX COMBO　'+maxCombo+' / '+comboLimit+'</p></section><div class="resultCounts">'+(precisionRules()?[0,1,2,4,3]:[0,1,2,3]).map(i=>'<div><small>'+GRADE_NAMES[i]+'</small><strong>'+count[i]+'</strong></div>').join('')+'</div>' +resultMode()+shiftSummary()+graph()+suggestion(fail,complete)+resultExtras()+'<p>'+(maker?'自作譜面 ／ 通常成績には含まれません':auto?'次は練習モードで挑戦！':fail?'練習モードで最後まで通してみよう。':level<(songNo===2?2:3)&&s>900000?'次の難易度に挑戦！':'次は PERFECT を増やそう！')+'</p>'+(maker?'<button onclick="takeReview(maker.row)">自作譜面へ</button> ':'')+'<button onclick="menu()">'+(session?.drill?'練習選択へ':'選曲へ')+'</button> <button onclick="retryRound()">リトライ</button>';$('resultSongTitle').textContent=songTitle()+' / '+(session?.drill?'TRAINING':maker?'MY CHART':$('diff').children[level].textContent);modal.showModal()}
 function tune(id,value){
 if(roundData&&(session?.pair||['offset','speed'].includes(id))&&Number($(id).value)!==Number(value))roundData.settingsChanged=true;
 let el=$(id);el.value=value;el.oninput()
@@ -2689,7 +2760,7 @@ $('sketch').innerHTML=$('preview').innerHTML
 }
 function freeze(){if(!['play','ready'].includes(state))return;pauseDevVideo();clearTraceContacts();closeTrace();savedOutput=outputTime();clockGeneration++;resumePending=false;state='paused';A.suspend().catch(()=>{});for(let id of Array.from(held.keys()))if(typeof id==='string')release(id);fingers.clear();if(recording()){recordPause();return}let rows=[['speed','ノーツ速度'],['line','判定ライン'],['tilt','遠近感'],['offset','判定タイミング'],['vol','BGM（楽曲）'],['se','SE（判定音）']]
 modal.innerHTML='<b>PAUSE　/　プレイ調整</b><svg id=sketch viewBox="0 0 300 120" style="display:block;width:100%;height:88px;background:#080716;margin-top:8px"></svg>'+rows.map(([id,title])=>{
-let el=$(id);return '<label for="p'+id+'">'+title+'<output id="v'+id+'"></output></label><input type=range id="p'+id+'" min="'+el.min+'" max="'+el.max+'" step="'+(el.step||1)+'" value="'+el.value+'">' }).join('')+'<small>＋で判定が遅くなります。変更は自動保存。</small><nav><button onclick="stopAudio();menu()">選曲へ</button><button onclick="stopAudio();start()">最初から</button>'+ (session?.kind==='練習'&&session.loop?'<button onclick="session.loop=false;this.disabled=true;this.textContent=\'今回で終了\'">ループ終了予約</button>':'') + '<button class=on onclick="resumeGame()">再開 ▷</button></nav>'
+let el=$(id);return '<label for="p'+id+'">'+title+'<output id="v'+id+'"></output></label><input type=range id="p'+id+'" min="'+el.min+'" max="'+el.max+'" step="'+(el.step||1)+'" value="'+el.value+'">' }).join('')+'<small>＋で判定が遅くなります。変更は自動保存。</small><nav><button onclick="stopAudio();menu()">'+(session?.drill?'練習選択へ':'選曲へ')+'</button><button onclick="stopAudio();start()">最初から</button>'+ (session?.kind==='練習'&&session.loop?'<button onclick="session.loop=false;this.disabled=true;this.textContent=\'今回で終了\'">ループ終了予約</button>':'') + '<button class=on onclick="resumeGame()">再開 ▷</button></nav>'
 for(let [id] of rows){let el=$('p'+id);el.oninput=()=>tune(id,el.value);el.oninput()}
 modal.showModal();modal.scrollTop=0}
 function resumeGame(){modal.close();state='ready';resumeAt=performance.now()+1500;resumePending=false}
@@ -2937,7 +3008,7 @@ ctx.globalAlpha=1;if(activeLook.background==='plain')rect(0,0,W,H,'#090b20');els
 let t=now(),raw=t+rate*cfg.offset/1000,paint=t
 if(devDiagOn())devDiagFrame(frameMs,t,raw);
 if(state==='play'){
-while(songNo!==2&&next<192&&next*beat/2<end&&next*beat/2/rate<A.currentTime-zero+.35){music(next,zero+next*beat/2/rate);next++}
+while(!session?.drill&&songNo!==2&&next<192&&next*beat/2<end&&next*beat/2/rate<A.currentTime-zero+.35){music(next,zero+next*beat/2/rate);next++}
 if(recording()&&t>=end)return endTake()
 if(!ghostFrame(t)){
 tracePass(t);
@@ -2967,7 +3038,7 @@ function py(z){return top+depth*z}
 function band(l,r,z,a,b,v,color){
 ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(px(l,z),py(z));ctx.lineTo(px(r,z),py(z));ctx.lineTo(px(b,v),py(v));ctx.lineTo(px(a,v),py(v));ctx.closePath();ctx.fill()}
 function strip(l,r,z,v,color){band(l,r,z,l,r,v,color)}
-if(devVideoKind==='movie'&&mvAvailable()&&cfg.songVideoEnabled!==false){rect(0,0,W,H,'#040612')}else if(activeLook.background==='plain'){rect(0,0,W,H,'#090b20')}else if(activeLook.background==='aurora'){let sky=ctx.createLinearGradient(0,0,W,H);sky.addColorStop(0,'#090b20');sky.addColorStop(.48,accent+'55');sky.addColorStop(1,'#090b20');rect(0,0,W,H,sky)}else if(songNo){
+if(session?.drill){rect(0,0,W,H,'#090b20')}else if(devVideoKind==='movie'&&mvAvailable()&&cfg.songVideoEnabled!==false){rect(0,0,W,H,'#040612')}else if(activeLook.background==='plain'){rect(0,0,W,H,'#090b20')}else if(activeLook.background==='aurora'){let sky=ctx.createLinearGradient(0,0,W,H);sky.addColorStop(0,'#090b20');sky.addColorStop(.48,accent+'55');sky.addColorStop(1,'#090b20');rect(0,0,W,H,sky)}else if(songNo){
 rect(0,0,W,H,'#060e32');ctx.beginPath();ctx.arc(C,H*.33,H*.232,0,7);ctx.fillStyle='#96cbff';ctx.fill();ctx.beginPath();ctx.arc(C+H*.06,H*.28,H*.215,0,7);ctx.fillStyle='#060e32';ctx.fill()
 }else rect(0,0,W,H,cinematic?'#070d42aa':'#10062255')
 paintDevVideo(raw);
@@ -3139,12 +3210,13 @@ label('RESUME   '+Math.max(1,Math.ceil((resumeAt-performance.now())/500)),C,H*.4
 }else if(raw<(session?.actual||0)-.35)label('READY',C,H*.5,34)
 modeRibbon(t,Y)}
 // ORBIT BEGIN session
-function songLength(){return songNo===2?custom.duration:96*beat}
+function songLength(){return session?.drill?.duration??(songNo===2?custom.duration:96*beat)}
 function songToken(){
+if(session?.drill)return 'PRACTICE149-'+session.drill.id+'-'+session.drill.bpm;
 if(songNo!==2)return ['PRISM','LUNAR'][songNo]
 let n=0;for(let c of trackId)n=Math.imul(n,31)+c.charCodeAt(0)|0
 return 'MY-'+(n>>>0).toString(36)}
-function difficulty(){return $('diff').children[level].textContent+(level===3&&songNo===2&&typeof genRank==='function'?' '+genRank():'')}
+function difficulty(){if(session?.drill)return '連打練習';return $('diff').children[level].textContent+(level===3&&songNo===2&&typeof genRank==='function'?' '+genRank():'')}
 function noteHash(list){
 let h=1
 for(let n of list){for(let v of [n.t,n.x,n.w,n.d,n.dx,n.dir,+n.f,+n.gold])h=Math.imul(h,31)+Math.round((v||0)*1000)|0
@@ -3454,7 +3526,7 @@ let lead=Math.max(2.6,flight(cfg.speed)+.32)
 let onset=A.currentTime+lead
 zero=onset-from/rate
 next=Math.max(0,Math.ceil(from*2/beat-.0001))
-if(songNo===2){
+if(!s?.drill&&songNo===2){
 let src=A.createBufferSource();src.buffer=custom;src.playbackRate.value=rate;src.connect(g)
 src.start(onset,from);src.stop(onset+(end-from)/rate)}
 return true}
@@ -3513,6 +3585,7 @@ function showMissionHistory(){const d=document.createElement('dialog'),h=documen
 function modeLabel(){
 let s=session
 if(!s)return ''
+if(s.drill)return s.drill.title+' ／ BPM '+s.drill.bpm;
 if(s.pair)return (s.side?'B 比較候補':'A 採用中')+' ／ 候補比較';
 if(s.kind==='MISSION')return missionGoal(s).label
 if(s.kind==='REMIX')return 'REMIX'
@@ -3535,6 +3608,7 @@ let y=H-8
 rect(0,y-16,W,24,'#090b20ee');ctx.font='italic bold 12px Arial';let size=Math.min(12,12*(W-12)/Math.max(1,ctx.measureText(msg).width));label(msg,W/2,y,Math.max(7,size),'#ffe461')}
 function endSession(fail){
 let s=session
+if(s?.drill)return false; // no saved score, replay or learning
 if(s?.kind==='REPLAY')return false
 if(s?.pair){pairPracticeFinish(s,fail);return false;}
 if(roundData&&!auto&&!maker&&hitLog.length){
@@ -3589,6 +3663,7 @@ function resultMode(){
 let s=session
 if(!s)return ''
 let title=modeLabel()
+if(s.drill)return '<p class="modeResult">'+title+'（練習専用・通常記録には保存しません）</p>';
 if(s.pair)return '<p class="modeResult">'+title+'（'+(s.pair.results[s.side]?'比較結果を記録しました':'比較無効')+'・通常成績には保存しません）</p><button onclick="pairPracticeReturn()">A/B 比較に戻る</button>';
 if(s.kind==='DUEL')title+='　'+s.outcome+' ／ 相手 '+s.ghost.score+' ／ 得点差 '+(score()-s.ghost.score)+' ／ '+(s.saveStatus||'保存対象外')
 if(s.kind==='REMIX')title+=' ／ '+s.changes.map(c=>(c.hard?'HIGH':'LOW')+' '+c.count+'音').join(' → ')+' ／ '+(s.saveStatus||'保存対象外');
@@ -9992,7 +10067,7 @@ function uiInitNavigation(){
 }
 
 // ORBIT portable song pack v1. Audio payload stays binary; no network calls.
-const ORBIT_VERSION='2026.12.26.93',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
+const ORBIT_VERSION='2026.12.26.94',PACK_MAGIC='ORBITPACK1',PACK_LIMIT=200*1024*1024,PACK_MANIFEST_LIMIT=24*1024*1024;
 let currentAudioSha='';
 const packHashPattern=/^[0-9a-f]{64}$/;
 async function packSHA(bytes){if(!globalThis.crypto?.subtle)throw Error('HTTPS版で引き継ぎを使ってください。');const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')}
@@ -10348,6 +10423,7 @@ function movieClockTarget(raw,duration,playState,from=0){
  return {time:Math.min(duration-.001,Math.max(0,start,raw)),play:playState==='play'&&raw>=start};
 }
 function paintDevVideo(raw){
+ if(session?.drill){pauseDevVideo();return;}
  const v=devVideo;
  const movie=devVideoKind==='movie',allowed=movie?mvAvailable()&&cfg.songVideoEnabled!==false:devUnlocked&&cfg.experimentalVideo===true;
  if(!allowed||songNo!==2||devVideoKey!==trackId||!v){pauseDevVideo();return;}
