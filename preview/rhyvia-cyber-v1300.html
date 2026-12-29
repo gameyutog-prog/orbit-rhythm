@@ -807,7 +807,13 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
   <g fill="var(--title-accent)"><path d="M33 25H40V28H33Z M43 31H51V34H43Z"/></g>
   <path d="M39 20L42 17L45 20L42 23Z" fill="var(--title-fg)"/>
  </g>
- <g class="rhyviaLogoPulseEdges679" fill="none" stroke="url(#rhyviaEnergyInk679)" opacity="0" stroke-width="1.5" stroke-linejoin="miter">
+ <!-- Two restrained hand-ink construction overruns. The letterforms themselves
+     remain flat angular plates; each tapered stroke follows its edge plate. -->
+<g class="rhyviaDraftInk684" fill="var(--title-accent)" aria-hidden="true">
+ <path data-draft-plate684="2" opacity=".61" d="M 64 53.6 L 65.1 53.2 L 72.2 68.1 L 80.8 82.9 L 90 98.7 L 94 105 L 93.1 105.1 L 88.7 99.2 L 79.8 83.4 L 71.2 68.8 Z"/>
+ <path data-draft-plate684="15" opacity=".61" d="M 520 -4 L 521.2 -4.3 L 537.6 35.3 L 551.8 68.8 L 564.7 101.6 L 567 108 L 565.8 107.7 L 563.5 102 L 550.9 69.5 L 536.5 36.1 Z"/>
+</g>
+<g class="rhyviaLogoPulseEdges679" fill="none" stroke="url(#rhyviaEnergyInk679)" opacity="0" stroke-width="1.5" stroke-linejoin="miter">
 <path data-energy679="0" d="M 0 7 L 7 0 L 19 0 L 19 100 L 0 100 Z"/>
 <path data-energy679="1" d="M 18 0 L 57 0 L 78 21 L 78 39 L 60 56 L 18 56 L 18 40 L 51 40 L 59 33 L 59 25 L 51 17 L 18 17 Z"/>
 <path data-energy679="2" d="M 38 55 L 60 55 L 87 100 L 64 100 Z"/>
@@ -1460,6 +1466,16 @@ body[data-orbit-theme=universal] #orbitTitle643 .rhyviaNameSource674>span{opacit
 @media(prefers-reduced-motion:reduce){
  #orbitTitle643 .rhyviaCyberLogo680 *,#orbitTitle643 .rhyviaCyberStage680 *,#orbitTitle643 .rhyviaNameSource674>span::after{animation:none!important;transition:none!important}
 }
+
+
+/* Understated drafting marks: real tapered polygonal strokes, not an
+   imitation handwritten font or an ornamental overlay on the interface. */
+#orbitTitle643 .rhyviaDraftInk684{
+ fill:var(--title-accent);pointer-events:none;
+}
+#orbitTitle643 .rhyviaDraftInk684 path{stroke:none}
+body[data-orbit-theme=universal] #orbitTitle643 .rhyviaDraftInk684{display:none}
+@media(prefers-reduced-motion:reduce){#orbitTitle643 .rhyviaDraftInk684 path{animation:none!important;transition:none!important}}
 
 </style>
 <style id="rhyviaMenuPolish672">
@@ -12974,8 +12990,8 @@ body:not(.playing):not([data-orbit-theme=classic]):not([data-orbit-theme=univers
 })();
 </script>
 <script id="rhyviaCyberTitleScript680">
-/* CYBER RHYVIA: one finite presentation clock. Original angular plates are
-   rebuilt in grid-snapped hinge stages, never faded or rubber/spring-warped. */
+/* CYBER RHYVIA: one finite presentation clock. Rigid angular plates glide
+   through a continuous five-stage cadence, then lock without elastic distortion. */
 (()=>{
  'use strict';
  const title=document.getElementById('orbitTitle643'),logo=title?.querySelector('.rhyviaCyberLogo680');
@@ -12994,12 +13010,17 @@ body:not(.playing):not([data-orbit-theme=classic]):not([data-orbit-theme=univers
  const base=new Map();
  for(const e of parts){const d=e.getAttribute('d'),rows=parse(d);if(!rows.length||rows.some(([op,v])=>v.some(n=>!Number.isFinite(n))||v.length%2!==0))return;base.set(e,{d,rows})}
  const originalEdges=edges.map(e=>e.getAttribute('d'));
- // Quantized stops: each stage moves only in its early interval then locks.
- // No overshoot, bounce, sine deformation, fractional flashing, or additive opacity.
- function stepped(raw,n=5){
-  raw=clamp(raw);if(raw===1)return 1;
-  const v=raw*n,k=Math.floor(v),local=v-k;
-  return (k+smooth(local/.34))/n;
+ const drafts=[...logo.querySelectorAll('path[data-draft-plate684]')];
+ if(drafts.length!==2)return;
+ const draftByPlate=new Map(drafts.map(e=>[Number(e.dataset.draftPlate684),{e,rows:parse(e.getAttribute('d'))}]));
+ if(!draftByPlate.has(2)||!draftByPlate.has(15))return;
+ // Continuous C1 cadence: retain the five tiny acceleration beats of digital
+ // assembly, without held-frame jumps. Derivative stays positive (0.84–1.16)
+ // and the outer C1 ease stops at each endpoint. No overshoot or rubber motion.
+ function glide(raw,n=5){
+  const u=smooth(raw);
+  if(u===0||u===1)return u;
+  return u-.16*Math.sin(2*Math.PI*n*u)/(2*Math.PI*n);
  }
  function bounds(rows){
   const xs=[],ys=[];for(const [,v] of rows)for(let i=0;i<v.length;i+=2){xs.push(v[i]);ys.push(v[i+1])}
@@ -13010,24 +13031,24 @@ body:not(.playing):not([data-orbit-theme=classic]):not([data-orbit-theme=univers
   return {e,rows,i,...b,start:.16+(b.cx/561)*1.37+(i%3)*.055,angle:Number(e.dataset.hinge680)||0,dx:Number(e.dataset.dx680)||0,dy:Number(e.dataset.dy680)||0};
  });
  function plateFrame(p,t){
-  const raw=clamp((t-p.start)/.93);
+  const raw=clamp((t-p.start)/1.03);
   if(raw===1)return {d:base.get(p.e).d,m:'matrix(1 0 0 1 0 0)',raw};
-  const k=stepped(raw,5),hinge=stepped(clamp((raw-.12)/.72),4);
+  const k=glide(raw,5),hinge=glide(clamp((raw-.065)/.86),4);
   // A physical planar plate, projected nearly edge-on at first. Angles and
-  // translations advance in quantized stops; polygon edges remain straight.
+  // translations now interpolate without quantization; polygon edges remain straight.
   const scx=.28+.72*k,scy=.16+.84*hinge,ang=p.angle*(1-k)*Math.PI/180;
   const a=Math.cos(ang)*scx,b=Math.sin(ang)*scx,c=-Math.sin(ang)*scy,d=Math.cos(ang)*scy;
   let e=p.cx+p.dx*(1-k)-a*p.cx-c*p.cy,f=p.cy+p.dy*(1-k)-b*p.cx-d*p.cy;
-  const pitch=raw<.45?4:raw<.8?2:.5;
-  const snap=x=>Math.round(x/pitch)*pitch;
-  const calc=(x,y)=>[snap(a*x+c*y+e),snap(b*x+d*y+f)];
-  const q=[];for(const [,v] of p.rows)for(let i=0;i<v.length;i+=2)q.push(calc(v[i],v[i+1]));
+  const calc=(x,y)=>[a*x+c*y+e,b*x+d*y+f];
+  // Include the tapered hand-ink overruns in the safety bounds of their plate.
+  const extra=draftByPlate.get(p.i)?.rows||[];
+  const q=[];for(const [,v] of [...p.rows,...extra])for(let i=0;i<v.length;i+=2)q.push(calc(v[i],v[i+1]));
   const xs=q.map(v=>v[0]),ys=q.map(v=>v[1]);
   // Keep every plate coordinate inside the viewBox even on narrow phone displays.
   if(Math.min(...xs)<-12)e+=-12-Math.min(...xs);if(Math.max(...xs)>573)e-=Math.max(...xs)-573;
   if(Math.min(...ys)<-22)f+=-22-Math.min(...ys);if(Math.max(...ys)>131)f-=Math.max(...ys)-131;
   const path=p.rows.map(([op,v])=>{let s=op;for(let i=0;i<v.length;i+=2){const [x,y]=calc(v[i],v[i+1]);s+=' '+fmt(x)+' '+fmt(y)}return s}).join(' ');
-  return {d:path,m:'matrix('+[a,b,c,d,e,f].map(fmt).join(' ')+')',raw};
+  return {d:path,m:'matrix('+[a,b,c,d,e,f].map(n=>String(Math.round(n*100000)/100000)).join(' ')+')',raw};
  }
  function polyline(rows){
   const out=[];let arc=0,x=0,y=0;
@@ -13043,7 +13064,9 @@ body:not(.playing):not([data-orbit-theme=classic]):not([data-orbit-theme=univers
  function at(path,u){
   const target=clamp(u)*path.arc,arr=path.out;let lo=0,hi=arr.length-1;
   while(lo+1<hi){const m=(lo+hi)>>1;if(arr[m].arc<target)lo=m;else hi=m}
-  const a=arr[lo],b=arr[hi],p=b.arc>a.arc?(target-a.arc)/(b.arc-a.arc):0;
+  const a=arr[lo],b=arr[hi],raw=b.arc>a.arc?(target-a.arc)/(b.arc-a.arc):0;
+  // Slight inertial easing at circuit corners, staying on each straight segment.
+  const p=mix(raw,smooth(raw),.42);
   return [mix(a.x,b.x,p),mix(a.y,b.y,p)];
  }
  // Preserve real corners in drawn trace, instead of interpolating random
@@ -13062,33 +13085,34 @@ body:not(.playing):not([data-orbit-theme=classic]):not([data-orbit-theme=univers
    const q=plateFrame(plates[i],t);set(plates[i].e,'d',q.d);set(edges[i],'d',q.d);
    // R's embedded lane diagram is attached to its actual bowl plate.
    if(i===1){set(counter,'transform',q.m);set(counter,'opacity',fmt(.78*smooth((q.raw-.32)/.40)))}
+   const draft=draftByPlate.get(i);
+   if(draft){set(draft.e,'transform',q.m);set(draft.e,'opacity',fmt(.61*smooth((q.raw-.58)/.42)))}
   }
-  // Digital scanner follows the same horizontal assembly front, quantized
-  // in four-pixel positions. It vanishes before the title reaches rest.
-  const gx=Math.round((clamp((t-.08)/2.0)*561)/4)*4;
+  // Scanner tracks the same build front in a smooth accelerated pass.
+  const gx=glide((t-.08)/2.0,5)*561;
   set(gate,'transform','translate('+fmt(gx)+' 0)');set(gate,'opacity',fmt(.64*smooth(t/.12)*(1-smooth((t-2.05)/.30))));
   set(raster,'opacity',fmt(.14*smooth(t/.16)*(1-smooth((t-2.0)/.42))));
   const progress=smooth((t-.14)/2.95),[rawX,rawY]=at(route,progress);
-  const x=Math.round(rawX/2)*2,y=Math.round(rawY/2)*2;
+  const x=rawX,y=rawY;
   const accentPhase=smooth((progress-.69)/.18)*(1-smooth((progress-.90)/.10));
   const merge=smooth((progress-.91)/.09),width=1+.58*merge;
   const d=tap.map((p,i)=>(i?'L ':'M ')+fmt(x+mix(p[0],flick[i][0],accentPhase)*width)+' '+fmt(y+mix(p[1],flick[i][1],accentPhase))).join(' ')+' Z';
   set(note,'d',d);set(note,'opacity',fmt(active));
   set(tail,'d',segment(route,progress-.09,progress));set(tail,'opacity',fmt(active*.36));
   set(train,'opacity',fmt(active*.60));
-  for(let i=0;i<packets.length;i++){const [px,py]=at(route,progress-(i+1)*.036),size=6-i;set(packets[i],'x',fmt(Math.round(px/2)*2-size/2));set(packets[i],'y',fmt(Math.round(py/2)*2-size/2))}
+  for(let i=0;i<packets.length;i++){const [px,py]=at(route,progress-(i+1)*.036),size=6-i;set(packets[i],'x',fmt(px-size/2));set(packets[i],'y',fmt(py-size/2))}
   set(charge,'d',segment(railPath,clamp(x/561-.10),clamp(x/561)));set(charge,'opacity',fmt(active*.6));
   set(gradient,'x1',fmt(x-76));set(gradient,'x2',fmt(x+76));set(edgeGroup,'opacity',fmt(active*.52));
   signals.style.opacity='1';
   const starts=[.03,.45,.77,1.08];
   for(let i=0;i<signalLines.length;i++){
-   const p=clamp((t-starts[i])/.55),q=stepped(p,4);
+   const p=clamp((t-starts[i])/.55),q=glide(p,4);
    set(signalLines[i],'stroke-dasharray','1');set(signalLines[i],'stroke-dashoffset',fmt(1-q));
    set(signalLines[i],'opacity',fmt(.72*smooth(p/.22)*(1-smooth((p-.72)/.28))));
    sources[i].style.setProperty('--rh-source-progress680',fmt(q*(1-smooth((t-starts[i]-.55)/.32))));
   }
   for(let i=0;i<stageLines.length;i++){
-   set(stageLines[i],'stroke-dashoffset',fmt(-Math.round((progress+i*.07)*60)/60));
+   set(stageLines[i],'stroke-dashoffset',fmt(-(progress+i*.07)));
    set(stageLines[i],'opacity',fmt(active*(i===0?.24:.16)));
   }
  }
@@ -13096,6 +13120,7 @@ body:not(.playing):not([data-orbit-theme=classic]):not([data-orbit-theme=univers
   for(const e of parts)set(e,'d',base.get(e).d);
   edges.forEach((e,i)=>set(e,'d',originalEdges[i]));
   set(counter,'transform','matrix(1 0 0 1 0 0)');set(counter,'opacity','.78');
+  for(const e of drafts){set(e,'transform','matrix(1 0 0 1 0 0)');set(e,'opacity','.61')}
   for(const e of [edgeGroup,note,tail,charge,raster,gate,train,...stageLines])set(e,'opacity','0');
   signals.style.opacity='0';for(const l of signalLines)set(l,'opacity','0');
   for(const e of sources)e.style.setProperty('--rh-source-progress680','0');
@@ -13967,6 +13992,17 @@ body:is([data-orbit-theme=universal],[data-orbit-theme=classic]):not(.playing) #
   body:not(.playing) :is(#uiDrill149,#uiPackDialog,#uiAudioGuideDialog,#uiImportDialog,#uiCreator494,#uiDevDialog,#uiDevPinDialog,dialog:not([id]):has(>input[type=file][aria-label="復元ファイル"]),dialog:not([id]):has(>select[aria-label="再生速度"]))[open] button:active,
   body:not(.playing) #orbitTitle643 #rhVersionPanel678 :is(button,a):active,
   body:not(.playing) #orbitTitle643 #rhVersionPanel678 .vrOld678:hover .vrArrow678{transform:none!important}
+}
+
+/* Import preset state must remain unmistakable after the shared console
+   button repaint. Keep an invariant button size and a persistent inset rail. */
+body:not(.playing) #uiImportDialog[open] .uiImportCards429 button[aria-pressed=true]{
+  background:var(--au-soft683)!important;color:var(--au-ink683)!important;
+  border-color:var(--au-accent683)!important;
+  box-shadow:inset 0 -3px var(--au-accent683)!important;
+}
+body:not(.playing) #uiImportDialog[open] .uiImportCards429 button[aria-pressed=true]:hover{
+  background:var(--au-soft683)!important;border-color:var(--au-accent683)!important;
 }
 </style>
 <style id="rhyviaCyberResult684">
