@@ -821,11 +821,15 @@ body[data-play-skin649=classic] .noteSkinPreview649 span{border-radius:0;box-sha
 body[data-play-skin649=contrast] .noteSkinPreview649 span{border:3px solid white;box-shadow:0 0 0 1px #121921}
 @media(max-width:380px){.noteSkinPreview649{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-#home .orbitHeroClassic651{display:none}
+body:not([data-orbit-theme=classic]) #home .orbitHeroClassic651{display:none!important}
 body[data-orbit-theme=classic] #home .orbitHeroMatte651{display:none!important}
 body[data-orbit-theme=classic] #home .orbitHeroClassic651{display:flex}
 body[data-orbit-theme=classic] #home .orbitHeroMatte651 *{animation:none!important}
 body[data-orbit-theme=universal] #home[data-screen=songs] #uiShelfDetail{font-size:16px}
+body:not(.playing):has(#orbitTitle643[open]){overflow:hidden}
+body:not(.playing) #home #uiShelfHeroArt{container-type:inline-size}
+body:not(.playing) #home #uiShelfHeroArt strong{font-size:clamp(15px,13cqi,48px)!important}
+
 </style>
 <script>const $=id=>document.getElementById(id),ctx=$('c').getContext('2d'),homeEl=$('home'),modal=$('box'),keys='dfjk',mint='#67ffe3',pink='#ff74ba'
 let W,H,A,g,state='menu',songNo=0,level=1,beat,notes,zero,end,next,points,combo,maxCombo,hp,count,errors,auto,practice,flash=[],message='',until,held=new Map(),cfg={}
