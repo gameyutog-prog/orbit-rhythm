@@ -557,7 +557,7 @@ body:not(.playing) #home #uiShelfDetail.uiDetailEnter{animation:shelfSelect644 .
  body:not(.playing) #home[data-screen=songs] #uiShelfDetail{position:sticky;top:0;z-index:3;width:100%;padding:8px 10px}
  body:not(.playing) #home[data-screen=songs] .uiShelfLeft{width:100%}
 }
-@media(max-width:720px) and (min-height:670px){
+@media(max-width:720px) and (min-height:560px){
  body:not(.playing):has(#home[data-screen=songs]){overflow:hidden}
  body:not(.playing) #home[data-screen=songs]{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:9px}
  body:not(.playing) #home[data-screen=songs] #uiSongShelf:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;margin:8px 0 0}
@@ -717,6 +717,76 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
  </div>
 </dialog>
 <style id="orbitTitleStyle643">
+/* Results: a clear score sheet rather than a second glowing card. Only the
+   real result dialog is affected; pause/settings/score logic are untouched. */
+body:not([data-orbit-theme=classic]) #box:has(.resultHero){width:min(560px,94vw);max-width:560px;max-height:92dvh;overflow:auto;background:#212832;color:#f3eddf;border:0;border-top:3px solid #b8e7cc;border-radius:26px 7px 32px 7px;box-shadow:none;padding:clamp(12px,3vw,26px);text-align:center}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero{position:relative;isolation:isolate;background:transparent;color:#f3eddf;border:0;border-radius:0;box-shadow:none;padding:8px 0 20px;overflow:visible}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero::after{content:"";display:block;height:2px;width:100%;background:#b8e7cc;transform-origin:left;animation:resultLine666 .62s cubic-bezier(.18,.8,.2,1) both;margin-top:16px}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero.resultAP::after{background:#f5d386}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero.resultFC::after{background:#b8e7cc}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) #resultSongTitle{font:750 clamp(13px,2.5vw,16px)/1.4 system-ui;color:#b8e7cc;overflow-wrap:anywhere}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero h2{font:950 clamp(20px,4vw,32px)/1.1 system-ui;letter-spacing:.13em;margin:12px 0 4px;text-shadow:none}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero.resultAP h2{color:#f5d386}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultScore{font:900 clamp(34px,8vw,68px)/1.1 system-ui;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#f3eddf;animation:resultValue666 .38s cubic-bezier(.18,.8,.2,1) both;margin:10px 0}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultHero p{font:700 14px/1.45 system-ui;color:#d9ded6;margin:8px 0 0;letter-spacing:.05em}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:4px;margin:0 0 16px}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div{background:transparent;border-radius:0;border-bottom:2px solid #a7ada633;padding:8px 2px;animation:resultValue666 .32s ease-out both;animation-delay:calc(var(--result-index666,0)*45ms)}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:nth-child(2){--result-index666:1}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:nth-child(3){--result-index666:2}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:nth-child(4){--result-index666:3}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:nth-child(5){--result-index666:4}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts strong{font:850 clamp(17px,4vw,25px)/1.2 system-ui;color:#f3eddf;font-variant-numeric:tabular-nums}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts small{font:750 clamp(8px,1.9vw,11px)/1.2 system-ui;letter-spacing:0;color:#d7d9d2}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:first-child{border-bottom-color:#b8e7cc}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:first-child small{color:#b8e7cc}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) .resultCounts>div:last-child small{color:#f3b4bc}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) button{transform:none;min-height:46px;border-radius:999px;background:transparent;border:1px solid #9da59d;color:#f3eddf;font-weight:750;padding:8px 16px;transition:background .18s,transform .18s}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) button:last-child{background:#b8e7cc;color:#18212a;border-color:#b8e7cc}
+body:not([data-orbit-theme=classic]) #box:has(.resultHero) button:focus-visible{outline:3px solid #ffe36b;outline-offset:3px}
+@media(hover:hover){body:not([data-orbit-theme=classic]) #box:has(.resultHero) button:hover{transform:translateY(-2px)}}
+@keyframes resultLine666{from{transform:scaleX(.05);opacity:.3}to{transform:scaleX(1);opacity:1}}
+@keyframes resultValue666{from{transform:translateY(8px);opacity:.2}to{transform:none;opacity:1}}
+body[data-orbit-theme=universal] #box:has(.resultHero) .resultHero::after,body[data-orbit-theme=universal] #box:has(.resultHero) .resultScore,body[data-orbit-theme=universal] #box:has(.resultHero) .resultCounts>div{animation:none!important}
+body[data-orbit-theme=universal] #box:has(.resultHero) button{transition:none!important;transform:none!important;min-height:48px}
+body[data-orbit-theme=universal] #box:has(.resultHero) .resultCounts{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+body[data-orbit-theme=universal] #box:has(.resultHero) .resultCounts small{font-size:12px}
+@media(prefers-reduced-motion:reduce){#box:has(.resultHero) .resultHero::after,#box:has(.resultHero) .resultScore,#box:has(.resultHero) .resultCounts>div{animation:none!important}#box:has(.resultHero) button{transform:none!important;transition:none!important}}
+
+/* Short landscape view: keep the selection actions visible instead of allowing
+   an oversized jacket to push the action out of the screen. In real overflow,
+   the existing measured accessibility fallback still exposes all controls. */
+@media(min-width:721px) and (min-height:400px) and (max-height:609px){
+ body:not(.playing):has(#home[data-screen=songs]){overflow:hidden}
+ body:not(.playing) #home[data-screen=songs]{height:100dvh;display:flex;flex-direction:column;padding:12px 0 6px;overflow:hidden}
+ body:not(.playing) #home[data-screen=songs] header{flex:none;padding-bottom:6px}
+ body:not(.playing) #home[data-screen=songs] #uiSongShelf:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;margin:6px 0 0}
+ body:not(.playing) #home[data-screen=songs] .uiShelfHeading{flex:none;margin:0 0 4px}
+ body:not(.playing) #home[data-screen=songs] .uiShelfHeading h2{font-size:20px}
+ body:not(.playing) #home[data-screen=songs] .uiShelfTools{flex:none;padding-block:3px}
+ body:not(.playing) #home[data-screen=songs] .uiShelfTools input{min-height:36px;padding:5px 9px}
+ body:not(.playing) #home[data-screen=songs] .uiShelfLayout{flex:1;min-height:0;align-items:start;gap:14px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+ body:not(.playing) #home[data-screen=songs] .uiShelfLeft{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 9px 8px 3px}
+ body:not(.playing) #home[data-screen=songs] #uiShelfDetail{padding:7px 9px;max-height:100%;overflow:visible}
+ body:not(.playing) #home[data-screen=songs] #uiShelfHeroArt{display:none}
+ body:not(.playing) #home[data-screen=songs] #uiShelfHeroTitle{margin:2px 0;font-size:20px;line-height:1.15}
+ body:not(.playing) #home[data-screen=songs] #uiShelfHeroMeta{margin:0 0 5px;line-height:1.2}
+ body:not(.playing) #home[data-screen=songs] #uiShelfDiff button{min-height:40px;padding:3px 2px}
+ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{min-height:34px;padding:2px 1px}
+ body:not(.playing) #home[data-screen=songs] #uiShelfRankHint{line-height:1.25;margin:3px 0 5px}
+ body:not(.playing) #home[data-screen=songs] #uiShelfDecide{min-height:44px}
+}
+@media(max-width:720px) and (min-height:560px) and (max-height:669px){
+ body:not(.playing) #home[data-screen=songs] header{flex:none;gap:4px;padding-bottom:5px}
+ body:not(.playing) #home[data-screen=songs] .uiShelfHeading{gap:5px}
+ body:not(.playing) #home[data-screen=songs] .uiShelfHeading h2{font-size:20px}
+ body:not(.playing) #home[data-screen=songs] #uiShelfDetail{padding:6px 8px}
+ body:not(.playing) #home[data-screen=songs] #uiShelfHeroTitle{font-size:17px;margin:0 0 4px}
+ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:3px 1px;min-height:34px}
+ body:not(.playing) #home[data-screen=songs] #uiShelfRankHint{margin:3px 0 4px}
+}
+
+
+
 
 /* Zoomed/very short/long-text exception: no clipping; right still has no internal scroll. */
 body:not(.playing):has(#home[data-screen=songs][data-shelf-fallback648]){overflow-y:auto}
@@ -2087,6 +2157,32 @@ function chorusSummary179(hooks,phraseLinks,duration){
  }
  return {highlights:hot.length,recurrences:repeats,quietRecurrences:quiet,semanticKnown:false};
 }
+// The original phase-fit kernel is symmetric in two finite event times.
+// Each pair contributes to both anchor scores, with the original ascending
+// accumulation order for every anchor (including its diagonal).
+function phaseFit656(local,period,start){
+ let phase=start,fit=-1;
+ if(local.length<12||!Number.isFinite(period)||period<=0||!local.every(a=>Number.isFinite(a.t)&&Number.isFinite(a.v))){
+  for(let e of local){let total=0;for(let a of local){let q=(a.t-e.t)/period;total+=Math.min(6,a.v)*Math.max(0,1-Math.abs(q-Math.round(q))*period/.045)}if(total>fit){fit=total;phase=e.t}}
+  return {phase,fit};
+ }
+ const length=local.length,w=new Array(length),times=new Array(length),sum=new Array(length).fill(0);
+ for(let i=0;i<length;i++){times[i]=local[i].t;w[i]=Math.min(6,local[i].v);}
+ for(let i=0;i<length;i++){
+  // A scalar keeps the original accumulation order without a per-pair typed
+  // array write. The old diagonal computes q=0 and weight=1.
+  const at=times[i],wi=w[i];let current=sum[i]+wi;
+  for(let j=i+1;j<length;j++){
+   const q=(times[j]-at)/period;
+   const k=Math.max(0,1-Math.abs(q-Math.round(q))*period/.045);
+   current+=w[j]*k;sum[j]+=wi*k;
+  }
+  sum[i]=current;
+ }
+ for(let i=0;i<length;i++)if(sum[i]>fit){fit=sum[i];phase=times[i];}
+ return {phase,fit};
+}
+
 function mapSong(buf,events,preference=0){
 const sorted=[...events].sort((a,b)=>a.t-b.t),duration=buf.duration
 const data=buf.getChannelData(0),rate=buf.sampleRate,blocks=[],beats=[]
@@ -2105,12 +2201,7 @@ let accents=new Float32Array(810)
 for(let e of local){
 let i=Math.round((e.t-center)*100),w=e.power*2
 for(let j=-3;j<=3;j++)if(i+j>=0)accents[i+j]=Math.max(accents[i+j],w*(1-Math.abs(j)/4))}
-let phase=start,fit=-1
-for(let e of local){
-let total=0
-for(let a of local){let q=(a.t-e.t)/period
-total+=Math.min(6,a.v)*Math.max(0,1-Math.abs(q-Math.round(q))*period/.045)}
-if(total>fit){fit=total;phase=e.t}}
+let {phase,fit}=phaseFit656(local,period,start)
 // Refine phase with nearby onsets; preserve continuity when evidence is weak.
 let residuals=local.map(a=>{let q=(a.t-phase)/period;return {d:(q-Math.round(q))*period,w:Math.min(6,a.v)}}).filter(a=>Math.abs(a.d)<=.035&&a.w>0).sort((a,b)=>a.d-b.d)
 let weight=residuals.reduce((sum,a)=>sum+a.w,0),acc=0
@@ -3084,10 +3175,23 @@ function regrabCompetesWithHead(l,id,f,t){
  }
  return false;
 }
+// The previous stable sort found only the first candidate. Keep identical
+// distance/end ordering and first-in-order ties, evaluating each key once.
+function bestRecovery652(rows,l,id,t){
+ if(rows.length<2)return rows[0];
+ const key=n=>Math.abs(l-(typeof id==='number'?Math.floor(pos(n,0)/3):pos(n,(t-n.t)/n.d)));
+ let chosen,dist=Infinity,endAt=Infinity;
+ for(const n of rows){const d=key(n),e=n.t+n.d;
+  // Malformed/non-finite edge cases keep the old comparator behavior.
+  if(!Number.isFinite(d)||!Number.isFinite(e))return rows.sort((a,b)=>key(a)-key(b)||(a.t+a.d)-(b.t+b.d))[0];
+  if(d<dist||d===dist&&e<endAt){chosen=n;dist=d;endAt=e;}
+ }
+ return chosen;
+}
 function hit(l,id,f=false,angle=0,stamp){if(auto||!['ready','play'].includes(state))return
 if(rejectStaleInput(l,id,f,stamp,angle))return false;
 let t=now(stamp)
-let pending=(!f||typeof id==='number')&&!held.has(id)?Array.from(releasedHolds).filter(n=>n.s===1&&n.retake&&(!n.missedHead||n.headRecovered)&&t<=n.t+n.d+.150001*rate&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:onRibbon(n,l,t))).sort((a,b)=>Math.abs(l-(typeof id==='number'?Math.floor(pos(a,0)/3):pos(a,(t-a.t)/a.d)))-Math.abs(l-(typeof id==='number'?Math.floor(pos(b,0)/3):pos(b,(t-b.t)/b.d)))||(a.t+a.d)-(b.t+b.d))[0]:null
+let pending=(!f||typeof id==='number')&&!held.has(id)?bestRecovery652(Array.from(releasedHolds).filter(n=>n.s===1&&n.retake&&(!n.missedHead||n.headRecovered)&&t<=n.t+n.d+.150001*rate&&(typeof id==='number'?Math.floor(pos(n,0)/3)===l:onRibbon(n,l,t))),l,id,t):null
 if(pending&&!regrabCompetesWithHead(l,id,f,t)&&regrabHold(pending,id,t)){consumeTraceContact(id,t);if(devDiagOn())devDiagInput(l,id,f,stamp,t,true,'REGRAB',pending,angle);return true}
 if(held.has(id)){if(devDiagOn())devDiagInput(l,id,f,stamp,t,false,'HELD',null,angle);return false}
 if(traceBlocked.get(id)?.kind==='trace'&&Math.abs(t-traceBlocked.get(id).t)<.075*rate){if(devDiagOn())devDiagInput(l,id,f,stamp,t,false,'TRACE_BLOCK',null,angle);return false}
@@ -3100,8 +3204,7 @@ function matches(n){return !n.s&&!n.trace&&(typeof id==='number'?Math.floor(pos(
  let waitingFlickOrTrace=false;if(typeof id==='string'&&!f)for(let i=cursor;i<notes.length;i++){const x=notes[i];if(x.t>t+.150001*rate)break;if(x.s===0&&(x.f||x.trace)&&inHitWidth(x,l)&&Math.abs(t-x.t)<=inputWindow(x,t-x.t)){waitingFlickOrTrace=true;break}}
  if((!f||typeof id==='number')&&!held.has(id)&&!waitingFlickOrTrace){
   const choices=[];for(let i=cursor;i<notes.length;i++){const x=notes[i];if(x.t>=t)break;if(x.d&&t<x.t+x.d&&(x.s===1&&x.retake&&x.missedHead&&!x.headRecovered||x.s===0&&t-x.t>inputWindow(x,t-x.t))&&(typeof id==='number'?Math.floor(pos(x,0)/3)===l:onRibbon(x,l,t)))choices.push(x);}
-  choices.sort((a,b)=>Math.abs((typeof id==='number'?Math.floor(pos(a,0)/3):pos(a,(t-a.t)/a.d))-l)-Math.abs((typeof id==='number'?Math.floor(pos(b,0)/3):pos(b,(t-b.t)/b.d))-l)||(a.t+a.d)-(b.t+b.d));
-  const recovered=choices[0];if(recovered){if(recovered.s===0)beginMissedHold(recovered,t-.000002);if(regrabHold(recovered,id,t)){consumeTraceContact(id,t);if(devDiagOn())devDiagInput(l,id,f,stamp,t,true,'REGRAB',recovered,angle);return true}}
+  const recovered=bestRecovery652(choices,l,id,t);if(recovered){if(recovered.s===0)beginMissedHold(recovered,t-.000002);if(regrabHold(recovered,id,t)){consumeTraceContact(id,t);if(devDiagOn())devDiagInput(l,id,f,stamp,t,true,'REGRAB',recovered,angle);return true}}
  }
  if(devDiagOn())devDiagInput(l,id,f,stamp,t,false,'NO_NOTE',null,angle);return false}
 if(typeof id==='string'&&!f&&notes.slice(cursor,cursor+8).some(other=>!other.s&&other.f&&inHitWidth(other,l)&&Math.abs(t-other.t)<=inputWindow(other,t-other.t)&&Math.abs(t-other.t)<nearest)){if(devDiagOn())devDiagInput(l,id,f,stamp,t,false,'FLICK_PRIORITY',null,angle);return false}
@@ -3430,31 +3533,31 @@ function hudLayout162(w,h,open,wide){
  const y=open?6:5,bottom=open?47:52;
  return {left:{x:edge,y,w:left,h:bottom-y},right:{x:w-pause-right,y,w:right,h:bottom-y},progressY:open?1:58,pauseX:w-pause};
 }
-function drawHudPanel162(ctx,p,color){
+function drawHudPanel162(ctx,p,color,contrast=false){
  const c=Math.min(9,p.w*.09);
- ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.w-c,p.y);ctx.lineTo(p.x+p.w,p.y+c);ctx.lineTo(p.x+p.w,p.y+p.h);ctx.lineTo(p.x+c,p.y+p.h);ctx.lineTo(p.x,p.y+p.h-c);ctx.closePath();ctx.fillStyle='#101a36ec';ctx.fill();
- ctx.strokeStyle='#8ca5c564';ctx.lineWidth=1;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.w-c,p.y);ctx.lineTo(p.x+p.w,p.y+c);ctx.lineTo(p.x+p.w,p.y+p.h);ctx.lineTo(p.x+c,p.y+p.h);ctx.lineTo(p.x,p.y+p.h-c);ctx.closePath();ctx.fillStyle=contrast?'#10151c':'#101a36ec';ctx.fill();
+ ctx.strokeStyle=contrast?'#fff':'#8ca5c564';ctx.lineWidth=contrast?1.5:1;ctx.stroke();
  ctx.fillStyle=color;ctx.fillRect(p.x+4,p.y+5,2,p.h-10);
 }
-function paintHud162(ctx,w,h,open,wide,scoreValue,hp,limit,mode,progress,accent,mint,pink){
+function paintHud162(ctx,w,h,open,wide,scoreValue,hp,limit,mode,progress,accent,mint,pink,contrast=false){
  const p=hudLayout162(w,h,open,wide);if(!p)return false;
  const frac=Number.isFinite(hp)&&Number.isFinite(limit)&&limit>0?Math.max(0,Math.min(1,hp/limit)):0;
  const progress01=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const v=Number.isFinite(scoreValue)?String(Math.max(0,Math.round(scoreValue))).padStart(7,'0'):'-------';
  const s=Number.isFinite(hp)&&Number.isFinite(limit)?hp+' / '+limit:'—';
- const color=frac<=.3?pink:mint;
+ const color=contrast?(frac<=.3?'#ff91a6':'#ffe36b'):(frac<=.3?pink:mint);
  ctx.save();try{
   if(!open){ctx.fillStyle='#090b20fa';ctx.fillRect(0,0,w,60)}
-  drawHudPanel162(ctx,p.left,accent);drawHudPanel162(ctx,p.right,color);
-  ctx.textAlign='left';ctx.fillStyle='#b3cadf';ctx.font='bold 10px Arial';ctx.fillText('SCORE',p.left.x+10,p.left.y+12,Math.max(1,p.left.w-15));
+  drawHudPanel162(ctx,p.left,contrast?'#fff':accent,contrast);drawHudPanel162(ctx,p.right,color,contrast);
+  ctx.textAlign='left';ctx.fillStyle=contrast?'#fff':'#b3cadf';ctx.font='bold '+(contrast&&p.left.w>=80?12:10)+'px Arial';ctx.fillText('SCORE',p.left.x+10,p.left.y+12,Math.max(1,p.left.w-15));
   ctx.fillStyle='#f4fbff';ctx.font='bold '+Math.max(12,Math.min(24,p.left.w*.17))+'px Arial';ctx.fillText(v,p.left.x+9,p.left.y+34,Math.max(1,p.left.w-14));
-  ctx.fillStyle='#e4f4fc';ctx.font='bold 10px Arial';ctx.fillText(mode,p.right.x+9,p.right.y+12,Math.max(1,p.right.w*.38-8));
+  ctx.fillStyle=contrast?'#fff':'#e4f4fc';ctx.font='bold '+(contrast&&p.right.w>=95?12:10)+'px Arial';ctx.fillText(mode,p.right.x+9,p.right.y+12,Math.max(1,p.right.w*.38-8));
   ctx.textAlign='right';ctx.fillText(s,p.right.x+p.right.w-7,p.right.y+12,Math.max(1,p.right.w*.62-9));
   const bx=p.right.x+9,bw=p.right.w-16,by=p.right.y+21,bh=9;
-  ctx.fillStyle='#26324e';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle=color;ctx.fillRect(bx,by,bw*frac,bh);
+  ctx.fillStyle=contrast?'#303741':'#26324e';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle=color;ctx.fillRect(bx,by,bw*frac,bh);
   // Five stable health reference marks; they do not modify the life calculation.
   ctx.fillStyle='#101a36a0';for(let i=1;i<5;i++)ctx.fillRect(bx+bw*i/5,by,1,bh);
-  ctx.fillStyle='#34415c';ctx.fillRect(0,p.progressY,w,2);ctx.fillStyle=accent;ctx.fillRect(0,p.progressY,w*progress01,2);
+  ctx.fillStyle='#34415c';ctx.fillRect(0,p.progressY,w,2);ctx.fillStyle=contrast?'#fff':accent;ctx.fillRect(0,p.progressY,w*progress01,2);
  }finally{ctx.restore()}return true;
 }
 // Trace-only visual: continuous contact marker, not a tap or a directional swipe.
@@ -3676,14 +3779,14 @@ drawGhostTrace(t);
 if(recording()){drawRecording(t,C,Y,px);return}
 let openHUD=cinematic&&W>=540&&!shifting&&!portraitPlay
 let wide=W>=(shifting?540:580)&&W>H;
-if(!paintHud162(ctx,W,H,openHUD,wide,score(),hp,limit,auto?'AUTO':practice?'FREE':'LIFE',t/end,accent,mint,pink)){
+if(!paintHud162(ctx,W,H,openHUD,wide,score(),hp,limit,auto?'AUTO':practice?'FREE':'LIFE',t/end,accent,mint,pink,skin649==='contrast')){
  rect(0,0,W,60,'#090b20fa');label(String(score()),W*.25,30,14);label(String(hp),W*.62,30,12);
 }
 if(shifting)drawShift(t);
 if(combo){
 let rank=Math.min(3,Math.floor(combo/20)),color=cfg.apIndicator!==false&&!auto&&!practice&&!count.slice(1).some(Boolean)?'#ffe461':cfg.apIndicator!==false&&!auto&&!practice&&!count.slice(2).some(Boolean)?mint:['white',mint,'#ff95ce','#ffe461'][rank]
-let pop=Math.max(0,1-(t-lastHit)/rate*7),comboScale=comboPulseScale(t,lastHit,rate,cfg.comboFx!==false&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))
-if(rank&&cfg.comboFx!==false&&$('fx').checked&&activeLook.background!=='plain'&&!cfg.lowRender){ctx.globalAlpha=.45+pop*.4
+let pop=Math.max(0,1-(t-lastHit)/rate*7),comboScale=comboPulseScale(t,lastHit,rate,skin649!=='contrast'&&cfg.comboFx!==false&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))
+if(skin649!=='contrast'&&rank&&cfg.comboFx!==false&&$('fx').checked&&activeLook.background!=='plain'&&!cfg.lowRender){ctx.globalAlpha=.45+pop*.4
 for(let j=0;j<rank;j++)for(let side of [-1,1]){
 let x=side<0?j*7:W-5-j*7;rect(x,H*.56-H*.11*rank,4,H*.12*rank,color)}
 ctx.globalAlpha=1}
@@ -3692,10 +3795,10 @@ else if(portraitPlay){label('COMBO',C,Math.max(72,Y-113),Math.min(15,W*.042),'#e
 else if(W<540){label(combo+' COMBO',C,Math.min(H-8,Y+H*.23),Math.min(22,W*.052)*comboScale,color)}
 else if(wide){label(combo+' COMBO',C-75,37,Math.min(26,W*.045)*comboScale,color)}
 else{label(combo,C,H*.34,Math.min(54,W*.078)*comboScale,color);label('COMBO',C,H*.34+22,13,color)}}
-if(combo&&cfg.comboFx!==false&&$('fx').checked&&t<milestoneUntil&&t>=milestoneUntil-.85){label(milestoneValue+' COMBO!',C,Math.max(75,H*.18),Math.min(25,W*.055),'#ffe461')}
+if(skin649!=='contrast'&&combo&&cfg.comboFx!==false&&$('fx').checked&&t<milestoneUntil&&t>=milestoneUntil-.85){label(milestoneValue+' COMBO!',C,Math.max(75,H*.18),Math.min(25,W*.055),'#ffe461')}
 if(t<until&&portraitPlay)label(message,C,Y-35,Math.min(22,W*.055),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
 else if(t<until&&W<540)label(message,C,Y+H*.16,13,message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
-else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint);ctx.shadowBlur=0}
+else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=skin649==='contrast'?0:5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint);ctx.shadowBlur=0}
 if(state==='ready'){
 rect(0,0,W,H,'#090b203d')
 if(notes.some(n=>n.s===1&&n.retake))label('緑のノーツをもう一度長押し',C,H*.58,15,mint)
