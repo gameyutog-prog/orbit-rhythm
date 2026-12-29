@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RHYVIA / Rhythm Voyage Into Aurora（Ver. 1.3.13.1）</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RHYVIA / Rhythm Voyage Into Aurora（Ver. 1.3.14.0）</title>
 <style>
 *{box-sizing:border-box}body.playing{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#252754 0%,#151b3d 45%,#090b20 100%);background-attachment:fixed}body{margin:0;background:#090b20;color:white;font:15px system-ui,sans-serif;--mint:#67ffe3;--pink:#ff74ba}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;width:min(960px,92%);margin:auto;padding:5vh 0}header,footer,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:900;font-style:italic}small,summary{color:#c5c9e9;font-size:12px;letter-spacing:1px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;min-height:76vh}section{padding:26px;background:#10132beF;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 20px 70px #09062166}h1{font:italic 1000 clamp(48px,7vw,92px)/.92 Arial;margin:16px 0;letter-spacing:-.065em;text-shadow:0 6px 30px #331250}em,b,output{color:var(--mint)}button,select{background:#252946;border:1px solid #ffffff24;color:white;padding:12px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:14px}button:hover{filter:brightness(1.25)}nav button{flex:1;padding:10px 4px}.on{background:#263e50;border-color:var(--mint);color:var(--mint)}.go{width:100%;background:var(--mint);color:#0a1830;font:italic 900 21px Arial;letter-spacing:2px;margin-top:18px;padding:16px}label{margin:17px 0 5px;font-size:14px}input{accent-color:var(--mint)}input[type=range]{width:100%}p{line-height:1.8;font-size:14px}summary{cursor:pointer}details{margin-top:14px}#pause{position:fixed;top:12px;right:12px}dialog{color:white;background:#161933;border:1px solid #686796;border-radius:20px;width:min(410px,94%);text-align:center;padding:24px}dialog::backdrop{background:#070922bc}#pad{touch-action:none;width:100%;padding:35px 0}strong{color:var(--pink)}[hidden]{display:none!important}@media(max-width:720px){article{display:block}main{padding:18px 0}aside{margin:38px 0 20px}section{padding:18px}footer{margin-top:16px}header small{font-size:10px}}
 
@@ -577,7 +577,7 @@ body:not(.playing) #home[data-screen=songs] #uiShelfHeroTitle{margin:0 0 4px}
 body:not(.playing) #home[data-screen=songs] #uiShelfGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2px;min-height:32px}
 }</style>
-<canvas id=c></canvas><aside id="devPlayHUD" hidden aria-label="管理者プレイ診断"><div id="devDiagClock"></div><div id="devDiagInput"></div><div id="devDiagGrade"></div><div id="devDiagDetail"></div></aside><style>#devPlayHUD{position:fixed;z-index:7;top:3px;left:50%;transform:translateX(-50%);width:min(81vw,900px);box-sizing:border-box;background:#071020c9;border:1px solid #4fded1;border-radius:6px;color:#e5ffff;font:600 clamp(9px,1.18vw,13px)/1.25 ui-monospace,monospace;pointer-events:none;padding:4px 7px;text-align:left;letter-spacing:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere}#devPlayHUD[hidden],body:not(.playing) #devPlayHUD{display:none!important}#devDiagInput{color:#b0f7ff}#devDiagGrade{color:#fff6b3}#devDiagDetail{color:#efc4ff}@media(max-width:550px){#devPlayHUD{width:79vw;font-size:9px;line-height:1.15;padding:3px}}</style><main id=home data-screen="landing"><header><span>✳ RHYVIA　<em>/</em>　RHYTHM LAB</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 1.3.13.1</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
+<canvas id=c></canvas><aside id="devPlayHUD" hidden aria-label="管理者プレイ診断"><div id="devDiagClock"></div><div id="devDiagInput"></div><div id="devDiagGrade"></div><div id="devDiagDetail"></div></aside><style>#devPlayHUD{position:fixed;z-index:7;top:3px;left:50%;transform:translateX(-50%);width:min(81vw,900px);box-sizing:border-box;background:#071020c9;border:1px solid #4fded1;border-radius:6px;color:#e5ffff;font:600 clamp(9px,1.18vw,13px)/1.25 ui-monospace,monospace;pointer-events:none;padding:4px 7px;text-align:left;letter-spacing:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere}#devPlayHUD[hidden],body:not(.playing) #devPlayHUD{display:none!important}#devDiagInput{color:#b0f7ff}#devDiagGrade{color:#fff6b3}#devDiagDetail{color:#efc4ff}@media(max-width:550px){#devPlayHUD{width:79vw;font-size:9px;line-height:1.15;padding:3px}}</style><main id=home data-screen="landing"><header><span>✳ RHYVIA　<em>/</em>　RHYTHM LAB</span><span id="rhyviaAdminBadge673" hidden role="status">管理者モード中</span><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion" style="color:#d2cbe2;font-size:11px;letter-spacing:0">Ver. 1.3.14.0</small><button onclick="uiShowScreen('landing')" type="button">ホーム</button><button onclick="uiShowScreen('songs')" type="button">選曲</button><button onclick="uiOpenMenu()" type="button">☰ メニュー</button></nav></header>
 <div id="uiLanding">
  <div class="uiLandingHero orbitHeroMatte651"><div class="orbitCopy612"><div class="uiLandingKicker"><span class="orbitDot612" aria-hidden="true"></span> RHYVIA / RHYTHM VOYAGE</div><h1>音が、<br>軌道を描く。</h1><p>内蔵曲からライブへ。<br>自分の曲もここから読み込めます。</p></div><svg class="rhyviaCyberMap682" viewBox="0 0 480 292" aria-hidden="true" focusable="false">
  <g class="rhCyberGrid682" fill="none" stroke="currentColor" stroke-width="1" opacity=".14">
@@ -673,7 +673,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button type="button" class="uiQuickSettings" onclick="openDrill149()">⚡ 連打トレーニング ›</button><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>RHYVIA 試験版 1.3.13.1</small></div></section></article>
+</details><button type="button" class="uiQuickSettings" onclick="openDrill149()">⚡ 連打トレーニング ›</button><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>RHYVIA 試験版 1.3.14.0</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiDevPinDialog" aria-label="暗証番号"><h2>暗証番号</h2><input id="uiDevPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="暗証番号"><p id="uiDevPinStatus" role="status"></p><nav><button onclick="$('uiDevPinDialog').close()">取消</button><button id="uiDevPinSubmit">確認</button></nav></dialog>
 <dialog id="uiDevDialog" aria-label="試験用開発メニュー"><div class="uiDialogHead"><h2>試験用開発メニュー</h2><button type="button" onclick="$('uiDevDialog').close()">✕ 閉じる</button></div><p>この端末で試験機能を開くためのメニューです。公開HTMLの暗証番号はセキュリティ上の認証ではありません。</p><section><h3>プレイ診断・録画用HUD</h3><label><input id="uiDevDiagEnable" type="checkbox">プレイ中の診断データを画面上部に表示</label><p>入力認識・成立/不成立の理由、判定ズレ、フリック、長押し、描画FPS、補正を表示。通常プレイの得点・判定を変えません。</p><button id="uiDevDiagExport" type="button">直前のプレイ診断JSONを出力</button><small id="uiDevDiagStatus"></small></section>
@@ -716,7 +716,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
  </section>
  <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
 </dialog>
-<dialog id="uiDrill149" class="uiDialog" aria-label="連打トレーニング"><div class="uiDialogHead"><h2>連打トレーニング</h2><button type="button" onclick="$('uiDrill149').close()">✕ 閉じる</button></div><p>オリジナルの練習譜面。楽曲なし・判定音だけで、入力を集中練習できます。通常の記録や学習には保存しません。</p><label>パターン<select id="drill149Pattern"></select></label><label>テンポ（BPM）<select id="drill149Bpm"><option value="100">100 / ゆっくり</option><option value="120">120 / 基本</option><option value="140" selected>140 / 標準</option><option value="160">160 / 高速</option><option value="180">180 / 超高速</option></select></label><output id="drill149Info" aria-live="polite"></output><label><input type="checkbox" id="drill149Demo"> AUTOのお手本を見る</label><button type="button" id="drill149Start" class="on">▶ 練習開始</button></dialog><dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAV・MP4の用意、Scratchから音を取る方法</button><h3>1. 音楽・動画ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov" aria-label="音楽・動画ファイル"><p id="uiImportAudioName"></p><small id="uiImportMovieHint">MP3・WAVは音楽、MP4は音声から譜面を作り映像を背景にします。</small></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportCanonical" checked>端末間の解析差を抑える（新規曲に推奨）</label><small>解析専用の22.05kHz固定方式。標準では既存曲の解析方式を維持します。ここを変更すると今回だけ指定できます。再生音や既存譜面は変更しません。</small><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・映像・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')" data-rh-command682="SYS"><span class="rhMenuCode682" aria-hidden="true">SYS</span><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')" data-rh-command682="LIVE"><span class="rhMenuCode682" aria-hidden="true">LIVE</span><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()" data-rh-command682="EDIT"><span class="rhMenuCode682" aria-hidden="true">EDIT</span><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()" data-rh-command682="STATS"><span class="rhMenuCode682" aria-hidden="true">STATS</span><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()" data-rh-command682="REPLAY"><span class="rhMenuCode682" aria-hidden="true">REPLAY</span><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()" data-rh-command682="BACKUP"><span class="rhMenuCode682" aria-hidden="true">BACKUP</span><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()" data-rh-command682="PACK"><span class="rhMenuCode682" aria-hidden="true">PACK</span><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()" data-rh-command682="HELP"><span class="rhMenuCode682" aria-hidden="true">HELP</span><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button type="button" id="orbitReturnTitle643" data-rh-command682="TITLE"><span class="rhMenuCode682" aria-hidden="true">TITLE</span><strong>◉ タイトルへ</strong><small>タイトル・デザイン設定</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden data-rh-command682="ADMIN"><span class="rhMenuCode682" aria-hidden="true">ADMIN</span><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>RHYVIA / Ver. 1.3.13.1</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div id="rhSettingsFrame677"><div class="uiDialogHead"><div class="rhSettingsHeading681"><span class="rhSettingsKicker681" aria-hidden="true">RHYVIA / CONTROL SYSTEM</span><h2>設定</h2></div><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')"><span class="rhTabMeta681" aria-hidden="true"><b>01</b> INPUT</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">操作設定</span></button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')"><span class="rhTabMeta681" aria-hidden="true"><b>02</b> DISPLAY</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">画面・演出</span></button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')"><span class="rhTabMeta681" aria-hidden="true"><b>03</b> AUDIO</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">音声</span></button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')"><span class="rhTabMeta681" aria-hidden="true"><b>04</b> JUDGE</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">判定・譜面</span></button></nav><div id="rhSettingsScroll677" role="region" aria-label="設定項目（スクロール範囲）" tabindex="0"><p class="uiAutoSave"><span class="rhSettingsMessage681">変更は端末に自動保存されます。</span><span class="rhSettingsRelease678">RHYVIA Ver. 1.3.13.1</span></p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<dialog id="uiDrill149" class="uiDialog" aria-label="連打トレーニング"><div class="uiDialogHead"><h2>連打トレーニング</h2><button type="button" onclick="$('uiDrill149').close()">✕ 閉じる</button></div><p>オリジナルの練習譜面。楽曲なし・判定音だけで、入力を集中練習できます。通常の記録や学習には保存しません。</p><label>パターン<select id="drill149Pattern"></select></label><label>テンポ（BPM）<select id="drill149Bpm"><option value="100">100 / ゆっくり</option><option value="120">120 / 基本</option><option value="140" selected>140 / 標準</option><option value="160">160 / 高速</option><option value="180">180 / 超高速</option></select></label><output id="drill149Info" aria-live="polite"></output><label><input type="checkbox" id="drill149Demo"> AUTOのお手本を見る</label><button type="button" id="drill149Start" class="on">▶ 練習開始</button></dialog><dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAV・MP4の用意、Scratchから音を取る方法</button><h3>1. 音楽・動画ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov" aria-label="音楽・動画ファイル"><p id="uiImportAudioName"></p><small id="uiImportMovieHint">MP3・WAVは音楽、MP4は音声から譜面を作り映像を背景にします。</small></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportCanonical" checked>端末間の解析差を抑える（新規曲に推奨）</label><small>解析専用の22.05kHz固定方式。標準では既存曲の解析方式を維持します。ここを変更すると今回だけ指定できます。再生音や既存譜面は変更しません。</small><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・映像・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')" data-rh-command682="SYS"><span class="rhMenuCode682" aria-hidden="true">SYS</span><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')" data-rh-command682="LIVE"><span class="rhMenuCode682" aria-hidden="true">LIVE</span><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('prepare');makerHome()" data-rh-command682="EDIT"><span class="rhMenuCode682" aria-hidden="true">EDIT</span><strong>譜面メーカー</strong><small>譜面を編集・自作する</small></button><button onclick="uiCloseMenu();openPlayerHub()" data-rh-command682="STATS"><span class="rhMenuCode682" aria-hidden="true">STATS</span><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()" data-rh-command682="REPLAY"><span class="rhMenuCode682" aria-hidden="true">REPLAY</span><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()" data-rh-command682="BACKUP"><span class="rhMenuCode682" aria-hidden="true">BACKUP</span><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()" data-rh-command682="PACK"><span class="rhMenuCode682" aria-hidden="true">PACK</span><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()" data-rh-command682="HELP"><span class="rhMenuCode682" aria-hidden="true">HELP</span><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button type="button" id="orbitReturnTitle643" data-rh-command682="TITLE"><span class="rhMenuCode682" aria-hidden="true">TITLE</span><strong>◉ タイトルへ</strong><small>タイトル・デザイン設定</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden data-rh-command682="ADMIN"><span class="rhMenuCode682" aria-hidden="true">ADMIN</span><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>RHYVIA / Ver. 1.3.14.0</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div id="rhSettingsFrame677"><div class="uiDialogHead"><div class="rhSettingsHeading681"><span class="rhSettingsKicker681" aria-hidden="true">RHYVIA / CONTROL SYSTEM</span><h2>設定</h2></div><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" onclick="uiSettingsTab('operation')"><span class="rhTabMeta681" aria-hidden="true"><b>01</b> INPUT</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">操作設定</span></button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" onclick="uiSettingsTab('visual')"><span class="rhTabMeta681" aria-hidden="true"><b>02</b> DISPLAY</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">画面・演出</span></button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" onclick="uiSettingsTab('sound')"><span class="rhTabMeta681" aria-hidden="true"><b>03</b> AUDIO</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">音声</span></button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" onclick="uiSettingsTab('judgement')"><span class="rhTabMeta681" aria-hidden="true"><b>04</b> JUDGE</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">判定・譜面</span></button></nav><div id="rhSettingsScroll677" role="region" aria-label="設定項目（スクロール範囲）" tabindex="0"><p class="uiAutoSave"><span class="rhSettingsMessage681">変更は端末に自動保存されます。</span><span class="rhSettingsRelease678">RHYVIA Ver. 1.3.14.0</span></p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300>
@@ -728,6 +728,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
 <label><input name="orbitTheme643" type="radio" value="classic"><span><b>クラシック</b><small>以前の青・紫のスタイル</small></span></label>
 <label><input name="orbitTheme643" type="radio" value="universal"><span><b>ユニバーサル</b><small>高コントラスト、大きな文字と操作領域、動きを抑えた表示</small></span></label>
 <label><input name="orbitTheme643" type="radio" value="white"><span><b>RHYVIA ライト（白）</b><small>明るい白と落ち着いた緑。メニュー・タイトル・リザルトのみ。プレイ背景は変えません。</small></span></label>
+<label id="rhyviaAdminChoice673" hidden><input name="orbitTheme643" type="radio" value="admin" disabled><span><b>管理者オーロラ（深紫・金）</b><small>深紫に金のアクセント。管理者セッションだけの配色で、解除すると元のデザインに戻ります。プレイ背景は変更しません。</small></span></label>
 <p id="orbitThemeStatus643" role="status"></p></fieldset><h3>画面の表示</h3><label>プレイ画面の比率<select id=layoutMode><option value=auto>自動（PCはiPad比率・スマホは画面比率）</option><option value=tablet>iPad 4:3（縦横対応）</option><option value=phone>スマホ 19.5:9（縦横対応）</option><option value=native>画面全体の比率</option></select></label><small id=layoutHint></small><details open><summary>MV背景・動画表示</summary><label>背景動画を表示<input id="uiMovieEnabled" type="checkbox" checked></label><label>映像の明るさ <output id="uiMovieOpacityVal">55%</output><input id="uiMovieOpacity" type="range" min="0" max="80" value="55"></label><label>映像の収め方<select id="uiMovieFit"><option value="contain">全体を表示</option><option value="cover">画面いっぱい</option></select></label><small>MP4の映像だけを軽量表示。音声はゲームのBGMと同期し、二重再生しません。</small></details><details><summary>判定ライン・レーンの傾き　／　プレビュー</summary>
 <svg id=preview viewBox="0 0 300 120"></svg>
 <label>判定ラインの位置 <output id=lineVal></output></label><input id=line type=range step=.5 min=62 max=90>
@@ -865,7 +866,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
  </div>
 <section id="rhVersionPanel678" hidden aria-labelledby="rhVersionHeading678">
  <header class="vrHead678"><div><p class="vrKicker678">RHYVIA / VERSION SELECT</p><h2 id="rhVersionHeading678" tabindex="-1">バージョン選択</h2><p class="vrIntro678">今遊ぶ版を選んでください。最新のおすすめは一番上です。</p></div><button type="button" id="rhVersionClose678">‹ タイトルへ戻る</button></header>
- <div class="vrCurrent678"><div><span class="vrTag678">現在のバージョン・おすすめ</span><strong class="vrNumber678">1.3.13.1</strong><h3>上下のタッチと長押し終点を改善</h3><p>同じレーンなら上下の余白でも入力し、ロングを離す最後の入力を処理。</p></div><button type="button" id="rhVersionPlay678">このバージョンを遊ぶ <span aria-hidden="true">▶</span></button></div>
+ <div class="vrCurrent678"><div><span class="vrTag678">現在のバージョン・おすすめ</span><strong class="vrNumber678">1.3.14.0</strong><h3>管理者オーロラ・ゲーム画面・自動生成を改善</h3><p>深紫と金の管理者色、角型HUD、テンポ違いの反復を安全に変奏。</p></div><button type="button" id="rhVersionPlay678">このバージョンを遊ぶ <span aria-hidden="true">▶</span></button></div>
  <h3 class="vrHistoryHeading678">以前のバージョン</h3><div class="vrArchive678"><a class="vrOld678" href="./rhyvia-titleflow-v1200.html?build=c223a43"><span><span class="vrOldNumber678">1.2.0.0</span><strong class="vrOldTitle678">新しいタイトルとバージョン選択</strong><small>タイトル演出・デザイン・設定画面を更新した前の試験版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./rhyvia-aurora-trial675.html?build=2147e21"><span><span class="vrOldNumber678">1.1.0.0</span><strong class="vrOldTitle678">オーロラ演出・白テーマ</strong><small>新しいタイトル演出と配色の試験版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./rhyvia-title-trial671.html?build=7a6f4c8"><span><span class="vrOldNumber678">1.0.0.0</span><strong class="vrOldTitle678">初代RHYVIA</strong><small>ゲーム名RHYVIAと初代タイトルを追加。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./orbit4-title-library-trial651.html?build=7014329"><span><span class="vrOldNumber678">0.9.0.0</span><strong class="vrOldTitle678">旧ORBIT 最終期</strong><small>改名前のタイトル・曲管理の試験版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./orbit4.html"><span><span class="vrOldNumber678">0.1.0.0</span><strong class="vrOldTitle678">旧ORBIT 初期の公開版</strong><small>従来の公開開発版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a></div>
  <div class="vrNotice678"><p><strong>保存データについて：</strong>同じ公開サイトの保存領域を使います。旧ORBITの初期版は保存容量上限が異なります。 切替前に必要な曲と譜面を書き出してください。</p><p><strong>番号の見方：</strong>大改修・機能追加・小改良・不具合修正の4つの番号です。機能追加が9の次になると大改修の番号を繰り上げます。大改修と機能追加の版を履歴に残し、小改良や不具合修正は通常、最新カードだけを更新します。過去版の内部表示は従来のままです。</p></div>
 </section></dialog>
@@ -1757,6 +1758,7 @@ function save(){try{let saved=JSON.parse(localStorage.orbit3||'{}');for(let k in
 // Only the paint path reads the selected skin. All clocks and chart data remain independent.
 function playSkin649(value,theme){
  if(value==='classic'||value==='matte'||value==='contrast')return value;
+ if(theme==='admin')theme=document.body.dataset.orbitThemeBase;
  return theme==='universal'?'contrast':theme==='classic'?'classic':'matte';
 }
 function syncPlaySkinPreview649(){const s=$('playNoteSkin649');if(s)document.body.dataset.playSkin649=playSkin649(s.value,document.body.dataset.orbitTheme)}
@@ -4739,11 +4741,13 @@ function hudLayout162(w,h,open,wide){
  const y=open?6:5,bottom=open?47:52;
  return {left:{x:edge,y,w:left,h:bottom-y},right:{x:w-pause-right,y,w:right,h:bottom-y},progressY:open?1:58,pauseX:w-pause};
 }
-function drawHudPanel162(ctx,p,color,contrast=false){
- const c=Math.min(9,p.w*.09);
- ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.w-c,p.y);ctx.lineTo(p.x+p.w,p.y+c);ctx.lineTo(p.x+p.w,p.y+p.h);ctx.lineTo(p.x+c,p.y+p.h);ctx.lineTo(p.x,p.y+p.h-c);ctx.closePath();ctx.fillStyle=contrast?'#10151c':'#101a36ec';ctx.fill();
- ctx.strokeStyle=contrast?'#fff':'#8ca5c564';ctx.lineWidth=contrast?1.5:1;ctx.stroke();
- ctx.fillStyle=color;ctx.fillRect(p.x+4,p.y+5,2,p.h-10);
+function drawHudPanel162(ctx,p,color,mirror=false,contrast=false){
+ // Straight, mirrored bevels: identical panel bounds and text positions.
+ const {x,y,w,h}=p,outer=Math.min(11,h*.24,w*.16),inner=Math.min(5,h*.14,w*.10);
+ const a=mirror?inner:outer,b=mirror?outer:inner;
+ ctx.beginPath();ctx.moveTo(x+a,y);ctx.lineTo(x+w-b,y);ctx.lineTo(x+w,y+b);ctx.lineTo(x+w,y+h-b);ctx.lineTo(x+w-b,y+h);ctx.lineTo(x+a,y+h);ctx.lineTo(x,y+h-a);ctx.lineTo(x,y+a);ctx.closePath();
+ ctx.fillStyle=contrast?'#10151c':'#101a36ec';ctx.fill();ctx.strokeStyle=contrast?'#fff':'#8ca5c564';ctx.lineWidth=contrast?1.5:1;ctx.stroke();
+ ctx.fillStyle=color;ctx.fillRect(mirror?x+w-4:x+3,y+outer,1.5,Math.max(0,h-2*outer));
 }
 function paintHud162(ctx,w,h,open,wide,scoreValue,hp,limit,mode,progress,accent,mint,pink,contrast=false){
  const p=hudLayout162(w,h,open,wide);if(!p)return false;
@@ -4754,7 +4758,7 @@ function paintHud162(ctx,w,h,open,wide,scoreValue,hp,limit,mode,progress,accent,
  const color=contrast?(frac<=.3?'#ff91a6':'#ffe36b'):(frac<=.3?pink:mint);
  ctx.save();try{
   if(!open){ctx.fillStyle='#090b20fa';ctx.fillRect(0,0,w,60)}
-  drawHudPanel162(ctx,p.left,contrast?'#fff':accent,contrast);drawHudPanel162(ctx,p.right,color,contrast);
+  drawHudPanel162(ctx,p.left,contrast?'#fff':accent,false,contrast);drawHudPanel162(ctx,p.right,color,true,contrast);
   ctx.textAlign='left';ctx.fillStyle=contrast?'#fff':'#b3cadf';ctx.font='bold '+(contrast&&p.left.w>=80?12:10)+'px Arial';ctx.fillText('SCORE',p.left.x+10,p.left.y+12,Math.max(1,p.left.w-15));
   ctx.fillStyle='#f4fbff';ctx.font='bold '+Math.max(12,Math.min(24,p.left.w*.17))+'px Arial';ctx.fillText(v,p.left.x+9,p.left.y+34,Math.max(1,p.left.w-14));
   ctx.fillStyle=contrast?'#fff':'#e4f4fc';ctx.font='bold '+(contrast&&p.right.w>=95?12:10)+'px Arial';ctx.fillText(mode,p.right.x+9,p.right.y+12,Math.max(1,p.right.w*.38-8));
@@ -4806,6 +4810,37 @@ function paintCapBody649(ctx,strip,x,w,z,h,col,gold,flick,hold,skin){
  strip(l+inset,r-inset,z-h*.82,z-h*.53,contrast?'#ffffff':'#ffffffcc');
  if(contrast)strip(l+inset,r-inset,z+h*.51,z+h*.82,'#17232e');
  else strip(l+inset,r-inset,z+h*.50,z+h*.82,edge);
+ return true;
+}
+function hudOverlay351(w,h,Y,open,wide,portrait,shift=false){
+ const C=w/2,panels=hudLayout162(w,h,open,wide);
+ const slot=(x,y,width,font)=>({x,y,width:Math.max(1,width),font:Math.max(7,font)});
+ if(open&&h>=300){
+  return {comboLabel:slot(w*.855,h*.39,w*.26,Math.min(19,h*.038)),combo:slot(w*.855,h*.49,w*.26,Math.min(70,h*.092)),grade:slot(C,Math.max(75,Y-h*.129),w*.44,Math.min(26,h*.04)),separate:true};
+ }
+ if((wide||shift||Y<110)&&panels){
+  const l=panels.left.x+panels.left.w+5,r=panels.right.x-5,gap=Math.max(1,r-l),x=(l+r)/2;
+  if(gap>=84)return {comboLabel:null,combo:slot(x,23,gap,Math.min(22,h*.09)),grade:slot(x,43,gap,Math.min(15,h*.07)),separate:false};
+ }
+ if(portrait&&Y>=200){
+  // Keep two combo baselines and judgement text apart, above the hit line.
+  const y=Math.max(94,Y-78);
+  return {comboLabel:slot(C,y-44,w*.72,Math.min(15,w*.042)),combo:slot(C,y,w*.72,Math.min(42,w*.095)),grade:slot(C,Y-35,w*.78,Math.min(22,w*.055)),separate:true};
+ }
+ // Short/narrow landscape: avoid clipping below the hit line (especially
+ // at line positions 83–90%). Split the two labels into nonoverlapping slots.
+ const y=Math.max(70,Math.min(Y-16,h-24));
+ return {comboLabel:null,combo:slot(w*.25,y,w*.46,Math.min(22,w*.052,h*.10)),grade:slot(w*.75,y,w*.46,Math.min(18,w*.046,h*.085)),separate:false};
+}
+function fittedHudLabel351(ctx,str,p,color,pulse=1){
+ if(!p||p.width<=1||!Number.isFinite(pulse))return false;
+ const label=String(str),maxSize=Math.max(7,Math.min(p.y-2,p.font*Math.max(.5,Math.min(1.6,pulse))));
+ ctx.save();try{
+  ctx.textAlign='center';ctx.fillStyle=color;ctx.font='italic bold '+maxSize+'px Arial';
+  const m=ctx.measureText(label).width;
+  const font=Number.isFinite(m)&&m>p.width?Math.max(7,maxSize*p.width/m):maxSize;
+  ctx.font='italic bold '+font+'px Arial';ctx.fillText(label,p.x,p.y,p.width);
+ }finally{ctx.restore()}
  return true;
 }
 function frame(frameMs){requestAnimationFrame(frame);if(state==='cal'){paintCheck(frameMs);return}
@@ -4997,8 +5032,9 @@ if(cfg.glow!==false){
 }
 drawGhostTrace(t);
 if(recording()){drawRecording(t,C,Y,px);return}
-let openHUD=cinematic&&W>=540&&!shifting&&!portraitPlay
+let openHUD=cinematic&&W>=540&&H>=300&&!shifting&&!portraitPlay
 let wide=W>=(shifting?540:580)&&W>H;
+const hudText351=hudOverlay351(W,H,Y,openHUD,wide,portraitPlay,shifting);
 if(!paintHud162(ctx,W,H,openHUD,wide,score(),hp,limit,auto?'AUTO':practice?'FREE':'LIFE',t/end,accent,mint,pink,skin649==='contrast')){
  rect(0,0,W,60,'#090b20fa');label(String(score()),W*.25,30,14);label(String(hp),W*.62,30,12);
 }
@@ -5010,15 +5046,11 @@ if(skin649!=='contrast'&&rank&&cfg.comboFx!==false&&$('fx').checked&&activeLook.
 for(let j=0;j<rank;j++)for(let side of [-1,1]){
 let x=side<0?j*7:W-5-j*7;rect(x,H*.56-H*.11*rank,4,H*.12*rank,color)}
 ctx.globalAlpha=1}
-if(openHUD){label('COMBO',W*.855,H*.39,Math.min(19,H*.038),'#e4cdff');label(combo,W*.855,H*.49,Math.min(70,H*.092)*comboScale,color)}
-else if(portraitPlay){label('COMBO',C,Math.max(72,Y-113),Math.min(15,W*.042),'#e4cdff');label(combo,C,Math.max(94,Y-78),Math.min(42,W*.095)*comboScale,color)}
-else if(W<540){label(combo+' COMBO',C,Math.min(H-8,Y+H*.23),Math.min(22,W*.052)*comboScale,color)}
-else if(wide){label(combo+' COMBO',C-75,37,Math.min(26,W*.045)*comboScale,color)}
-else{label(combo,C,H*.34,Math.min(54,W*.078)*comboScale,color);label('COMBO',C,H*.34+22,13,color)}}
+if(hudText351.comboLabel)fittedHudLabel351(ctx,'COMBO',hudText351.comboLabel,'#e4cdff');
+fittedHudLabel351(ctx,hudText351.separate?combo:combo+' COMBO',hudText351.combo,color,comboScale)}
 if(skin649!=='contrast'&&combo&&cfg.comboFx!==false&&$('fx').checked&&t<milestoneUntil&&t>=milestoneUntil-.85){label(milestoneValue+' COMBO!',C,Math.max(75,H*.18),Math.min(25,W*.055),'#ffe461')}
-if(t<until&&portraitPlay)label(message,C,Y-35,Math.min(22,W*.055),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
-else if(t<until&&W<540)label(message,C,Y+H*.16,13,message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint)
-else if(t<until){ctx.shadowColor='#08041e';ctx.shadowBlur=skin649==='contrast'?0:5;label(message,openHUD?C:wide?C+53:C,openHUD?Y-H*.129:wide?35:Y-Math.min(103,depth*.32),openHUD?Math.min(26,H*.04):wide?14:Math.min(22,H*.045),message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint);ctx.shadowBlur=0}
+if(t<until){ctx.save();ctx.shadowColor='#08041e';ctx.shadowBlur=cfg.lowRender||skin649==='contrast'?0:5;
+fittedHudLabel351(ctx,message,hudText351.grade,message.startsWith('MISS')||message.startsWith('BAD')?pink:message.startsWith('GOOD')?'#79ceff':message.startsWith('GREAT')?'#ffe461':mint);ctx.restore()}
 if(state==='ready'){
 rect(0,0,W,H,'#090b203d')
 if(notes.some(n=>n.s===1&&n.retake))label('緑のノーツをもう一度長押し',C,H*.58,15,mint)
@@ -7968,6 +8000,55 @@ function repairReattackHolds717(source,base){
  return trial;
 }
 
+function tempoSectionMotif729(source,base){
+ if(!base?.config||!base.report||!source||!Number.isFinite(source.duration)||source.duration<=0||!Array.isArray(source.rows)||!Array.isArray(source.events)||!Array.isArray(source.a?.phraseLinks)||!Array.isArray(source.beats)||!Array.isArray(source.parts)||!Array.isArray(base.notes)||source.rows.length>100000||source.events.length>100000||!source.events.every(e=>Number.isFinite(e?.t))||(source.silence?.quiet!=null&&!Array.isArray(source.silence.quiet)))return base;
+ const cfg=base.config,notes=base.notes,rows=source.rows;
+ if(!base.report.valid||cfg.rank<2||cfg.style!==0||cfg.offset||activeDevGenerator()||source.a?.fixedOnly292||base.frozen||base.frozenLevels||base.portableSourceVersion||!cfg.modelPolicy)return base;
+ const links=(source.a?.phraseLinks||[]).filter(l=>l&&[l.a,l.b,l.sourceLength,l.length,l.confidence].every(Number.isFinite)&&l.confidence>=.82&&l.span>=16&&l.a>=0&&l.a+l.sourceLength<=l.b+.002&&l.b+l.length<=source.duration+.002&&l.sourceLength>=2&&l.length>=2&&Math.abs(l.length/l.sourceLength-1)>=.10&&l.length/l.sourceLength>=.55&&l.length/l.sourceLength<=1.68);
+ if(!links.length||!Array.isArray(rows)||!Array.isArray(notes)||notes.length>16000||!notes.every((n,i)=>[n.t,n.x,n.w,n.d,n.dx].every(Number.isFinite)&&(!i||notes[i-1].t<=n.t))||!rows.every((e,i)=>Number.isFinite(e?.t)&&(!i||rows[i-1].t<=e.t)))return base;links.sort((a,b)=>b.confidence-a.confidence||a.b-b.b);
+ const byT=new Map(),raw=new Map(),groups=new Map();for(const e of rows){if(byT.has(e.t))byT.set(e.t,null);else byT.set(e.t,e);}for(const e of source.events){if(raw.has(e.t))raw.set(e.t,null);else raw.set(e.t,e);}
+ for(const [i,n] of notes.entries()){let g=groups.get(n.t);if(!g)groups.set(n.t,g=[]);g.push(i);}
+ const ctr=n=>n.x+n.w/2,center=(g,arr=notes)=>g.reduce((a,i)=>a+ctr(arr[i]),0)/g.length,quiet=source.silence?.quiet??[],hasQuiet=(a,b)=>quiet.some(q=>q.start<b&&q.end>a);
+ const ordinary=n=>n&&!n.d&&!n.f&&!n.gold&&!n.trace&&!n.traceFlick&&!n.tailFlick&&!n.tailGold&&!n.guideOnly316&&!n.guideOnly&&!n.ribbonPath&&!n.holdTicks&&n.dx===0;
+ const known=(a,b)=>{const x=raw.get(a.t),y=raw.get(b.t);return x&&y&&Number.isInteger(x.pitch)&&x.pitch>=0&&Number.isInteger(y.pitch)&&y.pitch>=0&&Math.abs(x.pitch-y.pitch)<=1&&x.tone>=.10&&y.tone>=.10&&[a.melodyProxy,b.melodyProxy,a.drumProxy,b.drumProxy].every(Number.isFinite)&&Math.min(a.melodyProxy,b.melodyProxy)>=.30&&Math.abs(a.melodyProxy-b.melodyProxy)+Math.abs(a.drumProxy-b.drumProxy)<=.40;};
+ const holdPrefix=notes.map(()=>-Infinity);for(let i=0;i<notes.length;i++)holdPrefix[i]=Math.max(i?holdPrefix[i-1]:-Infinity,notes[i].d>0?notes[i].t+notes[i].d:-Infinity);
+ const activeHoldAt=t=>{let lo=0,hi=notes.length;while(lo<hi){const m=(lo+hi)>>>1;if(notes[m].t<t+.12)lo=m+1;else hi=m;}return lo>0&&holdPrefix[lo-1]>t-.12;};
+ const canMove=(g,e)=>{if(g.length!==1||!ordinary(notes[g[0]])||e.entry||e.laneFromTheme!=null||e.base?.some(x=>x.gold||x.f||x.d))return false;const t=notes[g[0]].t;return !activeHoldAt(t);};
+ function metrics(pairs,arr,dir){let n=0,hit=0,exact=0;for(let i=0;i<pairs.length;i++){const p=pairs[i],a=center(p.a),b=center(p.b,arr);if(Math.abs(b-(dir===1?a:12-a))<.10)exact++;if(i){const q=pairs[i-1],da=a-center(q.a),db=b-center(q.b,arr);if(Math.abs(da)>=1){n++;hit+=+(dir*Math.sign(da)*db>=.50);}}}return {n,hit,exact};}
+ const badPair729=(a,b,h,arr)=>{if(a<0||b<0)return null;const p=arr[a],n=arr[b];if(n.t<=p.t+.002)return null;const gap=n.t-p.t-(p.d||0),jump=Math.abs(ctr(n)-ctr(p)-(p.dx||0));return gap<Math.max(p.f?.158:.096,Math.floor(ctr(n)/3)===Math.floor(ctr(p)/3)?.14:0)-1e-9||gap<.16-1e-9&&jump>2?a+':'+b+':'+h:null;};
+ const oldBad=new Set(),prev729=[new Int32Array(notes.length),new Int32Array(notes.length)],next729=[new Int32Array(notes.length),new Int32Array(notes.length)];let last729=[-1,-1];
+ for(const [i,n] of notes.entries()){prev729[0][i]=last729[0];prev729[1][i]=last729[1];const h=ctr(n)>=6?1:0,k=badPair729(last729[h],i,h,notes);if(k!==null)oldBad.add(k);last729[h]=i;}
+ last729=[-1,-1];for(let i=notes.length-1;i>=0;i--){next729[0][i]=last729[0];next729[1][i]=last729[1];last729[ctr(notes[i])>=6?1:0]=i;}
+ const safeNew=(arr,edits)=>{if(!edits.length)return true;const first=Math.min(...edits.map(e=>e[0])),last=Math.max(...edits.map(e=>e[0])),end=Math.max(last,next729[0][last],next729[1][last]),prior=[prev729[0][first],prev729[1][first]];for(let i=first;i<=end;i++){const h=ctr(arr[i])>=6?1:0,k=badPair729(prior[h],i,h,arr);if(k!==null&&!oldBad.has(k))return false;prior[h]=i;}return true;};
+ const candidates=[];let planned729=0;
+ function plan(part,whole){
+  if(part.length<5||part.filter(p=>p.movable).length<2||planned729>=16)return;planned729++;
+  const s1=metrics(part,notes,1),s2=metrics(part,notes,-1),before=Math.max(s1.hit,s2.hit);if(s1.n<4||before/s1.n>=.80)return;
+  const globalBefore=Math.max(metrics(whole,notes,1).hit,metrics(whole,notes,-1).hit);
+  for(const dir of [1,-1]){
+   let paths=[{xs:[],center:[],hit:0,exact:0,shift:0,count:0}];
+   for(const [i,p] of part.entries()){
+    const target=center(p.a),n=notes[p.b[0]],old=center(p.b),opts=p.movable?[n.x-2,n.x-1,n.x,n.x+1,n.x+2].filter(x=>x>=0&&x+n.w<=12).map(x=>({x,c:x+n.w/2,shift:Math.abs(x-n.x)})):[{x:null,c:old,shift:0}],next=[];
+    for(const path of paths)for(const o of opts){if(path.count+Number(o.shift>0)>4)continue;const da=i?target-center(part[i-1].a):0,db=i?o.c-path.center.at(-1):0,hit=path.hit+Number(Math.abs(da)>=1&&dir*Math.sign(da)*db>=.50),exact=path.exact+Number(Math.abs(o.c-(dir===1?target:12-target))<.10),shift=path.shift+o.shift,count=path.count+Number(o.shift>0);next.push({xs:[...path.xs,o.x],center:[...path.center,o.c],hit,exact,shift,count});}
+    paths=next.sort((a,b)=>b.hit-a.hit||a.exact-b.exact||a.shift-b.shift||a.count-b.count).slice(0,24);if(!paths.length)break;
+   }
+   for(const p of paths){if(!p.count||p.hit-before<2||p.hit/s1.n<.75||p.exact/part.length>.70)continue;const out=notes.slice();part.forEach((g,i)=>{if(p.xs[i]!==null&&p.xs[i]!==notes[g.b[0]].x)out[g.b[0]]={...notes[g.b[0]],x:p.xs[i]};});const after=Math.max(metrics(whole,out,1).hit,metrics(whole,out,-1).hit);if(after<=globalBefore)continue;const edits=[];for(const [i,g] of part.entries())if(p.xs[i]!==null&&p.xs[i]!==notes[g.b[0]].x)edits.push([g.b[0],p.xs[i]]);if(!safeNew(out,edits))continue;candidates.push({edits,gain:after-globalBefore,local:p.hit-before,shift:p.shift,count:p.count});if(candidates.length>32){candidates.sort((a,b)=>b.gain-a.gain||b.local-a.local||a.shift-b.shift||a.count-b.count);candidates.length=32;}}
+  }
+ }
+ for(const l of links.slice(0,4)){if(planned729>=16)break;let chain=[],last=null;const ratio=l.length/l.sourceLength;
+  function flush(){if(chain.length>=5){for(let i=0;i+4<chain.length;i+=4){const part=chain.slice(i,i+8);if(part.length>=5)plan(part,chain);}}chain=[];last=null;}
+  for(const e of rows){if(e.t<l.b||e.t>=l.b+l.length||!Number.isFinite(e.rhythmTheme)||e.rhythmTheme<l.a||e.rhythmTheme>=l.a+l.sourceLength)continue;const a=byT.get(e.rhythmTheme),g=groups.get(e.rhythmTheme),h=groups.get(e.t);if(!g?.length||!h?.length)continue;if(!a?.sourceMeasured||!e.sourceMeasured||!known(a,e))continue;
+   const da=last?a.t-last.aT:0,db=last?e.t-last.bT:0;
+   if(last&&(da<=0||db<=0||da>.90||db>.90||Math.abs(db-da*ratio)>.075||hasQuiet(last.aT,a.t)||hasQuiet(last.bT,e.t)))flush();
+   const p={a:g,b:h,aT:a.t,bT:e.t,movable:canMove(h,e)&&g.length===1};chain.push(p);last=p;
+  }flush();
+ }
+ if(!candidates.length)return base;
+ candidates.sort((a,b)=>b.gain-a.gain||b.local-a.local||a.shift-b.shift||a.count-b.count);
+ for(const c of candidates.slice(0,8)){const out=notes.slice();for(const [i,x] of c.edits)out[i]={...notes[i],x};if(!safeNew(out,c.edits))continue;const report=diagnose(out,source.duration,.5,source.events,source.beats),quality=scoreCandidate(source,cfg,out,report),trial={...base,notes:out,report,quality};if(report.handLoad.rapid>base.report.handLoad.rapid||report.handLoad.fastTravel>base.report.handLoad.fastTravel||(base.report.handLoad.parts||[]).some((r,i)=>report.handLoad.parts[i]?.rapid>r.rapid||report.handLoad.parts[i]?.fastTravel>r.fastTravel))continue;
+  if(!report.valid||quality<base.quality||report.issues.length>base.report.issues.length||!phraseCandidateGate(trial,base).accept)continue;return trial;}
+ return base;
+}
 function localModelCandidate(source,cfg,variant=0){
  const policy=genPolicy(cfg.modelPolicy);
  if(!policy)return evaluate(source,cfg,patternFor(cfg));
@@ -7996,6 +8077,7 @@ function localModelCandidate(source,cfg,variant=0){
  const accentPriority=accentPriorityCandidate117(source,c);c=accentPriority.candidate;c.accentPriorityGate=accentPriority.gate;
  c=sustainCandidate716(source,c);
  c=repairReattackHolds717(source,c);
+ c=tempoSectionMotif729(source,c);
  if(!c.notes.length||!c.report.valid)throw Error('安全な生成モデル候補が見つかりません');
  c.phraseGate={...gate,selected:gate.accept?'salience-v3':pg.accept?'phrase-v2':'legacy',salienceBefore:before,salienceAfter:after};
  c.repaired=true;c.builtinModel=true;c.modelName=policy.name;c.songAxes=resolvedSongAxes(source,next.songAxes);return c;
@@ -12372,7 +12454,7 @@ function devSequenceStep(key,at,index,last){
  if(key===DEV_SEQUENCE[index])return {index:index+1,at,matched:index+1===DEV_SEQUENCE.length};
  return {index:key===DEV_SEQUENCE[0]?1:0,at,matched:false};
 }
-function devUpdateMenu(){const e=$('uiDevEntry');e.hidden=!devUnlocked}
+function devUpdateMenu(){const e=$('uiDevEntry');e.hidden=!devUnlocked;document.dispatchEvent(new Event('rhyvia-local-admin-change673'))}
 function devUnlock(pin){
  // A public browser file cannot keep this PIN confidential.
  if(pin!=='0810')return false;
@@ -12512,7 +12594,7 @@ uiInitNavigation();uiInitImportDialog();uiInitDev();movieSettingsInit();
 frame()
 </script>
 <style id="rhyviaColorTheme673">
-/* RHYVIA light/amber palette. Every rule is scoped to menu/result state.
+/* RHYVIA light/admin aurora palette. Every rule is scoped to menu/result state.
    Canvas artwork, user jackets, playback, note clock and judgement are untouched. */
 body[data-orbit-theme=white]:not(.playing){
  --rh-ui-bg:#f5f7f4;--rh-ui-surface:#ffffff;--rh-ui-subtle:#e7f0eb;
@@ -12524,108 +12606,125 @@ body[data-orbit-theme=white]:not(.playing){
  --rh-ui-title-art-4:#e9eae0;--rh-ui-title-trace:#466d64;--rh-ui-title-trace2:#735065;
  color-scheme:light;
 }
+body[data-orbit-theme=admin]:not(.playing){
+ --rh-ui-bg:#151123;--rh-ui-surface:#231b34;--rh-ui-subtle:#332944;
+ --rh-ui-text:#f8f1ff;--rh-ui-muted:#d4c5e4;--rh-ui-accent:#edc876;--rh-ui-accent-text:#241a2e;
+ --rh-ui-line:#a28ab9;--rh-ui-focus:#ffe8ab;--rh-ui-scroll:#a28ab9;
+ --rh-ui-warm:#d3b8eb;--rh-ui-warm-text:#2d2142;--rh-ui-warning:#ffbf9c;
+ --rh-ui-danger:#ffe4ec;--rh-ui-danger-bg:#68283f;--rh-ui-soft-accent:#42314f;
+ --rh-ui-title-art-1:#291d3e;--rh-ui-title-art-2:#34274b;--rh-ui-title-art-3:#30223e;
+ --rh-ui-title-art-4:#21162e;--rh-ui-title-trace:#c4a3eb;--rh-ui-title-trace2:#e7c175;
+ color-scheme:dark;
+}
 
-body[data-orbit-theme=white]:not(.playing){background:var(--rh-ui-bg)!important;color:var(--rh-ui-text)!important;--mint:var(--rh-ui-accent);--pink:var(--rh-ui-warning)}
-body[data-orbit-theme=white]:not(.playing) #home{color:var(--rh-ui-text);--orbit-light:var(--rh-ui-accent);--orbit-edge:var(--rh-ui-line);--orbit-glass:var(--rh-ui-surface)}
-body[data-orbit-theme=white]:not(.playing) #home header{border-bottom-color:var(--rh-ui-line)}
-body[data-orbit-theme=white]:not(.playing) #home header::after,body[data-orbit-theme=white]:not(.playing) .orbitDot612{background:var(--rh-ui-accent)}
-body[data-orbit-theme=white]:not(.playing) #home :is(.uiBrand494 strong,#uiShelfHeroTitle,.uiLandingHero h1,.uiShelfHeading h2){color:var(--rh-ui-text);text-shadow:none}
-body[data-orbit-theme=white]:not(.playing) #home :is(#uiStage494,#uiVersion,.uiLandingHero p,.uiLandingPrivacy,.orbitCaption612,#uiShelfStatus,#uiShelfHeroMeta,#uiShelfRankHint,.uiSongCardText p,.uiStep small,#status,#modeHint,.uiTip,.uiSub){color:var(--rh-ui-muted)!important}
-body[data-orbit-theme=white]:not(.playing) #home :is(.uiLandingKicker,#uiChartLevel135,.uiShelfDetailLabel,.uiSongCardText small,#uiRefLevel452){color:var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #home .uiLandingHero{border-bottom-color:var(--rh-ui-line)}
-body[data-orbit-theme=white]:not(.playing) #home .uiLandingChoice.uiPlayChoice494{background:var(--rh-ui-accent);color:var(--rh-ui-accent-text)}
-body[data-orbit-theme=white]:not(.playing) #home .uiLandingChoice.uiCreatorChoice494{background:var(--rh-ui-warm);color:var(--rh-ui-warm-text)}
-body[data-orbit-theme=white]:not(.playing) #home .uiLandingChoice :is(strong,small,.uiChoiceGo,.uiChoiceIcon){color:inherit!important;border-color:currentColor}
-body[data-orbit-theme=white]:not(.playing) #home .uiLandingChoice::before{border-color:currentColor;opacity:.12}
-body[data-orbit-theme=white]:not(.playing) #home :is(#uiShelfDetail,#uiPreparation>section,#uiPreparation>aside,.uiSongCard,#orbitGen){color:var(--rh-ui-text);background:var(--rh-ui-surface)!important;border-color:var(--rh-ui-line);box-shadow:none}
-body[data-orbit-theme=white]:not(.playing) #home :is(#uiShelfDetail,#uiPreparation>section,#orbitGen){border-top-color:var(--rh-ui-accent)}
-body[data-orbit-theme=white]:not(.playing) #home .uiSongCard[data-selected=true]{outline:3px solid var(--rh-ui-accent);outline-offset:-1px;border-color:var(--rh-ui-accent)}
-body[data-orbit-theme=white]:not(.playing) #home .uiSongPick{color:var(--rh-ui-text);background:transparent!important}
-body[data-orbit-theme=white]:not(.playing) #home .uiSongCardText h3{color:var(--rh-ui-text)!important}
-body[data-orbit-theme=white]:not(.playing) #home .uiShelfTools{border-bottom-color:var(--rh-ui-line)}
-body[data-orbit-theme=white]:not(.playing) #home :is(.uiQuick,.uiMore,.uiDifficulty503,.uiMode503,.uiAutoExtra494,.uiTech138,.uiLevelCards452>div,#compare,#ogQuick405){background:var(--rh-ui-subtle)!important;color:var(--rh-ui-text);border-color:var(--rh-ui-line)}
-body[data-orbit-theme=white]:not(.playing) #home .uiStep span{background:var(--rh-ui-soft-accent);color:var(--rh-ui-accent);border-color:var(--rh-ui-line)}
-body[data-orbit-theme=white]:not(.playing) #home :is(.uiStep h2,.uiDifficulty503 strong,.uiQuick label,.uiMore summary){color:var(--rh-ui-text)!important}
-body[data-orbit-theme=white]:not(.playing) #home :is(#makerOpen,.uiQuickSettings,.uiBack,.uiAdd,.uiGuideButton,.uiTopNav button){background:var(--rh-ui-surface)!important;color:var(--rh-ui-accent)!important;border-color:var(--rh-ui-line);box-shadow:none}
-body[data-orbit-theme=white]:not(.playing) #home :is(#makerOpen b,.uiQuickSettings strong){color:var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #home :is(.uiSongStar,.uiSongStar.on){background:#132b26!important;color:#fff!important;border-color:#fff}
-body[data-orbit-theme=white]:not(.playing) #home :is(.cover,.uiShelfArt,#uiShelfHeroArt) :is(h1,strong){color:#fff!important}
-body[data-orbit-theme=white]:not(.playing) #home :is(.cover,.uiShelfArt,#uiShelfHeroArt) strong{color:#fff!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing){background:var(--rh-ui-bg)!important;color:var(--rh-ui-text)!important;--mint:var(--rh-ui-accent);--pink:var(--rh-ui-warning)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home{color:var(--rh-ui-text);--orbit-light:var(--rh-ui-accent);--orbit-edge:var(--rh-ui-line);--orbit-glass:var(--rh-ui-surface)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home header{border-bottom-color:var(--rh-ui-line)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home header::after,body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) .orbitDot612{background:var(--rh-ui-accent)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.uiBrand494 strong,#uiShelfHeroTitle,.uiLandingHero h1,.uiShelfHeading h2){color:var(--rh-ui-text);text-shadow:none}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(#uiStage494,#uiVersion,.uiLandingHero p,.uiLandingPrivacy,.orbitCaption612,#uiShelfStatus,#uiShelfHeroMeta,#uiShelfRankHint,.uiSongCardText p,.uiStep small,#status,#modeHint,.uiTip,.uiSub){color:var(--rh-ui-muted)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.uiLandingKicker,#uiChartLevel135,.uiShelfDetailLabel,.uiSongCardText small,#uiRefLevel452){color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiLandingHero{border-bottom-color:var(--rh-ui-line)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiLandingChoice.uiPlayChoice494{background:var(--rh-ui-accent);color:var(--rh-ui-accent-text)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiLandingChoice.uiCreatorChoice494{background:var(--rh-ui-warm);color:var(--rh-ui-warm-text)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiLandingChoice :is(strong,small,.uiChoiceGo,.uiChoiceIcon){color:inherit!important;border-color:currentColor}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiLandingChoice::before{border-color:currentColor;opacity:.12}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(#uiShelfDetail,#uiPreparation>section,#uiPreparation>aside,.uiSongCard,#orbitGen){color:var(--rh-ui-text);background:var(--rh-ui-surface)!important;border-color:var(--rh-ui-line);box-shadow:none}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(#uiShelfDetail,#uiPreparation>section,#orbitGen){border-top-color:var(--rh-ui-accent)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiSongCard[data-selected=true]{outline:3px solid var(--rh-ui-accent);outline-offset:-1px;border-color:var(--rh-ui-accent)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiSongPick{color:var(--rh-ui-text);background:transparent!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiSongCardText h3{color:var(--rh-ui-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiShelfTools{border-bottom-color:var(--rh-ui-line)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.uiQuick,.uiMore,.uiDifficulty503,.uiMode503,.uiAutoExtra494,.uiTech138,.uiLevelCards452>div,#compare,#ogQuick405){background:var(--rh-ui-subtle)!important;color:var(--rh-ui-text);border-color:var(--rh-ui-line)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home .uiStep span{background:var(--rh-ui-soft-accent);color:var(--rh-ui-accent);border-color:var(--rh-ui-line)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.uiStep h2,.uiDifficulty503 strong,.uiQuick label,.uiMore summary){color:var(--rh-ui-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(#makerOpen,.uiQuickSettings,.uiBack,.uiAdd,.uiGuideButton,.uiTopNav button){background:var(--rh-ui-surface)!important;color:var(--rh-ui-accent)!important;border-color:var(--rh-ui-line);box-shadow:none}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(#makerOpen b,.uiQuickSettings strong){color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.uiSongStar,.uiSongStar.on){background:#132b26!important;color:#fff!important;border-color:#fff}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.cover,.uiShelfArt,#uiShelfHeroArt) :is(h1,strong){color:#fff!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home :is(.cover,.uiShelfArt,#uiShelfHeroArt) strong{color:#fff!important}
 
 /* Menus, dialogs and inputs use coherent foreground/background pairs.
    Pure-art cards, canvas/SVG chart and note samples are excluded. */
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(h2,h3,h4,h5,legend,label,summary,p,output,b,strong,small):not(:is(.cover *, .uiShelfArt *, #uiShelfHeroArt *, .noteSkinPreview649 *, .orbitVisual612 *, .audioLibraryArt *, .uiImportArtPreview *, .rhyviaBackdrop670 *, .orbitTitleArt643 *, button *, .resultHero *, .resultCounts *)){color:var(--rh-ui-text)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(small,.uiAutoSave,output,.uiGenLead,.ogCardDesc410,.ogCompareReason410,.ogCardLong410,.ogCardDiff410):not(:is(.cover *, .uiShelfArt *, #uiShelfHeroArt *, .noteSkinPreview649 *, .orbitVisual612 *, .audioLibraryArt *, .uiImportArtPreview *, .rhyviaBackdrop670 *, .orbitTitleArt643 *, button *, .resultHero *, .resultCounts *)){color:var(--rh-ui-muted)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(a:not(.uiSongPick),output,summary):not(:is(.cover *, .uiShelfArt *, #uiShelfHeroArt *)){color:var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(button,select,input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea):not(:is(.uiLandingChoice,.uiSongPick,.uiSongStar)){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important;box-shadow:none}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(input,progress){accent-color:var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(input,textarea)::placeholder{color:var(--rh-ui-muted);opacity:1}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) button:not(:is(.uiLandingChoice,.uiSongPick,.uiSongStar)) :is(strong,b,small,span){color:inherit!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(button[aria-selected=true],button[aria-pressed=true],button.on,.go,#uiShelfDecide,#uiImportGo,#uiPackApply,#uiPackExport,#ogAxisMake,#ogMusicFull,.ogAction,#gm318Save,#orbitTitleStart643):not(:is(.uiSongPick,.uiSongStar,.uiLandingChoice)){background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important;border-color:var(--rh-ui-accent)!important;outline-color:var(--rh-ui-accent-text)}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) button:disabled:not(.uiSongPick){opacity:1;background:var(--rh-ui-subtle)!important;color:var(--rh-ui-muted)!important;border:1px dashed var(--rh-ui-line)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(button,summary,select,input,textarea,a):focus-visible{outline:3px solid var(--rh-ui-focus)!important;outline-offset:3px!important}
-body[data-orbit-theme=white]:not(.playing) :is(#home,dialog[open]) :is(button[aria-pressed=true],button[aria-selected=true],button.on):not(.uiSongPick){font-weight:800;outline:2px solid var(--rh-ui-accent-text);outline-offset:-4px}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(h2,h3,h4,h5,legend,label,summary,p,output,b,strong,small):not(:is(.cover *, .uiShelfArt *, #uiShelfHeroArt *, .noteSkinPreview649 *, .orbitVisual612 *, .audioLibraryArt *, .uiImportArtPreview *, .rhyviaBackdrop670 *, .orbitTitleArt643 *, button *, .resultHero *, .resultCounts *)){color:var(--rh-ui-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(small,.uiAutoSave,output,.uiGenLead,.ogCardDesc410,.ogCompareReason410,.ogCardLong410,.ogCardDiff410):not(:is(.cover *, .uiShelfArt *, #uiShelfHeroArt *, .noteSkinPreview649 *, .orbitVisual612 *, .audioLibraryArt *, .uiImportArtPreview *, .rhyviaBackdrop670 *, .orbitTitleArt643 *, button *, .resultHero *, .resultCounts *)){color:var(--rh-ui-muted)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(a:not(.uiSongPick),output,summary):not(:is(.cover *, .uiShelfArt *, #uiShelfHeroArt *)){color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(button,select,input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea):not(:is(.uiLandingChoice,.uiSongPick,.uiSongStar)){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important;box-shadow:none}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(input,progress){accent-color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(input,textarea)::placeholder{color:var(--rh-ui-muted);opacity:1}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) button:not(:is(.uiLandingChoice,.uiSongPick,.uiSongStar)) :is(strong,b,small,span){color:inherit!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(button[aria-selected=true],button[aria-pressed=true],button.on,.go,#uiShelfDecide,#uiImportGo,#uiPackApply,#uiPackExport,#ogAxisMake,#ogMusicFull,.ogAction,#gm318Save,#orbitTitleStart643):not(:is(.uiSongPick,.uiSongStar,.uiLandingChoice)){background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important;border-color:var(--rh-ui-accent)!important;outline-color:var(--rh-ui-accent-text)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) button:disabled:not(.uiSongPick){opacity:1;background:var(--rh-ui-subtle)!important;color:var(--rh-ui-muted)!important;border:1px dashed var(--rh-ui-line)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(button,summary,select,input,textarea,a):focus-visible{outline:3px solid var(--rh-ui-focus)!important;outline-offset:3px!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#home,dialog[open]) :is(button[aria-pressed=true],button[aria-selected=true],button.on):not(.uiSongPick){font-weight:800;outline:2px solid var(--rh-ui-accent-text);outline-offset:-4px}
 
 /* Modal containers and nested cards, preserving all interaction/layout rules. */
-body[data-orbit-theme=white]:not(.playing) dialog[open]:not(#orbitTitle643){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-accent)!important;box-shadow:0 14px 45px #10161326!important}
-body[data-orbit-theme=white]:not(.playing) dialog[open]:not(#orbitTitle643)::backdrop{background:#101b1885}
-body[data-orbit-theme=white]:not(.playing) dialog[open] :is(.uiDialogHead,.uiImportFooter408,.gm428Footer){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important}
-body[data-orbit-theme=white]:not(.playing) dialog[open] :is(section,fieldset,details,.audioLibraryCard,.uiImportOption406,.uiImportPreset429,.uiImportAudioBox,.uiImportArtBox,.uiGuideLead,.uiGuidePart,.uiGuideExamples div,.uiGuideJump a,#uiPackRows label,#uiPackStatus,#uiImportProgress406,.uiImportSteps406 span,.gm428Modes,.gm506Advanced){background:var(--rh-ui-subtle)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important;box-shadow:none}
-body[data-orbit-theme=white]:not(.playing) dialog[open] :is(.uiGuideNote,.gm509Notice){background:var(--rh-ui-warm)!important;color:var(--rh-ui-warm-text)!important;border-color:var(--rh-ui-warning)!important}
-body[data-orbit-theme=white]:not(.playing) dialog[open] :is(.uiGuideNote,.gm509Notice) :is(p,small,strong,b){color:inherit!important}
-body[data-orbit-theme=white]:not(.playing) dialog[open] :is(.uiGuidePart h3 span,.uiImportSteps406 b){background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important}
-body[data-orbit-theme=white]:not(.playing) #uiImportDialog input[type=file]::file-selector-button{background:var(--rh-ui-accent);color:var(--rh-ui-accent-text)}
-body[data-orbit-theme=white]:not(.playing) #uiImportDialog :is(#uiImportError406,#uiImportProgress406[data-state=failed]){background:var(--rh-ui-danger-bg)!important;color:var(--rh-ui-danger)!important;border-color:var(--rh-ui-danger)!important}
-body[data-orbit-theme=white]:not(.playing) dialog[open] :is(#uiImportError406,#uiImportProgress406[data-state=failed]) :is(p,small,b){color:var(--rh-ui-danger)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#uiMainMenuDialog,#uiCreator494) .uiMenuChoices button{background:transparent!important;border-color:var(--rh-ui-line)!important}
-body[data-orbit-theme=white]:not(.playing) :is(#uiMainMenuDialog,#uiCreator494) .uiMenuChoices button strong,body[data-orbit-theme=white]:not(.playing) :is(#uiMainMenuDialog,#uiCreator494) .uiMenuChoices button::after{color:var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #uiSettingsDialog .orbitThemeField643 label{border:2px solid transparent;border-radius:8px}
-body[data-orbit-theme=white]:not(.playing) #uiSettingsDialog .orbitThemeField643 label:has(input:checked){background:var(--rh-ui-soft-accent);border-color:var(--rh-ui-accent)}
-body[data-orbit-theme=white]:not(.playing) #uiSettingsDialog .orbitThemeField643 label:has(input:focus-visible){outline:3px solid var(--rh-ui-focus)}
-body[data-orbit-theme=white]:not(.playing) #uiSettingsDialog .orbitThemeField643 label small{color:var(--rh-ui-muted)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open]:not(#orbitTitle643){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-accent)!important;box-shadow:0 14px 45px #10161326!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open]:not(#orbitTitle643)::backdrop{background:#101b1885}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open] :is(.uiDialogHead,.uiImportFooter408,.gm428Footer){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open] :is(section,fieldset,details,.audioLibraryCard,.uiImportOption406,.uiImportPreset429,.uiImportAudioBox,.uiImportArtBox,.uiGuideLead,.uiGuidePart,.uiGuideExamples div,.uiGuideJump a,#uiPackRows label,#uiPackStatus,#uiImportProgress406,.uiImportSteps406 span,.gm428Modes,.gm506Advanced){background:var(--rh-ui-subtle)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important;box-shadow:none}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open] :is(.uiGuideNote,.gm509Notice){background:var(--rh-ui-warm)!important;color:var(--rh-ui-warm-text)!important;border-color:var(--rh-ui-warning)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open] :is(.uiGuideNote,.gm509Notice) :is(p,small,strong,b){color:inherit!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open] :is(.uiGuidePart h3 span,.uiImportSteps406 b){background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiImportDialog input[type=file]::file-selector-button{background:var(--rh-ui-accent);color:var(--rh-ui-accent-text)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiImportDialog :is(#uiImportError406,#uiImportProgress406[data-state=failed]){background:var(--rh-ui-danger-bg)!important;color:var(--rh-ui-danger)!important;border-color:var(--rh-ui-danger)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) dialog[open] :is(#uiImportError406,#uiImportProgress406[data-state=failed]) :is(p,small,b){color:var(--rh-ui-danger)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#uiMainMenuDialog,#uiCreator494) .uiMenuChoices button{background:transparent!important;border-color:var(--rh-ui-line)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#uiMainMenuDialog,#uiCreator494) .uiMenuChoices button strong,body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) :is(#uiMainMenuDialog,#uiCreator494) .uiMenuChoices button::after{color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiSettingsDialog .orbitThemeField643 label{border:2px solid transparent;border-radius:8px}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiSettingsDialog .orbitThemeField643 label:has(input:checked){background:var(--rh-ui-soft-accent);border-color:var(--rh-ui-accent)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiSettingsDialog .orbitThemeField643 label:has(input:focus-visible){outline:3px solid var(--rh-ui-focus)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiSettingsDialog .orbitThemeField643 label small{color:var(--rh-ui-muted)!important}
 
 /* Analysis model comparison: leave SVG/canvas plot and note samples readable as-is. */
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen :is(.ogCard410,.ogMetrics410 div,.sceneCard,.ogQuickChips405 span,.ogCardLabel410 small,.ogSection413,.ogCard410 details,.ogQuickHead405){background:var(--rh-ui-subtle)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important;box-shadow:none}
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen .ogCard410[data-current=true]{background:var(--rh-ui-soft-accent)!important;border:2px solid var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen .ogCard410[data-valid=false]{border-color:var(--rh-ui-danger)!important}
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen :is(#ogMessage,.ogCardDiff410){color:var(--rh-ui-warm-text)!important;background:var(--rh-ui-warm);border-color:var(--rh-ui-warning)}
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen :is(.ogQuickBadge405,.ogCard410[data-current=true] .ogCardLabel410 small){background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important}
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen #ogCases button::after{color:var(--rh-ui-accent)}
-body[data-orbit-theme=white]:not(.playing) #home #orbitGen #ogCases button[aria-pressed=true]::after{color:var(--rh-ui-accent-text)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen :is(.ogCard410,.ogMetrics410 div,.sceneCard,.ogQuickChips405 span,.ogCardLabel410 small,.ogSection413,.ogCard410 details,.ogQuickHead405){background:var(--rh-ui-subtle)!important;color:var(--rh-ui-text)!important;border-color:var(--rh-ui-line)!important;box-shadow:none}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen .ogCard410[data-current=true]{background:var(--rh-ui-soft-accent)!important;border:2px solid var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen .ogCard410[data-valid=false]{border-color:var(--rh-ui-danger)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen :is(#ogMessage,.ogCardDiff410){color:var(--rh-ui-warm-text)!important;background:var(--rh-ui-warm);border-color:var(--rh-ui-warning)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen :is(.ogQuickBadge405,.ogCard410[data-current=true] .ogCardLabel410 small){background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen #ogCases button::after{color:var(--rh-ui-accent)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #home #orbitGen #ogCases button[aria-pressed=true]::after{color:var(--rh-ui-accent-text)}
 
 /* Actual score screen is shown after leaving .playing. */
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-top:3px solid var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) .resultHero{background:transparent!important;color:var(--rh-ui-text)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) :is(.resultScore,.resultHero h2,.resultCounts strong){color:var(--rh-ui-text)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) :is(.resultHero p,.resultHero small,.resultCounts small){color:var(--rh-ui-muted)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) :is(#resultSongTitle,.resultCounts>div:first-child small,.resultHero.resultFC h2){color:var(--rh-ui-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) .resultHero.resultAP h2{color:var(--rh-ui-warning)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) .resultCounts>div{background:var(--rh-ui-subtle);border-bottom-color:var(--rh-ui-line)}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) .resultCounts>div:last-child small{color:var(--rh-ui-danger)!important}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) .resultHero::after{background:var(--rh-ui-accent)}
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) .resultHero.resultAP::after{background:var(--rh-ui-warning)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero){background:var(--rh-ui-surface)!important;color:var(--rh-ui-text)!important;border-top:3px solid var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) .resultHero{background:transparent!important;color:var(--rh-ui-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) :is(.resultScore,.resultHero h2,.resultCounts strong){color:var(--rh-ui-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) :is(.resultHero p,.resultHero small,.resultCounts small){color:var(--rh-ui-muted)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) :is(#resultSongTitle,.resultCounts>div:first-child small,.resultHero.resultFC h2){color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) .resultHero.resultAP h2{color:var(--rh-ui-warning)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) .resultCounts>div{background:var(--rh-ui-subtle);border-bottom-color:var(--rh-ui-line)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) .resultCounts>div:last-child small{color:var(--rh-ui-danger)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) .resultHero::after{background:var(--rh-ui-accent)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) .resultHero.resultAP::after{background:var(--rh-ui-warning)}
 /* The timing histogram deliberately keeps its original dark chart surface and
    colored bins; chart labels must stay light even in the white result screen. */
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) > div:has(>svg[viewBox="0 0 300 76"]) :is(small,b){color:#f4f6ff!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) > div:has(>svg[viewBox="0 0 300 76"]) :is(small,b){color:#f4f6ff!important}
 
-body[data-orbit-theme=white]:not(.playing) #box:has(.resultHero) button:last-child{background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important;border-color:var(--rh-ui-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #box:has(.resultHero) button:last-child{background:var(--rh-ui-accent)!important;color:var(--rh-ui-accent-text)!important;border-color:var(--rh-ui-accent)!important}
 
 /* Title uses palette variables only, no changes to its choreography. */
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643{--title-bg:var(--rh-ui-bg);--title-fg:var(--rh-ui-text);--title-accent:var(--rh-ui-accent);--title-mute:var(--rh-ui-muted);--rhyvia-field-a:var(--rh-ui-title-art-1);--rhyvia-field-b:var(--rh-ui-title-art-2);--rhyvia-field-c:var(--rh-ui-title-art-3);--rhyvia-field-d:var(--rh-ui-title-art-4);--rhyvia-secondary:var(--rh-ui-title-trace2);--rhyvia-tertiary:var(--rh-ui-title-trace);background:var(--title-bg)!important;color:var(--title-fg)!important}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643::backdrop{background:var(--rh-ui-bg)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaBackdrop670>rect{fill:var(--rh-ui-bg)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(1){fill:var(--rh-ui-title-art-1)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(2){fill:var(--rh-ui-title-art-2)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(3){fill:var(--rh-ui-title-art-3)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(4){fill:var(--rh-ui-title-art-4)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaSkyTrace670{stroke:var(--rh-ui-title-trace)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .rhyviaSkyTrace670.trace2{stroke:var(--rh-ui-title-trace2)}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 :is(.orbitTitleKicker643,.rhyviaLong670 b){color:var(--title-accent)!important}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 :is(.orbitTitleCaption643,.rhyviaLong670,#orbitTitleVersion643,.orbitMajorVersions648 p,.orbitMajorVersions648 small){color:var(--title-mute)!important}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 #orbitTitleName643{color:var(--title-fg)!important}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 #orbitTitleStart643{color:var(--rh-ui-accent-text)!important}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 #orbitTitleSettings643{color:var(--title-fg)!important}
-body[data-orbit-theme=white]:not(.playing) #orbitTitle643 .orbitMajorVersions648 a{color:var(--title-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643{--title-bg:var(--rh-ui-bg);--title-fg:var(--rh-ui-text);--title-accent:var(--rh-ui-accent);--title-mute:var(--rh-ui-muted);--rhyvia-field-a:var(--rh-ui-title-art-1);--rhyvia-field-b:var(--rh-ui-title-art-2);--rhyvia-field-c:var(--rh-ui-title-art-3);--rhyvia-field-d:var(--rh-ui-title-art-4);--rhyvia-secondary:var(--rh-ui-title-trace2);--rhyvia-tertiary:var(--rh-ui-title-trace);background:var(--title-bg)!important;color:var(--title-fg)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643::backdrop{background:var(--rh-ui-bg)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaBackdrop670>rect{fill:var(--rh-ui-bg)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(1){fill:var(--rh-ui-title-art-1)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(2){fill:var(--rh-ui-title-art-2)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(3){fill:var(--rh-ui-title-art-3)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaBackdropFields670>path:nth-child(4){fill:var(--rh-ui-title-art-4)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaSkyTrace670{stroke:var(--rh-ui-title-trace)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .rhyviaSkyTrace670.trace2{stroke:var(--rh-ui-title-trace2)}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 :is(.orbitTitleKicker643,.rhyviaLong670 b){color:var(--title-accent)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 :is(.orbitTitleCaption643,.rhyviaLong670,#orbitTitleVersion643,.orbitMajorVersions648 p,.orbitMajorVersions648 small){color:var(--title-mute)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 #orbitTitleName643{color:var(--title-fg)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 #orbitTitleStart643{color:var(--rh-ui-accent-text)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 #orbitTitleSettings643{color:var(--title-fg)!important}
+body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #orbitTitle643 .orbitMajorVersions648 a{color:var(--title-accent)!important}
+/* State is derived only from the existing local administrator session. The visual
+   badge and the additional palette are not access control or authentication. */
+body:not(.playing) #rhyviaAdminChoice673[hidden],body:not(.playing) #rhyviaAdminBadge673[hidden]{display:none!important}
+body[data-orbit-admin=true]:not(.playing) #rhyviaAdminBadge673{display:inline-flex;align-items:center;color:#2b1c0d!important;background:#fac879;border:1px solid #513715;border-radius:999px;padding:3px 10px;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+body[data-orbit-admin=true]:not(.playing) #orbitTitle643 #orbitTitleVersion643::after{content:"　● 管理者モード中";color:#2b1c0d;background:#fac879;border:1px solid #513715;border-radius:999px;padding:3px 8px;font:800 12px/1.4 system-ui,sans-serif}
+body[data-orbit-admin=true]:not(.playing) dialog[open]:not(#orbitTitle643) .uiDialogHead h2::after{content:"管理者";display:inline-block;margin-inline-start:8px;padding:3px 8px;color:#2b1c0d;background:#fac879;border:1px solid #513715;border-radius:999px;font:800 11px/1.4 system-ui,sans-serif;vertical-align:middle}
+body[data-orbit-admin=true]:not(.playing) #rhyviaAdminChoice673 small{color:inherit}
 
 
 </style>
@@ -13231,17 +13330,48 @@ body:is([data-orbit-theme=white],[data-orbit-theme=admin]):not(.playing) #uiSett
  const get=id=>document.getElementById(id),title=get('orbitTitle643'),start=get('orbitTitleStart643'),
  settings=get('orbitTitleSettings643'),back=get('orbitReturnTitle643'),visual=get('uiSettingsDialog'),
  sheet=get('orbitMatteTheme643'),status=get('orbitThemeStatus643'),radios=[...document.querySelectorAll('input[name="orbitTheme643"]')];
- const key='orbit.uiTheme.public.v1',themes=['matte','classic','universal','white'];
- if(!title||!sheet||!start||!settings||!back||!visual||!status||radios.length!==4)return;
- let mode='matte',returnToTitle=false;
+ const key='orbit.uiTheme.public.v1',themes=['matte','classic','universal','white'],adminKey='orbit.uiTheme.admin-session.v1';
+ if(!title||!sheet||!start||!settings||!back||!visual||!status||radios.length!==5)return;
+ let mode='matte',returnToTitle=false,adminColor=false,lastAdmin=false;
+ const adminChoice=get('rhyviaAdminChoice673'),adminBadge=get('rhyviaAdminBadge673'),allowedAdmin=()=>devUnlocked===true;
  try{const v=localStorage.getItem(key);if(themes.includes(v))mode=v}catch{}
- function display(v,persist=false){
-  if(!themes.includes(v))return false;
-  mode=v;document.body.dataset.orbitTheme=v;sheet.disabled=v==='classic';
-  for(const r of radios)r.checked=r.value===mode;
+ function applyTheme673(){
+  const allowed=allowedAdmin(),effective=allowed&&adminColor?'admin':mode;
+  document.body.dataset.orbitTheme=effective;
+  document.body.dataset.orbitThemeBase=mode;
+  if(allowed)document.body.dataset.orbitAdmin='true';else delete document.body.dataset.orbitAdmin;
+  sheet.disabled=effective==='classic';
+  if(adminChoice)adminChoice.hidden=!allowed;
+  if(adminBadge)adminBadge.hidden=!allowed;
+  for(const r of radios){if(r.value==='admin')r.disabled=!allowed;r.checked=r.value===effective;}
+  // The follow-note setting retains the normal theme even during a local admin session.
   if(typeof syncPlaySkinPreview649==='function')syncPlaySkinPreview649();
-  if(persist){try{localStorage.setItem(key,mode);status.textContent='デザインを保存しました。'}catch{status.textContent='デザインは変更しました。この端末に保存できませんでした。'}}
+ }
+ function display(v,persist=false){
+  const allowed=allowedAdmin();
+  if(v==='admin'){
+   if(!allowed){applyTheme673();return false}
+   adminColor=true;
+  }else{
+   if(!themes.includes(v))return false;
+   mode=v;adminColor=false;
+  }
+  applyTheme673();
+  if(persist){
+   if(allowed)try{sessionStorage.setItem(adminKey,adminColor?'admin':'normal')}catch{}
+   if(v==='admin'){status.textContent='管理者セッションの色を変更しました。通常テーマはそのままです。';return true}
+   try{localStorage.setItem(key,mode);status.textContent='デザインを保存しました。'}catch{status.textContent='デザインは変更しました。この端末に保存できませんでした。'}
+  }
   return true;
+ }
+ function refreshAdmin673(){
+  const allowed=allowedAdmin();
+  if(allowed&&!lastAdmin){
+   adminColor=true;
+   try{if(sessionStorage.getItem(adminKey)==='normal')adminColor=false}catch{}
+  }
+  if(!allowed){adminColor=false;if(lastAdmin){try{sessionStorage.removeItem(adminKey)}catch{}status.textContent='管理者カラーを解除し、通常デザインに戻しました。';}}
+  lastAdmin=allowed;applyTheme673();
  }
  function openTitle(){
   if(state!=='menu'||get('file').disabled||title.open)return false;
@@ -13310,7 +13440,8 @@ title.addEventListener('cancel',e=>{e.preventDefault();if(!closeVersionPanel678(
  });
  for(const r of radios)r.addEventListener('change',()=>{if(r.checked)display(r.value,true)});
  get('orbitTitleVersion643').textContent=get('uiVersion')?.textContent||'RHYVIA';
- display(mode);
+ document.addEventListener('rhyvia-local-admin-change673',refreshAdmin673);
+ refreshAdmin673();
  // A direct parent-embedded engine must not be blocked by a menu overlay.
  if(window.top===window&&state==='menu'&&!document.querySelector('dialog[open]'))openTitle();
 })();
