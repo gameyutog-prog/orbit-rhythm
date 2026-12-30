@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path');const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));const {repairCompare13813,repairCompareText13813}=new Function(range('function comboEventEvidence13790','\nlet comboState13765')+range('function comboUniqueTapAudit13768','\nfunction comboRepairCandidates13767')+range('function repairCompare13813','\nfunction repairCompareCurrent13813')+';return {repairCompare13813,repairCompareText13813};')();
+const assert=require('node:assert/strict');
+const pad=.10,sc=[{start:0,end:10}],issue={from:1,to:2};
+const data={readings:[],events:[{from:1.2,to:1.217,delta:1,confidence:.99,segment:0},{from:1.7,to:1.717,delta:1,confidence:.99,segment:0},{from:1.9,to:1.917,delta:1,confidence:.6,segment:0}]};
+const q=t=>({time:t,x:1,w:1,d:0,type:'tap',selected:true});
+const before=[q(1.21)],after=[...before,q(1.71)],snap=JSON.stringify([before,after,data]);let r=repairCompare13813(data,before,after,sc,issue,120,{pad});assert.equal(r.observed,2);assert.equal(r.excluded,1);assert(r.before.missing>0);assert.equal(r.after.missing,0);assert.equal(r.before.tapMatched,1);assert.equal(r.after.tapMatched,2);assert.equal(r.sameCoverage,true);assert.equal(JSON.stringify([before,after,data]),snap);
+let h={time:1.1,d:1,x:2,w:1,type:'hold',selected:true};r=repairCompare13813(data,[h],[{...h,selected:false}],sc,issue,0,{pad});assert.equal(r.sameCoverage,false);assert(repairCompareText13813(r).includes('改善とは断定しません'));
+assert.equal(repairCompare13813(data,before,after,[],issue,120,{pad}),null);assert.equal(repairCompare13813(data,before,after,sc,{from:0,to:20},120,{pad}),null);
+assert.equal(repairCompare13813({...data,events:[]},before,after,sc,issue,120,{pad}),null);
+console.log('same observations, duplicate-resistant short audit, changed coverage, insufficient evidence, nonmutation PASS');
+
+
+assert(html.includes("o.issue.capConflict13812&&(o.issue.q!==q||action!=='guide')"));assert(html.includes("disabled=!!i.capConflict13812||"));assert(html.includes('repairCompareCurrent13813(issue,rows,rows.map(r=>r===q?proposed:r))'));assert(html.includes('repairCompareCurrent13813(u.issue,rows,rows.map(r=>r===u.q?restored:r))'));console.log('visual warning target restriction, add prevention and undo comparison integration PASS');
