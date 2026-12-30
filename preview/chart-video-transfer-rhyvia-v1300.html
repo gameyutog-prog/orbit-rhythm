@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.38（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.39（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1138,7 +1138,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.38</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.39</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -1156,10 +1156,10 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
  <div data-auto-stage617="1"><b>01</b><span>録画</span></div><div data-auto-stage617="2"><b>02</b><span>自動解析</span></div><div data-auto-stage617="7"><b>07</b><span>AUTO・保存</span></div></div>
 <div class="workflow513"><strong>作り方を選ぶ</strong><label><input type="radio" name="workflow513" id="workflowAuto513" value="auto" checked> おまかせ作成（自動ダウンロード）</label><p>自分の録画を選ぶだけ。解析できた候補を試作として保存します。未確認候補を含み、判定不能なものは除外されます。AUTO試遊も可能です。</p><label><input type="radio" name="workflow513" id="workflowManual513" value="manual"> 細かく設定して作成</label><p>解析・候補修正・AUTO・保存を自分の順番で進めます。</p></div><p class="guide510">録画・読み取り設定・候補の確認を必要に応じて調整できます。</p>
 <div class="quickSteps407" aria-label="詳細作成の流れ"><div data-manual-stage619="1"><b>01</b><span>録画</span></div><div data-manual-stage619="2"><b>02</b><span>背景</span></div><div data-manual-stage619="3"><b>03</b><span>読み取り</span></div><div data-manual-stage619="4"><b>04</b><span>候補</span></div><div data-manual-stage619="5"><b>05</b><span>音声</span></div><div data-manual-stage619="6"><b>06</b><span>保存</span></div><div data-manual-stage619="7"><b>07</b><span>AUTO</span></div></div>
-<div id="studioWorkbench619"><div id="studioScene619" aria-hidden="true"><svg class="flowLanes619" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="flowLaneInk619" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b3ffe7" stop-opacity=".10"/><stop offset="1" stop-color="#a9cdfb" stop-opacity=".75"/></linearGradient><radialGradient id="flowGlow619"><stop stop-color="#68dfcf" stop-opacity=".38"/><stop offset="1" stop-color="#3473d1" stop-opacity="0"/></radialGradient></defs><ellipse cx="240" cy="130" rx="240" ry="150" fill="url(#flowGlow619)"/><path d="M210 45 L270 45 L462 300 L18 300 Z" fill="#122f48" fill-opacity=".72" stroke="#6897b6" stroke-width="1"/><g fill="none" stroke="url(#flowLaneInk619)" stroke-width="1"><path d="M210 45 L18 300" /><path d="M215 45 L55 300" /><path d="M220 45 L92 300" /><path d="M225 45 L129 300" /><path d="M230 45 L166 300" /><path d="M235 45 L203 300" /><path d="M240 45 L240 300" /><path d="M245 45 L277 300" /><path d="M250 45 L314 300" /><path d="M255 45 L351 300" /><path d="M260 45 L388 300" /><path d="M265 45 L425 300" /><path d="M270 45 L462 300" /></g><g class="flowPulses619" transform="translate(240 45)"><rect class="flowP619 p1" x="-35" y="-4" width="70" height="8" rx="3" fill="#b1ffe3"/><rect class="flowP619 p2" x="-35" y="-4" width="70" height="8" rx="3" fill="#b8ceff"/><rect class="flowP619 p3" x="-35" y="-4" width="70" height="8" rx="3" fill="#f3b4dc"/></g><path d="M18 300 L462 300" stroke="#b3ffe6" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#a9c9ff" stroke-opacity=".32"><ellipse cx="240" cy="46" rx="45" ry="12" /><ellipse cx="240" cy="46" rx="65" ry="19" /></g></svg><div class="flowSceneText619"><span id="flowNumber619">01</span><strong id="flowCaption619">録画を入れる</strong><span id="flowProgress619">ファイル待ち</span></div><span id="flowPhase627" class="flowPhase627"></span><div class="flowPreview627" aria-hidden="true"><span>▶</span></div><small class="flowSceneLabel619">RHYVIA / SIGNAL FLOW · 演出表示</small></div><div id="studioControls619"><p id="videoReject1364" class="status warn" role="alert" hidden></p><div id="studioResult619" hidden><span class="resultIndex619">07</span><div><strong id="studioResultTitle13719">AUTOで試遊・保存</strong><small id="studioResultText619">作成された候補を確認します。</small></div></div><button id="studioChange619" type="button" hidden>別の録画を選ぶ</button><details id="quickUpload409" open><summary>録画を選ぶ・変更する</summary><div class="quickInputs407"><label><input id="rights" type="checkbox">この録画・創作譜面・音声は自作または使用許可があります</label><p id="studioRightsHint625" class="small" hidden>上の確認欄にチェックを入れると、録画を選べます。動画を選んだ後は自動で読み取ります。</p><div class="quickFile407"><label>自分のプレイ・AUTO録画（MP4/WEBMなど）<input id="videoFile" type="file" accept="video/*"></label><small>選んだ音声・映像は端末内だけで処理します。512MBまで。</small></div><div class="row" id="parallelOptions13735"><label>録画の落下速度<select id="sourceMotionModel313"><option value="auto" selected>おまかせ（変速を検査）</option><option value="fixed">変速なし・一定速度</option><option value="variable">変速あり・時間変速</option></select></label><label>処理性能<select id="parallelMode13735"><option value="auto">自動（推奨）</option><option value="max" selected>最大並列（PC・高負荷）</option><option value="serial">従来・単独読取</option></select></label><label>画像分類の計算方式<select id="gpuMode13738"><option value="cpu" selected>CPU（従来・推奨）</option><option value="auto">自動判定（GPU試算）</option><option value="gpu">GPU実験（全画素検算）</option></select></label><label class="small"><input id="streamDecode13738" type="checkbox"> 連続読み取り（実験・MP4）</label></div><small>GPU実験はWebGPUで色分類を計算し、使用する全画素を従来のCPU式と照合します。未対応・不一致・エラーはCPUへ復帰。GPUが必ず高速とは限りません。動画デコード方式とは別の設定です。</small><small>最大並列はCPUコアとメモリに応じて複数の動画デコーダ・分類Workerを使います。動画のGPUデコードはブラウザ・ドライバーに依存します。画質・サンプルを削りません。</small><details class="studioAdvanced617"><summary>映像の連続読み取り（実験）</summary><small>4地点で時刻・画素の一致を確認してから連続読み取りします。開始前の不一致・非対応時は従来読取へ戻ります。途中で不一致が出た場合は未確定結果を破棄し、従来読取で自動再解析します。通常はオフのまま使えます。</small></details><div class="studioAdvanced617"><p class="small">速度が変わる録画では「時間変速」を選びます。</p><div class="row"><label>変速の確認地点数<select id="variableCheckpoints313" disabled><option value="5" selected>5地点</option><option value="6">6地点</option><option value="7">7地点</option><option value="8">8地点</option><option value="9">9地点</option><option value="10">10地点</option><option value="11">11地点</option><option value="12">12地点</option><option value="13">13地点</option><option value="14">14地点</option><option value="15">15地点</option><option value="16">16地点</option><option value="17">17地点</option><option value="18">18地点</option><option value="19">19地点</option><option value="20">20地点</option></select></label></div><p class="small">一定速度は通常の録画。曲中で落下速度が変わるなら時間変速を選びます。</p></div><details id="quickProfile493" class="studioAdvanced617"><summary>読み取り設定（画質・精密さを変更する時だけ）</summary><label><input id="quickAuto407" type="checkbox" checked>おまかせモードでは録画を選ぶと自動解析（最大5分。処理時間は端末・設定によります）</label>
+<div id="studioWorkbench619"><div id="studioScene619" aria-hidden="true"><svg class="flowLanes619" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="flowLaneInk619" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b3ffe7" stop-opacity=".10"/><stop offset="1" stop-color="#a9cdfb" stop-opacity=".75"/></linearGradient><radialGradient id="flowGlow619"><stop stop-color="#68dfcf" stop-opacity=".38"/><stop offset="1" stop-color="#3473d1" stop-opacity="0"/></radialGradient></defs><ellipse cx="240" cy="130" rx="240" ry="150" fill="url(#flowGlow619)"/><path d="M210 45 L270 45 L462 300 L18 300 Z" fill="#122f48" fill-opacity=".72" stroke="#6897b6" stroke-width="1"/><g fill="none" stroke="url(#flowLaneInk619)" stroke-width="1"><path d="M210 45 L18 300" /><path d="M215 45 L55 300" /><path d="M220 45 L92 300" /><path d="M225 45 L129 300" /><path d="M230 45 L166 300" /><path d="M235 45 L203 300" /><path d="M240 45 L240 300" /><path d="M245 45 L277 300" /><path d="M250 45 L314 300" /><path d="M255 45 L351 300" /><path d="M260 45 L388 300" /><path d="M265 45 L425 300" /><path d="M270 45 L462 300" /></g><g class="flowPulses619" transform="translate(240 45)"><rect class="flowP619 p1" x="-35" y="-4" width="70" height="8" rx="3" fill="#b1ffe3"/><rect class="flowP619 p2" x="-35" y="-4" width="70" height="8" rx="3" fill="#b8ceff"/><rect class="flowP619 p3" x="-35" y="-4" width="70" height="8" rx="3" fill="#f3b4dc"/></g><path d="M18 300 L462 300" stroke="#b3ffe6" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#a9c9ff" stroke-opacity=".32"><ellipse cx="240" cy="46" rx="45" ry="12" /><ellipse cx="240" cy="46" rx="65" ry="19" /></g></svg><div class="flowSceneText619"><span id="flowNumber619">01</span><strong id="flowCaption619">録画を入れる</strong><span id="flowProgress619">ファイル待ち</span></div><span id="flowPhase627" class="flowPhase627"></span><div class="flowPreview627" aria-hidden="true"><span>▶</span></div><small class="flowSceneLabel619">RHYVIA / SIGNAL FLOW · 演出表示</small></div><div id="studioControls619"><p id="videoReject1364" class="status warn" role="alert" hidden></p><div id="studioResult619" hidden><span class="resultIndex619">07</span><div><strong id="studioResultTitle13719">AUTOで試遊・保存</strong><small id="studioResultText619">作成された候補を確認します。</small></div></div><button id="studioChange619" type="button" hidden>別の録画を選ぶ</button><details id="quickUpload409" open><summary>録画を選ぶ・変更する</summary><div class="quickInputs407"><label><input id="rights" type="checkbox">この録画・創作譜面・音声は自作または使用許可があります</label><p id="studioRightsHint625" class="small" hidden>上の確認欄にチェックを入れると、録画を選べます。動画を選んだ後は自動で読み取ります。</p><div class="quickFile407"><label>自分のプレイ・AUTO録画（MP4/WEBMなど）<input id="videoFile" type="file" accept="video/*"></label><small>選んだ音声・映像は端末内だけで処理します。512MBまで。</small></div><div class="row" id="parallelOptions13735"><label>録画の落下速度<select id="sourceMotionModel313"><option value="auto" selected>おまかせ（変速を検査）</option><option value="fixed">変速なし・一定速度</option><option value="variable">変速あり・時間変速</option></select></label><label>処理性能<select id="parallelMode13735"><option value="auto">自動（推奨）</option><option value="max" selected>最大並列（PC・高負荷）</option><option value="serial">従来・単独読取</option></select></label><label>画像分類の計算方式<select id="gpuMode13738"><option value="cpu" selected>CPU（従来・推奨）</option><option value="auto">自動判定（GPU試算）</option><option value="gpu">GPU実験（全画素検算）</option></select></label><label class="small"><input id="streamDecode13738" type="checkbox"> WebCodecs連続読み取り（実験・MP4）</label><label class="small"><input id="nativePlay13739" type="checkbox"> 連続再生から読取（実験・表示フレーム確認）</label></div><small>GPU実験はWebGPUで色分類を計算し、使用する全画素を従来のCPU式と照合します。未対応・不一致・エラーはCPUへ復帰。GPUが必ず高速とは限りません。動画デコード方式とは別の設定です。</small><small>最大並列はCPUコアとメモリに応じて複数の動画デコーダ・分類Workerを使います。動画のGPUデコードはブラウザ・ドライバーに依存します。画質・サンプルを削りません。</small><details class="studioAdvanced617"><summary>映像の連続読み取り（実験）</summary><small>4地点で時刻・画素の一致を確認してから連続読み取りします。開始前の不一致・非対応時は従来読取へ戻ります。途中で不一致が出た場合は未確定結果を破棄し、従来読取で自動再解析します。通常はオフのまま使えます。</small></details><div class="studioAdvanced617"><p class="small">速度が変わる録画では「時間変速」を選びます。</p><div class="row"><label>変速の確認地点数<select id="variableCheckpoints313" disabled><option value="5" selected>5地点</option><option value="6">6地点</option><option value="7">7地点</option><option value="8">8地点</option><option value="9">9地点</option><option value="10">10地点</option><option value="11">11地点</option><option value="12">12地点</option><option value="13">13地点</option><option value="14">14地点</option><option value="15">15地点</option><option value="16">16地点</option><option value="17">17地点</option><option value="18">18地点</option><option value="19">19地点</option><option value="20">20地点</option></select></label></div><p class="small">一定速度は通常の録画。曲中で落下速度が変わるなら時間変速を選びます。</p></div><details id="quickProfile493" class="studioAdvanced617"><summary>読み取り設定（画質・精密さを変更する時だけ）</summary><label><input id="quickAuto407" type="checkbox" checked>おまかせモードでは録画を選ぶと自動解析（最大5分。処理時間は端末・設定によります）</label>
 <section class="profile432" aria-label="読み取り設定"><strong>読み取り設定（録画を選ぶ前）</strong><p>標準は元フレームをなるべく保持する精密60fps。MP4の時刻表で元録画が30fpsなら重複読取を減らします。落下速度はおまかせ・一定・変速ありから選択。</p><label>解析速度<select id="fps"><option value="15">高速（15fps・ざっくり確認）</option><option value="30">標準（30fps）</option><option value="60" selected>精密（最大60fps・元フレーム優先）</option></select></label><details class="profileAdvanced432"><summary>初期速度を追加検査（任意）</summary><label><input id="preflightOpt419" type="checkbox">初回解析前に速度を調べる（追加時間あり・全5区間の根拠が揃ったときだけ初期速度を調整）</label><p id="preflightStatus419" class="small">標準は従来の速度のまま。曲中の変速は別の変速モデルを選択してください。</p></details></section>
 <div class="row"><button id="quickScan407" class="primary" type="button" disabled>自動解析を開始</button><button id="quickDetail407" type="button">詳しい解析設定・動画位置</button></div></details></div></details>
-<div id="quickState407" data-stage="waiting" role="status" aria-live="polite"><div class="studioScan617" aria-hidden="true"><div class="studioScanTrack617"><span></span><span></span><span></span><i></i></div><b>RHYVIA SIGNAL</b></div><div class="quickStatusHead409"><strong id="quickStatusTitle407">録画を選択してください</strong><button id="quickCancel407" type="button" hidden>解析を中止</button></div><progress id="quickProgress407" max="1" value="0" hidden></progress><p id="quickStatusText407">使用許可を確認してから、MP4などのファイルを選びます。</p><p class="small" id="quickElapsed464" role="status" hidden></p><p class="small" id="quickEstimate464"></p><section id="studioLive745" hidden aria-label="解析の最新ログ" aria-live="off"><header><span>LIVE / 読み取り状況</span><output id="studioPercent745">—</output></header><div id="studioDetail745"></div><div id="studioLane745" aria-hidden="true"><small>頭部形状の位置目安・最大3件</small><div id="studioLaneRows745"></div></div><ol id="studioLog745" aria-live="off"></ol></section><div id="quickCoverage587" hidden><strong>速度の確認済み範囲</strong><div id="quickCoverageBar587" role="img" aria-label="速度の確認済み範囲" style="height:14px;border:1px solid #776b9b;border-radius:7px;background:#45405a;margin:8px 0"></div><p class="small" id="quickCoverageText587"></p></div><details id="perfDetail512" hidden><summary>処理時間の内訳（診断）</summary><p id="perfText512" class="small"></p><small>CPUの使用率を固定する設定ではありません。映像デコード待ちと並列分類を分けて測ります。解析速度・精度設定は変えていません。</small></details>
+<div id="quickState407" data-stage="waiting" role="status" aria-live="polite"><div class="studioScan617" aria-hidden="true"><div class="studioScanTrack617"><span></span><span></span><span></span><i></i></div><b>RHYVIA SIGNAL</b></div><div class="quickStatusHead409"><strong id="quickStatusTitle407">録画を選択してください</strong><button id="quickCancel407" type="button" hidden>解析を中止</button></div><progress id="quickProgress407" max="1" value="0" hidden></progress><p id="quickStatusText407">使用許可を確認してから、MP4などのファイルを選びます。</p><p class="small" id="quickElapsed464" role="status" hidden></p><button type="button" id="quickPerfCopy13739" hidden>速度の測定結果をコピー</button><p class="small" id="quickEstimate464"></p><section id="studioLive745" hidden aria-label="解析の最新ログ" aria-live="off"><header><span>LIVE / 読み取り状況</span><output id="studioPercent745">—</output></header><div id="studioDetail745"></div><div id="studioLane745" aria-hidden="true"><small>頭部形状の位置目安・最大3件</small><div id="studioLaneRows745"></div></div><ol id="studioLog745" aria-live="off"></ol></section><div id="quickCoverage587" hidden><strong>速度の確認済み範囲</strong><div id="quickCoverageBar587" role="img" aria-label="速度の確認済み範囲" style="height:14px;border:1px solid #776b9b;border-radius:7px;background:#45405a;margin:8px 0"></div><p class="small" id="quickCoverageText587"></p></div><details id="perfDetail512" hidden><summary>処理時間の内訳（診断）</summary><p id="perfText512" class="small"></p><small>CPUの使用率を固定する設定ではありません。映像デコード待ちと並列分類を分けて測ります。解析速度・精度設定は変えていません。</small></details>
 <div class="quickMetrics407" id="quickMetrics407" hidden><div><small>候補</small><b id="quickTotal407">0</b></div><div><small>再生できる</small><b id="quickPlayable407">0</b></div><div><small>保存時の未確認</small><b id="quickReview407">0</b></div></div><p id="quickSpeed407" class="small"></p><button id="motionDetail415" type="button" hidden>速度の検査結果・再解析</button></div>
 <section id="quickRange559" hidden aria-label="長い録画の範囲選択"><h3>5分を超える録画</h3><p>遊びたい部分だけを選ぶと、音声と譜面の範囲を同時に設定できます。元動画は変更しません。選んだ範囲外のノーツは作成しません。先頭・末尾は必ずAUTOで確認してください。</p><div class="row"><label>開始（動画の秒数）<input id="rangeStart559" type="number" min="0" step=".001" inputmode="decimal"></label><label>終了（動画の秒数）<input id="rangeEnd559" type="number" min="0" step=".001" inputmode="decimal"></label><button id="rangeApply559" type="button">この範囲で作る</button></div><p id="rangeStatus559" class="small" role="status"></p></section>
 <div id="next414" class="next414" hidden><strong>ここを押せば進みます</strong><p id="nextText414"></p><button id="nextButton414" type="button" class="primary">録画を選ぶ</button><p id="quickSimpleHint510" class="small" hidden></p><button id="quickDownload513" type="button" onclick="$('quickSave407').click()" hidden>ダウンロードを再試行</button><button id="quickRestoreFixed601" type="button" hidden>一定速度の候補へ戻す</button><button id="quickScanSettings557" type="button" hidden>読み取り設定を確認</button><button id="quickAudio523" type="button" hidden>音声の準備・確認</button><button id="quickEnd543" type="button" hidden>曲の終了位置を確認・変更</button><button id="quickReviewOptional510" type="button" onclick="openOptionalReview1371()" hidden>ノーツの漏れ・ズレを直す（必要な場合だけ）</button><details id="quickCheck493"><summary>詳しい検査・再生条件</summary><button id="nextDiagnose414" type="button" hidden>読み取り・形式の検査</button><button id="quickVisual417" type="button" hidden>元動画との違いを検査</button><div id="auditShort417" hidden><strong>優先して確認する区間</strong><p id="auditSummary417"></p><div id="auditWindows417"></div></div><div class="quickInputs407"><label class="toggle"><input id="autoReviewed217" type="checkbox">目視確認済みだけ再生（通常OFF・保存条件は別）</label></div><button id="quickDraft420" type="button" disabled>下書きを保存（あとで修正）</button></details></div><details id="quickActionsMore507" hidden><summary>ほかの操作（試遊・確認・保存）</summary><div class="quickActions407" id="quickActions493" hidden><button id="quickReviewBtn407" type="button" disabled>問題・候補を確認</button><button id="quickPlay407" type="button" disabled>▶ AUTOで試遊</button><button id="quickSave407" type="button" disabled>曲＋譜面を保存</button></div></details>
@@ -2590,6 +2590,35 @@ function openAvcSession13738(file,track,wanted,start,W,H,perf,alive){
 // at the requested PTS. Subsequent periodic compares and every output timestamp
 // protect against browser changes. Unsupported, untrusted or slow sessions fall
 // back to the established native-reader path, without changing analysis settings.
+// Report exactly which verification condition failed. Never substitute a
+// container PTS for an unavailable native video frame callback.
+function compareStreamFrame13739(packet,pts,pixels){
+ const actual=packet?.measured?.pts;
+ if(!Number.isFinite(actual))return {kind:'pts',message:'ブラウザの実測PTSなし（期待 '+(pts*1000).toFixed(3)+'ms）'};
+ const diffUs=(actual-pts)*1e6;
+ if(Math.abs(diffUs)>1.1)return {kind:'pts',message:'実測PTS差 '+diffUs.toFixed(1)+'µs（期待 '+(pts*1000).toFixed(3)+'ms）'};
+ const native=packet?.pixels;
+ if(!native||!pixels||native.length!==pixels.length)return {kind:'pixels',message:'RGBA取得・サイズ不一致（'+(native?.length??0)+' / '+(pixels?.length??0)+'バイト）'};
+ if(frameBytesEqual13735(native,pixels))return null;
+ let changed=0,pixelCount=0,max=0,first=-1,last=-1,sum=0;
+ for(let i=0;i<pixels.length;i++){const d=Math.abs(native[i]-pixels[i]);if(!d)continue;if(first<0)first=i;changed++;max=Math.max(max,d);sum+=d;const px=i>>2;if(px!==last){last=px;pixelCount++;}}
+ return {kind:'pixels',message:'PTS一致・RGBA差 '+pixelCount+'/'+(pixels.length/4)+'画素（'+changed+'バイト・最大Δ'+max+'・平均Δ'+(sum/changed).toFixed(2)+'・先頭#'+(first>>2)+'）'};
+}
+async function verifyStreamFrame13739(verify,plan,index,pts,pixels,alive,perf){
+ const run=async j=>{if(!alive())throw Error('中止');perf.streamNativeChecks13739=(perf.streamNativeChecks13739||0)+1;const packet=await verify(plan[j]);if(!alive())throw Error('中止');return packet;};
+ let packet=await run(index),issue=compareStreamFrame13739(packet,pts,pixels);
+ // A seek to an already displayed frame can legitimately supply no new
+ // requestVideoFrameCallback. Force the decoder through another actual
+ // presentation frame, then seek back; never accept its earlier pixels.
+ if(issue?.kind==='pts'){
+  let alternate=-1;
+  for(let d=1;d<plan.length;d++){for(const j of [index+d,index-d])if(j>=0&&j<plan.length&&Math.abs(plan[j].time-plan[index].time)>=.12){alternate=j;break;}if(alternate!==-1)break;}
+  if(alternate!==-1){perf.streamNativeRetries13739=(perf.streamNativeRetries13739||0)+1;await run(alternate);packet=await run(index);issue=compareStreamFrame13739(packet,pts,pixels);}
+ }
+ if(issue)throw Error('照合点 '+(index+1)+'/'+plan.length+'：'+issue.message);
+ return packet;
+}
+
 const streamRejected13738=new WeakSet(),streamRetryToken13738=Symbol("stream retry");
 function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback){
  let closed=false,disabled=false,session=null,probe=null,legacy=null,track=null,targets=null,started=false;
@@ -2598,7 +2627,6 @@ function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx
  activeReaders13735.add(stop);perf.streamStatus13738='AVC 検証待ち';perf.streamFrames13738=0;perf.streamChecks13738=0;
  const disable=e=>{disabled=true;stopStream();if(!closed)streamRejected13738.add(source);perf.streamStatus13738='従来読取へ戻る：'+String(e?.message||e).slice(0,100);};
  async function original(i,verify){legacy??=fallback();return legacy?legacy.get(i,verify):null;}
- const exact=(packet,pts,pixels)=>packet&&Number.isFinite(packet.measured?.pts)&&Math.abs(packet.measured.pts-pts)<=.0000011&&frameBytesEqual13735(packet.pixels,pixels);
  async function init(verify,i){
   track=await avcTrack13738(source,main.duration);if(!alive())throw Error('中止');
   if(track.config.codedWidth!==main.videoWidth||track.config.codedHeight!==main.videoHeight)throw Error('映像サイズ・回転が未対応');
@@ -2612,7 +2640,7 @@ function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx
    if(q.index-begin>600)throw Error('キーフレーム間隔が長すぎます');
    probe=openAvcSession13738(source,track,new Set([q.timestamp]),begin,W,H,perf,alive);
    const px=await probe.pull(q.timestamp);probe.close();probe=null;
-   const p=await verify(plan[j]);if(!exact(p,q.timestamp/1e6,px))throw Error('検証フレームの時刻・画素不一致');perf.streamChecks13738++;
+   await verifyStreamFrame13739(verify,plan,j,q.timestamp/1e6,px,alive,perf);perf.streamChecks13738++;
   }
   if(!alive())throw Error('中止');
   const wanted=new Set(targets.slice(i).map(q=>q.timestamp)),first=targets[i];session=openAvcSession13738(source,track,wanted,track.samples[first.index].keyIndex,W,H,perf,alive);
@@ -2624,16 +2652,194 @@ function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx
    if(!started){started=true;await init(verify,i);}
    if(!alive()||!session)throw Error('中止');
    const q=targets[i],pixels=await session.pull(q.timestamp);let measured={pts:q.timestamp/1e6,requested:plan[i].seek,current:plan[i].seek,continuous13738:true};
-   if(i%120===119){const p=await verify(plan[i]);if(!exact(p,measured.pts,pixels))throw Error('定期検証で画素・時刻不一致');perf.streamChecks13738++;measured=p.measured;}
+   if(i%120===119){const p=await verifyStreamFrame13739(verify,plan,i,measured.pts,pixels,alive,perf);perf.streamChecks13738++;measured=p.measured;}
    const promise=pool.submit(pixels);promise?.catch(()=>{});perf.streamFrames13738++;return {measured,pixels,promise};
   }catch(e){disable(e);if(closed)return null;/* A late mismatch may discredit prior pixels: never commit a mixed result. The next run of this file uses native seek. */if(perf.streamFrames13738>0){const retry=Error('連続読み取りの整合性を確認できませんでした。既存候補はそのまま、従来方式で自動再解析します。');retry.streamRetry13738=true;throw retry;}return original(i,verify);}
  },close:stop};
 }
 
+// Native sequential playback, exact planned presentation times, bounded RGBA queue.
+// Never derives pixels from guessed timestamps or advances work after cancellation.
+const nativePlayRejected13739=new WeakSet(),NATIVE_PTS_TOL13739=.0000011;
+function nativePlayEnabled13739(){return typeof document!=='undefined'&&document.getElementById('nativePlay13739')?.checked===true;}
+function nativePlan13739(plan,duration,W,H){
+ if(!Array.isArray(plan)||plan.length<4||!Number.isFinite(duration)||duration<=0||!Number.isInteger(W)||!Number.isInteger(H)||W<=0||H<=0||W*H*4>12*1024*1024)return null;
+ let fastest=Infinity,prior=null;
+ for(const q of plan){
+  if(!q||!Number.isInteger(q.index)||q.index<0||!Number.isFinite(q.time)||!Number.isFinite(q.seek)||q.time<0||q.time>=duration||q.seek<q.time||q.seek>duration||prior&&(q.time-prior.time<=2*NATIVE_PTS_TOL13739||q.index<=prior.index))return null;
+  if(prior)fastest=Math.min(fastest,(q.time-prior.time)/(q.index-prior.index));prior=q;
+ }
+ // Aim for <=30 source frames per second, even if the requested plan skips
+ // frames. Use real source PTS spacing, not an assumed video frame rate.
+ const rate=Math.max(.25,Math.min(1,fastest*30));
+ const capacity=Math.max(2,Math.min(8,Math.floor(24*1024*1024/(W*H*4))));
+ return {rate,capacity};
+}
+function nativePacketExact13739(packet,q,W,H){
+ return !!packet&&Number.isFinite(packet.measured?.pts)&&Math.abs(packet.measured.pts-q.time)<=NATIVE_PTS_TOL13739&&packet.pixels instanceof Uint8ClampedArray&&packet.pixels.length===W*H*4;
+}
+async function nativeVerify13739(verify,plan,index,W,H,alive,perf){
+ const run=async j=>{if(!alive())throw Error('中止');perf.nativePlayNativeChecks13739=(perf.nativePlayNativeChecks13739||0)+1;let p=null;try{p=await verify(plan[j]);}catch(e){if(!alive())throw e;}if(!alive())throw Error('中止');return p;};
+ let packet=await run(index),pts=packet?.measured?.pts;
+ if(!Number.isFinite(pts)||Math.abs(pts-plan[index].time)>NATIVE_PTS_TOL13739){
+  // Seeking the already painted frame may supply no rVFC timestamp.
+  // Force a distant actual presentation then seek back; no guessed PTS.
+  let alternate=-1;
+  for(let d=1;d<plan.length;d++){for(const j of [index+d,index-d])if(j>=0&&j<plan.length&&Math.abs(plan[j].time-plan[index].time)>=.12){alternate=j;break;}if(alternate!==-1)break;}
+  if(alternate!==-1){perf.nativePlayNativeRetries13739=(perf.nativePlayNativeRetries13739||0)+1;await run(alternate);packet=await run(index);}
+ }
+ return nativePacketExact13739(packet,plan[index],W,H)?packet:null;
+}
+function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory=null){
+ let closed=false,finished=false,failure=null,next=from,callback=null,started=false,paused=false,starting=null,cleanup=null,ready=null,v=null,c=null,ctx=null,url=null;
+ const queue=new Map(),waiters=new Set(),pending=new Set();
+ const notify=()=>{for(const fn of [...waiters])fn();};
+ function cancelCallback(){if(callback!==null){try{v.cancelVideoFrameCallback(callback)}catch{}callback=null;}}
+ function pause(){cancelCallback();try{v?.pause()}catch{}paused=true;}
+ function stopMedia(){pause();if(cleanup){try{cleanup()}catch{}cleanup=null;}for(const fn of [...pending])fn(false);pending.clear();}
+ function fail(reason){if(!failure){failure=String(reason?.message||reason);stopMedia();notify();}}
+ function close(){if(closed)return;closed=true;queue.clear();stopMedia();notify();}
+ function waitUntil(event,test,ms){
+  return new Promise(resolve=>{
+   if(closed||failure){resolve(false);return;}
+   if(test()){resolve(true);return;}
+   let timer;const done=(ok=true)=>{clearTimeout(timer);pending.delete(done);v.removeEventListener(event,onEvent);v.removeEventListener('error',onError);resolve(ok&&test());},onEvent=()=>done(),onError=()=>done(false);
+   pending.add(done);v.addEventListener(event,onEvent,{once:true});v.addEventListener('error',onError,{once:true});timer=setTimeout(()=>done(false),ms);
+  });
+ }
+ function schedule(){if(closed||failure||finished||callback!==null||paused)return;
+  try{callback=v.requestVideoFrameCallback(onFrame);}catch(e){fail(e);}
+ }
+ function onFrame(_,metadata){
+  callback=null;if(closed||finished||failure||paused)return;
+  try{
+   const pts=metadata?.mediaTime,job=plan[next];
+   if(!job){finished=true;pause();notify();return;}
+   if(!Number.isFinite(pts))throw Error('表示時刻なし');
+   if(pts<job.time-NATIVE_PTS_TOL13739){schedule();return;} // unrequested frame
+   if(Math.abs(pts-job.time)>NATIVE_PTS_TOL13739)throw Error('必要フレームの表示が抜けました ('+job.time.toFixed(6)+'秒)');
+   if(queue.size>=policy.capacity)throw Error('画像バッファ上限');
+   if(v.videoWidth!==main.videoWidth||v.videoHeight!==main.videoHeight||v.readyState<2)throw Error('表示サイズ・映像状態が変更');
+   // Synchronous canvas read inside the presentation callback. Same HTMLVideoElement
+   // drawImage path as the normal reader, not a copied/compressed VideoFrame.
+   const t=performance.now();ctx.drawImage(v,0,0,W,H);const pixels=ctx.getImageData(0,0,W,H).data;perf.readMs+=performance.now()-t;
+   if(!(pixels instanceof Uint8ClampedArray)||pixels.length!==W*H*4)throw Error('画素取得失敗');
+   queue.set(next,{measured:{pts,requested:job.seek,current:v.currentTime,continuous13738:true,nativePlay13739:true},pixels});
+   next++;perf.nativePlayCaptured13739++;perf.nativePlayQueue13739=Math.max(perf.nativePlayQueue13739,queue.size);
+   if(next>=plan.length){finished=true;pause();}else if(queue.size>=policy.capacity){perf.nativePlayPauses13739++;pause();}else schedule();
+   notify();
+  }catch(e){fail(e);}
+ }
+ function resume(){
+  if(closed||finished||failure||!v||queue.size>=policy.capacity||starting)return;
+  if(!paused&&started){schedule();return;}
+  paused=false;started=true;schedule();
+  try{starting=Promise.resolve(v.play()).catch(e=>{if(!closed&&!finished&&!failure&&!paused)fail('連続再生開始失敗：'+e.message);}).finally(()=>{starting=null;if(paused&&!closed&&!finished&&!failure&&queue.size<policy.capacity)resume();});}catch(e){starting=null;fail(e);}
+ }
+ async function start(){
+  try{
+   if(videoFactory){({v,ctx,cleanup}=videoFactory());}
+   else{
+    v=document.createElement('video');c=document.createElement('canvas');c.width=W;c.height=H;ctx=c.getContext('2d',{willReadFrequently:true});
+    url=URL.createObjectURL(source);
+    v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.02;pointer-events:none;z-index:-1';document.body.append(v);
+    cleanup=()=>{try{v.pause();v.removeAttribute('src');v.load();v.remove();}finally{URL.revokeObjectURL(url);}};
+    v.src=url;v.load();
+   }
+   if(!v||!ctx||typeof v.requestVideoFrameCallback!=='function')throw Error('連続再生非対応');
+   if(!await waitUntil('loadeddata',()=>v.readyState>=2,4500))throw Error('読込み時間超過');
+   if(closed||failure)return false;
+   if(v.videoWidth!==main.videoWidth||v.videoHeight!==main.videoHeight)throw Error('動画サイズ不一致');
+   // Frame 0 came from the independent reference reader. Begin just before
+   // the next planned target, so the first callback can observe that target.
+   const before=plan[from-1].seek;
+   if(Math.abs(v.currentTime-before)>.001){v.currentTime=before;if(!await waitUntil('seeked',()=>!v.seeking&&Math.abs(v.currentTime-before)<.015,3000))throw Error('再生開始位置へ移動できません');}
+   if(closed||failure)return false;
+   v.playbackRate=policy.rate;if(Math.abs(v.playbackRate-policy.rate)>.001)throw Error('再生速度設定非対応');
+   perf.nativePlayRate13739=policy.rate;paused=true;resume();return true;
+  }catch(e){if(!closed)fail(e);return false;}
+ }
+ async function pull(i){
+  if(closed)return null;if(!ready)ready=start();
+  if(!await ready||closed)return null;
+  const deadline=performance.now()+4500;
+  while(!queue.has(i)){
+   if(closed||failure||finished||i<from||i<next)return null;
+   const left=deadline-performance.now();if(left<=0){fail('フレーム待ち時間超過');return null;}
+   await new Promise(resolve=>{let timer;const end=()=>{clearTimeout(timer);waiters.delete(end);resolve()};waiters.add(end);timer=setTimeout(end,left);});
+  }
+  const packet=queue.get(i);queue.delete(i);
+  if(!failure&&paused&&queue.size<=Math.floor(policy.capacity/2))resume();
+  return packet;
+ }
+ return {pull,close,get failure(){return failure;},get queued(){return queue.size;}};
+}
+function createNativePlaybackReader13739(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback,queueFactory=nativePlayQueue13739){
+ const policy=nativePlan13739(plan,main.duration,W,H);
+ if(!policy)return fallback();
+ let closed=false,disabled=false,legacy=null,stream=null,expected=0;
+ perf.nativePlayStatus13739='連続再生の検証待ち';perf.nativePlayCaptured13739=0;perf.nativePlayAccepted13739=0;perf.nativePlayVerified13739=0;perf.nativePlayFallback13739=0;perf.nativePlayPauses13739=0;perf.nativePlayQueue13739=0;perf.nativePlayCapacity13739=policy.capacity;
+ function stop(){if(closed)return;closed=true;stream?.close();legacy?.close();activeReaders13735.delete(stop);}
+ activeReaders13735.add(stop);
+ function disable(reason,reject=false){
+  disabled=true;stream?.close();stream=null;
+  if(reject)nativePlayRejected13739.add(source);
+  perf.nativePlayStatus13739='従来読取へ復帰：'+String(reason).slice(0,110);
+ }
+ async function baseline(i,verify){
+  // The old clone reader supplies exact packets whenever possible. If its
+  // recorded tolerance is looser than this experimental stream, verify
+  // independently. Never return a mismatched packet as the target frame.
+  if(closed)return null;perf.nativePlayFallback13739++;
+  legacy??=fallback();
+  let p=legacy?await legacy.get(i,verify):null;
+  if(!nativePacketExact13739(p,plan[i],W,H)){p=await nativeVerify13739(verify,plan,i,W,H,()=>!closed,perf);if(!nativePacketExact13739(p,plan[i],W,H)){
+   nativePlayRejected13739.add(source);streamRejected13738.add(source);const e=Error('対象フレームを正確に取得できませんでした。従来方式で再解析します。');e.streamRetry13738=true;throw e;
+  }}
+  return p;
+ }
+ return {async get(i,verify){
+  if(closed)return null;
+  if(i!==expected++){disable('呼び出し順序不一致',true);return baseline(i,verify);}
+  if(disabled)return baseline(i,verify);
+  if(i===0){
+   const p=await nativeVerify13739(verify,plan,0,W,H,()=>!closed,perf);if(closed)return null;
+   if(!nativePacketExact13739(p,plan[0],W,H)){disable('先頭フレームの時刻不一致',true);return baseline(0,verify);}
+   stream=queueFactory(plan,1,W,H,perf,policy,source,main);
+   perf.nativePlayStatus13739='先頭は従来方式・連続再生を準備';
+   return p;
+  }
+  let p=await stream.pull(i);if(closed)return null;
+  if(!nativePacketExact13739(p,plan[i],W,H)){disable(stream.failure||'必要な表示フレーム不足',true);return baseline(i,verify);}
+  // Sample exact RGBA equivalence against the established main-seek path.
+  // Any mismatch discredits the earlier stream and requires complete re-analysis.
+  if(i===1||i===plan.length-1||i%120===119){
+   const q=await nativeVerify13739(verify,plan,i,W,H,()=>!closed,perf);if(closed)return null;
+   if(!nativePacketExact13739(q,plan[i],W,H)||!frameBytesEqual13735(p.pixels,q.pixels)){
+    disable('検証時刻・RGBA不一致',true);
+    if(perf.nativePlayAccepted13739){streamRejected13738.add(source);const e=Error('連続再生の画素照合が不一致。従来方式で自動再解析します。');e.streamRetry13738=true;throw e;}
+    if(nativePacketExact13739(q,plan[i],W,H))return q;return baseline(i,verify);
+   }
+   perf.nativePlayVerified13739++;
+  }
+  perf.nativePlayAccepted13739++;perf.nativePlayStatus13739='連続再生（表示PTS一致・RGBA照合）';
+  const promise=pool.submit(p.pixels);promise?.catch(()=>{});return {...p,promise};
+ },close:stop};
+}
+function nativePlayText13739(p){
+ if(!p?.nativePlayStatus13739)return '';
+ return '連続再生 '+p.nativePlayStatus13739+' ／ 取得 '+p.nativePlayCaptured13739+'枚・採用 '+p.nativePlayAccepted13739+'枚・RGBA照合 '+p.nativePlayVerified13739+'枚・従来読取 '+p.nativePlayFallback13739+'枚・照合再シーク '+(p.nativePlayNativeRetries13739||0)+'回 ／ バッファ '+p.nativePlayQueue13739+'/'+p.nativePlayCapacity13739+'枚・一時停止 '+p.nativePlayPauses13739+'回 ／ '+(p.nativePlayRate13739?p.nativePlayRate13739.toFixed(2)+'倍再生 ／ ':'');
+}
+
 function createParallelFrameReader13735(plan,source,W,H,perf,pool,main,mainCtx,mode=scanMode13735()){
- if(mode!=='serial'&&typeof document!=='undefined'&&document.getElementById('streamDecode13738')?.checked&&typeof VideoDecoder==='function'&&typeof EncodedVideoChunk==='function'&&Array.isArray(plan)&&plan.length>=4&&source&&!streamRejected13738.has(source)&&typeof main.requestVideoFrameCallback==='function')return createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,()=>createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode));
+ const seekReader=()=>createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode);
+ const nativeReader=()=>{
+  if(mode!=='serial'&&nativePlayEnabled13739()&&source&&!nativePlayRejected13739.has(source)&&typeof main.requestVideoFrameCallback==='function'&&nativePlan13739(plan,main.duration,W,H))return createNativePlaybackReader13739(plan,source,W,H,perf,pool,main,mainCtx,mode,seekReader);
+  return seekReader();
+ };
+ if(mode!=='serial'&&typeof document!=='undefined'&&document.getElementById('streamDecode13738')?.checked&&typeof VideoDecoder==='function'&&typeof EncodedVideoChunk==='function'&&Array.isArray(plan)&&plan.length>=4&&source&&!streamRejected13738.has(source)&&typeof main.requestVideoFrameCallback==='function')return createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,nativeReader);
  if(mode!=='serial'&&typeof document!=='undefined'&&document.getElementById('streamDecode13738')?.checked)perf.streamStatus13738=source&&streamRejected13738.has(source)?'前回の検証不一致・従来読取':'対応条件外・従来読取';
- return createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode);
+ return nativeReader();
 }
 function createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode){
  if(mode==='serial'){perf.decoderCheck13735='単独設定';return null;}
@@ -2669,7 +2875,7 @@ function scanWallText13738(p){
  const speed=Number.isFinite(wall.span)&&wall.span>0?(wall.span/(wall.ms/1000)).toFixed(2):null;
  return '計測 '+(wall.ms/1000).toFixed(1)+'秒'+(rate?'／'+rate+'フレーム/秒':'')+(speed?'／指定区間の長さ÷処理時間 '+speed+'倍':'')+(wall.interrupted?'（中断・失敗を含む）':'')+' ／ ';
 }
-function scanPerfText512(p){if(!p)return '';const s=v=>(v/1000).toFixed(1)+'秒';return scanWallText13738(p)+(p.convertParallel519?scanWallText13738(p.convertParallel519):'')+gpuProbeText13738(p)+(p.convertParallel519?gpuProbeText13738(p.convertParallel519):'')+(p.streamStatus13738?'連続映像 '+p.streamStatus13738+'／処理 '+(p.streamFrames13738||0)+'枚・検証 '+(p.streamChecks13738||0)+'点 ／ ':'')+(p.decoderPool13735?'デコーダ '+p.decoderPool13735+'並列／PTS確認 '+p.decoderVerified13735+'枚／通常読取へ戻した '+p.decoderFallback13735+'枚／'+p.decoderCheck13735+' ／ ':(p.decoderCheck13735?'映像デコーダ単独（'+p.decoderCheck13735+'） ／ ':''))+(p.classifierQueueLimit13736?'順序付き分類待ち '+p.classifierQueuePeak13736+'/'+p.classifierQueueLimit13736+'枠 ／ ':'')+(p.workerPool13735?'分類Worker '+p.workerPool13735+'枠（同時処理最大 '+p.workerPeak13735+'） ／ ':'')+'映像取得待ち '+s(p.seekMs)+' ／ 画像取得 '+s(p.readMs)+' ／ 本体画像処理 '+s(p.serialMs)+' ／ 転送バッファ再利用 '+(p.workerReused13738||0)+'回（新規 '+(p.workerAllocated13738||0)+'） ／ Worker '+(p.workerAvailable?'起動確認済み':'未起動・同期処理')+' ／ 並列分類 '+p.workerFrames+'フレーム（計算 '+s(p.workerCpuMs)+'、受取待ち '+s(p.workerWaitMs)+'）・同期 '+p.workerFallbackFrames+'フレーム ／ 集計 '+s(p.finishMs||0)+' ／ 追加照合 '+s(p.extraMs)+'（並列時間は重複します）'+(p.convertMs?' ／ 変速譜面変換 '+s(p.convertMs)+(p.convertParallel519?'（分類待ち '+(p.convertParallel519.classifierQueuePeak13736??0)+'/'+(p.convertParallel519.classifierQueueLimit13736??1)+'枠 ／ 並列分類 '+p.convertParallel519.workerFrames+'／同期 '+p.convertParallel519.workerFallbackFrames+'、映像取得 '+s(p.convertParallel519.seekMs)+'、集計 '+s(p.convertParallel519.finishMs)+'、追加確認 '+s(p.convertParallel519.extraMs)+'）':''):'')+(p.refineCache517?' ／ 確認済み同一フレーム再利用 '+p.refineCache517.hits+'回':'');}
+function scanPerfText512(p){if(!p)return '';const s=v=>(v/1000).toFixed(1)+'秒';return nativePlayText13739(p)+(p.convertParallel519?nativePlayText13739(p.convertParallel519):'')+scanWallText13738(p)+(p.convertParallel519?scanWallText13738(p.convertParallel519):'')+gpuProbeText13738(p)+(p.convertParallel519?gpuProbeText13738(p.convertParallel519):'')+(p.streamStatus13738?'連続映像 '+p.streamStatus13738+'／処理 '+(p.streamFrames13738||0)+'枚・検証 '+(p.streamChecks13738||0)+'点（実測 '+(p.streamNativeChecks13739||0)+'回・再試行 '+(p.streamNativeRetries13739||0)+'回） ／ ':'')+(p.decoderPool13735?'デコーダ '+p.decoderPool13735+'並列／PTS確認 '+p.decoderVerified13735+'枚／通常読取へ戻した '+p.decoderFallback13735+'枚／'+p.decoderCheck13735+' ／ ':(p.decoderCheck13735?'映像デコーダ単独（'+p.decoderCheck13735+'） ／ ':''))+(p.classifierQueueLimit13736?'順序付き分類待ち '+p.classifierQueuePeak13736+'/'+p.classifierQueueLimit13736+'枠 ／ ':'')+(p.workerPool13735?'分類Worker '+p.workerPool13735+'枠（同時処理最大 '+p.workerPeak13735+'） ／ ':'')+'映像取得待ち '+s(p.seekMs)+' ／ 画像取得 '+s(p.readMs)+' ／ 本体画像処理 '+s(p.serialMs)+' ／ 転送バッファ再利用 '+(p.workerReused13738||0)+'回（新規 '+(p.workerAllocated13738||0)+'） ／ Worker '+(p.workerAvailable?'起動確認済み':'未起動・同期処理')+' ／ 並列分類 '+p.workerFrames+'フレーム（計算 '+s(p.workerCpuMs)+'、受取待ち '+s(p.workerWaitMs)+'）・同期 '+p.workerFallbackFrames+'フレーム ／ 集計 '+s(p.finishMs||0)+' ／ 追加照合 '+s(p.extraMs)+'（並列時間は重複します）'+(p.convertMs?' ／ 変速譜面変換 '+s(p.convertMs)+(p.convertParallel519?'（分類待ち '+(p.convertParallel519.classifierQueuePeak13736??0)+'/'+(p.convertParallel519.classifierQueueLimit13736??1)+'枠 ／ 並列分類 '+p.convertParallel519.workerFrames+'／同期 '+p.convertParallel519.workerFallbackFrames+'、映像取得 '+s(p.convertParallel519.seekMs)+'、集計 '+s(p.convertParallel519.finishMs)+'、追加確認 '+s(p.convertParallel519.extraMs)+'）':''):'')+(p.refineCache517?' ／ 確認済み同一フレーム再利用 '+p.refineCache517.hits+'回':'');}
 function multiObjects219(comps,W,H){
  const scale=H/720,caps=[],ribbons=[];
  // Dense frames may have thousands of fragments. Arrow evidence needs
@@ -11225,8 +11431,21 @@ function renderQuickElapsed464(){
  const text='経過 '+elapsed+(Number.isFinite(pct)&&pct>=0&&pct<=1?' ／ '+Math.round(pct*100)+'%（現在の工程）':'')+'。端末内で処理中です。';
  if(el.textContent!==text)el.textContent=text;
 }
+function currentQuickPerf13739(){
+ if(!file)return null;
+ const variable=variablePerf515?.file===file&&variablePerf515.revision===revision?variablePerf515.perf:null,fixed=scanDiagnostic?.stats?.performance512;
+ const p=variable?.wall13738?variable:fixed?.wall13738?fixed:null;
+ if(!p||!Number.isFinite(p.wall13738.ms)||p.wall13738.ms<=0)return null;
+ return p;
+}
+function quickPerfSummary13739(p){
+ if(!p?.wall13738)return '';
+ const other=p.convertParallel519?.wall13738,ms=p.wall13738.ms+(other?.ms||0),seek=p.seekMs+(p.convertParallel519?.seekMs||0);
+ return '読み取り実測 '+(ms/1000).toFixed(1)+'秒（映像取得待ち '+(seek/1000).toFixed(1)+'秒）'+(p.wall13738.interrupted||other?.interrupted?'・途中の計測':'')+'。';
+}
 function syncQuickTime464(active,stage){
  const el=$('quickElapsed464'),estimate=$('quickEstimate464');if(!el||!estimate)return;
+ const copy=$('quickPerfCopy13739');if(copy)copy.hidden=true;
  if(active){
   if(!quickTime464||quickTime464.file!==file||quickTime464.revision!==revision)quickTime464={file,revision,start:performance.now(),stage};
   else quickTime464.stage=stage;
@@ -11235,14 +11454,21 @@ function syncQuickTime464(active,stage){
   estimate.textContent='';
  }else{
   if(quickTimer464!==null&&typeof clearInterval==='function'){clearInterval(quickTimer464);quickTimer464=null;}
-  if(quickTime464&&quickTime464.file===file&&quickTime464.revision===revision)quickLast464={file,revision,text:'前回処理の経過 '+quickElapsedText464(quickTime464.start,performance.now())+'。'};
+  if(quickTime464&&quickTime464.file===file&&quickTime464.revision===revision&&['scan','convert','preflight'].includes(quickTime464.stage))quickLast464={file,revision,text:'前回の読み取り工程の経過 '+quickElapsedText464(quickTime464.start,performance.now())+'。'};
   if(quickLast464?.file===file&&quickLast464.revision===revision&&file){el.textContent=quickLast464.text;el.hidden=false;}
   else{el.hidden=true;el.textContent='';quickLast464=null;}
   quickTime464=null;
+  const p=currentQuickPerf13739();if(p){el.textContent=quickPerfSummary13739(p);el.hidden=false;if(copy)copy.hidden=false;}
   const n=file?quickFrameEstimate464(num('scanStart'),num('scanEnd'),num('fps')):null;
   estimate.textContent=n===null?'':'読み取り量の目安：最大約 '+n.toLocaleString()+' フレーム相当（初回走査）。精密設定・追加照合・実際の録画fpsで変動します。';
  }
 }
+if(typeof document==='object'&&$('quickPerfCopy13739'))$('quickPerfCopy13739').onclick=async()=>{
+ const p=currentQuickPerf13739();if(!p||busy)return;
+ const text='RHYVIA Transfer Studio 速度計測\n'+quickPerfSummary13739(p)+'\n'+scanPerfText512(p)+'\nCPU並列: '+(navigator.hardwareConcurrency||'不明')+'／映像解析サイズ '+canvas.width+'×'+canvas.height+'／計算方式 '+gpuMode13738();
+ try{await navigator.clipboard.writeText(text);$('quickPerfCopy13739').textContent='測定結果をコピーしました';}
+ catch(e){$('quickPerfCopy13739').textContent='コピーできません。詳細の計測ログを確認してください。';}
+};
 let studioLiveState745=null;
 function studioFrame745(kind,t,o){try{
  const s=studioLiveState745;if(!s||s.file!==file||s.revision!==revision||cancelled||!busy||!Number.isFinite(t)||!Array.isArray(o?.caps)||!Array.isArray(o?.ribbons)||quickTask407!==s.task)return;
