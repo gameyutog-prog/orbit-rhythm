@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.8.8（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.8.9（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.8 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.9 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -1617,6 +1617,81 @@ function audioRhythmFromBuffer13807(buffer,sourceStart,range){
 // An audio recurrence is not a confirmed beat. Compare only independently
 // observed combo intervals with sufficiently covering, stable audio windows.
 // Never use agreement/disagreement to count notes or change a role/BPM.
+// Prototype only: all independent audio recurrence candidates are hypotheses.
+// No target combo observation may choose the candidate rate. An untested
+// candidate blocks a unique role claim. No audio tempo is inferred as fact.
+function audioGroupRates13809(audio,group,ticks=2){
+ if(!audio||!Array.isArray(audio.windows)||audio.windows.length>30||!Array.isArray(group)||group.length<2||group.length>4||![1,2,4].includes(ticks)||group.some(q=>!q||!Number.isFinite(q.time)||!Number.isFinite(q.d)||q.d<.9))return {rates:[],withheld:'input'};
+ const from=Math.min(...group.map(q=>q.time)),to=Math.max(...group.map(q=>q.time+q.d));
+ if(to-from>8)return {rates:[],withheld:'longer-than-audio-window'};
+ const covering=audio.windows.filter(w=>w&&Number.isFinite(w.from)&&Number.isFinite(w.to)&&w.from<=from+.025&&w.to>=to-.025);
+ if(!covering.length||covering.some(w=>w.pulseSpacingChange||!Array.isArray(w.candidates)||!w.candidates.length||w.candidates.length>4))return {rates:[],withheld:'unstable-or-unobserved'};
+ const rates=[];
+ for(const w of covering)for(const c of w.candidates){
+  if(!c||!Number.isFinite(c.period)||c.period<.245||c.period>1.005||!Number.isFinite(c.score)||c.score<.55||!Number.isInteger(c.pairs)||c.pairs<5||!Number.isFinite(c.variation)||c.variation<0)return {rates:[],withheld:'weak-audio'};
+  const period=c.period/ticks,uncertainty=Math.max(.006,c.variation*2+.005,.02/c.pairs)/ticks,min=period-uncertainty,max=period+uncertainty,bpm=60/c.period;
+  if(min<.07||max>1||max-min>Math.max(.024,.10*period))return {rates:[],withheld:'outside-supported-period'};
+  const hit=rates.find(r=>Math.abs(r.period-period)<=Math.max(.004,.015*period));
+  if(hit){hit.min=Math.min(hit.min,min);hit.max=Math.max(hit.max,max);if(hit.max-hit.min>Math.max(.024,.10*hit.period))return {rates:[],withheld:'period-uncertain'};}
+  else rates.push({period,bpm,min,max});
+ }
+ if(!rates.length||rates.length>4)return {rates:[],withheld:'too-many-hypotheses'};
+ return {rates:rates.sort((a,b)=>a.bpm-b.bpm),from,to,windows:covering.length,notGroundTruth:true,reviewOnly:true};
+}
+function combineAudioRoleAlternatives13809(results,n){
+ if(!Array.isArray(results)||!results.length||results.length>4||!Number.isInteger(n)||n<2||n>4)return null;
+ if(results.some(r=>!r||!Array.isArray(r.patterns)||r.patterns.some(p=>!Array.isArray(p)||p.length!==n||p.some(x=>typeof x!=='boolean'))))return {withheld:true,patterns:[]};
+ const patterns=[...new Map(results.flatMap(r=>r.patterns).map(p=>[p.map(Boolean).map(Number).join(''),p.slice()])).values()];
+ return {withheld:false,patterns,possible:Array.from({length:n},(_,i)=>({guide:patterns.some(p=>!p[i]),scored:patterns.some(p=>p[i])})),notGroundTruth:true,reviewOnly:true};
+}
+
+function comboAudioOverlapAudit13809(data,list,scopes,audioResult,opt,excluded=new Set()){
+ const result={out:[],attempted:0,checked:0,withheld:0,truncated:false};
+ if(!Array.isArray(list)||list.length>16000||!Array.isArray(scopes)||scopes.length>80||!Array.isArray(data?.readings)||data.readings.length>40000||!audioResult||data.sampling13775?.mode==='adaptive'&&data.sampling13775.sampled<data.sampling13775.full)return result;
+ const eligible=list.filter(overlapBandEligible13797).sort((a,b)=>a.time-b.time),groups=[];let cluster=[],end=-Infinity;
+ function flush(){if(cluster.length>=2&&!excluded.has(cluster[0])){result.attempted++;if(cluster.length<=4)groups.push(cluster);}cluster=[];end=-Infinity;}
+ for(const q of eligible){if(cluster.length&&q.time>=end-.001)flush();cluster.push(q);end=Math.max(end,q.time+q.d);}flush();
+ const prepared=new Map();for(const group of groups.slice(0,8)){const r=audioGroupRates13809(audioResult,group,opt.ticks);if(r.rates.length)prepared.set(group[0],{group,...r,evaluated:r.rates.map(rate=>({rate,result:null}))});}
+ result.truncated=groups.length>8; if(!prepared.size){result.withheld=result.attempted;return result;}
+ // Batch the first, second etc audio hypotheses across disjoint groups,
+ // at most eight bounded audits including the conditional short-note pass.
+ for(let j=0;j<4;j++){
+  const regions=[];for(const p of prepared.values()){const rate=p.rates[j];if(rate)regions.push({start:p.from,end:p.to,bpm:rate.bpm,periodMin13805:rate.min,periodMax13805:rate.max});}
+  if(!regions.length)continue;regions.sort((a,b)=>a.start-b.start);
+  const args={...opt,tempoRegions13804:regions,autoRate13805:true};
+  const strict=comboOverlapAudit13797(data,list,scopes,0,args),by=new Map(strict.out.filter(m=>prepared.get(m.group[0])?.rates[j]).map(m=>[m.group[0],m]));
+  if(strict.withheld||strict.out.some(m=>m.consistent>1)){
+   const relaxed=comboOverlapAudit13797(data,list,scopes,0,{...args,allowShortContributions13799:true});
+   for(const m of relaxed.out){if(!prepared.get(m.group[0])?.rates[j]||!m.windows.some(w=>w.shortMax>0))continue;const old=by.get(m.group[0]);if(old&&(!m.consistent||old.consistent<=m.consistent||m.patterns.some(p=>!old.patterns.some(q=>q.every((v,i)=>v===p[i])))))continue;by.set(m.group[0],m);}
+   result.truncated||=relaxed.truncated;
+  }
+  for(const [head,m] of by)prepared.get(head).evaluated[j].result=m;
+  result.truncated||=strict.truncated;
+ }
+ for(const p of prepared.values()){
+  const combined=combineAudioRoleAlternatives13809(p.evaluated.map(v=>v.result),p.group.length);
+  if(!combined)continue;
+  if(!combined.withheld)result.checked++;result.out.push({...p,combined,notGroundTruth:true,reviewOnly:true});
+ }
+ result.withheld=Math.max(0,result.attempted-result.checked);return result;
+}
+function audioOverlapWarningCurrent13809(i){
+ const v=i?.audioOverlap13809,o=comboOwner13765(),a=audioRhythmCurrent13807();
+ return !!v&&v.file===file&&v.revision===revision&&v.data===o?.data&&v.audio===a&&!comboTempoSelection13803().requested&&String($('comboBpm13765').value).trim()===''&&v.options===JSON.stringify(comboAuditOptions13766())&&v.group.every(q=>rows.includes(q))&&v.signature===comboOverlapIssueKey13797(rows,v.group,i.from,i.to);
+}
+function comboAudioOverlapIssues13809(add,data,list,scopes,opt,excluded){
+ const a=audioRhythmCurrent13807();if(!a?.result||a.error)return {out:[],attempted:0,checked:0,withheld:0,truncated:false};
+ const r=comboAudioOverlapAudit13809(data,list,scopes,a.result,opt,excluded);
+ for(const m of r.out){
+  const sig=comboOverlapIssueKey13797(list,m.group,m.from,m.to);if(!sig)continue;
+  const rates=m.evaluated.map(e=>e.rate.bpm.toFixed(1)+':'+(e.result?e.result.consistent+'通り':'根拠不足')).join('／');
+  const roles=m.combined.withheld?'一部の仮定が未照合のため種別は保留':!m.combined.patterns.length?'いずれの仮定でも組合せ不整合':m.combined.possible.map((p,i)=>'帯'+(i+1)+' レーン'+(m.group[i].x+1)+' '+(p.guide&&p.scored?'両方可能':p.guide?'ガイドと整合':'判定ロングと整合')).join('／');
+  const label=m.from.toFixed(3)+'〜'+m.to.toFixed(3)+'秒：重なり帯'+m.group.length+'本・音声周期を拍と仮定した全候補の照合（BPM換算 '+rates+'）。'+roles+'。SE・半倍テンポ・BPMは未確定。自動変更なし。';
+  add({kind:'audio-cadence',q:m.group[0],from:m.from,to:m.to,label,audioOverlap13809:{file,revision,data,audio:a,options:JSON.stringify(opt),signature:sig,group:m.group,evaluated:m.evaluated,combined:m.combined}});
+ }
+ return r;
+}
+
 function audioComboCadenceAgreement13808(cadence,audio,ticks=2,frame=1/60){
  const out=[];if(!Array.isArray(cadence)||cadence.length>120||!audio||!Array.isArray(audio.windows)||audio.windows.length>30||![1,2,4].includes(ticks)||!Number.isFinite(frame)||frame<=0||frame>.08)return out;
  const windows=audio.windows.filter(w=>w&&Number.isFinite(w.from)&&Number.isFinite(w.to)&&w.to>w.from&&Array.isArray(w.candidates)&&w.candidates.length<=4&&w.candidates.every(c=>c&&Number.isFinite(c.period)&&c.period>=.245&&c.period<=1.005&&Number.isFinite(c.score)&&c.score>=.55&&Number.isInteger(c.pairs)&&c.pairs>=5&&Number.isInteger(c.eligible)&&c.eligible>=c.pairs));
@@ -7855,7 +7930,7 @@ function comboRepairUndo13767(){
 function comboRepairRender13767(){
  const o=comboRepairOwner13767(),p=$('comboRepair13767'),target=$('comboRepairRows13767');if(!p||!target)return;
  p.hidden=!o?.issue;if(p.hidden){target.replaceChildren();$('comboRepairSummary13767').textContent='';$('comboRepairAdd13767').disabled=true;$('comboRepairUndo13767').disabled=true;$('comboFeedbackSave13767').disabled=true;return;}const i=o.issue;target.replaceChildren();
- const stale=i.tempo13803&&!tempoWarningCurrent13803(i)||i.overlap13797&&!comboOverlapIssueCurrent13797(i)||i.audioCross13808&&!audioCadenceWarningCurrent13808(i)||!feedbackLinkCurrent13806(i);
+ const stale=i.tempo13803&&!tempoWarningCurrent13803(i)||i.overlap13797&&!comboOverlapIssueCurrent13797(i)||i.audioCross13808&&!audioCadenceWarningCurrent13808(i)||i.audioOverlap13809&&!audioOverlapWarningCurrent13809(i)||!feedbackLinkCurrent13806(i);
  $('comboRepairSummary13767').textContent=stale?'以前の検査結果です。最新のBPM・譜面候補・コンボから再検査して選び直してください。':i.label+' ／ 候補を映像で確認し、必要なものだけ修正。コンボ差そのものはレーンや種類を決めません。';
  function btn(parent,label,fn,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled||busy||!!quickTask407;b.onclick=()=>{if(i.feedbackLink13806&&!feedbackLinkCurrent13806(i))return;fn();};parent.append(b);}
  if(i.feedbackLink13806){const v=i.feedbackLink13806,previous=document.createElement('p'),current=document.createElement('p');previous.textContent='保存した当時の診断：'+v.previous;current.textContent='開いた時の最新診断：'+v.current;target.append(previous,current);if(!feedbackLinkCurrent13806(i)){const line=document.createElement('p');line.textContent='設定・候補・検査が変わりました。今回の警告としては未照合なので、修正と報告の上書きを保留します。';target.append(line);const b=document.createElement('button');b.type='button';b.textContent='この報告を最新検査で開き直す';b.disabled=busy||!!quickTask407;b.onclick=()=>{const r=o.feedback.find(x=>x.key===v.record.key);if(r)feedbackSelect13800(r);};target.append(b);$('comboRepairUndo13767').disabled=true;$('comboRepairAdd13767').disabled=true;$('comboRepairFrame13767').disabled=busy||!!quickTask407;$('comboFeedbackSave13767').disabled=true;$('comboFeedbackDownload13767').disabled=!o.feedback.length;return;}}
@@ -7864,6 +7939,7 @@ function comboRepairRender13767(){
   for(const e of feedbackMatch13800(feedbackLive13800(),r).nearby)btn(target,'現在の候補を別件で開く：'+e.issue.label,()=>feedbackSelect13800(r,e));
   $('comboRepairUndo13767').disabled=true;$('comboRepairAdd13767').disabled=true;$('comboRepairFrame13767').disabled=busy||!!quickTask407;$('comboFeedbackSave13767').disabled=busy||!!quickTask407;$('comboFeedbackDownload13767').disabled=!o.feedback.length;return;
  }
+ if(i.audioOverlap13809){const p=document.createElement('p');p.textContent='音声の反復候補を全て仮定として並べます。半倍テンポやSEの可能性が残り、選択候補は自動変更しません。';target.append(p);if(audioOverlapWarningCurrent13809(i)){for(const e of i.audioOverlap13809.evaluated){const line=document.createElement('div');line.textContent='BPM換算 '+e.rate.bpm.toFixed(1)+'（仮定周期範囲 '+(e.rate.min*1000).toFixed(1)+'〜'+(e.rate.max*1000).toFixed(1)+'ms/判定）：'+(e.result?e.result.consistent+'通り・ '+e.result.windows.length+'観測窓':'根拠不足・判定種別は保留');target.append(line);if(e.result)for(const w of e.result.windows.slice(0,6)){const d=document.createElement('div');d.className='small';d.textContent=w.from.toFixed(3)+'〜'+w.to.toFixed(3)+'秒／実測 +'+w.observed+'／1本の仮定 '+w.min+'〜'+w.max+(w.shortMax?'／短ノーツ寄与 '+w.shortMin+'〜'+w.shortMax:'');target.append(d);}}}else{const line=document.createElement('p');line.textContent='音声・設定・コンボが変わったため、現在の検査で選び直してください。';target.append(line);}}
  if(i.audioCross13808){const p=document.createElement('p');p.textContent='音声の反復候補とコンボの実測周期を別々に比較しました。音声のSEやテンポの細分があり得るため、判定種別や不足の確定はしません。';target.append(p);if(audioCadenceWarningCurrent13808(i)){const v=i.audioCross13808;for(const w of v.windows.slice(0,8)){const line=document.createElement('div');line.textContent=w.from.toFixed(2)+'〜'+w.to.toFixed(2)+'秒の音声：'+(w.withheld?'周期変化・明確な周期なしのため保留':w.candidates.map(c=>(c.period*1000).toFixed(1)+'ms→'+(c.expected*1000).toFixed(1)+'ms/判定、反復 '+c.pairs+'/'+c.eligible+(w.matching.some(x=>x.period===c.period)?'（参考整合）':'')).join('／'));target.append(line);} }else{const line=document.createElement('p');line.textContent='音声・設定・コンボが変わったため、現在の検査で選び直してください。';target.append(line);}}
  if(i.tempo13803){const w=document.createElement('p');w.className='small';w.textContent='手動で指定したBPM区間と連続した数値だけを照合。種類の自動変更はしません。';target.append(w);
   if(tempoWarningCurrent13803(i)){for(const win of i.tempo13803.windows.slice(0,12)){const line=document.createElement('div');line.textContent=win.from.toFixed(3)+'〜'+win.to.toFixed(3)+'秒：BPM '+win.bpm+'／実測 +'+win.observed+'／判定帯1本の目安 '+win.min+'〜'+win.max;target.append(line);btn(target,win.from.toFixed(3)+'秒：観測の開始',()=>{if(tempoWarningCurrent13803(i))revealVariableFrame13717(win.from);});btn(target,win.to.toFixed(3)+'秒：観測の終了',()=>{if(tempoWarningCurrent13803(i))revealVariableFrame13717(win.to);});}}
@@ -7978,7 +8054,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.8',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.9',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -8791,7 +8867,7 @@ function comboShow13765(){
  out.textContent+=' 独立ロングの中間判定周期 '+cadence.length+'区間（入力BPMとの差 '+cadence.filter(x=>x.disagrees).length+'区間'+(cadence.some(x=>x.sectioned13801)?'、局所の周期変化候補 '+cadence.filter(x=>x.sectioned13801).length+'区間・区間間は未確定':'')+'）。';for(const m of cadence.slice(0,40)){add({kind:'combo-cadence',q:m.q,from:m.from,to:m.to,label:m.from.toFixed(3)+'〜'+m.to.toFixed(3)+'秒：'+(m.sectioned13801?'独立した局所コンボ周期（変化候補） ':'独立したコンボ周期 ')+(m.period*1000).toFixed(1)+'ms・'+m.intervals+'間隔'+(m.sectioned13801&&[1,2,4].includes(opt.ticks)?'／'+opt.ticks+'判定/拍を仮定すると約'+(60/(m.period*opt.ticks)).toFixed(1)+'BPM':'')+(m.corroborated?'／安定前後の追加根拠 '+m.corroborated+'回':'')+(m.declared!==null?'／設定 '+(m.declared*1000).toFixed(1)+'ms':'')+(m.disagrees?'（⚠ BPM/中間判定の設定差・変化の可能性）':'（操作・BPM自体は未確定）')+'。自動変更なし'});}
  if(!busy&&tempo.requested&&tempo.ok){const part=comboTempoIssues13803(add,o.data,rows,scopes,tempo,opt);out.textContent+=' 区間BPMの独立帯照合 '+part.checked+'組・根拠不足 '+part.withheld+'組'+(part.unsupported?'・周期が読取範囲外 '+part.unsupported+'区間':'')+(part.truncated?'（上限到達）':'')+'。';const mixed=comboOverlapIssues13797(add,o.data,rows,scopes,0,{...opt,tempoRegions13804:tempo.regions},cadence);if(mixed.checked||mixed.withheld)out.textContent+=' 区間別BPMの重なり帯照合 '+mixed.checked+'組・根拠不足 '+mixed.withheld+'組'+(mixed.truncated?'（上限到達）':'')+'。';}
  if(!busy){const audioRef=comboAudioCadenceIssues13808(add,o.data,rows,cadence,opt);if(audioRef.total)out.textContent+=' 音声・コンボの参考照合 '+audioRef.total+'組（音声候補と整合 '+audioRef.matched+'組・SE等は未確定）。';}
- if(!busy&&!tempo.requested&&String($('comboBpm13765').value).trim()===''){const auto=comboAutoOverlapIssues13805(add,o.data,rows,scopes,cadence,opt);if(auto.attempted)out.textContent+=' 自動局所周期参考 '+auto.checked+'組／対象 '+auto.attempted+'組・根拠不足 '+(auto.attempted-auto.checked)+'組'+(auto.truncated?'（処理上限あり）':'')+'（前後の独立周期が一致する場合のみ）。';}
+ if(!busy&&!tempo.requested&&String($('comboBpm13765').value).trim()===''){const auto=comboAutoOverlapIssues13805(add,o.data,rows,scopes,cadence,opt);if(auto.attempted)out.textContent+=' 自動局所周期参考 '+auto.checked+'組／対象 '+auto.attempted+'組・根拠不足 '+(auto.attempted-auto.checked)+'組'+(auto.truncated?'（処理上限あり）':'')+'（前後の独立周期が一致する場合のみ）。';const audioGroups=comboAudioOverlapIssues13809(add,o.data,rows,scopes,opt,new Set(auto.out.map(m=>m.group[0])));if(audioGroups.attempted)out.textContent+=' 音声の全周期候補による参考照合 '+audioGroups.checked+'組／対象 '+audioGroups.attempted+'組・根拠不足 '+audioGroups.withheld+'組'+(audioGroups.truncated?'（上限あり）':'')+'（判定種別の確定はしない）。';}
  if(!busy&&!tempo.requested){const overlap=comboOverlapIssues13797(add,o.data,rows,scopes,bpm,opt,cadence);if(overlap.checked||overlap.withheld)out.textContent+=' 重なり帯の条件照合 '+overlap.checked+'組・根拠不足 '+overlap.withheld+'組'+(overlap.truncated?'（上限到達）':'')+'。コンボの組合せは候補として表示。';}
  const stronger=comboRibbonWindows13767(o.data,rows,scopes,bpm,opt);
  for(const m of stronger.slice(0,60)){const q=m.q,e=q.bandEvidence13737?.signature===guideFingerprint316(q)?q.bandEvidence13737.status:q.guideEvidence316?.signature===guideFingerprint316(q)?q.guideEvidence316.result.status:null;
