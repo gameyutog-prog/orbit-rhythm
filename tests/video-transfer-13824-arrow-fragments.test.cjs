@@ -1,0 +1,15 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8'),range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+const {wideArrowFragmentEvidence13824,wideArrowFragmentPairs13824,fragmentArrowCurrent13824,guideFingerprint316}=new Function(range('function wideArrowFragmentEvidence13824','\nfunction blindWideCurrent13817')+range('function guideShape316','\nfunction guideTargets316')+';return {wideArrowFragmentEvidence13824,wideArrowFragmentPairs13824,fragmentArrowCurrent13824,guideFingerprint316};')();
+const W=576,H=400,map={baseK:3.519,vp:41/720,judge:.709,clock:t=>t,inverse:t=>t},owner={time:6.575,x:1,w:11,d:0,dx:0,type:'goldFlick',selected:true},shape={wing:.20,rise:.12,apex:.36,tilt:0};
+const samples=[6.233333,6.25,6.283333,6.30,6.333333,6.35,6.383333,6.5,6.533333].map(t=>({time:t,scroll:t,arrow13821:{usable:true,broad:false,score:1,shape}}));
+const target={q:owner,virtual:owner,map,samples},q=(x,t=6.724,weak=true)=>({time:t,x,w:1,d:0,dx:0,type:'gold',selected:true,reviewed:false,visual224:{headCapWeak256:weak}});
+const left=q(3),right=q(10),other=q(0),arr=[owner,left,right,other],pairs=wideArrowFragmentPairs13824(target,arr,W,H);
+assert.equal(pairs.length,2);assert(pairs.every(a=>a.evidence.frames>=4));assert.equal(wideArrowFragmentPairs13824(target,[owner,left],W,H).length,0);
+assert.equal(wideArrowFragmentEvidence13824(target,q(3,6.86),W,H),null);assert.equal(wideArrowFragmentEvidence13824(target,q(3,6.724,false),W,H),null);assert.equal(wideArrowFragmentEvidence13824(target,other,W,H),null);
+assert.equal(wideArrowFragmentEvidence13824({...target,samples:samples.map(v=>({...v,arrow13821:{...v.arrow13821,broad:true}}))},left,W,H),null);
+assert.equal(wideArrowFragmentPairs13824(target,[owner,left,right,{...right}],W,H).length,0);
+owner.wideArrowReview13821={signature:guideFingerprint316(owner),result:{status:'independent-chevron'}};
+for(const [i,p] of pairs.entries())p.q.wideArrowFragment13824={signature:guideFingerprint316(p.q),owner:guideFingerprint316(owner),other:guideFingerprint316(pairs[1-i].q),evidence:p.evidence,autoCorrection:false};
+assert(fragmentArrowCurrent13824(left,arr));assert(fragmentArrowCurrent13824(right,arr));left.selected=false;assert(!fragmentArrowCurrent13824(left,arr));assert(fragmentArrowCurrent13824(right,arr));left.x++;assert(!fragmentArrowCurrent13824(right,arr));assert.equal(right.selected,true);
+assert(html.includes("o.issue.wideArrowFragment13824&&(o.issue.q!==q||action!=='unselect'"));assert(html.includes("元映像を確認してこの矢印断片を判定外へ"));console.log('two independently aligned chevron fragments, no single/ambiguous/flash/late match, targeted review-only and stale protection PASS');
