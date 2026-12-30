@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.8.5（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.8.6（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.5 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.6 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -7677,7 +7677,7 @@ function comboRepairSet13767(issue){
  o.issue=issue;$('comboFeedbackText13767').value='';$('comboRepairStatus13767').textContent='候補を確認してください。判定や形を推測では変更しません。';comboRepairRender13767();
 }
 function comboRepairAction13767(q,action,signature){
- const o=comboRepairOwner13767();if(!o?.issue||o.issue.historicalOnly13800||['rail-effect','dense-combo','short-hold-link','cross-ribbon','combo-group-range','combo-cadence','combo-ocr-check','combo-overlap'].includes(o.issue.kind)||busy||quickTask407||!$('rights').checked||!rows.includes(q)||JSON.stringify(q)!==signature||q.visual224?.choices232?.length||q.visual224?.ambiguous||!['select','guide','unselect'].includes(action))return false;
+ const o=comboRepairOwner13767();if(!o?.issue||o.issue.historicalOnly13800||!feedbackLinkCurrent13806(o.issue)||['rail-effect','dense-combo','short-hold-link','cross-ribbon','combo-group-range','combo-cadence','combo-ocr-check','combo-overlap'].includes(o.issue.kind)||busy||quickTask407||!$('rights').checked||!rows.includes(q)||JSON.stringify(q)!==signature||q.visual224?.choices232?.length||q.visual224?.ambiguous||!['select','guide','unselect'].includes(action))return false;
  if(!comboRepairCandidates13767(rows,o.issue).includes(q)&&o.issue.q!==q)return false;
  let proposed=JSON.parse(signature);const d=num('duration'),z=num('zero');
  try{
@@ -7710,9 +7710,10 @@ function comboRepairUndo13767(){
 function comboRepairRender13767(){
  const o=comboRepairOwner13767(),p=$('comboRepair13767'),target=$('comboRepairRows13767');if(!p||!target)return;
  p.hidden=!o?.issue;if(p.hidden)return;const i=o.issue;target.replaceChildren();
- const stale=i.tempo13803&&!tempoWarningCurrent13803(i)||i.overlap13797&&!comboOverlapIssueCurrent13797(i);
+ const stale=i.tempo13803&&!tempoWarningCurrent13803(i)||i.overlap13797&&!comboOverlapIssueCurrent13797(i)||!feedbackLinkCurrent13806(i);
  $('comboRepairSummary13767').textContent=stale?'以前の検査結果です。最新のBPM・譜面候補・コンボから再検査して選び直してください。':i.label+' ／ 候補を映像で確認し、必要なものだけ修正。コンボ差そのものはレーンや種類を決めません。';
- function btn(parent,label,fn,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled||busy||!!quickTask407;b.onclick=fn;parent.append(b);}
+ function btn(parent,label,fn,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled||busy||!!quickTask407;b.onclick=()=>{if(i.feedbackLink13806&&!feedbackLinkCurrent13806(i))return;fn();};parent.append(b);}
+ if(i.feedbackLink13806){const v=i.feedbackLink13806,previous=document.createElement('p'),current=document.createElement('p');previous.textContent='保存した当時の診断：'+v.previous;current.textContent='開いた時の最新診断：'+v.current;target.append(previous,current);if(!feedbackLinkCurrent13806(i)){const line=document.createElement('p');line.textContent='設定・候補・検査が変わりました。今回の警告としては未照合なので、修正と報告の上書きを保留します。';target.append(line);const b=document.createElement('button');b.type='button';b.textContent='この報告を最新検査で開き直す';b.disabled=busy||!!quickTask407;b.onclick=()=>{const r=o.feedback.find(x=>x.key===v.record.key);if(r)feedbackSelect13800(r);};target.append(b);$('comboRepairUndo13767').disabled=true;$('comboRepairAdd13767').disabled=true;$('comboRepairFrame13767').disabled=busy||!!quickTask407;$('comboFeedbackSave13767').disabled=true;$('comboFeedbackDownload13767').disabled=!o.feedback.length;return;}}
  if(i.historicalOnly13800){
   const r=i.historyRecord13800,p=document.createElement('p');p.textContent='過去の指摘。元動画の時刻確認・報告の編集のみ。警告が一致しなければ、最新解析から再確認してください。';target.append(p);
   for(const e of feedbackMatch13800(feedbackLive13800(),r).nearby)btn(target,'現在の候補を別件で開く：'+e.issue.label,()=>feedbackSelect13800(r,e));
@@ -7767,9 +7768,9 @@ function comboRepairRender13767(){
  $('comboFeedbackSave13767').disabled=busy||!!quickTask407;$('comboFeedbackDownload13767').disabled=!o.feedback.length;
 }
 $('comboRepairFrame13767').onclick=()=>{const i=comboRepairOwner13767()?.issue;if(i&&!busy&&!quickTask407)revealVariableFrame13717(Math.max(0,i.kind==='combo-overlap'?i.from:(i.from+i.to)/2));};
-$('comboRepairAdd13767').onclick=async()=>{const o=comboRepairOwner13767(),i=o?.issue;if(!i||i.historicalOnly13800||['rail-effect','dense-combo','short-hold-link','cross-ribbon','combo-group-range','combo-cadence','combo-ocr-check','combo-overlap'].includes(i.kind)||busy||quickTask407||!$('rights').checked||points[2].length!==2)return;open414('quickVideoDetail407');revealRecovery1391('frame');const ok=await runSeek(Math.max(0,(i.from+i.to)/2));if(ok&&o===comboRepairOwner13767()&&o.issue===i&&!i.historicalOnly13800&&!busy&&!quickTask407)$('addClick').click();};
+$('comboRepairAdd13767').onclick=async()=>{const o=comboRepairOwner13767(),i=o?.issue;if(!i||i.historicalOnly13800||!feedbackLinkCurrent13806(i)||['rail-effect','dense-combo','short-hold-link','cross-ribbon','combo-group-range','combo-cadence','combo-ocr-check','combo-overlap'].includes(i.kind)||busy||quickTask407||!$('rights').checked||points[2].length!==2)return;open414('quickVideoDetail407');revealRecovery1391('frame');const ok=await runSeek(Math.max(0,(i.from+i.to)/2));if(ok&&o===comboRepairOwner13767()&&o.issue===i&&!i.historicalOnly13800&&feedbackLinkCurrent13806(i)&&!busy&&!quickTask407)$('addClick').click();};
 $('comboRepairUndo13767').onclick=()=>comboRepairUndo13767();
-$('comboFeedbackSave13767').onclick=()=>{const o=comboRepairOwner13767(),i=o?.issue;if(!i||busy||quickTask407)return;const note=$('comboFeedbackText13767').value.trim().slice(0,1000),kind=$('comboFeedbackKind13767').value,key=i.feedbackKey||comboIssueKey13767(i);const record={key,from:i.from,to:i.to,kind,note,signal:i.kind,description:String(i.label||'').slice(0,500),at:new Date().toISOString()};const previous=o.feedback.findIndex(x=>x.key===key);if(previous>=0)o.feedback[previous]=record;else if(o.feedback.length<300)o.feedback.push(record);else {$('comboRepairStatus13767').textContent='報告は300件までです。先にダウンロードしてください。';return;}$('comboRepairStatus13767').textContent='この録画の検査報告に記録しました（'+o.feedback.length+'件）。外部に送信していません。';comboRepairRender13767();comboReportRender13773();};
+$('comboFeedbackSave13767').onclick=()=>{const o=comboRepairOwner13767(),i=o?.issue;if(!i||busy||quickTask407||!feedbackLinkCurrent13806(i))return;const note=$('comboFeedbackText13767').value.trim().slice(0,1000),kind=$('comboFeedbackKind13767').value,key=i.feedbackKey||comboIssueKey13767(i);const record={key,from:i.from,to:i.to,kind,note,signal:i.kind,description:String(i.label||'').slice(0,500),at:new Date().toISOString()};const previous=o.feedback.findIndex(x=>x.key===key);if(previous>=0)o.feedback[previous]=record;else if(o.feedback.length<300)o.feedback.push(record);else {$('comboRepairStatus13767').textContent='報告は300件までです。先にダウンロードしてください。';return;}$('comboRepairStatus13767').textContent='この録画の検査報告に記録しました（'+o.feedback.length+'件）。外部に送信していません。';comboRepairRender13767();comboReportRender13773();};
 // A feedback record is historical evidence, not a new diagnostic. It can
 // recover a live issue only after the same source was validated and the
 // current render independently emitted exactly one matching warning.
@@ -7780,17 +7781,35 @@ function feedbackMatch13800(entries,record){
  const nearby=valid.filter(e=>e.issue.from<=record.to+.30&&e.issue.to>=record.from-.30).sort((a,b)=>Math.abs(a.issue.from-record.from)+Math.abs(a.issue.to-record.to)-Math.abs(b.issue.from-record.from)-Math.abs(b.issue.to-record.to)).slice(0,5);
  return {exact:same.length===1?same[0]:null,nearby};
 }
-function feedbackLive13800(){
- const owner=comboOwner13765(),s=owner?.liveWarnings13800;
- return !busy&&!quickTask407&&$('rights').checked&&s&&s.file===file&&s.revision===revision&&s.data===owner.data&&s.mode===comboMode13766()&&s.bpm===Number($('comboBpm13765').value)&&s.opt===JSON.stringify(comboAuditOptions13766())&&s.rows===rows&&s.length===rows.length?s.entries:[];
+// A matched report identifies a current warning, not an unchanged finding.
+// Compare its saved description with the independently rebuilt live label;
+// lack of an exact warning is never evidence that the issue was fixed.
+function feedbackComparison13806(entries,record,ready=true){
+ if(!ready)return {state:'pending',previous:String(record?.description||'').slice(0,500),current:'',exact:null,nearby:[]};
+ const m=feedbackMatch13800(entries,record),previous=String(record?.description||'').slice(0,500),current=String(m.exact?.issue?.label||'').slice(0,500);
+ return {state:m.exact?(previous===current?'same':'changed'):m.nearby.length?'nearby':'not-found',previous,current,exact:m.exact,nearby:m.nearby};
 }
+function feedbackStatusText13806(state){
+ return {pending:'現在の検査待ち',same:'同じ対象・同じ診断表示',changed:'同じ対象・診断表示が変化',nearby:'近い警告あり・未一致','not-found':'一致なし・解決は未確定'}[state]||'現在の検査待ち';
+}
+function feedbackSnapshot13806(){
+ const owner=comboOwner13765(),s=owner?.liveWarnings13800;
+ return !busy&&!quickTask407&&$('rights').checked&&s&&s.file===file&&s.revision===revision&&s.data===owner.data&&s.mode===comboMode13766()&&s.bpm===Number($('comboBpm13765').value)&&s.opt===JSON.stringify(comboAuditOptions13766())&&s.rows===rows&&s.length===rows.length?s:null;
+}
+function feedbackLinkCurrent13806(i){
+ if(!i?.feedbackLink13806)return true;
+ const v=i.feedbackLink13806,s=feedbackSnapshot13806();if(!s?.ready13806)return false;
+ const m=feedbackComparison13806(s.entries,v.record,true);
+ return !!m.exact&&m.current===v.current&&String(m.exact.issue.label||'')===String(i.label||'')&&m.exact.issue.q===i.q&&(!i.q||rows.includes(i.q)&&i.q.time===m.exact.rowTime)&&comboIssueKey13767(m.exact.issue)===v.record.key;
+}
+function feedbackLive13800(){return feedbackSnapshot13806()?.entries||[];}
 function feedbackSelect13800(r,override=null){
  const o=comboRepairOwner13767();if(!o||busy||quickTask407||!$('rights').checked||!o.feedback.includes(r))return false;
  const active=feedbackLive13800(),m=feedbackMatch13800(active,r);if(override&&!active.includes(override))return false;const entry=override||m.exact;
- const exact=entry===m.exact&&!!entry;
+ const exact=entry===m.exact&&!!entry,comparison=feedbackComparison13806(active,r,!!feedbackSnapshot13806()?.ready13806);
  if(entry&&entry.key===comboIssueKey13767(entry.issue)&&(!entry.issue.q||rows.includes(entry.issue.q)&&entry.rowTime===entry.issue.q.time)){
-  comboRepairSet13767({...entry.issue,...(exact?{feedbackKey:r.key}:{})});
-  $('comboRepairStatus13767').textContent=(exact?'過去の報告と現在の検査が一致しました。':'現在の近い警告を別件として開きました。過去の報告とは同一と断定しません。')+' 修正は元映像を確認してから。';
+  comboRepairSet13767({...entry.issue,...(exact?{feedbackKey:r.key,feedbackLink13806:{record:{...r},previous:comparison.previous,current:String(entry.issue.label||'').slice(0,500)}}:{})});
+  $('comboRepairStatus13767').textContent=(exact?(comparison.state==='changed'?'同じ対象区間ですが、診断表示が変わりました。以前と現在の根拠を比較してください。':'過去の報告と現在の検査が一致しました。'):'現在の近い警告を別件として開きました。過去の報告とは同一と断定しません。')+' 修正は元映像を確認してから。';
   if(exact){$('comboFeedbackKind13767').value=r.kind;$('comboFeedbackText13767').value=r.note;}
   return true;
  }
@@ -7804,7 +7823,7 @@ function comboReportRender13773(){
  $('comboFeedbackImport13773').disabled=locked;$('comboFeedbackExport13773').disabled=locked||!o?.feedback.length;$('comboFeedbackCopy13773').disabled=locked||!o?.feedback.length;
  if($('comboFeedbackDownload13767'))$('comboFeedbackDownload13767').disabled=locked||!o?.feedback.length;
  if(!o?.feedback.length)return;
- for(const r of [...o.feedback].sort((a,b)=>a.from-b.from||a.to-b.to)){const b=document.createElement('button');b.type='button';b.disabled=locked;b.textContent=r.from.toFixed(3)+'秒：'+r.description+(r.note?' ／ '+r.note.slice(0,100):'');b.onclick=()=>{if(busy||quickTask407||o!==comboRepairOwner13767())return;feedbackSelect13800(r);};list.append(b);}
+ const snapshot=feedbackSnapshot13806();for(const r of [...o.feedback].sort((a,b)=>a.from-b.from||a.to-b.to)){const b=document.createElement('button');b.type='button';b.disabled=locked;const cmp=feedbackComparison13806(snapshot?.entries||[],r,!!snapshot?.ready13806);b.textContent='【'+feedbackStatusText13806(cmp.state)+'】 '+r.from.toFixed(3)+'秒：'+r.description+(r.note?' ／ '+r.note.slice(0,100):'');b.onclick=()=>{if(busy||quickTask407||o!==comboRepairOwner13767())return;feedbackSelect13800(r);};list.append(b);}
 }
 async function comboReportFingerprint13773(o,rev,progress){
  const check=p=>{if(o!==comboRepairOwner13767()||o.file!==file||rev!==revision||busy||quickTask407||!$('rights').checked)throw Error('動画・設定が変わったため中止しました。');if(progress)$('comboFeedbackStatus13773').textContent='元動画の指紋を照合中 '+Math.round(p*100)+'%';};
@@ -7813,7 +7832,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.5',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.6',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -8600,7 +8619,7 @@ function comboScoreIssues13767(add){
  const gaps=currentScoreGap13744();for(const g of gaps.slice(0,60))add({kind:'score-gap',from:g.start,to:g.end,label:g.start.toFixed(3)+'〜'+g.end.toFixed(3)+'秒：スコア画像 '+g.count+'変化／判定候補の説明不足（コンボ数不明・要確認）'});return gaps.length;
 }
 function comboShow13765(){
- const o=comboOwner13765(),out=$('comboResults13765'),list=$('comboWarnings13765');if(!out||!list)return;if(o)o.liveWarnings13800={file,revision,data:o.data,mode:comboMode13766(),bpm:Number($('comboBpm13765').value),opt:JSON.stringify(comboAuditOptions13766()),rows,length:rows.length,entries:[]};list.replaceChildren();comboRateText13766();comboRepairRender13767();comboReportRender13773();
+ const o=comboOwner13765(),out=$('comboResults13765'),list=$('comboWarnings13765');if(!out||!list)return;if(o)o.liveWarnings13800={file,revision,data:o.data,mode:comboMode13766(),bpm:Number($('comboBpm13765').value),opt:JSON.stringify(comboAuditOptions13766()),rows,length:rows.length,entries:[],ready13806:false};list.replaceChildren();let failed13806=false;try{comboRateText13766();comboRepairRender13767();
  const mode=comboMode13766(),confirmed=comboConfirmed13766(o),enabled=mode!=='off',scoreOnly=mode==='score';
  $('comboRead13765').disabled=busy||!enabled||scoreOnly||!confirmed||!$('rights').checked;
  $('comboSetupState13766').textContent=!enabled?'OFF':scoreOnly?'AUTO録画・スコアのみ':confirmed?(o?.data?'観測済み':'設定済み'):'数字の位置を指定';
@@ -8636,6 +8655,7 @@ function comboShow13765(){
  if(!busy){comboVisualEffects13771(add);comboFlashConfounds13772(add);comboShortLinks13774(add);const cross=comboCrossingIssues13776(add,scopes,groupedRange.out.filter(g=>!cadenceAggregateConflict13802(cadence,g.from,g.to)));out.textContent+=' 帯の分断・交差疑い '+cross.out.length+'件・片側端点の交差 '+(cross.openOut?.length??0)+'件（形状検査はコンボ総数と別'+(cross.truncated?'・上限到達':'')+'）。';}
  if(r.total>60){const p=document.createElement('p');p.textContent='先頭60件を表示（全 '+r.total+'件）。';list.append(p);}
  if(!busy&&coverage<60){const n=comboScoreIssues13767(add);if(n)out.textContent+=' コンボ不明とは別に、スコア画像変化の要確認 '+n+'件を表示。';}
+ }catch(error){failed13806=true;throw error;}finally{const snapshot=o?.liveWarnings13800;if(snapshot)snapshot.ready13806=!failed13806&&!busy&&!quickTask407&&comboMode13766()!=='off'&&comboScope13765().length>0;comboReportRender13773();if(comboMode13766()!=='off'&&comboRepairOwner13767()?.issue?.feedbackLink13806)comboRepairRender13767();}
 }
 function comboCapture13765(){
  const o=comboOwner13765();if(!o||busy||!video.videoWidth)return;
