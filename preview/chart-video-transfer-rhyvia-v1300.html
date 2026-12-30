@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.44（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.45（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1138,7 +1138,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.44</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.45</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -3186,6 +3186,52 @@ function validRasterWidth13743(q,e){
  return q.type==='tap'&&q.visual219?.palette==='white'&&r&&[r.observations,r.span,r.firstY,r.lastY,r.widthError,r.laneError,r.arrivalError,r.earlyCount,r.earlyWidth,r.earlyPixels,r.lateFill,r.imageWidth,r.imageHeight].every(Number.isFinite)&&Number.isInteger(r.observations)&&r.observations>=5&&r.observations<=q.frames&&r.span>=.095&&r.firstY>=.34&&r.firstY<=.45&&r.lastY>=.61&&r.widthError<=.30&&r.laneError<=.30&&r.arrivalError<=8&&r.earlyCount>=1&&r.earlyWidth>.30&&r.earlyWidth<=.75&&Math.abs(e.widthError-r.earlyWidth)<1e-6&&r.earlyPixels>=0&&r.earlyPixels<=5.5&&r.lateFill>=.75&&r.imageWidth<=720&&r.imageHeight<=540;
 }
 
+// A thin, separately moving gold plate can be visible THROUGH a green
+// hold/guide. The ordinary union detector merges it with the background
+// band. Use the original cap track's independent approaching observations;
+// contact behavior is still unconfirmed, and the recovered row starts OFF.
+function thinGoldEvidence13745(track,W,H,x,w,arrival,median){
+ const late=track.filter(q=>q.y/H>=.34&&q.y/H<=.70);if(track.length<10||late.length<5||late.at(-1).t-late[0].t<.095||late[0].y/H>.45||late.at(-1).y/H<.61)return null;
+ const widthError=Math.max(...late.map(q=>Math.abs(q.width-w))),laneError=Math.max(...late.map(q=>Math.abs(q.lane-x-w/2))),arrivalError=Math.max(...late.map(q=>Math.abs(arrival(q.t,q.y)-median)))*1000,fill=med212(late.map(q=>q.fill));
+ if(![widthError,laneError,arrivalError,fill].every(Number.isFinite)||widthError>.30||laneError>.30||arrivalError>10||fill<.75||track.some(q=>q.palette!=='gold'||q.arrow))return null;
+ return {observations:late.length,span:late.at(-1).t-late[0].t,widthError,laneError,arrivalError,fill,firstY:late[0].y/H,lastY:late.at(-1).y/H,notGroundTruth:true};
+}
+function recoverOppositeTrace13745(rows,caps,{start,end,fps,limited=false}={}){
+ const audit={eligible:0,opposite:0,added:0,blocked:0,ambiguous:0,limited:false};const out=[];
+ if(limited||!Array.isArray(rows)||!Array.isArray(caps)||rows.length>16000||caps.length>32000||![start,end,fps].every(Number.isFinite)||end<=start||fps<30){audit.limited=true;return {rows:out,audit};}
+ const overlap=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+ function shape(q,t){
+  if(!q.d)return {x:q.x,w:q.w};
+  const p=q.ribbonPath||q.visual224?.path||q.path,u=Math.max(0,Math.min(1,(t-q.time)/q.d));if(!Array.isArray(p)||p.length<2)return {x:q.x+(q.dx||0)*(.5-.5*Math.cos(Math.PI*u)),w:q.w};
+  let j=1;while(j<p.length-1&&p[j].u<u)j++;const a=p[j-1],b=p[j],f=(u-a.u)/Math.max(1e-7,b.u-a.u);return {x:a.x+(b.x-a.x)*f,w:a.w+(b.w-a.w)*f};
+ }
+ const green=q=>q.d>0&&(q.guideSweep316===true&&[2,3].includes(q.hue317)&&q.visibleFragment13743===true||['hold','tailFlick'].includes(q.type)&&!q.visual224?.ambiguous&&!q.visual224?.choices232?.length&&(q.visual224?.colors?.[2]??0)>=.65&&(q.visual224?.colors?.[1]??1)<=.15);
+ const valid=q=>q&&[q.time,q.x,q.w,q.d].every(Number.isFinite)&&q.d>=0&&q.x>=0&&q.w>=1&&q.x+q.w<=12;
+ if(!rows.every(valid)){audit.limited=true;return {rows:out,audit};}
+ let work=0;const candidates=[];
+ for(const q of caps){
+  const v=q?.visual219,e=v?.recovery13734,a=e?.thinGold13745;
+  if(!valid(q)||q.type!=='goldTrace'||q.d!==0||!Number.isInteger(q.x)||!Number.isInteger(q.w)||q.w<2||q.w>6||v?.palette!=='gold'||v.arrow!==false||!e||!a||![q.frames,v.widthRatio,v.thicknessRatio,v.appearanceY,v.lastY,v.modelMadMs,e.near,e.nearMadMs,e.maxGap,e.laneError,e.widthError,e.fill,e.arrowFrames,a.observations,a.span,a.widthError,a.laneError,a.arrivalError,a.fill,a.firstY,a.lastY].every(Number.isFinite)||q.frames<10||a.observations<5||a.span<.095||a.widthError>.30||a.laneError>.30||a.arrivalError>10||a.fill<.75||a.firstY<.34||a.firstY>.45||a.lastY<.61||e.near<2||e.nearMadMs>12||e.maxGap>.075||e.laneError>.65||e.widthError>1.4||e.fill<.75||e.arrowFrames||v.modelMadMs>8||Math.abs(v.widthRatio-q.w)>.20||v.thicknessRatio<.20||v.thicknessRatio>.59||v.appearanceY>.28||v.lastY<.61||q.time<start||q.time>=end)continue;
+  audit.eligible++;let opposite=false,blocked=false;
+  for(const r of rows){
+   if(++work>800000){audit.limited=true;return {rows:[],audit};}
+   if(r.time>q.time+.035||r.time+r.d<q.time-.035)continue;
+   const g=shape(r,q.time);if(!g||![g.x,g.w].every(Number.isFinite))continue;
+   if(overlap(g,q)<=.25)continue;
+   if(green(r)&&q.time>=r.time+.035&&q.time<=r.time+r.d-.035&&overlap(g,q)>=q.w*.80){opposite=true;continue;}
+   blocked=true;break;
+  }
+  if(blocked){audit.blocked++;continue;}if(!opposite)continue;
+  audit.opposite++;candidates.push(q);
+ }
+ const conflicts=new Set(),ordered=candidates.sort((a,b)=>a.time-b.time||a.x-b.x);
+ for(let i=0;i<ordered.length;i++)for(let j=i+1;j<ordered.length&&ordered[j].time-ordered[i].time<.035;j++){if(++work>800000){audit.limited=true;return {rows:[],audit};}if(overlap(ordered[i],ordered[j])>.25){conflicts.add(i);conflicts.add(j);}}
+ audit.ambiguous=conflicts.size;
+ for(let i=0;i<ordered.length;i++){if(conflicts.has(i))continue;const q=ordered[i];out.push({...q,selected:false,reviewed:false,reason:'緑色帯の上の独立した金色の薄い板を追跡（接触判定の種類は元譜面で確認・初期OFF）',oppositeTrace13745:{...q.visual219.recovery13734.thinGold13745,method:'independent-gold-cap-over-green',reviewRequired:true,notGroundTruth:true}});}
+ if(out.length>256||rows.length+out.length>16000){audit.limited=true;return {rows:[],audit};}
+ audit.added=out.length;return {rows:out,audit};
+}
+
 function recoverIndependentCaps13734(rows,caps,{start,end,fps,allowAuto=false,limited=false}={}){
  const audit={eligible:0,added:0,selected:0,reviewOnly:0,conflict:0,ambiguous:0,weak:0,limited:false};
  const empty=()=>({rows:[],audit});
@@ -3297,6 +3343,7 @@ function createMultiTracker219(W,H,profile=MULTI219,samplingFps=30,motionAudit=n
   const near=a.filter(q=>q.y/H>=.55),nearMadMs=near.length?Math.max(...near.map(q=>Math.abs(arrival(q.t,q.y)-p.median)))*1000:null;
   const recovery13734={near:near.length,nearMadMs,maxGap:Math.max(0,...a.slice(1).map((q,i)=>q.t-a[i].t)),laneError:Math.max(...a.map(q=>Math.abs(q.lane-x-w/2))),widthError:Math.max(...a.map(q=>Math.abs(q.width-w))),fill:med212(a.map(q=>q.fill)),arrowFrames:a.filter(q=>q.arrow===true).length};
   if(recovery13734.widthError>.30){const evidence=rasterWidthEvidence13743(a,W,H,x,w,arrival,p.median);if(evidence)Object.defineProperty(recovery13734,'rasterWidth13743',{value:evidence,enumerable:false});}
+  if(type==='goldTrace'){const evidence=thinGoldEvidence13745(a,W,H,x,w,arrival,p.median);if(evidence)Object.defineProperty(recovery13734,'thinGold13745',{value:evidence,enumerable:false});}
   return {time:ms(p.median),x,w,d:0,dx:0,dir:0,tailDir:0,type,reviewed:false,frames:a.length,reason:visual+'・個体追跡（要確認）',visual219:{category:visual,palette:a[0].palette,widthRatio:Math.round(width*1000)/1000,thicknessRatio:Math.round(thick*1000)/1000,arrow,appearanceY:Math.round(a[0].y/H*1000)/1000,lastY:Math.round(a.at(-1).y/H*1000)/1000,firstTime:ms(a[0].t),lastTime:ms(a.at(-1).t),modelMadMs:Math.round(p.mad*10000)/10,profileId:profile.id,recovery13734}};
  }
  function holdRow(a){
@@ -5697,7 +5744,7 @@ const tr=[0,1,2].map(()=>createTracker(fps)),white=method==='white'?createWhiteT
    let shapeResult279=null;if(shape279)try{shapeResult279=shape279.finish(m.rows);}catch(e){shapeResult279=null;}
    const shortHoldHead312=await refineShortHoldHeads312(m.rows,fps,reference,cache517);perf512.refineCache517={...cache517.stats};cache517.clear();perf512.extraMs+=performance.now()-extraBegin512;
    const recovered13734=recoverIndependentCaps13734([...m.rows,...rows],old.rawCaps13734,{start,end,fps,limited:old.limited,allowAuto:stats.actualUniquePts>=Math.max(8,total-stats.duplicatePts)&&!stats.approxPtsCount&&!stats.containerPtsCount&&!stats.ptsRejected13734&&!stats.containerMismatch266});
-   m.rows.push(...recovered13734.rows);m.rows.sort((a,b)=>a.time-b.time||a.x-b.x);stats.independentCaps13734=recovered13734.audit;
+   m.rows.push(...recovered13734.rows);const trace13745=recoverOppositeTrace13745([...m.rows,...rows],old.rawCaps13734,{start,end,fps,limited:old.limited});m.rows.push(...trace13745.rows);m.rows.sort((a,b)=>a.time-b.time||a.x-b.x);stats.independentCaps13734=recovered13734.audit;stats.oppositeTrace13745=trace13745.audit;
    for(const q of m.rows){if(q.type==='unknown')uncertain++;counts[q.type]=(counts[q.type]||0)+1;}
    scanDiagnostic={stats,shapeEvidence279:shapeResult279,shortHoldHead312,matches:[],unmatched:[],travelA:null,travelB:null,estimate:'time-lane accumulation',multi:{accepted:m.rows.length,withheld:Math.max(0,m.regions-m.rows.length),unknown:uncertain,limited:false,counts,decomposition:m.decomposition||null},scoreProxy:scoreProxyAudit212(m.rows.filter(q=>!q.d&&q.selected!==false),scoreProxy.finish()),scoreCoverage276:scoreCoverage276(m.rows,scoreProxy.finish()),stableScore278:scoreStable278?{...scoreStable278.finish(),start,end}:null};if(scanDiagnostic.stableScore278?.times)scanDiagnostic.scoreSignals13744={stable:scanDiagnostic.stableScore278.times,proxy:scoreProxy.finish()};
    const bandAdded13737=finishFixedBandAudit13737(fixedBand13737,m.rows,stats);if(stats.guideSweep13737)status('guideStatus316',reportFixedBandAudit13737(stats));scanResult=null;if(!m.rows.length&&!bandAdded13737.length){status('scanStatus','候補がありません。背景・解析範囲を確認してください。');return;}
@@ -7658,9 +7705,16 @@ function profileMap320(data,start,end,base=BASE_K320,zero=0,geometry={}){
 }
 // Unambiguous white cap tracks; the arithmetic models observed motion,
 // independent of note type or exact arrivals. Store only in memory.
+// A video can display the same exact cap on adjacent PTS (resampling/slow
+// playback). This is identity evidence only, never positive motion, a new
+// independent object, or permission to bridge an unsupported clock interval.
+function exactRepeatedCap13745(a,b,dt){
+ const x=a.q,y=b.q;
+ return dt<=.060&&(a.repeatRun??0)<2&&['y','lane','width','top','bottom','fill','thick'].every(k=>Number.isFinite(x[k])&&x[k]===y[k])&&x.palette===y.palette;
+}
 function createTrackClock320(W,H,start,end,count=5,base=BASE_K320,expanded=false){
  if(!Number.isInteger(count)||count<5||count>20||!Number.isFinite(W)||!Number.isFinite(H)||W<200||H<140||end<=start||end-start>300)throw Error('変速追跡の範囲が不正です。');
- const vp=41/720,judge=.709,tracks=[],times=[];let prev=[],id=0,limited=false;
+ const vp=41/720,judge=.709,tracks=[],times=[];let prev=[],id=0,limited=false,repeatAssociations13745=0;
  const qualifier=q=>q&&(expanded?['white','green','gold','pink'].includes(q.palette):q.palette==='white')&&[q.y,q.lane,q.width,q.fill,q.thick].every(Number.isFinite)&&q.y/H>=.13&&q.y/H<=.685&&q.width>=1&&q.width<=11.5&&q.fill>=.48&&q.thick>=.12&&q.thick<=1.35;
  function add(t,objects){
   if(!Number.isFinite(t)||t<start-.001||t>end+.001||times.length&&t<=times.at(-1)+.0003)return false;
@@ -7671,28 +7725,28 @@ function createTrackClock320(W,H,start,end,count=5,base=BASE_K320,expanded=false
   const dt=frame?t-times[frame-1]:0,matches=[];
   if(dt>=.009&&dt<=.13&&now.length<=200&&prev.length<=200){
    const ca=new Map(),cb=new Map();
-   prev.forEach((a,i)=>now.forEach((b,j)=>{const k=(b.z-a.z)/dt;if(a.q.palette!==b.q.palette||Math.abs(a.q.lane-b.q.lane)>.4||Math.abs(a.q.width-b.q.width)>.35||k<.35||k>18)return;matches.push({i,j,k});ca.set(i,(ca.get(i)||0)+1);cb.set(j,(cb.get(j)||0)+1);}));
-   for(const m of matches)if(ca.get(m.i)===1&&cb.get(m.j)===1)now[m.j].track=prev[m.i].track;
+   prev.forEach((a,i)=>now.forEach((b,j)=>{const k=(b.z-a.z)/dt,repeated=k===0&&exactRepeatedCap13745(a,b,dt);if(a.q.palette!==b.q.palette||Math.abs(a.q.lane-b.q.lane)>.4||Math.abs(a.q.width-b.q.width)>.35||k<.35&&!repeated||k>18)return;matches.push({i,j,k,repeated});ca.set(i,(ca.get(i)||0)+1);cb.set(j,(cb.get(j)||0)+1);}));
+   for(const m of matches)if(ca.get(m.i)===1&&cb.get(m.j)===1){const b=now[m.j],a=prev[m.i];b.track=a.track;if(m.repeated){b.repeatRun=(a.repeatRun??0)+1;repeatAssociations13745++;}}
   }
-  for(const b of now){if(!b.track){if(tracks.length>=32000){limited=true;break;}b.track={id:++id,samples:[]};tracks.push(b.track);}b.track.samples.push({frame,t,z:b.z,y:b.q.y/H});}
+  for(const b of now){if(!b.track){if(tracks.length>=32000){limited=true;break;}b.track={id:++id,samples:[]};tracks.push(b.track);}b.track.samples.push({frame,t,z:b.z,y:b.q.y/H,...(b.repeatRun?{repeat13745:true}:{})});}
   prev=now.filter(x=>x.track);return true;
  }
  function finish(geometry={}){
   const fittedVP=Number.isFinite(geometry.vp)&&geometry.vp>=.025&&geometry.vp<=.12?geometry.vp:vp;
   for(const tr of tracks)for(const a of tr.samples)a.z=Math.log((a.y-fittedVP)/(judge-fittedVP));
-  if(limited)return {status:'limited',map:null};const good=tracks.filter(tr=>tr.samples.length>=5&&tr.samples.at(-1).t-tr.samples[0].t>=.10),train=good.filter(g=>g.id%5!==0),holdout=good.filter(g=>g.id%5===0);
-  const links=Array.from({length:times.length},()=>[]),at=Array.from({length:times.length},()=>[]),validation=[];
+  if(limited)return {status:'limited',map:null};const good=tracks.filter(tr=>tr.samples.filter(v=>!v.repeat13745).length>=5&&tr.samples.at(-1).t-tr.samples[0].t>=.10),train=good.filter(g=>g.id%5!==0),holdout=good.filter(g=>g.id%5===0);
+  const links=Array.from({length:times.length},()=>[]),at=Array.from({length:times.length},()=>[]),validation=[],duplicateValidation13745=[];
   for(const tr of train){for(let j=0;j<tr.samples.length;j++){const a=tr.samples[j];at[a.frame].push({tr,z:a.z,y:a.y});if(j){const b=tr.samples[j-1];if(a.frame===b.frame+1)links[a.frame].push({delta:a.z-b.z,a:b.y,b:a.y});}}}
   const deltas=links.map((arr,i)=>{if(!i||!arr.length)return null;const vals=arr.map(x=>x.delta),m=median320(vals),dt=times[i]-times[i-1];if(dt>.13||m/dt<.35||m/dt>18)return null;
    const bad=vals.filter(x=>Math.abs(x-m)>Math.max(.022,.20*Math.abs(m))).length;return bad/vals.length>.35?null:m;});
   // No guessed intervals: choose longest contiguous training-supported range.
   let best=[0,0],lo=0;for(let i=1;i<=deltas.length;i++){if(i===deltas.length||deltas[i]===null){if(i-1-lo>best[1]-best[0])best=[lo,i-1];lo=i;}}
-  const [first,last]=best;if(last-first<30||times[last]-times[first]<1||holdout.length<5)return {status:'insufficient',map:null,tracks:good.length,train:train.length,holdout:holdout.length,support585:{frames:times.length?last-first+1:0,seconds:times.length?Math.max(0,times[last]-times[first]):0,requiredFrames:31,requiredSeconds:1,requiredHoldout:5}};
+  const [first,last]=best;if(last-first<30||times[last]-times[first]<1||holdout.length<5)return {status:'insufficient',map:null,tracks:good.length,train:train.length,holdout:holdout.length,support585:{frames:times.length?last-first+1:0,seconds:times.length?Math.max(0,times[last]-times[first]):0,requiredFrames:31,requiredSeconds:1,requiredHoldout:5},...(repeatAssociations13745?{repeatAssociations13745}:{})};
   const values=new Float64Array(times.length);for(let i=first+1;i<=last;i++)values[i]=values[i-1]+deltas[i];
   // Robust track-offset factorization. Frame clock is shared; observations
   // from held-out tracks are not used to fit or initialize it.
   for(let it=0;it<12;it++){
-   const offsets=new Map();for(const tr of train){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.length>=3)offsets.set(tr.id,median320(ss.map(s=>s.z-values[s.frame])));}
+   const offsets=new Map();for(const tr of train){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.filter(v=>!v.repeat13745).length>=3)offsets.set(tr.id,median320(ss.map(s=>s.z-values[s.frame])));}
    const next=values.slice();for(let i=first;i<=last;i++){const obs=at[i].filter(o=>offsets.has(o.tr.id));if(obs.length)next[i]=median320(obs.map(o=>o.z-offsets.get(o.tr.id)));}
    const origin=next[first];for(let i=first;i<=last;i++)next[i]-=origin;
    // Bound positive local motion; a negative pixel-scale step is not a
@@ -7702,10 +7756,10 @@ function createTrackClock320(W,H,start,end,count=5,base=BASE_K320,expanded=false
   }
   const startAt=times[first],endAt=times[last],knots=[];for(let i=first;i<=last;i++)knots.push({t:times[i],s:values[i]/base});
   const map=mapFromKnots320(knots,base,{vp:fittedVP});
-  for(const tr of holdout){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.length<5)continue;const off=median320(ss.map(s=>s.z-values[s.frame]));for(const s of ss){const target=(s.z-off)/base,t=map.inverse(target);if(t!==null)validation.push(Math.abs(t-s.t)*1000);}}
-  const sorted=validation.slice().sort((a,b)=>a-b),p90=sorted.length?sorted[Math.floor((sorted.length-1)*.9)]:null,mid=median320(sorted);
-  const ok=sorted.length>=40&&mid<=12&&p90<=30;
-  return {status:ok?'supported-partial':'rejected',map:ok?map:null,tracks:good.length,train:train.length,holdout:holdout.length,coverage:(endAt-startAt)/(end-start),observedStart:startAt,observedEnd:endAt,validation:{count:sorted.length,medianMs:mid,p90Ms:p90,maxMs:sorted.at(-1)??null},checkpointCount:count,automaticCorrection:false,notGroundTruth:true};
+  for(const tr of holdout){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.filter(v=>!v.repeat13745).length<5)continue;const off=median320(ss.map(s=>s.z-values[s.frame]));for(const s of ss){const target=(s.z-off)/base,t=map.inverse(target);if(t!==null)(s.repeat13745?duplicateValidation13745:validation).push(Math.abs(t-s.t)*1000);}}
+  const sorted=[...validation,...duplicateValidation13745].sort((a,b)=>a-b),p90=sorted.length?sorted[Math.floor((sorted.length-1)*.9)]:null,mid=median320(sorted);
+  const ok=validation.length>=40&&mid<=12&&p90<=30&&(!duplicateValidation13745.length||median320(validation)<=12&&validation.slice().sort((a,b)=>a-b)[Math.floor((validation.length-1)*.9)]<=30);
+  return {status:ok?'supported-partial':'rejected',map:ok?map:null,tracks:good.length,train:train.length,holdout:holdout.length,coverage:(endAt-startAt)/(end-start),observedStart:startAt,observedEnd:endAt,validation:{count:validation.length,medianMs:mid,p90Ms:p90,maxMs:sorted.at(-1)??null,...(duplicateValidation13745.length?{repeatedValidation13745:duplicateValidation13745.length}:{})},...(repeatAssociations13745?{repeatAssociations13745}:{}),checkpointCount:count,automaticCorrection:false,notGroundTruth:true};
  }
  return {add,finish};
 }
@@ -7832,7 +7886,7 @@ function createDualTrackClock320(W,H,start,end,count=5,base=BASE_K320){
   let compare=null;if(x&&y){const start=Math.max(x.start,y.start),end=Math.min(x.end,y.end),errors=[];
    for(let t=start;t+.35<=end;t+=.10){const p=x.clock(t+.35)-x.clock(t),q=y.clock(t+.35)-y.clock(t);errors.push(Math.abs(p-q)*1000);}
    if(errors.length){const sorted=errors.slice().sort((a,b)=>a-b);compare={windows:errors.length,p90ScrollMs:sorted[Math.floor(.9*(sorted.length-1))],maxScrollMs:sorted.at(-1)};if(compare.p90ScrollMs>40||compare.maxScrollMs>100)return {status:'stream-conflict',map:null,compare,streams:{white:{...a,map:null},all:{...b,map:null}}};}}
-  const chosen=x&&y?(a.coverage>=b.coverage?a:b):x?a:y?b:a;
+  const support=q=>q.support585?.seconds??(Number.isFinite(q.observedStart)&&Number.isFinite(q.observedEnd)?q.observedEnd-q.observedStart:0);const chosen=x&&y?(a.coverage>=b.coverage?a:b):x?a:y?b:support(b)>support(a)||support(b)===support(a)&&(b.holdout??0)>(a.holdout??0)?b:a;
   return {...chosen,stream:chosen===a?'white':'all',compare,streams:{white:{...a,map:null},all:{...b,map:null}}};
  }return {add,finish};
 }
@@ -7906,8 +7960,8 @@ function createVariableConverter320(map,W,H,bg,fps,scoreAudit13744=false){
  function finish(){if(pending519)throw Error('未処理フレームが残っています。');const legacy=M.finish(),r=T.finish(.4,legacy.rows),notes=prepareUnfoldRows225(r.rows),guide=combineGuideSweeps317(A.finish(notes),B.finish(notes),notes),pairAdvice1404=[],repeat1404=recoverRepeatWhite1380(notes,capObservations323,map,H,fps,pairAdvice1404);
   for(const p of pairAdvice1404)p.target.repeatWhitePairAdvice1404=p.advice;
   const base=[...notes,...guide.rows,...repeat1404],recovered13734=recoverIndependentCaps13734(base,legacy.rawCaps13734,{start:map.scrollStart,end:map.scrollEnd,fps,limited:legacy.limited});
-  const virtual=[...base,...recovered13734.rows];applyBandCapEvidence13737(virtual,capObservations323,H,map.baseK,map.vp,map.judge,false);applyPassiveStartEvidence1944(virtual,capObservations323,H,map.baseK,map.vp,map.judge,false);const mapped=remapRows320(virtual,map,map.start,map.end);
-  cadenceEvidence323(mapped.rows,capObservations323,map,H);specialGuard329(mapped.rows,capObservations323,map,H,fps);return {...mapped,virtual,capObservations323,meta:{...(score13744&&stable13744?{scoreSignals13744:{stable:stable13744.finish().times,proxy:score13744.finish()}}:{}),scanned,outside,independentCaps13734:recovered13734.audit,specialReview329:mapped.rows.filter(q=>q.specialReview329).length,cadenceReview323:mapped.rows.filter(q=>q.cadenceReview323?.status==='review').length,legacy:legacy.rows.length,guideCandidates:guide.rows.length,withheld:mapped.withheld.length,accepted:mapped.rows.length,clockStart:map.start,clockEnd:map.end,notGroundTruth:true,automaticCorrection:false}};
+  const trace13745=recoverOppositeTrace13745([...base,...recovered13734.rows],legacy.rawCaps13734,{start:map.scrollStart,end:map.scrollEnd,fps,limited:legacy.limited}),virtual=[...base,...recovered13734.rows,...trace13745.rows];applyBandCapEvidence13737(virtual,capObservations323,H,map.baseK,map.vp,map.judge,false);applyPassiveStartEvidence1944(virtual,capObservations323,H,map.baseK,map.vp,map.judge,false);const mapped=remapRows320(virtual,map,map.start,map.end);
+  cadenceEvidence323(mapped.rows,capObservations323,map,H);specialGuard329(mapped.rows,capObservations323,map,H,fps);return {...mapped,virtual,capObservations323,meta:{...(score13744&&stable13744?{scoreSignals13744:{stable:stable13744.finish().times,proxy:score13744.finish()}}:{}),scanned,outside,independentCaps13734:recovered13734.audit,oppositeTrace13745:trace13745.audit,specialReview329:mapped.rows.filter(q=>q.specialReview329).length,cadenceReview323:mapped.rows.filter(q=>q.cadenceReview323?.status==='review').length,legacy:legacy.rows.length,guideCandidates:guide.rows.length,withheld:mapped.withheld.length,accepted:mapped.rows.length,clockStart:map.start,clockEnd:map.end,notGroundTruth:true,automaticCorrection:false}};
  }
  return {push,finish,beginFrame519,commitFrame519};
 }
@@ -8019,7 +8073,7 @@ if(typeof module==='object')module.exports.extendObservedMap320=extendObservedMa
 
 function createIslandTrackClock324(W,H,start,end,count=5,base=BASE_K320,expanded=false,inputVP589=41/720){
  if(!Number.isInteger(count)||count<5||count>20||!Number.isFinite(W)||!Number.isFinite(H)||W<200||H<140||end<=start||end-start>300)throw Error('変速追跡の範囲が不正です。');
- const vp=Number.isFinite(inputVP589)&&inputVP589>=.025&&inputVP589<=.12?inputVP589:41/720,judge=.709,tracks=[],times=[];let prev=[],id=0,limited=false;
+ const vp=Number.isFinite(inputVP589)&&inputVP589>=.025&&inputVP589<=.12?inputVP589:41/720,judge=.709,tracks=[],times=[];let prev=[],id=0,limited=false,repeatAssociations13745=0;
  const qualifier=q=>q&&(expanded?['white','green','gold','pink'].includes(q.palette):q.palette==='white')&&[q.y,q.lane,q.width,q.fill,q.thick].every(Number.isFinite)&&q.y/H>=.13&&q.y/H<=.685&&q.width>=1&&q.width<=11.5&&q.fill>=.48&&q.thick>=.12&&q.thick<=1.35;
  function add(t,objects){
   if(!Number.isFinite(t)||t<start-.001||t>end+.001||times.length&&t<=times.at(-1)+.0003)return false;
@@ -8030,16 +8084,16 @@ function createIslandTrackClock324(W,H,start,end,count=5,base=BASE_K320,expanded
   const dt=frame?t-times[frame-1]:0,matches=[];
   if(dt>=.009&&dt<=.13&&now.length<=200&&prev.length<=200){
    const ca=new Map(),cb=new Map();
-   prev.forEach((a,i)=>now.forEach((b,j)=>{const k=(b.z-a.z)/dt;if(a.q.palette!==b.q.palette||Math.abs(a.q.lane-b.q.lane)>.4||Math.abs(a.q.width-b.q.width)>.35||k<.35||k>18)return;matches.push({i,j,k});ca.set(i,(ca.get(i)||0)+1);cb.set(j,(cb.get(j)||0)+1);}));
-   for(const m of matches)if(ca.get(m.i)===1&&cb.get(m.j)===1)now[m.j].track=prev[m.i].track;
+   prev.forEach((a,i)=>now.forEach((b,j)=>{const k=(b.z-a.z)/dt,repeated=k===0&&exactRepeatedCap13745(a,b,dt);if(a.q.palette!==b.q.palette||Math.abs(a.q.lane-b.q.lane)>.4||Math.abs(a.q.width-b.q.width)>.35||k<.35&&!repeated||k>18)return;matches.push({i,j,k,repeated});ca.set(i,(ca.get(i)||0)+1);cb.set(j,(cb.get(j)||0)+1);}));
+   for(const m of matches)if(ca.get(m.i)===1&&cb.get(m.j)===1){const b=now[m.j],a=prev[m.i];b.track=a.track;if(m.repeated){b.repeatRun=(a.repeatRun??0)+1;repeatAssociations13745++;}}
   }
-  for(const b of now){if(!b.track){if(tracks.length>=32000){limited=true;break;}b.track={id:++id,samples:[]};tracks.push(b.track);}b.track.samples.push({frame,t,z:b.z,y:b.q.y/H});}
+  for(const b of now){if(!b.track){if(tracks.length>=32000){limited=true;break;}b.track={id:++id,samples:[]};tracks.push(b.track);}b.track.samples.push({frame,t,z:b.z,y:b.q.y/H,...(b.repeatRun?{repeat13745:true}:{})});}
   prev=now.filter(x=>x.track);return true;
  }
  function finish(geometry={}){
   const fittedVP=Number.isFinite(geometry.vp)&&geometry.vp>=.025&&geometry.vp<=.12?geometry.vp:vp;
   for(const tr of tracks)for(const a of tr.samples)a.z=Math.log((a.y-fittedVP)/(judge-fittedVP));
-  if(limited)return {status:'limited',map:null};const good=tracks.filter(tr=>tr.samples.length>=4&&tr.samples.at(-1).t-tr.samples[0].t>=.065),train=good.filter(g=>g.id%5!==0),holdout=good.filter(g=>g.id%5===0);
+  if(limited)return {status:'limited',map:null};const good=tracks.filter(tr=>tr.samples.filter(v=>!v.repeat13745).length>=4&&tr.samples.at(-1).t-tr.samples[0].t>=.065),train=good.filter(g=>g.id%5!==0),holdout=good.filter(g=>g.id%5===0);
   const links=Array.from({length:times.length},()=>[]),at=Array.from({length:times.length},()=>[]),validation=[];
   for(const tr of train){for(let j=0;j<tr.samples.length;j++){const a=tr.samples[j];at[a.frame].push({tr,z:a.z,y:a.y});if(j){const b=tr.samples[j-1];if(a.frame===b.frame+1)links[a.frame].push({delta:a.z-b.z,a:b.y,b:a.y});}}}
   const deltas=links.map((arr,i)=>{if(!i||!arr.length)return null;const vals=arr.map(x=>x.delta),m=median320(vals),dt=times[i]-times[i-1];if(dt>.13||m/dt<.35||m/dt>18)return null;
@@ -8048,14 +8102,14 @@ function createIslandTrackClock324(W,H,start,end,count=5,base=BASE_K320,expanded
   const runs=[];let lo=0;for(let i=1;i<=deltas.length;i++){if(i===deltas.length||deltas[i]===null){if(i-1-lo>=8&&times[i-1]-times[lo]>=.35)runs.push([lo,i-1]);lo=i;}}
   const resultLimit=128,limitedRuns=Math.max(0,runs.length-resultLimit),chosenRuns=runs.sort((a,b)=>(times[b[1]]-times[b[0]])-(times[a[1]]-times[a[0]])).slice(0,resultLimit).sort((a,b)=>a[0]-b[0]),results=[];
   for(const [first,last] of chosenRuns){
-  const involvedTrain=train.filter(tr=>tr.samples[0].frame<=last&&tr.samples.at(-1).frame>=first&&tr.samples.filter(s=>s.frame>=first&&s.frame<=last).length>=3),involvedHold=holdout.filter(tr=>tr.samples[0].frame<=last&&tr.samples.at(-1).frame>=first&&tr.samples.filter(s=>s.frame>=first&&s.frame<=last).length>=4);
+  const involvedTrain=train.filter(tr=>tr.samples[0].frame<=last&&tr.samples.at(-1).frame>=first&&tr.samples.filter(s=>s.frame>=first&&s.frame<=last&&!s.repeat13745).length>=3),involvedHold=holdout.filter(tr=>tr.samples[0].frame<=last&&tr.samples.at(-1).frame>=first&&tr.samples.filter(s=>s.frame>=first&&s.frame<=last&&!s.repeat13745).length>=4);
   if(involvedTrain.length<3||involvedHold.length<2)continue;
-  const validation=[];
+  const validation=[],duplicateValidation13745=[];
   const values=new Float64Array(times.length);for(let i=first+1;i<=last;i++)values[i]=values[i-1]+deltas[i];
   // Robust track-offset factorization. Frame clock is shared; observations
   // from held-out tracks are not used to fit or initialize it.
   for(let it=0;it<12;it++){
-   const offsets=new Map();for(const tr of involvedTrain){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.length>=3)offsets.set(tr.id,median320(ss.map(s=>s.z-values[s.frame])));}
+   const offsets=new Map();for(const tr of involvedTrain){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.filter(v=>!v.repeat13745).length>=3)offsets.set(tr.id,median320(ss.map(s=>s.z-values[s.frame])));}
    const next=values.slice();for(let i=first;i<=last;i++){const obs=at[i].filter(o=>offsets.has(o.tr.id));if(obs.length)next[i]=median320(obs.map(o=>o.z-offsets.get(o.tr.id)));}
    const origin=next[first];for(let i=first;i<=last;i++)next[i]-=origin;
    // Bound positive local motion; a negative pixel-scale step is not a
@@ -8065,12 +8119,12 @@ function createIslandTrackClock324(W,H,start,end,count=5,base=BASE_K320,expanded
   }
   const startAt=times[first],endAt=times[last],knots=[];for(let i=first;i<=last;i++)knots.push({t:times[i],s:values[i]/base});
   const map=mapFromKnots320(knots,base,{vp:fittedVP});
-  for(const tr of involvedHold){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.length<4)continue;const off=median320(ss.map(s=>s.z-values[s.frame]));for(const s of ss){const target=(s.z-off)/base,t=map.inverse(target);if(t!==null)validation.push(Math.abs(t-s.t)*1000);}}
-  const sorted=validation.slice().sort((a,b)=>a-b),p90=sorted.length?sorted[Math.floor((sorted.length-1)*.9)]:null,mid=median320(sorted);
-  const ok=sorted.length>=12&&mid<=6&&p90<=12;
-  results.push({status:ok?'supported':'rejected',map:ok?map:null,tracks:involvedTrain.length+involvedHold.length,train:involvedTrain.length,holdout:involvedHold.length,coverage:(endAt-startAt)/(end-start),observedStart:startAt,observedEnd:endAt,validation:{count:sorted.length,medianMs:mid,p90Ms:p90,maxMs:sorted.at(-1)??null}});
+  for(const tr of involvedHold){const ss=tr.samples.filter(s=>s.frame>=first&&s.frame<=last);if(ss.filter(v=>!v.repeat13745).length<4)continue;const off=median320(ss.map(s=>s.z-values[s.frame]));for(const s of ss){const target=(s.z-off)/base,t=map.inverse(target);if(t!==null)(s.repeat13745?duplicateValidation13745:validation).push(Math.abs(t-s.t)*1000);}}
+  const sorted=[...validation,...duplicateValidation13745].sort((a,b)=>a-b),p90=sorted.length?sorted[Math.floor((sorted.length-1)*.9)]:null,mid=median320(sorted);
+  const ok=validation.length>=12&&mid<=6&&p90<=12&&(!duplicateValidation13745.length||median320(validation)<=6&&validation.slice().sort((a,b)=>a-b)[Math.floor((validation.length-1)*.9)]<=12);
+  results.push({status:ok?'supported':'rejected',map:ok?map:null,tracks:involvedTrain.length+involvedHold.length,train:involvedTrain.length,holdout:involvedHold.length,coverage:(endAt-startAt)/(end-start),observedStart:startAt,observedEnd:endAt,validation:{count:validation.length,medianMs:mid,p90Ms:p90,maxMs:sorted.at(-1)??null,...(duplicateValidation13745.length?{repeatedValidation13745:duplicateValidation13745.length}:{})}});
   }
-  return {status:results.some(r=>r.map)?'supported-islands':'insufficient',islands:results,limitedRuns,tracks:good.length,train:train.length,holdout:holdout.length,notGroundTruth:true,automaticCorrection:false};
+  return {status:results.some(r=>r.map)?'supported-islands':'insufficient',islands:results,limitedRuns,tracks:good.length,train:train.length,holdout:holdout.length,...(repeatAssociations13745?{repeatAssociations13745}:{}),notGroundTruth:true,automaticCorrection:false};
  }
  return {add,finish};
 }
@@ -8101,7 +8155,7 @@ function geometryReplay589(maxFrames=16000,maxObjects=180000){
  return {add(t,o){if(limited)return false;const caps=o?.caps??[],ribbons=o?.ribbons??[];
   if(!Number.isFinite(t)||!Array.isArray(caps)||!Array.isArray(ribbons))return false;
   if(rows.length>=maxFrames||total+caps.length+ribbons.length>maxObjects){limited=true;rows=[];total=0;return false;}
-  rows.push({t,o:{caps:caps.map(q=>({palette:q.palette,y:q.y,lane:q.lane,width:q.width,fill:q.fill,thick:q.thick,area:q.area})),ribbons:ribbons.map(q=>({palette:q.palette,top:q.top,bottom:q.bottom,topLane:q.topLane,bottomLane:q.bottomLane}))}});total+=caps.length+ribbons.length;return true;
+  rows.push({t,o:{caps:caps.map(q=>({palette:q.palette,y:q.y,lane:q.lane,width:q.width,fill:q.fill,thick:q.thick,area:q.area,top:q.top,bottom:q.bottom})),ribbons:ribbons.map(q=>({palette:q.palette,top:q.top,bottom:q.bottom,topLane:q.topLane,bottomLane:q.bottomLane}))}});total+=caps.length+ribbons.length;return true;
  },snapshot:()=>({rows,limited,total}),clear:()=>{rows=[];total=0;}};
 }
 // Maximise the length of whole, independent, non-overlapping measured
