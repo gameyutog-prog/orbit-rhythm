@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.62（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.63（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -360,7 +360,8 @@ body[data-stage619="2"] .flowP619.p1{animation-delay:0s}
 body[data-stage619="2"] .flowP619.p2{animation-delay:-.45s}
 body[data-stage619="2"] .flowP619.p3{animation-delay:-.9s}
 @media(prefers-reduced-motion:reduce){.flowP619{animation:none!important;opacity:0}}
-body[data-public-transfer] :is(#quickPlay407,#autoStart217,#engineTest264,#autoStop217,#trialPack273,#fixtureLoad265,#fixtureCompare265,#fixturePack270,#fixturePackPlay273,#fixtureCross297,#fixtureLearn305,#fixtureWide300,a[href="./chart-video-transfer-visual-trial372-legacy"],a[href="./chart-import-isolated-trial?build=77c0100"],a[href="chart-maker-speed-trial313.html"]){display:none!important}
+body[data-public-transfer] :is(#engineTest264,#trialPack273,#fixtureLoad265,#fixtureCompare265,#fixturePack270,#fixturePackPlay273,#fixtureCross297,#fixtureLearn305,#fixtureWide300,a[href="./chart-video-transfer-visual-trial372-legacy"],a[href="./chart-import-isolated-trial?build=77c0100"],a[href="chart-maker-speed-trial313.html"]){display:none!important}
+#quickCompletion13763[hidden],#preparedDownload13763[hidden]{display:none!important}#preparedDownload13763:not([hidden]){display:inline-block;padding:10px;border:1px solid currentColor;border-radius:6px}
 </style>
 <style id="rhyviaStudioTheme673">
 /* RHYVIA studio / paper system + editorial entry motion.
@@ -1138,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.62 統合検証版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：変速譜面作成で分類済みフレームを再利用し、画素計算を削減します。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.63 統合検証版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：変速譜面作成で分類済みフレームを再利用し、画素計算を削減します。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -1162,7 +1163,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 <div id="quickState407" data-stage="waiting" role="status" aria-live="polite"><div class="studioScan617" aria-hidden="true"><div class="studioScanTrack617"><span></span><span></span><span></span><i></i></div><b>RHYVIA SIGNAL</b></div><div class="quickStatusHead409"><strong id="quickStatusTitle407">録画を選択してください</strong><button id="quickCancel407" type="button" hidden>解析を中止</button></div><progress id="quickProgress407" max="1" value="0" hidden></progress><p id="quickStatusText407">使用許可を確認してから、MP4などのファイルを選びます。</p><p class="small" id="quickElapsed464" role="status" hidden></p><button type="button" id="quickPerfCopy13739" hidden>速度の測定結果をコピー</button><p class="small" id="quickEstimate464"></p><section id="studioLive745" hidden aria-label="解析の最新ログ" aria-live="off"><header><span>LIVE / 読み取り状況</span><output id="studioPercent745">—</output></header><div id="studioDetail745"></div><div id="studioLane745" aria-hidden="true"><small>頭部形状の位置目安・最大3件</small><div id="studioLaneRows745"></div></div><ol id="studioLog745" aria-live="off"></ol></section><div id="quickCoverage587" hidden><strong>速度の確認済み範囲</strong><div id="quickCoverageBar587" role="img" aria-label="速度の確認済み範囲" style="height:14px;border:1px solid #776b9b;border-radius:7px;background:#45405a;margin:8px 0"></div><p class="small" id="quickCoverageText587"></p></div><details id="perfDetail512" hidden><summary>処理時間の内訳（診断）</summary><p id="perfText512" class="small"></p><small>CPUの使用率を固定する設定ではありません。映像デコード待ちと並列分類を分けて測ります。解析速度・精度設定は変えていません。</small></details>
 <div class="quickMetrics407" id="quickMetrics407" hidden><div><small>候補</small><b id="quickTotal407">0</b></div><div><small>再生できる</small><b id="quickPlayable407">0</b></div><div><small>保存時の未確認</small><b id="quickReview407">0</b></div></div><p id="quickSpeed407" class="small"></p><button id="motionDetail415" type="button" hidden>速度の検査結果・再解析</button></div>
 <section id="quickRange559" hidden aria-label="長い録画の範囲選択"><h3>5分を超える録画</h3><p>遊びたい部分だけを選ぶと、音声と譜面の範囲を同時に設定できます。元動画は変更しません。選んだ範囲外のノーツは作成しません。先頭・末尾は必ずAUTOで確認してください。</p><div class="row"><label>開始（動画の秒数）<input id="rangeStart559" type="number" min="0" step=".001" inputmode="decimal"></label><label>終了（動画の秒数）<input id="rangeEnd559" type="number" min="0" step=".001" inputmode="decimal"></label><button id="rangeApply559" type="button">この範囲で作る</button></div><p id="rangeStatus559" class="small" role="status"></p></section>
-<div id="next414" class="next414" hidden><strong>ここを押せば進みます</strong><p id="nextText414"></p><button id="nextButton414" type="button" class="primary">録画を選ぶ</button><p id="quickSimpleHint510" class="small" hidden></p><button id="quickDownload513" type="button" onclick="$('quickSave407').click()" hidden>ダウンロードを再試行</button><button id="quickRestoreFixed601" type="button" hidden>一定速度の候補へ戻す</button><button id="quickScanSettings557" type="button" hidden>読み取り設定を確認</button><button id="quickAudio523" type="button" hidden>音声の準備・確認</button><button id="quickEnd543" type="button" hidden>曲の終了位置を確認・変更</button><button id="quickReviewOptional510" type="button" onclick="openOptionalReview1371()" hidden>ノーツの漏れ・ズレを直す（必要な場合だけ）</button><details id="quickCheck493"><summary>詳しい検査・再生条件</summary><button id="nextDiagnose414" type="button" hidden>読み取り・形式の検査</button><button id="quickVisual417" type="button" hidden>元動画との違いを検査</button><div id="auditShort417" hidden><strong>優先して確認する区間</strong><p id="auditSummary417"></p><div id="auditWindows417"></div></div><div class="quickInputs407"><label class="toggle"><input id="autoReviewed217" type="checkbox">目視確認済みだけ再生（通常OFF・保存条件は別）</label></div><button id="quickDraft420" type="button" disabled>下書きを保存（あとで修正）</button></details></div><details id="quickActionsMore507" hidden><summary>ほかの操作（試遊・確認・保存）</summary><div class="quickActions407" id="quickActions493" hidden><button id="quickReviewBtn407" type="button" disabled>問題・候補を確認</button><button id="quickPlay407" type="button" disabled>▶ AUTOで試遊</button><button id="quickSave407" type="button" disabled>曲＋譜面を保存</button></div></details>
+<div id="next414" class="next414" hidden><strong>ここを押せば進みます</strong><p id="nextText414"></p><button id="nextButton414" type="button" class="primary">録画を選ぶ</button><p id="quickSimpleHint510" class="small" hidden></p><div id="quickCompletion13763" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" id="directAuto13763">▶ AUTO確認（簡易）</button><button type="button" id="directSave13763">曲＋譜面をダウンロード</button><button type="button" id="directJson13763">譜面JSONのみ</button><button type="button" id="directDraft13763">下書き保存</button><a id="preparedDownload13763" hidden>準備済みファイルを直接ダウンロード</a></div><button id="quickDownload513" type="button" onclick="$('quickSave407').click()" hidden>ダウンロードを再試行</button><button id="quickRestoreFixed601" type="button" hidden>一定速度の候補へ戻す</button><button id="quickScanSettings557" type="button" hidden>読み取り設定を確認</button><button id="quickAudio523" type="button" hidden>音声の準備・確認</button><button id="quickEnd543" type="button" hidden>曲の終了位置を確認・変更</button><button id="quickReviewOptional510" type="button" onclick="openOptionalReview1371()" hidden>ノーツの漏れ・ズレを直す（必要な場合だけ）</button><details id="quickCheck493"><summary>詳しい検査・再生条件</summary><button id="nextDiagnose414" type="button" hidden>読み取り・形式の検査</button><button id="quickVisual417" type="button" hidden>元動画との違いを検査</button><div id="auditShort417" hidden><strong>優先して確認する区間</strong><p id="auditSummary417"></p><div id="auditWindows417"></div></div><div class="quickInputs407"><label class="toggle"><input id="autoReviewed217" type="checkbox">目視確認済みだけ再生（通常OFF・保存条件は別）</label></div><button id="quickDraft420" type="button" disabled>下書きを保存（あとで修正）</button></details></div><details id="quickActionsMore507" hidden><summary>ほかの操作（試遊・確認・保存）</summary><div class="quickActions407" id="quickActions493" hidden><button id="quickReviewBtn407" type="button" disabled>問題・候補を確認</button><button id="quickPlay407" type="button" disabled>▶ AUTOで試遊</button><button id="quickSave407" type="button" disabled>曲＋譜面を保存</button></div></details>
 <p id="quickActionMessage407" role="status" class="small" hidden></p><p class="small">独立試験版（ローカル解析・書き出し専用）。自動認識は見える範囲のみ。判定不能・範囲外などは試遊から除外されます。保存前に確認してください。</p>
 </div></div></section><details id="quickReviewDetail407" class="quickAdvanced407"><summary>候補を確認・修正（必要に応じて）</summary><section><h2>必要な候補だけ直す</h2><button type="button" class="back510" onclick="backToQuick510()">‹ 次の操作に戻る</button><div class="next414"><strong>迷ったら表示中の候補を順番に確認</strong><p>読み取りが不明な候補は「優先確認」で絞れます。漏れ・ズレを直す場合は全候補を表示します。下のボタンで1件ずつ元映像を確認できます。直さなくてよければ次の操作に戻ってください。</p><details><summary>表示範囲・時刻を変更（任意）</summary><div class="row"><label>表示範囲<select id="reviewFilter414"><option value="priority" selected>優先確認（不明・要再検査）</option><option value="excluded">使用しない・本編対象外</option><option value="unreviewed">目視未確認</option><option value="all">全候補</option></select></label><label>動画時刻（秒）<input id="reviewTime414" type="number" min="0" step="1" placeholder="全区間"></label><button id="reviewReset414" type="button">すべて表示</button></div></details><p id="reviewCount414" role="status"></p><button id="reviewStart459" type="button" disabled>優先候補を順番に確認　›</button><p id="reviewQueueList459" class="small" role="status"></p><p class="small">表示条件だけを変更し、使用チェックや保存内容は変更しません。</p></div><p>上・中間・判定線が一致した候補だけを追加。手動入力もできます。長押しの始点・終点・曲線、フリック方向などは必ず確認してください。曲線ロングは観測した形を保持します。重なりや分類が不明なものは要確認のままです。</p>
 <details><summary>詳細編集：手動追加・下書き・一括操作</summary><div class="row"><button id="add">現在フレームに手動ノーツを追加</button><button id="addClick">判定線の位置をクリックして追加</button><button id="reviewAll">選択候補を目視確認済みにする</button><button id="clearRows">全候補削除</button><button id="exportDraft">下書き保存</button><label>下書き読込<input id="draft" type="file" accept=".json"></label></div></details>
@@ -6503,7 +6504,20 @@ if($('provisional232'))$('provisional232').onclick=provisionalAll232;
 $('add').onclick=()=>{if(file&&!busy&&rows.length<16000){rows.push({time:ms(video.currentTime),x:5,w:2,type:'tap',d:0,dx:0,dir:0,tailDir:0,reviewed:false,reason:'手動入力'});render();}};
 $('reviewAll').onclick=()=>{if(!busy&&rows.some(q=>q.selected!==false)&&confirm('選択した候補を動画と照らして確認しましたか？')){rows.filter(q=>q.selected!==false).forEach(q=>q.reviewed=true);render();}};
 $('clearRows').onclick=()=>{if(!busy&&confirm('現在の候補だけを削除します。')){rows=[];render();}};
-function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+
+let preparedDownload13763=null;
+function clearPreparedDownload13763(){
+ const p=preparedDownload13763;preparedDownload13763=null;
+ if(p)URL.revokeObjectURL(p.url);
+ const a=$('preparedDownload13763');if(a){a.hidden=true;a.removeAttribute('href');a.removeAttribute('download');}
+}
+function download(blob,name,keep=false){
+ const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;
+ if(keep){clearPreparedDownload13763();const link=$('preparedDownload13763');preparedDownload13763={url:u,file,revision,zero:num('zero'),duration:num('duration')};link.href=u;link.download=name;link.hidden=false;}
+ try{a.style.display='none';document.body.append(a);a.click();}finally{a.remove();if(!keep)setTimeout(()=>URL.revokeObjectURL(u),30000);}
+}
+$('preparedDownload13763').onclick=e=>{const p=preparedDownload13763;if(!p||p.file!==file||p.revision!==revision||p.zero!==num('zero')||p.duration!==num('duration')||!$('rights').checked||busy||quickTask407){e.preventDefault();clearPreparedDownload13763();status('exportStatus','条件が変わったため、もう一度保存を押してください。');}};
+
 $('exportDraft').onclick=()=>download(new Blob([JSON.stringify({format:'orbit-video-draft-v1',videoDuration:video.duration,frameSize:[canvas.width,canvas.height],zero:num('zero'),duration:num('duration'),sourceK:sourceK242,title:$('packTitle223')?.value||'',rows,points,samples})],{type:'application/json'}),'orbit-video-draft.json');
 function applyLegacyDraft1406(d,size,check1406){try{if(size>5000000||d.format!=='orbit-video-draft-v1'||!Array.isArray(d.rows)||d.rows.length>16000||!d.rows.every(q=>q&&TYPES.includes(q.type)&&['time','x','w','d','dx','dir','tailDir'].every(k=>Number.isFinite(q[k]))))throw Error('下書き形式が異なります。');if(file&&Math.abs(d.videoDuration-video.duration)>.12)throw Error('別の録画です。');if(rows.length&&!confirm('現在の候補を下書きに置換しますか？'))return;check1406();if(typeof resetVariable320==='function')resetVariable320();rows=d.rows.map(q=>({...q,selected:q.guideOnly316===true?false:q.selected!==false,reviewed:false,...(passiveMarked1944(q)?{passiveConfirmed1944:{confirmed:false,signature:null,fromDraft:true}}:{})}));set('zero',d.zero);set('duration',d.duration);durationManual243=true;clearEstimate243=null;$('useClear243').disabled=true;sourceK242=Number.isFinite(d.sourceK)&&d.sourceK>=1.2&&d.sourceK<=10?d.sourceK:3.519;set('sourceK242',sourceK242);sourceMotionEstimate242=null;$('useMotion242').disabled=true;if(typeof d.title==='string'&&$('packTitle223'))set('packTitle223',d.title.slice(0,80));if(file&&Array.isArray(d.frameSize)&&d.frameSize[0]===canvas.width&&d.frameSize[1]===canvas.height&&Array.isArray(d.points)&&d.points.length===3&&d.points.every(a=>Array.isArray(a)&&a.length<=2&&a.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<canvas.width&&p.y>=0&&p.y<canvas.height))&&Array.isArray(d.samples)&&d.samples.length===3&&d.samples.every(a=>Array.isArray(a)&&a.length<=24&&a.every(q=>TYPES.includes(q.type)&&[q.r,q.g,q.b].every(v=>Number.isFinite(v)&&v>=0&&v<=255)))){points=d.points;samples=d.samples;renderSamples();draw();}invalidateAudio();render();}catch(err){status('summary',err.message)}}
 function exportSelected218(d,z){rejectLegacyPassive1944(rows);if(rows.some(q=>q.variableSource320)&&!confirm('譜面のみJSONは速度演出を保持できません。判定時刻だけ書き出しますか？'))return null;if(rows.some(q=>q.variableSource320?.partial||q.variableSource320?.extrapolated)&&!confirm('この変速譜面は観測範囲の部分変換です。全曲の完全譜面ではありません。部分譜面を出力しますか？'))return null;if(rows.some(q=>q.guideOnly316===true)&&!confirm('ガイドの演出は旧譜面JSONに対応していません。判定ノーツだけを出力しますか？ ガイド帯は下書きに保存してください。'))return null;const selected=rows.filter(q=>q.selected!==false&&q.guideOnly316!==true);if(!selected.length)throw Error('出力する候補を選択してください。');const events=finalizeRows(selected.map(q=>({...q,reviewed:true})),d,z);if(selected.some(q=>!q.reviewed)&&!confirm('選択した '+selected.length+' 件を出力します。目視未確認の候補が含まれます。よろしいですか？'))return null;return events;}
@@ -6564,7 +6578,7 @@ function confirmExport1377(message){
  return accepted;
 }
 async function exportPack223(request513=null){
- if(busy)return false;
+ if(busy)return false;clearPreparedDownload13763();
  const automatic513=request513?.auto513===true&&workflowAutoMode513()&&request513.file===file&&request513.revision===revision&&$('rights').checked;
  if(request513?.auto513===true&&!automatic513)return false;
  try{
@@ -6589,7 +6603,7 @@ async function exportPack223(request513=null){
   const notes=a.notes.map(({unreviewed,index,...n})=>n),named=new File([audioFile],title+'.wav',{type:audioFile.type,lastModified:audioFile.lastModified});
   const p=await makePack(named,d,notes);exportAudit=await verifyPack211(p);const envelope=speed?await makeVisualPack321(p,guides,speed,d):guides.length?await makeGuidePack316(p,guides,d):null;
   if(cancelled||revision!==ver||file!==source523||num('zero')!==z||num('duration')!==d||!$('rights').checked||(automatic513&&!workflowAutoMode513()))throw Error('保存を中止しました。');
-  if(speed){download(envelope,title+'.orbitvisualpack');status('exportStatus','保存開始：'+title+'.orbitvisualpack ／ '+notes.length+'判定ノーツ＋'+guides.length+'ガイド＋'+speed.segments.length+'速度区間。創作譜面321で読み込めます。通常本編未対応。');return true;}if(envelope){download(envelope,title+'.orbitguidepack');status('exportStatus','保存開始：'+title+'.orbitguidepack ／ '+notes.length+'判定ノーツ＋'+guides.length+'本の非判定ガイド。試験316から読み込めます。既存の通常本編には未対応。');return true;}download(p,title+'.orbitpack');const extended=notes.some(n=>n.ribbonPath||n.traceFlick||n.tailGold||Object.hasOwn(n,'holdTicks'));status('exportStatus','ダウンロードを開始：'+title+'.orbitpack ／ 音声＋固定MASTER '+notes.length+'ノーツ ／ '+(p.size/1048576).toFixed(1)+'MB。'+(extended?'曲線・特殊ノーツ・手動中間点を含む検証版形式です。現行の通常本編では非対応の場合があります。試験プレイで確認してください。':'通常形式として本編へ取り込めます。'));return true;
+  if(speed){download(envelope,title+'.orbitvisualpack',true);status('exportStatus','保存開始：'+title+'.orbitvisualpack ／ '+notes.length+'判定ノーツ＋'+guides.length+'ガイド＋'+speed.segments.length+'速度区間。創作譜面321で読み込めます。通常本編未対応。');return true;}if(envelope){download(envelope,title+'.orbitguidepack',true);status('exportStatus','保存開始：'+title+'.orbitguidepack ／ '+notes.length+'判定ノーツ＋'+guides.length+'本の非判定ガイド。試験316から読み込めます。既存の通常本編には未対応。');return true;}download(p,title+'.orbitpack',true);const extended=notes.some(n=>n.ribbonPath||n.traceFlick||n.tailGold||Object.hasOwn(n,'holdTicks'));status('exportStatus','ダウンロードを開始：'+title+'.orbitpack ／ 音声＋固定MASTER '+notes.length+'ノーツ ／ '+(p.size/1048576).toFixed(1)+'MB。'+(extended?'曲線・特殊ノーツ・手動中間点を含む検証版形式です。現行の通常本編では非対応の場合があります。試験プレイで確認してください。':'通常形式として本編へ取り込めます。'));return true;
  }catch(e){exportAudit={ok:false,tried:true};logIssue('pack-export',e);status('exportStatus',e.message)}finally{setBusy(false);queueDiagnostics()}
 }
 // The detailed buttons use the same save implementation but also need
@@ -6823,6 +6837,70 @@ async function scanVariableMotion313(start,end,fps,reference,priorRetry13757=nul
 // Full ORBIT game iframe; no separate Canvas renderer.
 let autoState217=null,quickPreview510=null;
 const autoDialog372=$('autoPlayerDialog372');
+
+let localAuto13763=null;
+function localAutoFrame13763(ctx,notes,t){
+ const W=480,H=640,hit=548,lead=1.65,cell=W/12,y=time=>hit-(time-t)*hit/lead;
+ ctx.fillStyle='#101523';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#34435b';ctx.lineWidth=1;
+ for(let i=0;i<=12;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,hit);ctx.stroke();}
+ ctx.fillStyle='#f4f8ff';ctx.fillRect(0,hit, W,3);
+ for(const n of notes){
+  if(n.t>t+lead)break;if(n.t+n.d<t-.14)continue;
+  const color=n.gold?'#ffc758':n.f||n.traceFlick?'#fe80bc':n.d?'#63dfb1':'#6dcaff';
+  if(n.d>0){
+   const path=n.ribbonPath?.length?n.ribbonPath.map(p=>({t:n.t+p.u*n.d,x:p.x,w:p.w})):null;
+   const pts=path&&path.every(p=>[p.t,p.x,p.w].every(Number.isFinite))?path:Array.from({length:17},(_,i)=>({t:n.t+n.d*i/16,x:n.x+n.dx*(.5-.5*Math.cos(Math.PI*i/16)),w:n.w}));
+   ctx.fillStyle=color;ctx.globalAlpha=.38;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x*cell,y(p.t)):ctx.moveTo(p.x*cell,y(p.t)));for(let i=pts.length-1;i>=0;i--)ctx.lineTo((pts[i].x+pts[i].w)*cell,y(pts[i].t));ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+   ctx.fillStyle=n.tailGold?'#ffc758':color;const tail=pts.at(-1);ctx.fillRect(tail.x*cell+2,y(n.t+n.d)-5,tail.w*cell-4,10);
+  }
+  ctx.fillStyle=color;ctx.fillRect(n.x*cell+2,y(n.t)-6,n.w*cell-4,12);
+  if(n.f||n.traceFlick){ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.save();ctx.translate((n.x+n.w/2)*cell,y(n.t)-16);ctx.rotate((n.dir||0)*Math.PI/180);ctx.fillText('↑',0,5);ctx.restore();}
+ }
+}
+function stopLocalAuto13763(message){
+ const s=localAuto13763;if(!s)return false;localAuto13763=null;
+ cancelAnimationFrame(s.raf);s.media.pause();s.media.removeAttribute('src');s.media.load();URL.revokeObjectURL(s.url);s.panel.remove();
+ if(autoDialog372.open)autoDialog372.close();$('autoPlayerTitle372').textContent='RHYVIA · プレイ画面（試遊）';
+ if(quickAction407==='preview'){quickPreview510=null;quickAction407='previewError';}
+ status('autoStatus217',message||'簡易AUTO確認を終了しました。');queueQuick407();return true;
+}
+function startLocalAuto13763(){
+ if(busy||quickTask407||quickLoading409)return false;
+ autoStop217();
+ try{
+  rights();const d=num('duration'),z=num('zero'),source=file,rev=revision;
+  if(!source||!Number.isFinite(d)||d<=0||d>3600||!Number.isFinite(z)||z<0||z+d>video.duration+.002)throw Error('録画と曲範囲を確認してください。');
+  const a=autoCandidates217(rows,d,z,$('autoReviewed217').checked);
+  if(!a.notes.length)throw Error('再生可能な候補がありません。再生条件・候補を確認してください。');
+  const panel=document.createElement('div');panel.style.cssText='display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;gap:8px;overflow:auto';
+  const c=document.createElement('canvas');c.width=480;c.height=640;c.style.cssText='min-height:0;max-height:77%;width:auto;max-width:100%;object-fit:contain;background:#101523';
+  const ctx=c.getContext('2d');if(!ctx)throw Error('描画を初期化できません。');
+  const controls=document.createElement('div');controls.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:8px';
+  const play=document.createElement('button'),pause=document.createElement('button'),restart=document.createElement('button'),save=document.createElement('button'),clock=document.createElement('span');
+  play.textContent='▶ 再生';pause.textContent='一時停止';restart.textContent='最初から';save.textContent='閉じて保存';controls.append(play,pause,restart,save,clock);
+  const media=document.createElement('video');media.preload='metadata';media.playsInline=true;media.style.display='none';
+  const useAudio=validAudio223(z,d),offset=useAudio?0:z,u=URL.createObjectURL(useAudio?audioFile:source);
+  const s=localAuto13763={media,url:u,panel,raf:0,started:false,ready:false,done:false};
+  const current=()=>localAuto13763===s&&file===source&&revision===rev&&$('rights').checked&&num('zero')===z&&num('duration')===d;
+  const report=message=>{if(current())status('autoStatus217',message);};
+  const render=()=>{if(!current()){if(localAuto13763===s)stopLocalAuto13763('元動画または条件が変更されました。');return;}
+   const t=Math.max(0,Math.min(d,media.currentTime-offset));localAutoFrame13763(ctx,a.notes,t);clock.textContent=t.toFixed(2)+' / '+d.toFixed(2)+' 秒';
+   if(t>=d-.001&&!s.done&&s.started){s.done=true;media.pause();report('簡易AUTOが曲の終了位置に到達しました。必要なら保存してください。');}
+   s.raf=requestAnimationFrame(render);
+  };
+  const start=async(reset=false)=>{if(!current()||!s.ready)return;if(reset||s.done){media.currentTime=offset;s.done=false;}try{await media.play();}catch(e){report('再生を開始できませんでした。「再生」を押して再試行してください。'+safeError(e));}};
+  media.addEventListener('loadedmetadata',()=>{if(!current())return;if(!Number.isFinite(media.duration)||offset+d>media.duration+.03){report('音声の長さが曲範囲と一致しません。');return;}media.currentTime=offset;s.ready=true;play.disabled=false;restart.disabled=false;start();},{once:true});
+  media.addEventListener('playing',()=>{if(!current())return;s.started=true;quickAction407='play';quickPreview510=null;report('簡易AUTO再生中：'+a.notes.length+'ノーツ。本編判定・速度演出とは独立しています。');queueQuick407();});
+  media.addEventListener('error',()=>{if(!current())return;report('ローカル音声を再生できません。音声抽出・動画形式を確認してください。');if(!s.started){quickAction407='previewError';queueQuick407();}});
+  media.addEventListener('ended',()=>{if(!current())return;if(media.currentTime-offset>=d-.03){s.done=true;report('簡易AUTOが終了しました。');}else report('音声が曲終了位置より先に終了しました。');});
+  play.disabled=restart.disabled=true;play.onclick=()=>start();pause.onclick=()=>{if(current())media.pause();};restart.onclick=()=>start(true);
+  save.onclick=()=>{if(current()){stopLocalAuto13763();$('quickSave407').click();}};
+  panel.append(c,controls,media);$('autoFrameHost218').replaceChildren(panel);$('audioPreview').pause();
+  $('autoPlayerTitle372').textContent='RHYVIA · 簡易AUTO確認（本編判定なし）';quickAction407='preview';status('autoStatus217','ローカル動画／音声を準備中… 曲線・速度演出の完全再現ではありません。');showAutoDialog372(a.notes,d);media.src=u;render();queueQuick407();return true;
+ }catch(e){if(localAuto13763)stopLocalAuto13763();quickAction407='previewError';status('autoStatus217',safeError(e));queueQuick407();return false;}
+}
+
 function showAutoDialog372(notes,d){
  const first=notes.length?notes[0].t:null;
  $('autoFirst372').textContent=Number.isFinite(first)?'最初のノーツ：曲開始から '+first.toFixed(2)+' 秒 ／ 譜面 '+notes.length+'件／曲 '+d.toFixed(2)+' 秒。開始直後はノーツが流れない場合があります。':'';
@@ -6833,6 +6911,7 @@ new MutationObserver(()=>{if(autoDialog372.open)$('autoPlayerStatus372').textCon
 $('autoClose372').onclick=()=>autoStop217();
 autoDialog372.addEventListener('cancel',e=>{e.preventDefault();autoStop217();});
 function autoStop217(message='本編プレビューを停止しました。'){
+ if(stopLocalAuto13763(message))return;
  if(!autoState217){if(autoDialog372.open)autoDialog372.close();return;}const s=autoState217;autoState217=null;if(quickPreview510?.ticket===s.ticket&&quickAction407==='preview'){quickPreview510=null;quickAction407='previewError';}
  clearTimeout(s.timeout);try{s.frame.contentWindow?.postMessage({type:'orbit-video-parent-218',ticket:s.ticket,kind:'stop'},'*')}catch{}
  s.frame.remove();if(autoDialog372.open)autoDialog372.close();status('autoStatus217',message);
@@ -6862,7 +6941,7 @@ function engineFixture264(){
 }
 async function startEmbedded264(synthetic=false,savedPack=null){
  if(!synthetic&&!savedPack&&passiveSelected1944(rows)||savedPack?.events?.some(n=>n.passiveStart===true)){status('autoStatus217','接触開始ロングを含む譜面はこの内蔵AUTOでは試遊できません。専用JSONを対応するパス付き本編で開いてください。');return false;}
- if(document.body.dataset.publicTransfer==="true"){status("autoStatus217","公開版は譜面書き出しのみ対応します。");return;}
+ if(document.body.dataset.publicTransfer==="true"){return !synthetic&&!savedPack?startLocalAuto13763():false;}
  if(busy)return;autoStop217();if($('autoInclude220'))$('autoInclude220').hidden=true;let attempt=null;
  try{
   let d,z,a,why='',notes,media,sourceZero,guides=[],scrollSpeed=null,feature={judgement:'precision1',extended:true,trace:true};
@@ -6908,7 +6987,7 @@ window.addEventListener('message',e=>{
 $('autoStop217').onclick=()=>autoStop217();
 $('autoReviewed217').onchange=()=>{if($('autoInclude220'))$('autoInclude220').hidden=true;autoStop217('確認済み条件を変更したため、本編を閉じました。');};
 if($('autoInclude220'))$('autoInclude220').onclick=()=>{if(busy)return;$('autoReviewed217').checked=false;$('autoInclude220').hidden=true;return $('autoStart217').onclick();};
-$('rights').onchange=()=>{if(!$('rights').checked)autoStop217('使用許可の確認が解除されました。')};
+$('rights').onchange=()=>{if(!$('rights').checked){clearPreparedDownload13763();autoStop217('使用許可の確認が解除されました。')}};
 $('audioPreview').addEventListener('play',()=>autoStop217('音声試聴に切り替えました。'));
 window.addEventListener('pagehide',()=>autoStop217());
 
@@ -12659,8 +12738,9 @@ function restoreFixedBackup601(){
 
 function workflowAutoMode513(){return $('workflowAuto513')?.checked===true;}
 function markQuickChanged571(previewOnly=false){
+ if(!previewOnly)clearPreparedDownload13763();
  if(previewOnly&&['save','saveError'].includes(quickAction407))return false;
- if(!['play','preview','previewError','save','saveError'].includes(quickAction407))return false;
+ if(!['play','preview','previewError','save','saveError','json'].includes(quickAction407))return false;
  quickPreview510=null;quickAction407='modified';
  if(typeof queueQuick407==='function')queueQuick407();return true;
 }
@@ -12922,7 +13002,7 @@ function syncQuickTime464(active,stage){
 }
 if(typeof document==='object'&&$('quickPerfCopy13739'))$('quickPerfCopy13739').onclick=async()=>{
  const p=currentQuickPerf13739();if(!p||busy)return;
- const text='RHYVIA Transfer Studio 1.3.7.62 速度計測\n'+quickPerfSummary13739(p)+'\n'+scanPerfText512(p)+'\nCPU並列: '+(navigator.hardwareConcurrency||'不明')+'／映像解析サイズ '+canvas.width+'×'+canvas.height+'／現在の設定（実行開始時と異なる場合あり）：'+gpuMode13738()+'／デコード '+selectedDecodeMode13741()+'／速度モデル '+$('sourceMotionModel313')?.value+'／CPU・GPU使用率は未測定';
+ const text='RHYVIA Transfer Studio 1.3.7.63 速度計測\n'+quickPerfSummary13739(p)+'\n'+scanPerfText512(p)+'\nCPU並列: '+(navigator.hardwareConcurrency||'不明')+'／映像解析サイズ '+canvas.width+'×'+canvas.height+'／現在の設定（実行開始時と異なる場合あり）：'+gpuMode13738()+'／デコード '+selectedDecodeMode13741()+'／速度モデル '+$('sourceMotionModel313')?.value+'／CPU・GPU使用率は未測定';
  try{await navigator.clipboard.writeText(text);$('quickPerfCopy13739').textContent='測定結果をコピーしました';}
  catch(e){$('quickPerfCopy13739').textContent='コピーできません。詳細の計測ログを確認してください。';}
 };
@@ -12996,7 +13076,7 @@ function quickRefresh407(){
  $('quickScan407').disabled=active||!scan;$('quickCancel407').hidden=!busy&&!quickTask407;$('quickCancel407').disabled=!busy&&!quickTask407;
  $('quickPlay407').disabled=active||!$('rights').checked||!playable;$('quickSave407').disabled=active||!$('rights').checked||!savePlayable;$('quickDraft420').disabled=active||!$('rights').checked||!rows.length;$('quickReviewBtn407').disabled=active||!rows.length;
  const m=sourceMotionEstimate242;const recommend=active?'':m?.reliable?formatMotion415(m):m?'速度の実測フレームが不足。変更は推奨しません。':'';$('quickSpeed407').textContent=recommend||(active?'':rows.length&&variableMode313()?'時間変速モデル：未観測区間や速度の根拠は詳細設定で確認してください。':'');$('motionDetail415').hidden=active||!m;
- const action=$('quickActionMessage407');action.hidden=!quickAction407;action.textContent=['play','preview','previewError'].includes(quickAction407)?$('autoStatus217').textContent:['save','saveError'].includes(quickAction407)?$('exportStatus').textContent:quickAction407==='audio'?$('audioStatus').textContent:quickAction407==='modified'?'候補または保存条件が変わりました。現在の内容は未確認・未保存です。もう一度AUTOまたは保存を行ってください。':'';if(quickAction407==='play')step=4;if(quickAction407==='save')step=5;refreshNext414({active,phase,title,gate,playable,savePlayable,issueDetail414});const defer631=!!active&&$('quickReviewDetail407')?.open!==true&&$('quickVideoDetail407')?.open!==true;
+ const action=$('quickActionMessage407');action.hidden=!quickAction407;action.textContent=['play','preview','previewError'].includes(quickAction407)?$('autoStatus217').textContent:['save','saveError','json'].includes(quickAction407)?$('exportStatus').textContent:quickAction407==='audio'?$('audioStatus').textContent:quickAction407==='modified'?'候補または保存条件が変わりました。現在の内容は未確認・未保存です。もう一度AUTOまたは保存を行ってください。':'';if(quickAction407==='play')step=4;if(quickAction407==='save')step=5;refreshNext414({active,phase,title,gate,playable,savePlayable,issueDetail414});const defer631=!!active&&$('quickReviewDetail407')?.open!==true&&$('quickVideoDetail407')?.open!==true;
  const sharedQueue629=reviewFilterApply414(reasons525,defer631);refreshAudit417(active);if(!defer631)refreshReview420(sharedQueue629);refreshSimpleFlow493({active,phase,step,playable,savePlayable,excluded,saveUnreviewed});
  for(const card of document.querySelectorAll('[data-step407]'))card.dataset.active=String(Number(card.dataset.step407)===step);
  if(typeof studioRefresh617==='function')studioRefresh617({active,phase,step,playable,savePlayable,hasFile:!!file,action:nextAction414});
@@ -13018,7 +13098,7 @@ function refreshSimpleFlow493({active,phase,step,playable,savePlayable,excluded=
  if(ready){
   const scopeHint1401=previewSaveHint1401(playable,savePlayable);
   hint.textContent='解析結果：試遊 '+playable+'件／保存 '+savePlayable+'件／保存対象の目視未確認 '+saveUnreviewed+'件／試遊対象外 '+excluded+'件。'+(playable?'自動認識は完全一致ではありません。試遊して、必要な箇所だけ修正してください。':'再生できる候補がありません。下の次の操作から原因を確認できます。')+(scopeHint1401?' '+scopeHint1401:'');
-  if(nextAction414==='play'){$('nextButton414').textContent='AUTOで再生して確認';$('nextText414').textContent='難しい設定は不要です。開いた本編で「AUTOで再生」を押し、ノーツが流れるか確認しましょう。';}
+  if(nextAction414==='play'){$('nextButton414').textContent='AUTOで再生して確認';$('nextText414').textContent='難しい設定は不要です。ローカル音声で簡易AUTO確認を開きます。本編の判定・変速演出の完全再現ではありません。';}
   // A failed audio preparation leaves the candidates playable on paper, but
   // the embedded player did not open. Make the existing recovery route clear.
   if(nextAction414==='play'&&quickAction407==='audio'&&/^抽出できません：/.test($('audioStatus').textContent)){
@@ -13049,6 +13129,8 @@ function refreshSimpleFlow493({active,phase,step,playable,savePlayable,excluded=
  $('quickPlay407').hidden=nextAction414==='play';
  $('quickReviewBtn407').hidden=nextAction414==='review'||!$('quickReviewOptional510').hidden;
  $('quickSave407').hidden=nextAction414==='save'||!$('quickDownload513').hidden;
+ $('quickCompletion13763').hidden=!ready; $('directAuto13763').disabled=!playable; if($('fallbackAuto13763'))$('fallbackAuto13763').disabled=!playable; $('directSave13763').disabled=!savePlayable; $('directJson13763').disabled=!savePlayable; $('directDraft13763').disabled=!hasRows;
+ if(preparedDownload13763&&(!ready||preparedDownload13763.file!==file||preparedDownload13763.revision!==revision)){$('preparedDownload13763').hidden=true;}else if(preparedDownload13763){$('preparedDownload13763').hidden=false;}
 }
 function queueQuick407(){if(quickFrame407)return;quickFrame407=requestAnimationFrame(()=>{quickFrame407=0;quickRefresh407();});}
 async function initialPreflight419(){
@@ -13119,6 +13201,7 @@ function openOptionalReview1371(){
 $('quickReviewBtn407').onclick=()=>{if(file)quickReviewOpened493={file,revision};open414('quickReviewDetail407');reviewFilterApply414();queueQuick407();};
 $('quickPlay407').onclick=async()=>{
  if(busy||quickTask407||!$('rights').checked||$('quickPlay407').disabled||quickPreviewPending13720())return;
+ if(document.body.dataset.publicTransfer==='true')return startLocalAuto13763();
  const f=file,rev=revision,z=num('zero'),d=num('duration');
  if(f?.size>100*1024*1024&&(!validAudio223(z,d)||audioFile.size>100*1024*1024)){
   quickTask407='audio';quickAction407='audio';quickRefresh407();
@@ -13128,7 +13211,12 @@ $('quickPlay407').onclick=async()=>{
  }
  quickPreview510={file:f,revision:rev,ticket:null};quickAction407='preview';const opening13720=$('autoStart217').onclick();quickRefresh407();await opening13720;if(file===f&&revision===rev&&quickAction407==='preview'&&!autoState217){quickPreview510=null;quickAction407='previewError';}quickRefresh407();
 };
-$('quickSave407').onclick=async(request513=null)=>{if(busy||quickTask407||!$('rights').checked||$('quickSave407').disabled)return false;if(request513?.auto513&&currentFixedWarning597()){status('exportStatus','速度設定の再確認が必要なため自動ダウンロードは保留しました。候補は保持しています。');quickRefresh407();return false;}const f=file,r=revision;quickTask407='save';quickAction407='';quickRefresh407();let ok=false;try{ok=await $('exportPack').onclick(request513)===true;return ok;}finally{quickTask407=false;if(file===f&&revision===r)quickAction407=ok?'save':'saveError';quickRefresh407();}};
+$('directAuto13763').onclick=()=> $('quickPlay407').click();
+ if($('fallbackAuto13763'))$('fallbackAuto13763').onclick=()=>startLocalAuto13763();
+ $('directSave13763').onclick=()=> $('quickSave407').click();
+ $('directJson13763').onclick=()=>{$('exportChart').click();quickAction407='json';quickRefresh407();};
+ $('directDraft13763').onclick=()=> $('exportDraft').click();
+ $('quickSave407').onclick=async(request513=null)=>{if(busy||quickTask407||!$('rights').checked||$('quickSave407').disabled)return false;if(request513?.auto513&&currentFixedWarning597()){status('exportStatus','速度設定の再確認が必要なため自動ダウンロードは保留しました。候補は保持しています。');quickRefresh407();return false;}const f=file,r=revision;quickTask407='save';quickAction407='';quickRefresh407();let ok=false;try{ok=await $('exportPack').onclick(request513)===true;return ok;}finally{quickTask407=false;if(file===f&&revision===r)quickAction407=ok?'save':'saveError';quickRefresh407();}};
 document.addEventListener('change',e=>{if(['autoReviewed217','packTitle223','visualPack322','mono','normalKConfirmation323'].includes(e.target?.id))markQuickChanged571(e.target.id==='autoReviewed217');if(['rights','workflowAuto513','workflowManual513','quickAuto407'].includes(e.target?.id)&&(!$('rights').checked||!autoScanEnabled565()))quickPending407=null;if(['rights','workflowAuto513','workflowManual513','quickAuto407','autoReviewed217','sourceMotionModel313','zero','duration','videoFile'].includes(e.target?.id)||e.target?.closest?.('#rows'))queueQuick407();});
 const quickObserver407=new MutationObserver(queueQuick407);
 for(const id of ['scanStatus','bgStatus','videoStatus','summary','progress','sourceMotion242','audioStatus','exportStatus','autoStatus217','visualAuditStatus271','variableConvertStatus320','variableMotionStatus313','preflightStatus419','islandStatus324'])quickObserver407.observe($(id),{subtree:true,childList:true,characterData:true,attributes:true});
