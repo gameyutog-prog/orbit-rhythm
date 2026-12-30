@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+const {relativeCapEvidence13812,extraGuideTargets13812,guideFingerprint316}=new Function(range('function relativeCapEvidence13812','\nfunction observeGuideEndpoint317')+range('function extraGuideTargets13812','\nasync function refineCrossingCaps13777')+range('function guideFingerprint316','\nfunction guideTargets316')+';return {relativeCapEvidence13812,extraGuideTargets13812,guideFingerprint316};')();
+const sample=(l,ratio,bright=0)=>({luma:l,bright,coverage:1,total:40,lumaValues:Array.from({length:Math.round(40*ratio)},()=>l)});
+assert.deepEqual(relativeCapEvidence13812({luma:134},[sample(134,0)]),{cap:false,noCap:true});
+assert.deepEqual(relativeCapEvidence13812({luma:134},[sample(187,.9,.02)]),{cap:true,noCap:false});
+assert.deepEqual(relativeCapEvidence13812({luma:167},[sample(225,.98,.98)]),{cap:true,noCap:false});
+assert.deepEqual(relativeCapEvidence13812({luma:134},[sample(165,.35,.05)]),{cap:false,noCap:false});
+assert.deepEqual(relativeCapEvidence13812({luma:200},[sample(200,0,1)]),{cap:false,noCap:false});
+const row=(time,w)=>{let q={time,d:1,x:1,w,dx:0,type:'hold',selected:true,reviewed:false};q.bandEvidence13737={signature:guideFingerprint316(q),status:'uncertain',edges:[{actual:8,matches:0},{actual:8,matches:0}]};return q;};
+const sc=[{start:0,end:20}],p=[{kind:'cross-color-pulse',autoCorrection:false,from:2,to:2.1}],rows=Array.from({length:10},(_,i)=>row(1+i*.7,i%2+2));const snap=JSON.stringify(rows);
+assert.equal(extraGuideTargets13812(rows,sc,[]).targets.length,0);
+assert.equal(extraGuideTargets13812(rows,sc,p).targets.length,6);assert.equal(extraGuideTargets13812(rows,sc,p).total,10);assert.equal(extraGuideTargets13812(rows,sc,p,[rows[0]]).total,9);
+assert.equal(extraGuideTargets13812(rows,[{start:5,end:6}],p).total,0);assert.equal(JSON.stringify(rows),snap);
+assert(html.includes('comboVisualBands13767(add,true)'));assert(html.includes('refineCrossingCaps13777([...m.rows,...bandAdded13737],[{start,end}],fps,reference,cache517,stats.guideSweep13737?.railEffects13771??[])'));console.log('relative cap contrast, incomplete evidence, bounded pulse-triggered exact inspection, no mutation guards PASS');
