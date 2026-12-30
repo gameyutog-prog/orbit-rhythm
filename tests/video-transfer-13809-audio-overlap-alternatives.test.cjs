@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function comboStableReads13789('),b=html.indexOf('\nfunction comboGroupRange13778',a),c=html.indexOf('function overlapFeasibility13797('),d=html.indexOf('\n// Necessary phase',c),e=html.indexOf('function audioGroupRates13809('),f=html.indexOf('\nfunction audioOverlapWarningCurrent13809',e),g=html.indexOf('function createComboTimeline13765('),h=html.indexOf('\n// Conservative maximum count',g);assert(a>=0&&b>a&&c>=0&&d>c&&e>=0&&f>e&&g>=0&&h>g);
+const {audioGroupRates13809:rates,combineAudioRoleAlternatives13809:combine,comboAudioOverlapAudit13809:audit,createComboTimeline13765:timeline}=new Function(html.slice(a,b)+'\n'+html.slice(c,d)+'\n'+html.slice(e,f)+'\n'+html.slice(g,h)+';return {audioGroupRates13809,combineAudioRoleAlternatives13809,comboAudioOverlapAudit13809,createComboTimeline13765};')();
+const q=(time,d,x,type)=>({time,d,x,w:2,type,selected:type!=='unknown'}),group=[q(1,4.8,1,'unknown'),q(3,2.8,8,'goldHold')],times=[1.65,2.25,2.65,3.45,4.15,4.65,5.15],rows=[...group,...times.map((t,i)=>q(t,0,4+i%2,'tap'))],scope=[{start:0,end:8}],opt={ticks:2,timingTolerance:2/60};
+const cand=(period)=>({period,score:.95,pairs:12,variation:0}),audio={windows:[{from:0,to:8,candidates:[cand(.5),cand(1)]}]};
+const mk=events=>{const t=timeline({confidence:.81,gap:.1});for(let k=0;k<480;k++){const time=k/60;t.push(time,{value:10+events.filter(x=>x<=time+1e-8).length,confidence:.96});}return t.finish();};
+const events=[...times,3,...Array.from({length:Math.ceil(2.8/.25)-1},(_,i)=>3+(i+1)*.25),5.8],data=mk(events),r=audit(data,rows,scope,audio,opt);
+assert.equal(r.attempted,1);assert.equal(r.checked,1);assert.equal(r.out[0].evaluated.length,2);assert(r.out[0].combined.patterns.some(p=>!p[0]&&p[1]));assert(r.out[0].combined.possible[1].scored);console.log('audio alternatives',r.out[0].evaluated.map(e=>[e.rate.bpm,e.result?.patterns]),r.out[0].combined.patterns);
+assert.equal(rates(audio,group,2).rates.length,2);
+assert.equal(rates({windows:[{...audio.windows[0],pulseSpacingChange:{first:.5,last:.333}}]},group,2).rates.length,0);
+assert.equal(rates(audio,[q(2,7,1,'unknown'),q(3,6,8,'goldHold')],2).rates.length,0);
+assert.equal(rates({windows:[{from:0,to:8,candidates:[cand(.25)]}]},group,4).rates.length,0);
+assert.deepEqual(combine([{patterns:[[false,true]]},{patterns:[[true,true]]}],2).patterns,[[false,true],[true,true]]);
+assert.equal(combine([{patterns:[[false,true]]},null],2).withheld,true);
+assert.deepEqual(combine([{patterns:[]},{patterns:[]}],2).patterns,[]);
+assert.equal(audit(data,rows,scope,audio,opt,new Set([group[0]])).attempted,0);
+assert.equal(audit({...data,sampling13775:{mode:'adaptive',sampled:250,full:480}},rows,scope,audio,opt).checked,0);
+assert.equal(audit(data,rows,scope,{windows:[]},opt).withheld,1);
+const snap=JSON.stringify([data,rows,audio]);audit(data,rows,scope,audio,opt);assert.equal(JSON.stringify([data,rows,audio]),snap);
+assert(html.includes("音声周期を拍と仮定した全候補の照合"));assert(html.includes("一部の仮定が未照合のため種別は保留"));assert(html.includes("new Set(auto.out.map(m=>m.group[0]))"));assert(html.includes("i.audioOverlap13809&&!audioOverlapWarningCurrent13809(i)"));
+console.log('audio alternative union, untested rate hold, no extrapolation, ambiguous BPM, duplicate exclusion and no mutation PASS');
+
