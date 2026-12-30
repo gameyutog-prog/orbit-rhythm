@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.8.30（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.8.31（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.30 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.31 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -8155,7 +8155,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.30',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.31',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -8364,23 +8364,24 @@ function createBlindColorScanner13823(W,H,bg){
  for(let y=y0;y<=y1;y+=step){const cell=W*(-7.68015491/1036+.14421598*720/1036*y/H);if(cell<6)continue;ys.push(y);for(let j=0;j<lanes;j++){const x=Math.round(W/2+((j+.5)/4-6)*cell);indices.push(x>=0&&x<W?(y*W+x)*4:-1);}}
  const ix=Int32Array.from(indices),Y=Int32Array.from(ys),delta=new Int16Array(ix.length*3); // pre-load background sparse pixels
  for(let p=0;p<ix.length;p++)if(ix[p]>=0){const i=ix[p],j=p*3;delta[j]=bg[i];delta[j+1]=bg[i+1];delta[j+2]=bg[i+2];}
- const minima=[0,20,12,12],pal=['','gold','white','pink'],active=[[],[],[],[]],finished=[[],[],[],[]],runs=[[],[],[],[]],matched=[new Set(),new Set(),new Set(),new Set()];
- const codes=new Uint8Array(48),overflow=new Uint8Array(4),run=[null,null,null,null],best=[null,null,null,null];
+ const minima=[0,20,8,12,8],pal=['','gold','white','pink','green'],active=[[],[],[],[],[]],finished=[[],[],[],[],[]],runs=[[],[],[],[],[]],matched=[new Set(),new Set(),new Set(),new Set(),new Set()];
+ const codes=new Uint8Array(48),overflow=new Uint8Array(5),run=[null,null,null,null],best=[null,null,null,null];
  function scan(frame){
   scan.broad13826=[];if(frame?.length!==bg.length)return [];run.fill(null);best.fill(null);
-  overflow.fill(0);for(let c=1;c<=3;c++){active[c].length=0;finished[c].length=0;}
+  overflow.fill(0);for(let c=1;c<=4;c++){active[c].length=0;finished[c].length=0;}
   for(let n=0;n<Y.length;n++){
    const y=Y[n],base=n*lanes;let whiteCount=0,pinkCount=0;codes.fill(0);
    for(let j=0;j<lanes;j++){const p=base+j,i=ix[p];if(i<0)continue;const r=frame[i],g=frame[i+1],b=frame[i+2],o=p*3,dr=r-delta[o],dg=g-delta[o+1],db=b-delta[o+2];if(dr*dr+dg*dg+db*db<2025)continue;
     let c=0;if(r>=180&&g>=150&&r-b>=38&&g-b>=28&&Math.abs(r-g)<=90)c=1;
     else if(r>=170&&g>=175&&b>=180&&Math.max(r,g,b)-Math.min(r,g,b)<=65)c=2;
     else if(r>=180&&g>=85&&b>=135&&r-g>=35&&b-g>=20&&r-b<=100)c=3;
+    else if(g>=185&&g-r>=35&&g-b>=28&&r<=175)c=4;
     codes[j]=c;if(c===2)whiteCount++;else if(c===3)pinkCount++;
    }
    for(let c=2;c<=3;c++){const count=c===2?whiteCount:pinkCount;if(count>=lanes*.70){let z=run[c];if(!z||z.bottom!==y-step)z=run[c]={top:y,bottom:y,rows:1,peak:count/lanes};else{z.bottom=y;z.rows++;z.peak=Math.max(z.peak,count/lanes);}if(!best[c]||z.rows>best[c].rows)best[c]={...z};}else run[c]=null;}
-   for(let c=1;c<=3;c++)runs[c].length=0;
+   for(let c=1;c<=4;c++)runs[c].length=0;
    for(let j=0;j<lanes;){const c=codes[j];if(!c){j++;continue;}const a=j;while(j<lanes&&codes[j]===c)j++;if(j-a>=minima[c])runs[c].push({x:a/4,w:(j-a)/4});}
-   for(let c=1;c<=3;c++){
+   for(let c=1;c<=4;c++){
     if(overflow[c])continue;const A=active[c],R=runs[c],D=finished[c],M=matched[c];M.clear();
     for(const p of A){if(p.bottom!==y-step)continue;let count=0,id=-1;for(let i=0;i<R.length;i++){const r=R[i];if(Math.abs(r.x-p.centerX)<=.35&&Math.abs(r.w-p.centerW)<=.50&&!M.has(i)){count++;id=i;}}if(count===1){p.bottom=y;p.samples.push(R[id]);M.add(id);}}
     for(let i=A.length-1;i>=0;i--)if(A[i].bottom<y){D.push(A[i]);A.splice(i,1);}
@@ -8390,7 +8391,7 @@ function createBlindColorScanner13823(W,H,bg){
   }
   scan.broad13826=[2,3].flatMap(c=>{const b=best[c];return b&&(b.bottom-b.top+step)/H>=.12&&b.rows>=8?[{color:pal[c],peak:b.peak,depthSpan:(b.bottom-b.top+step)/H}]:[];});
   const med=a=>a.sort((x,y)=>x-y)[a.length>>1],out=[];
-  for(let c=1;c<=3;c++){
+  for(let c=1;c<=4;c++){
    if(overflow[c])continue;const caps=[];for(const p of [...finished[c],...active[c]]){const center=(p.top+p.bottom)/2/H,h=p.bottom-p.top+step,cell=W*(-7.68015491/1036+.14421598*720/1036*center);
     if(p.top<=y0+step||p.bottom>=y1-step||h<2||h/H>.037||h/cell<.045||h/cell>.82)continue;
     const l=med(p.samples.map(x=>x.x)),r=med(p.samples.map(x=>x.x+x.w)),x=Math.round(l),w=Math.round(r)-x;
@@ -8402,7 +8403,7 @@ function createBlindColorScanner13823(W,H,bg){
  }return scan;
 }
 function createBlindColorTracks13823(W,H,bg,k,vp=41/720,judge=.709){
- const scan=createBlindColorScanner13823(W,H,bg),tracks=[],recent=new Map(),counts={gold:0,white:0,pink:0},limitedPalette=new Set();let truncated=false,prev=-Infinity,frames=0;const livePulse={},lastQuiet={},pulses=[];
+ const scan=createBlindColorScanner13823(W,H,bg),tracks=[],recent=new Map(),counts={gold:0,white:0,pink:0,green:0},limitedPalette=new Set();let truncated=false,prev=-Infinity,frames=0;const livePulse={},lastQuiet={},pulses=[];
  function push(t,s,frame){if(!scan||!Number.isFinite(t)||!Number.isFinite(s)||t<=prev||truncated)return;prev=t;frames++;if(frames>32000){truncated=true;return;}
   for(const [key,b] of recent){const live=b.filter(x=>t-x.last.t<=.28);if(live.length)recent.set(key,live);else recent.delete(key);}
   const caps=scan(frame),broad=scan.broad13826||[];
@@ -8418,7 +8419,7 @@ function createBlindColorTracks13823(W,H,bg,k,vp=41/720,judge=.709){
 }
 
 function coloredCapFrame13823(frame,bg,W,H,q,scrollTime,k,vp=41/720,judge=.709){
- if(!frame||!bg||frame.length!==W*H*4||bg.length!==frame.length||W<240||H<160||W*H>2500000||![q?.time,q?.x,q?.w,scrollTime,k,vp,judge].every(Number.isFinite)||q.x<0||q.w<3||!['white','pink'].includes(q.palette)||q.x+q.w>12||k<1.2||k>10||vp<.025||vp>.12)return null;
+ if(!frame||!bg||frame.length!==W*H*4||bg.length!==frame.length||W<240||H<160||W*H>2500000||![q?.time,q?.x,q?.w,scrollTime,k,vp,judge].every(Number.isFinite)||q.x<0||q.w<(q.palette==='pink'?3:2)||!['white','pink','green'].includes(q.palette)||q.x+q.w>12||k<1.2||k>10||vp<.025||vp>.12)return null;
  const expected=vp+(judge-vp)*Math.exp(k*(scrollTime-q.time));if(expected<.23||expected>.65)return null;
  const y0=Math.max(Math.ceil(.17*H),Math.floor((expected-.06)*H)),y1=Math.min(Math.floor(.705*H),Math.ceil((expected+.06)*H));
  const profile=[];let broad=false;
@@ -8427,9 +8428,9 @@ function coloredCapFrame13823(frame,bg,W,H,q,scrollTime,k,vp=41/720,judge=.709){
   let good=0,seen=new Set();for(let j=0;j<24;j++){
    const x=Math.round(W/2+(q.x+q.w*(.08+.84*(j+.5)/24)-6)*cell);if(x<0||x>=W||seen.has(x))continue;seen.add(x);
    const i=(y*W+x)*4,r=frame[i],g=frame[i+1],b=frame[i+2],dr=r-bg[i],dg=g-bg[i+1],db=b-bg[i+2];
-   if(dr*dr+dg*dg+db*db>=2025&&(q.palette==='white'?r>=145&&g>=155&&b>=165&&Math.max(r,g,b)-Math.min(r,g,b)<=75:r>=155&&g>=65&&b>=115&&r-g>=27&&b-g>=12&&r-b<=110))good++;
+   if(dr*dr+dg*dg+db*db>=2025&&(q.palette==='white'?r>=145&&g>=155&&b>=165&&Math.max(r,g,b)-Math.min(r,g,b)<=75:q.palette==='green'?g>=170&&g-r>=28&&g-b>=20&&r<=185:r>=155&&g>=65&&b>=115&&r-g>=27&&b-g>=12&&r-b<=110))good++;
   }
-  profile.push({y,ratio:seen.size?good/seen.size:0,valid:seen.size>=12});
+  profile.push({y,ratio:seen.size?good/seen.size:0,valid:seen.size>=Math.min(12,Math.max(8,Math.floor(q.w*cell*.68)))});
  }
  if(profile.some(p=>!p.valid))return null;
  const runs=[];for(const p of profile){if(p.ratio<.70)continue;const last=runs.at(-1);if(last&&last.bottom+1===p.y){last.bottom=p.y;last.peak=Math.max(last.peak,p.ratio)}else runs.push({top:p.y,bottom:p.y,peak:p.ratio});}
@@ -8449,16 +8450,30 @@ function coloredCapFrame13823(frame,bg,W,H,q,scrollTime,k,vp=41/720,judge=.709){
 
 // Sparse shared gold/white/pink analysis; retain gold-only compatibility
 // and bound non-gold recoveries independently. All newly found rows start OFF.
+// A separate-colored narrow cap may be swallowed by an over-wide ribbon
+// cross-section in the projection. Preserve it only as an OFF candidate
+// when both neighboring visible ribbon sections leave a clear overhang.
+function distinctCapOnRibbon13831(t,q,time){
+ if(!t||!q||!['white','pink'].includes(t.palette)||!['hold','goldHold','tailFlick','goldTailFlick'].includes(q.type)||q.guideOnly316||q.guideSweep316||q.visual224?.ambiguous||q.visual224?.choices232?.length||q.visual224?.ownerConfirmed306||!Array.isArray(q.ribbonPath)||q.ribbonPath.length<8||q.d<.5||time<=q.time+.22||time>=q.time+q.d-.22||t.frames<6||!Number.isFinite(t.p90Ms)||t.p90Ms>18)return null;
+ const overlap=p=>Math.max(0,Math.min(t.x+t.w,p.x+p.w)-Math.max(t.x,p.x)),center=guideShape316(q,(time-q.time)/q.d),neighbor=[-.16,-.11,.11,.16].map(dt=>guideShape316(q,(time+dt-q.time)/q.d));
+ if(!neighbor.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.w)&&t.w-overlap(p)>=Math.max(.70,t.w*.40)))return null;
+ const widths=neighbor.map(p=>p.w).sort((a,b)=>a-b),median=(widths[1]+widths[2])/2;if(center.w-median<.45||overlap(center)<Math.min(t.w,center.w)*.70)return null;
+ return {time,bandTime:q.time,bandX:q.x,bandW:q.w,centralWidth:center.w,neighborWidths:widths,overhang:Math.min(...neighbor.map(p=>t.w-overlap(p))),notGroundTruth:true,autoCorrection:false};
+}
+
 function blindColorCandidates13823(tracks,list,map){
  const gold=blindWideCandidates13817({...tracks,out:(tracks?.out||[]).filter(q=>q.palette==='gold').map(({palette,...q})=>q)},list,map);
  const range=map?.observedRange||{start:map?.start,end:map?.end},rows=[],matched=[],occupied=[...list,...gold.rows];
  if(!tracks||!Array.isArray(tracks.out)||!Number.isFinite(range.start)||!Number.isFinite(range.end)||list.length>16000)return {...gold,color:{added:0,matched:0,limited:true}};
- const overlap=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
- for(const t of tracks.out){if(!['white','pink'].includes(t.palette)||tracks.limitedPalettes?.includes(t.palette))continue;const time=t.arrival,actual=map.inverse(time);
+ const overlap=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),ordered=occupied.filter(q=>q&&Number.isFinite(q.time)&&Number.isFinite(q.d)).sort((a,b)=>a.time-b.time),prefix=[];
+ for(let i=0;i<ordered.length;i++)prefix[i]=Math.max(i?prefix[i-1]:-Infinity,ordered[i].time+ordered[i].d);
+ function temporal(t){let l=0,h=prefix.length;while(l<h){const m=(l+h)>>1;if(prefix[m]<t-.065)l=m+1;else h=m;}const out=[];for(let j=l;j<ordered.length&&ordered[j].time<=t+.065;j++)if(ordered[j].time+ordered[j].d>=t-.065)out.push(ordered[j]);for(const q of rows)if(q.time<=t+.065&&q.time>=t-.065)out.push(q);return out;}
+ for(const t of tracks.out){if(!['white','pink','green'].includes(t.palette)||tracks.limitedPalettes?.includes(t.palette))continue;const time=t.arrival,actual=map.inverse(time);
   if(!Number.isFinite(actual)||actual<range.start||actual>=range.end||t.from<range.start||t.to>range.end||!Number.isFinite(map.clock(actual))||Math.abs(map.clock(actual)-time)>.0001)continue;
-  const near=occupied.filter(q=>q&&Number.isFinite(q.time)&&Number.isFinite(q.d)&&q.time<=time+.065&&q.time+q.d>=time-.065&&(()=>{const p=guideShape316(q,q.d?(time-q.time)/q.d:0);return overlap(t,p)>=Math.min(t.w,p.w)*.70;})());
-  if(near.length){const q=near[0];if(near.length===1&&q.d===0&&!q.reviewed&&(q.selected!==false||q.type==='unknown')&&!q.guideOnly316&&['tap','flick','trace','traceFlick','unknown'].includes(q.type)&&Math.abs(q.time-time)<=.035&&Math.abs(q.x-t.x)<=.25&&Math.abs(q.w-t.w)<=.25&&!q.visual224?.ambiguous&&!q.visual224?.choices232?.length&&!q.visual224?.ownerConfirmed306)matched.push({q,t});continue;}
-  const q={time:Math.round(time*1000)/1000,x:t.x,w:t.w,d:0,dx:0,type:t.palette==='pink'?'flick':'tap',dir:0,tailDir:0,selected:false,reviewed:false,reason:'独立追跡で発見した可視キャップ。色は観測、タップ・フリック種別と方向は未確定（初期OFF）',wideColorReview13823:{...t,autoCorrection:false},visual224:{approximateHold:false,ambiguous:false,wideColor13823:true}};rows.push(q);occupied.push(q);
+  const near=temporal(time).filter(q=>(()=>{const p=guideShape316(q,q.d?(time-q.time)/q.d:0);return overlap(t,p)>=Math.min(t.w,p.w)*.70;})());
+  const overlaid=near.length===1?distinctCapOnRibbon13831(t,near[0],time):null;
+  if(near.length&&!overlaid){const q=near[0];if(near.length===1&&q.d===0&&!q.reviewed&&(q.selected!==false||q.type==='unknown')&&!q.guideOnly316&&['tap','flick','trace','traceFlick','unknown'].includes(q.type)&&Math.abs(q.time-time)<=.035&&Math.abs(q.x-t.x)<=.25&&Math.abs(q.w-t.w)<=.25&&!q.visual224?.ambiguous&&!q.visual224?.choices232?.length&&!q.visual224?.ownerConfirmed306)matched.push({q,t});continue;}
+  const q={time:Math.round(time*1000)/1000,x:t.x,w:t.w,d:0,dx:0,type:t.palette==='pink'?'flick':t.palette==='green'?'trace':'tap',dir:0,tailDir:0,selected:false,reviewed:false,reason:'独立追跡で発見した可視キャップ。色は観測、タップ・フリック種別と方向は未確定（初期OFF）',wideColorReview13823:{...t,autoCorrection:false},...(overlaid?{overlaidCap13831:overlaid}:{}),visual224:{approximateHold:false,ambiguous:false,wideColor13823:true}};rows.push(q);occupied.push(q);if(rows.length>64||occupied.length>16000)return {...gold,color:{added:0,matched:0,limited:true}};
  }
  const limited=rows.length>64||occupied.length>16000||!!tracks.limitedPalettes?.some(p=>p!=='gold');if(rows.length>64||occupied.length>16000)return {...gold,color:{added:0,matched:0,limited:true}};
  const seen=new Map();for(const {q} of matched)seen.set(q,(seen.get(q)||0)+1);let n=0;for(const {q,t} of matched)if(seen.get(q)===1){q.wideColorSupport13823={...t,sourceArrival:map.inverse(t.arrival),autoCorrection:false};n++;}
@@ -8518,8 +8533,8 @@ function blindWideCandidates13817(tracks,list,map){
 }
 function blindExactPlan13817(list,mapFor,duration){
  const targets=[],jobs=[];if(!Array.isArray(list)||list.length>16000||typeof mapFor!=='function')return {targets,jobs,total:0};
- const old=list.filter(q=>q?.wideBlindReview13817||q?.wideBlindSupport13821),otherNew=list.filter(q=>q?.wideColorReview13823&&!q.wideBlindReview13817&&!q.wideBlindSupport13821),otherMismatch=list.filter(q=>q?.wideColorSupport13823&&!q.wideColorReview13823&&((q.type==='tap'&&q.wideColorSupport13823.palette==='pink')||(q.type==='flick'&&q.wideColorSupport13823.palette==='white')||q.wideColorSupport13823.palette==='pink'&&['flick','traceFlick','trace','unknown'].includes(q.type)));let total=0;for(const q of [...old,...otherNew,...otherMismatch]){if(!q||!['gold','goldFlick','goldTrace','goldTraceFlick','tap','flick','trace','traceFlick','unknown'].includes(q.type)||q.d!==0||q.reviewed)continue;
- const recovered=q.type==='gold'&&q.wideBlindReview13817&&q.selected===false,matched=q.wideBlindSupport13821&&q.selected!==false,other=q.wideColorReview13823&&q.selected===false||q.wideColorSupport13823&&(q.selected!==false||q.type==='unknown');if(!recovered&&!matched&&!other)continue;const palette=other?(q.wideColorReview13823||q.wideColorSupport13823).palette:'gold';if(other&&!['pink','white'].includes(palette))continue;const m=mapFor(q);if(!m||typeof m.clock!=='function'||typeof m.inverse!=='function'||m.extrapolated&&!m.observedRange)continue;
+ const old=list.filter(q=>q?.wideBlindReview13817||q?.wideBlindSupport13821),otherNew=list.filter(q=>q?.wideColorReview13823&&!q.wideBlindReview13817&&!q.wideBlindSupport13821),otherMismatch=list.filter(q=>q?.wideColorSupport13823&&!q.wideColorReview13823&&((q.type==='tap'&&q.wideColorSupport13823.palette==='pink')||(q.type==='flick'&&q.wideColorSupport13823.palette==='white')||q.wideColorSupport13823.palette==='pink'&&['flick','traceFlick','trace','unknown'].includes(q.type)||q.wideColorSupport13823.palette==='green'&&['trace','unknown','tap','flick'].includes(q.type)));let total=0;for(const q of [...old,...otherNew,...otherMismatch]){if(!q||!['gold','goldFlick','goldTrace','goldTraceFlick','tap','flick','trace','traceFlick','unknown'].includes(q.type)||q.d!==0||q.reviewed)continue;
+ const recovered=q.type==='gold'&&q.wideBlindReview13817&&q.selected===false,matched=q.wideBlindSupport13821&&q.selected!==false,other=q.wideColorReview13823&&q.selected===false||q.wideColorSupport13823&&(q.selected!==false||q.type==='unknown');if(!recovered&&!matched&&!other)continue;const palette=other?(q.wideColorReview13823||q.wideColorSupport13823).palette:'gold';if(other&&!['pink','white','green'].includes(palette))continue;const m=mapFor(q);if(!m||typeof m.clock!=='function'||typeof m.inverse!=='function'||m.extrapolated&&!m.observedRange)continue;
  const range=m.observedRange||{start:m.start,end:m.end},s=m.clock(q.time);if(!Number.isFinite(s)||!Number.isFinite(range.start)||!Number.isFinite(range.end)||q.time<range.start||q.time>=range.end)continue;
  total++;if(targets.length>=6)continue;const i=targets.length;targets.push({q,virtual:{...q,time:s,palette},map:m,range,signature:guideFingerprint316(q),samples:[],palette13823:palette,arrowAudit13821:!other||palette==='pink',priorArrow:other?[]:widePriorArrow13821(q,m)});for(let j=0;j<17;j++){const z=s-.445+j*.025,t=m.inverse(z);if(Number.isFinite(t)&&t>=range.start&&t<=range.end&&t>=0&&t<duration&&Number.isFinite(m.clock(t))&&Math.abs(m.clock(t)-z)<.0001)jobs.push({time:t,i});}
  }return {targets,jobs,total,allRows:list};
@@ -8571,10 +8586,10 @@ function comboBlindWideIssues13817(add){
  let n=0;for(const q of rows){if(n>=60)break;if(passiveReviewCurrent13830(q)){const v=q.passiveExact13830,r=v.result;add({kind:'visual-band',q,from:q.time,to:q.time+q.d,passiveReview13830:v,label:q.time.toFixed(3)+'秒・レーン'+(q.x+1)+'：薄い開始キャップ '+r.ends[0].thin+'枚、厚い終了キャップ '+r.ends[1].thick+'枚を独立した実フレームで確認。接触開始ロングの可能性。操作は元譜面で確認・通常AUTOは専用形式未対応。自動変更なし。'});n++;continue;}if(q?.type==='unknown'&&unknownPinkProposal13828(q)){const p=unknownPinkProposal13828(q),r=q.wideBlindExact13817.result.thickness13827,a=q.wideArrowReview13821.result;add({kind:'visual-cap',q,from:Math.max(0,q.time-.40),to:q.time,wideUnknownPink13828:q.wideArrowReview13821,label:q.time.toFixed(3)+'秒・レーン'+(q.x+1)+'：未分類の桃色候補。独立矢印 '+a.support+'枚・厚み '+r.median.toFixed(2)+'（'+r.frames+'枚）。'+(p.type==='traceFlick'?'TRACEフリック':'通常フリック')+'の形状と整合。元映像で操作を確認すると判定に含められます。自動変更なし。'});n++;continue;}if(fragmentArrowCurrent13824(q)){const v=q.wideArrowFragment13824,e=v.evidence;add({kind:'visual-cap',q,from:Math.max(0,e.points[0]),to:q.time,wideArrowFragment13824:v,label:q.time.toFixed(3)+'秒・レーン'+(q.x+1)+'：細い金候補が、独立観測した広いフリックの'+(e.side<0?'左':'右')+'側矢印と位置・動きで一致（'+e.frames+'枚）。別のタップが重なった可能性は残るため、元映像を確認。判定は自動変更しません。'});n++;continue;}const thickness=q&&q.wideBlindExact13817?.signature===guideFingerprint316(q)?q.wideBlindExact13817.result?.thickness13827:null;const trace=['goldTrace','goldTraceFlick','traceFlick','trace'].includes(q?.type),normal=['gold','goldFlick','flick'].includes(q?.type);if(q?.selected!==false&&!q?.reviewed&&thickness&&(trace&&thickness.status==='thick-shape'||normal&&thickness.status==='thin-shape')){add({kind:'visual-cap',q,from:Math.max(0,q.time-.40),to:q.time,label:q.time.toFixed(3)+'秒・レーン'+(q.x+1)+'：TRACE／通常ノーツの形状を確認。実フレーム '+thickness.frames+'枚の厚み／レーン幅 '+thickness.median.toFixed(2)+'（'+thickness.min.toFixed(2)+'〜'+thickness.max.toFixed(2)+'）は'+(trace?'厚いキャップ':'薄いキャップ')+'の形状に整合。ただし、押し続けによる判定かタップ開始かは映像のみで断定できません。元譜面を確認して種類を修正できます。自動変更なし。'});n++;continue;}const a=q?.wideArrowReview13821,ar=a?.signature===guideFingerprint316(q)?a.result:null;
  if(q?.type==='goldFlick'&&q.selected!==false&&!q.reviewed&&q.wideBlindSupport13821&&ar&&ar.status!=='independent-chevron'){
   add({kind:'visual-cap',q,from:Math.max(0,q.wideBlindSupport13821.from),to:q.time,wideArrow13822:a,label:q.time.toFixed(3)+'秒：金フリックの矢印を再確認。'+(ar.status==='prior-arrow-in-broad-light'?'従来の矢印根拠が広域発光と重なる。':'発光外の独立した矢印形状は未確認。')+'実フレーム '+ar.frames+'枚・発光 '+ar.broad+'枚・矢印支持 '+ar.support+'枚。キャップの移動とフリック種別は別の証拠です。種類は自動変更せず、元録画で確認してください。'});n++;continue;}
- const c=q?.wideColorSupport13823,vv=q?.wideBlindExact13817;if(q&&c&&q.selected!==false&&!q.reviewed&&vv?.signature===guideFingerprint316(q)&&vv.result?.status==='moving-cap-observed'&&((q.type==='tap'&&c.palette==='pink')||(q.type==='flick'&&c.palette==='white'))){add({kind:'visual-cap',q,from:Math.max(0,c.from),to:q.time,label:q.time.toFixed(3)+'秒：現在のタップ・フリック種別と独立キャップの観測色を再確認。'+(c.palette==='pink'?'桃色系':'白系')+'移動支持 '+vv.result.support+'枚。色だけでは操作の種類を確定しません。'});n++;continue;}
+ const c=q?.wideColorSupport13823,vv=q?.wideBlindExact13817;if(q&&c&&q.selected!==false&&!q.reviewed&&vv?.signature===guideFingerprint316(q)&&vv.result?.status==='moving-cap-observed'&&((q.type==='tap'&&c.palette==='pink')||(q.type==='flick'&&c.palette==='white')||c.palette==='green'&&['tap','flick'].includes(q.type))){add({kind:'visual-cap',q,from:Math.max(0,c.from),to:q.time,label:q.time.toFixed(3)+'秒：現在のタップ・フリック種別と独立キャップの観測色を再確認。'+(c.palette==='pink'?'桃色系':c.palette==='green'?'緑系':'白系')+'移動支持 '+vv.result.support+'枚。色だけでは操作の種類を確定しません。'});n++;continue;}
  const t=q?.wideBlindReview13817||q?.wideColorReview13823,v=q?.wideBlindExact13817;if(!t||q.selected!==false||q.reviewed||!Number.isFinite(q.time))continue;
  const verified=blindWideCurrent13817(q),r=v?.signature===guideFingerprint316(q)?v.result:null;
- add({kind:'visual-cap',q,from:Math.max(0,t.from),to:q.time,blindWide13817:true,label:q.time.toFixed(3)+'秒：独立追跡で見つかった'+(t.palette==='white'?'白系':t.palette==='pink'?'桃色系':'幅広金')+'キャップ／'+(verified?'実フレーム '+r.frames+'枚・移動支持 '+r.support+'枚':'実フレームの独立確認 '+(r?.frames??0)+'枚（未確定）')+'。投影観測 '+t.frames+'枚・形とフリック種別は確認が必要、初期チェックOFF。'});n++;
+ add({kind:'visual-cap',q,from:Math.max(0,t.from),to:q.time,blindWide13817:true,label:q.time.toFixed(3)+'秒：独立追跡で見つかった'+(t.palette==='white'?'白系':t.palette==='pink'?'桃色系':t.palette==='green'?'緑系':'幅広金')+'キャップ／'+(verified?'実フレーム '+r.frames+'枚・移動支持 '+r.support+'枚':'実フレームの独立確認 '+(r?.frames??0)+'枚（未確定）')+'。投影観測 '+t.frames+'枚'+(q.overlaidCap13831?'・別色の短キャップが帯の局所的な幅の膨らみと重なる。帯の形も要確認':'')+'・形とフリック種別は確認が必要、初期チェックOFF。'});n++;
  }return n;
 }
 
