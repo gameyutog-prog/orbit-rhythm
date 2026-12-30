@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.64（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.65（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.64 統合検証版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.65 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -1160,10 +1160,20 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 <div id="studioWorkbench619"><div id="studioScene619" aria-hidden="true"><svg class="flowLanes619" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="flowLaneInk619" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b3ffe7" stop-opacity=".10"/><stop offset="1" stop-color="#a9cdfb" stop-opacity=".75"/></linearGradient><radialGradient id="flowGlow619"><stop stop-color="#68dfcf" stop-opacity=".38"/><stop offset="1" stop-color="#3473d1" stop-opacity="0"/></radialGradient></defs><ellipse cx="240" cy="130" rx="240" ry="150" fill="url(#flowGlow619)"/><path d="M210 45 L270 45 L462 300 L18 300 Z" fill="#122f48" fill-opacity=".72" stroke="#6897b6" stroke-width="1"/><g fill="none" stroke="url(#flowLaneInk619)" stroke-width="1"><path d="M210 45 L18 300" /><path d="M215 45 L55 300" /><path d="M220 45 L92 300" /><path d="M225 45 L129 300" /><path d="M230 45 L166 300" /><path d="M235 45 L203 300" /><path d="M240 45 L240 300" /><path d="M245 45 L277 300" /><path d="M250 45 L314 300" /><path d="M255 45 L351 300" /><path d="M260 45 L388 300" /><path d="M265 45 L425 300" /><path d="M270 45 L462 300" /></g><g class="flowPulses619" transform="translate(240 45)"><rect class="flowP619 p1" x="-35" y="-4" width="70" height="8" rx="3" fill="#b1ffe3"/><rect class="flowP619 p2" x="-35" y="-4" width="70" height="8" rx="3" fill="#b8ceff"/><rect class="flowP619 p3" x="-35" y="-4" width="70" height="8" rx="3" fill="#f3b4dc"/></g><path d="M18 300 L462 300" stroke="#b3ffe6" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#a9c9ff" stroke-opacity=".32"><ellipse cx="240" cy="46" rx="45" ry="12" /><ellipse cx="240" cy="46" rx="65" ry="19" /></g></svg><div class="flowSceneText619"><span id="flowNumber619">01</span><strong id="flowCaption619">録画を入れる</strong><span id="flowProgress619">ファイル待ち</span></div><span id="flowPhase627" class="flowPhase627"></span><div class="flowPreview627" aria-hidden="true"><span>▶</span></div><small class="flowSceneLabel619">RHYVIA / SIGNAL FLOW · 演出表示</small></div><div id="studioControls619"><p id="videoReject1364" class="status warn" role="alert" hidden></p><div id="studioResult619" hidden><span class="resultIndex619">07</span><div><strong id="studioResultTitle13719">AUTOで試遊・保存</strong><small id="studioResultText619">作成された候補を確認します。</small></div></div><button id="studioChange619" type="button" hidden>別の録画を選ぶ</button><details id="quickUpload409" open><summary>録画を選ぶ・変更する</summary><div class="quickInputs407"><label><input id="rights" type="checkbox">この録画・創作譜面・音声は自作または使用許可があります</label><p id="studioRightsHint625" class="small" hidden>上の確認欄にチェックを入れると、録画を選べます。動画を選んだ後は自動で読み取ります。</p><div class="quickFile407"><label>自分のプレイ・AUTO録画（MP4/WEBMなど）<input id="videoFile" type="file" accept="video/*"></label><small>選んだ音声・映像は端末内だけで処理します。512MBまで。</small></div><div class="row" id="parallelOptions13735"><label>録画の落下速度<select id="sourceMotionModel313"><option value="auto" selected>おまかせ（変速を検査）</option><option value="fixed">変速なし・一定速度</option><option value="variable">変速あり・時間変速</option></select></label><label>処理性能<select id="parallelMode13735"><option value="auto">自動（推奨）</option><option value="max" selected>最大並列（PC・高負荷）</option><option value="serial">従来・単独読取</option></select></label><label class="toggle"><input type="checkbox" id="variableParallel13764" checked>変速復元の高負荷並列（Worker・従来処理に復帰可）</label><label>画像分類の計算方式<select id="gpuMode13738"><option value="cpu" selected>CPU（従来・推奨）</option><option value="auto">自動判定（GPU試算）</option><option value="gpu">GPU実験（全画素検算）</option></select></label><label>映像の読み取り方式<select id="decodeMode13741"><option value="auto" selected>おまかせ（高速＋精度検証）</option><optgroup label="実験・比較用（通常はおまかせ）"><option value="webcodec">連続デコード（MP4・実験）</option><option value="webcodec-software">連続デコード・CPU優先指定（最大並列・実験）</option><option value="webcodec-rgba">連続デコード・画像変換Worker分担（最大並列・実験）</option><option value="webcodec-rgba-ahead">画像変換Worker＋照合先読み（最大並列・実験）</option><option value="webcodec-ahead">連続デコード・照合先読み（最大並列・実験）</option><option value="canvas-gpu">連続デコード・GPU優先Canvas（実験）</option><option value="worker">連続デコード Worker分担（MP4・試験／端末差あり）</option><option value="native">連続再生（実験）</option></optgroup><option value="seek">従来のシーク方式（互換性優先）</option></select></label></div><small>GPU実験はWebGPUで色分類を計算し、使用する全画素を従来のCPU式と照合します。未対応・不一致・エラーはCPUへ復帰。GPUが必ず高速とは限りません。動画デコード方式とは別の設定です。</small><small>最大並列はCPUコアとメモリに応じて複数の動画デコーダ・分類Workerを使います。動画のGPUデコードはブラウザ・ドライバーに依存します。画質・サンプルを削りません。 最大並列のおまかせでは、同じ録画・範囲・設定の実測を各方式2回以上比較し、取得待ちと経過の両方が20%以上短い場合だけ切り替えます。記録はページ更新で消えます。</small><details class="studioAdvanced617"><summary>映像の連続読み取り（実験）</summary><small>4地点で時刻・画素の一致を確認してから連続読み取りします。開始前の不一致・非対応時は従来読取へ戻ります。途中で不一致が出た場合は未確定結果を破棄し、従来読取で自動再解析します。おまかせでは120枚以上の対応MP4を高速検査し、合わない録画は安全な従来方式へ戻ります。短い録画・非対応形式は通常方式です。</small></details><div class="studioAdvanced617"><p class="small">速度が変わる録画では「時間変速」を選びます。</p><div class="row"><label>変速の確認地点数<select id="variableCheckpoints313" disabled><option value="5" selected>5地点</option><option value="6">6地点</option><option value="7">7地点</option><option value="8">8地点</option><option value="9">9地点</option><option value="10">10地点</option><option value="11">11地点</option><option value="12">12地点</option><option value="13">13地点</option><option value="14">14地点</option><option value="15">15地点</option><option value="16">16地点</option><option value="17">17地点</option><option value="18">18地点</option><option value="19">19地点</option><option value="20">20地点</option></select></label></div><p class="small">一定速度は通常の録画。曲中で落下速度が変わるなら時間変速を選びます。</p></div><details id="quickProfile493" class="studioAdvanced617"><summary>読み取り設定（画質・精密さを変更する時だけ）</summary><label><input id="quickAuto407" type="checkbox" checked>おまかせモードでは録画を選ぶと自動解析（最大5分。処理時間は端末・設定によります）</label>
 <section class="profile432" aria-label="読み取り設定"><strong>読み取り設定（録画を選ぶ前）</strong><p>標準は元フレームをなるべく保持する精密60fps。MP4の時刻表で元録画が30fpsなら重複読取を減らします。落下速度はおまかせ・一定・変速ありから選択。</p><label>解析速度<select id="fps"><option value="15">高速（15fps・ざっくり確認）</option><option value="30">標準（30fps）</option><option value="60" selected>精密（最大60fps・元フレーム優先）</option></select></label><details class="profileAdvanced432"><summary>初期速度を追加検査（任意）</summary><label><input id="preflightOpt419" type="checkbox">初回解析前に速度を調べる（追加時間あり・全5区間の根拠が揃ったときだけ初期速度を調整）</label><p id="preflightStatus419" class="small">標準は従来の速度のまま。曲中の変速は別の変速モデルを選択してください。</p></details></section>
 <div class="row"><button id="quickScan407" class="primary" type="button" disabled>自動解析を開始</button><button id="quickDetail407" type="button">詳しい解析設定・動画位置</button></div></details></div></details>
+<details id="comboTools13765" style="margin:10px 0;padding:12px;border:1px solid currentColor;border-radius:12px"><summary><strong>コンボ検査の設定・結果</strong> <span id="comboSetupState13766">未設定</span></summary><p class="small">1. コンボ数字の位置を指定 → 2. 現在の数字を確認 → 3. 通常の解析開始。OCRが不明な箇所は保留し、譜面は自動変更しません。</p>
+<div class="row"><label>検査方法<select id="comboMode13766"><option value="auto" selected>通常解析と同時に読む（追加読取なし）</option><option value="manual">必要時だけ再読取</option><option value="off">使わない</option></select></label><label>数字の位置<select id="comboPreset13766"><option value="custom" selected>手動で数字だけ囲む</option><option value="right">右中央（目安）</option><option value="left">左中央（目安）</option><option value="center">中央（目安）</option></select></label><label>BPM（一定の場合）<input id="comboBpm13765" type="number" min="30" max="400" step=".01" placeholder="不明なら空欄"></label><label>中間判定／1拍<select id="comboTick13766"><option value="1">1回</option><option value="2" selected>2回（BPM÷30）</option><option value="4">4回</option></select></label></div>
+<label class="toggle"><input id="comboPrepare13766" type="checkbox">おまかせ作成でも、録画を入れた直後にコンボ範囲を設定する（解析開始を待つ）</label><p id="comboRate13766" class="small" aria-live="polite">BPMを指定すると1秒あたりの中間判定の目安を表示します。</p>
+<div class="row"><label>確認したい動画の秒数<input id="comboSampleTime13766" type="number" min="0" step=".01" value="1"></label><button type="button" id="comboSeek13766">この時刻を表示・範囲指定</button><button type="button" id="comboCapture13765">現在の映像で範囲指定</button><button type="button" id="comboInspect13765">現在の数字を読む</button></div>
+<label class="toggle"><input id="comboRegionConfirmed13766" type="checkbox">この範囲はコンボ数字です（スコア・文字は除外）</label><canvas id="comboCanvas13765" hidden style="max-width:700px;width:100%;height:auto;touch-action:none;cursor:crosshair"></canvas>
+<details><summary>詳細調整（位置・読み取り精度・タイミング）</summary><p class="small">黄色枠にはCOMBOという文字やスコア・ノーツを入れないでください。最大桁数が入る幅を確保してください。位置は画面の％で微調整できます。</p>
+<div class="row"><label>左％<input id="comboX13766" type="number" min="0" max="99" step=".1" value="70"></label><label>上％<input id="comboY13766" type="number" min="0" max="99" step=".1" value="31"></label><label>幅％<input id="comboW13766" type="number" min="1" max="100" step=".1" value="24"></label><label>高さ％<input id="comboH13766" type="number" min="1" max="100" step=".1" value="11"></label><button type="button" id="comboApplyROI13766">数字の範囲を適用</button></div>
+<div class="row"><label>文字の明るさしきい値<input id="comboThreshold13765" type="number" min="5" max="250" value="150"></label><label><input id="comboDark13765" type="checkbox">暗い数字</label><label>OCR判定<select id="comboConfidence13766"><option value=".88">厳密（88%以上）</option><option value=".81" selected>標準（81%以上）</option></select></label><label>短い読取欠落の許容<select id="comboGap13766"><option value="0">許容しない</option><option value=".10" selected>100msまで</option><option value=".15">150msまで</option></select></label><label>照合時間の余裕<select id="comboPad13766"><option value=".05">±50ms</option><option value=".10" selected>±100ms（推奨）</option><option value=".15">±150ms</option><option value=".20">±200ms</option></select></label></div>
+<div class="row"><label>現在の正しいコンボ数（任意校正）<input id="comboLabel13765" inputmode="numeric" maxlength="6" placeholder="例：123"></label><button type="button" id="comboCalibrate13765">数字の形を校正</button><button type="button" id="comboReset13766">コンボ設定をリセット</button></div></details>
+<p id="comboPreview13765" class="status" aria-live="polite">録画のコンボ数字の位置を指定してください。</p><button type="button" id="comboRead13765" disabled>コンボだけ再読取・漏れ検査</button><p id="comboResults13765" class="status">未読取。</p><div id="comboWarnings13765" class="row" style="max-height:260px;overflow:auto"></div></details>
 <div id="quickState407" data-stage="waiting" role="status" aria-live="polite"><div class="studioScan617" aria-hidden="true"><div class="studioScanTrack617"><span></span><span></span><span></span><i></i></div><b>RHYVIA SIGNAL</b></div><div class="quickStatusHead409"><strong id="quickStatusTitle407">録画を選択してください</strong><button id="quickCancel407" type="button" hidden>解析を中止</button></div><progress id="quickProgress407" max="1" value="0" hidden></progress><p id="quickStatusText407">使用許可を確認してから、MP4などのファイルを選びます。</p><p class="small" id="quickElapsed464" role="status" hidden></p><button type="button" id="quickPerfCopy13739" hidden>速度の測定結果をコピー</button><p class="small" id="quickEstimate464"></p><section id="studioLive745" hidden aria-label="解析の最新ログ" aria-live="off"><header><span>LIVE / 読み取り状況</span><output id="studioPercent745">—</output></header><div id="studioDetail745"></div><div id="studioLane745" aria-hidden="true"><small>頭部形状の位置目安・最大3件</small><div id="studioLaneRows745"></div></div><ol id="studioLog745" aria-live="off"></ol></section><div id="quickCoverage587" hidden><strong>速度の確認済み範囲</strong><div id="quickCoverageBar587" role="img" aria-label="速度の確認済み範囲" style="height:14px;border:1px solid #776b9b;border-radius:7px;background:#45405a;margin:8px 0"></div><p class="small" id="quickCoverageText587"></p></div><details id="perfDetail512" hidden><summary>処理時間の内訳（診断）</summary><p id="perfText512" class="small"></p><small>CPUの使用率を固定する設定ではありません。映像デコード待ちと並列分類を分けて測ります。解析速度・精度設定は変えていません。</small></details>
 <div class="quickMetrics407" id="quickMetrics407" hidden><div><small>候補</small><b id="quickTotal407">0</b></div><div><small>再生できる</small><b id="quickPlayable407">0</b></div><div><small>保存時の未確認</small><b id="quickReview407">0</b></div></div><p id="quickSpeed407" class="small"></p><button id="motionDetail415" type="button" hidden>速度の検査結果・再解析</button></div>
 <section id="quickRange559" hidden aria-label="長い録画の範囲選択"><h3>5分を超える録画</h3><p>遊びたい部分だけを選ぶと、音声と譜面の範囲を同時に設定できます。元動画は変更しません。選んだ範囲外のノーツは作成しません。先頭・末尾は必ずAUTOで確認してください。</p><div class="row"><label>開始（動画の秒数）<input id="rangeStart559" type="number" min="0" step=".001" inputmode="decimal"></label><label>終了（動画の秒数）<input id="rangeEnd559" type="number" min="0" step=".001" inputmode="decimal"></label><button id="rangeApply559" type="button">この範囲で作る</button></div><p id="rangeStatus559" class="small" role="status"></p></section>
-<div id="next414" class="next414" hidden><strong>ここを押せば進みます</strong><p id="nextText414"></p><button id="nextButton414" type="button" class="primary">録画を選ぶ</button><p id="quickSimpleHint510" class="small" hidden></p><details id="comboTools13765" style="margin-top:10px"><summary>コンボ数で読み取り漏れを検査（試験）</summary><p class="small">動画をコンボが見える時刻で止め、下の画像で数字だけを囲んでください。数値が確定できない箇所は保留します。BPMが一定の場合のみ、中間判定 BPM÷30 を参考にします。</p><div class="row"><button type="button" id="comboCapture13765">現在の映像で数字の範囲を指定</button><button type="button" id="comboInspect13765">現在の数字を読む</button><label>BPM（一定の場合）<input id="comboBpm13765" type="number" min="30" max="400" placeholder="不明なら空欄"></label></div><canvas id="comboCanvas13765" hidden style="max-width:700px;width:100%;height:auto;touch-action:none;cursor:crosshair"></canvas><div class="row"><label>文字の明るさしきい値<input id="comboThreshold13765" type="number" min="5" max="250" value="150"></label><label><input id="comboDark13765" type="checkbox">暗い数字</label><label>現在の正しいコンボ数（任意校正）<input id="comboLabel13765" inputmode="numeric" maxlength="6" placeholder="例：123"></label><button type="button" id="comboCalibrate13765">数字の形を校正</button><button type="button" id="comboRead13765" disabled>コンボ数だけ再読取・漏れ検査</button></div><p id="comboPreview13765" class="status" aria-live="polite">数字の範囲を指定してください。</p><p id="comboResults13765" class="status">未読取。</p><div id="comboWarnings13765" class="row" style="max-height:260px;overflow:auto"></div></details><div id="quickCompletion13763" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" id="directAuto13763">▶ AUTO確認（簡易）</button><button type="button" id="directSave13763">曲＋譜面をダウンロード</button><button type="button" id="directJson13763">譜面JSONのみ</button><button type="button" id="directDraft13763">下書き保存</button><a id="preparedDownload13763" hidden>準備済みファイルを直接ダウンロード</a></div><button id="quickDownload513" type="button" onclick="$('quickSave407').click()" hidden>ダウンロードを再試行</button><button id="quickRestoreFixed601" type="button" hidden>一定速度の候補へ戻す</button><button id="quickScanSettings557" type="button" hidden>読み取り設定を確認</button><button id="quickAudio523" type="button" hidden>音声の準備・確認</button><button id="quickEnd543" type="button" hidden>曲の終了位置を確認・変更</button><button id="quickReviewOptional510" type="button" onclick="openOptionalReview1371()" hidden>ノーツの漏れ・ズレを直す（必要な場合だけ）</button><details id="quickCheck493"><summary>詳しい検査・再生条件</summary><button id="nextDiagnose414" type="button" hidden>読み取り・形式の検査</button><button id="quickVisual417" type="button" hidden>元動画との違いを検査</button><div id="auditShort417" hidden><strong>優先して確認する区間</strong><p id="auditSummary417"></p><div id="auditWindows417"></div></div><div class="quickInputs407"><label class="toggle"><input id="autoReviewed217" type="checkbox">目視確認済みだけ再生（通常OFF・保存条件は別）</label></div><button id="quickDraft420" type="button" disabled>下書きを保存（あとで修正）</button></details></div><details id="quickActionsMore507" hidden><summary>ほかの操作（試遊・確認・保存）</summary><div class="quickActions407" id="quickActions493" hidden><button id="quickReviewBtn407" type="button" disabled>問題・候補を確認</button><button id="quickPlay407" type="button" disabled>▶ AUTOで試遊</button><button id="quickSave407" type="button" disabled>曲＋譜面を保存</button></div></details>
+<div id="next414" class="next414" hidden><strong>ここを押せば進みます</strong><p id="nextText414"></p><button id="nextButton414" type="button" class="primary">録画を選ぶ</button><p id="quickSimpleHint510" class="small" hidden></p><div id="quickCompletion13763" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" id="directAuto13763">▶ AUTO確認（簡易）</button><button type="button" id="directSave13763">曲＋譜面をダウンロード</button><button type="button" id="directJson13763">譜面JSONのみ</button><button type="button" id="directDraft13763">下書き保存</button><a id="preparedDownload13763" hidden>準備済みファイルを直接ダウンロード</a></div><button id="quickDownload513" type="button" onclick="$('quickSave407').click()" hidden>ダウンロードを再試行</button><button id="quickRestoreFixed601" type="button" hidden>一定速度の候補へ戻す</button><button id="quickScanSettings557" type="button" hidden>読み取り設定を確認</button><button id="quickAudio523" type="button" hidden>音声の準備・確認</button><button id="quickEnd543" type="button" hidden>曲の終了位置を確認・変更</button><button id="quickReviewOptional510" type="button" onclick="openOptionalReview1371()" hidden>ノーツの漏れ・ズレを直す（必要な場合だけ）</button><details id="quickCheck493"><summary>詳しい検査・再生条件</summary><button id="nextDiagnose414" type="button" hidden>読み取り・形式の検査</button><button id="quickVisual417" type="button" hidden>元動画との違いを検査</button><div id="auditShort417" hidden><strong>優先して確認する区間</strong><p id="auditSummary417"></p><div id="auditWindows417"></div></div><div class="quickInputs407"><label class="toggle"><input id="autoReviewed217" type="checkbox">目視確認済みだけ再生（通常OFF・保存条件は別）</label></div><button id="quickDraft420" type="button" disabled>下書きを保存（あとで修正）</button></details></div><details id="quickActionsMore507" hidden><summary>ほかの操作（試遊・確認・保存）</summary><div class="quickActions407" id="quickActions493" hidden><button id="quickReviewBtn407" type="button" disabled>問題・候補を確認</button><button id="quickPlay407" type="button" disabled>▶ AUTOで試遊</button><button id="quickSave407" type="button" disabled>曲＋譜面を保存</button></div></details>
 <p id="quickActionMessage407" role="status" class="small" hidden></p><p class="small">独立試験版（ローカル解析・書き出し専用）。自動認識は見える範囲のみ。判定不能・範囲外などは試遊から除外されます。保存前に確認してください。</p>
 </div></div></section><details id="quickReviewDetail407" class="quickAdvanced407"><summary>候補を確認・修正（必要に応じて）</summary><section><h2>必要な候補だけ直す</h2><button type="button" class="back510" onclick="backToQuick510()">‹ 次の操作に戻る</button><div class="next414"><strong>迷ったら表示中の候補を順番に確認</strong><p>読み取りが不明な候補は「優先確認」で絞れます。漏れ・ズレを直す場合は全候補を表示します。下のボタンで1件ずつ元映像を確認できます。直さなくてよければ次の操作に戻ってください。</p><details><summary>表示範囲・時刻を変更（任意）</summary><div class="row"><label>表示範囲<select id="reviewFilter414"><option value="priority" selected>優先確認（不明・要再検査）</option><option value="excluded">使用しない・本編対象外</option><option value="unreviewed">目視未確認</option><option value="all">全候補</option></select></label><label>動画時刻（秒）<input id="reviewTime414" type="number" min="0" step="1" placeholder="全区間"></label><button id="reviewReset414" type="button">すべて表示</button></div></details><p id="reviewCount414" role="status"></p><button id="reviewStart459" type="button" disabled>優先候補を順番に確認　›</button><p id="reviewQueueList459" class="small" role="status"></p><p class="small">表示条件だけを変更し、使用チェックや保存内容は変更しません。</p></div><p>上・中間・判定線が一致した候補だけを追加。手動入力もできます。長押しの始点・終点・曲線、フリック方向などは必ず確認してください。曲線ロングは観測した形を保持します。重なりや分類が不明なものは要確認のままです。</p>
 <details><summary>詳細編集：手動追加・下書き・一括操作</summary><div class="row"><button id="add">現在フレームに手動ノーツを追加</button><button id="addClick">判定線の位置をクリックして追加</button><button id="reviewAll">選択候補を目視確認済みにする</button><button id="clearRows">全候補削除</button><button id="exportDraft">下書き保存</button><label>下書き読込<input id="draft" type="file" accept=".json"></label></div></details>
@@ -5897,7 +5907,7 @@ $('compareFrame').onclick=()=>{if(!file||busy||!background)return;try{diffShow(b
 $('compareA').onchange=e=>comparisonA=e.target.files[0];$('compareB').onchange=e=>comparisonB=e.target.files[0];
 $('compareBG').onclick=async()=>{if(busy||!comparisonA||!comparisonB){status('diffStatus','比較する2枚を選んでください。');return;}try{const img=await createImageBitmap(comparisonA);const W=Math.min(900,img.width),H=Math.round(img.height*W/img.width);img.close();const a=await loadImage(comparisonA,W,H),b=await loadImage(comparisonB,W,H);diffShow(a,b,W,H);}catch(e){status('diffStatus',e.message);}};
 $('clearSamples').onclick=()=>{if(!busy){samples=[[],[],[]];renderSamples();}};
-function setBusy(x){if(x){++bgPhotoRead1402;autoStop217('解析・抽出を開始したため停止しました。');}busy=x;if(x&&typeof invalidateReviewFrame1403==='function')invalidateReviewFrame1403('解析・抽出を開始したため、映像を再確認してください。');if(!x)queueDiagnostics();$('scan').disabled=x;$('cancel').disabled=!x;for(const el of document.querySelectorAll('input,select,button')){if(el.id!=='cancel'&&el.id!=='scan'&&el.id!=='downloadAudio')el.disabled=x||el.dataset?.pathLock==='yes';}if(!x)$('downloadAudio').disabled=!audioFile;if(typeof syncGridUI278==='function')syncGridUI278();if(typeof syncVariableModelControls313==='function')syncVariableModelControls313();}
+function setBusy(x){if(x){++bgPhotoRead1402;autoStop217('解析・抽出を開始したため停止しました。');}busy=x;if(x&&typeof invalidateReviewFrame1403==='function')invalidateReviewFrame1403('解析・抽出を開始したため、映像を再確認してください。');if(!x)queueDiagnostics();$('scan').disabled=x;$('cancel').disabled=!x;for(const el of document.querySelectorAll('input,select,button')){if(el.id!=='cancel'&&el.id!=='scan'&&el.id!=='downloadAudio')el.disabled=x||el.dataset?.pathLock==='yes';}if(!x)$('downloadAudio').disabled=!audioFile;if(typeof syncGridUI278==='function')syncGridUI278();if(typeof syncVariableModelControls313==='function')syncVariableModelControls313();if(!x&&typeof comboShow13765==='function'&&$('comboTools13765'))comboShow13765();}
 function observeGoldPair13743(frame,bg,W,H,target,time,k){
  const expected=sourceCap249(target,time,W,H,k),cap=expected&&measureFlickCap249(frame,bg,W,H,expected,true);if(!cap||cap.cw<28||Math.abs(cap.measuredX-target.x)>.6||Math.abs(cap.measuredW-target.w)>.7)return null;
  const {cx,cy,cw,cell}=cap,x0=Math.max(0,Math.floor(cx-cw*.55)),x1=Math.min(W,Math.ceil(cx+cw*.55)),y0=Math.max(0,Math.floor(cy-cw*.37)),y1=Math.min(H,Math.floor(cy-Math.max(2,cell*.18))),w=x1-x0,h=y1-y0;
@@ -6877,52 +6887,121 @@ function comboRead13765(glyphs,templates){
  }
  if(value.length>1&&value[0]==='0')return null;return {value:Number(value),confidence};
 }
-function createComboTimeline13765(){
- let last=-Infinity,anchor=null,pending=null,segment=0,unknown=0,resets=0;const readings=[],events=[];
- function cut(){if(anchor||pending)segment++;anchor=pending=null;}
+function createComboTimeline13765(options={}){
+ const maxGap=Math.min(.15,Math.max(0,Number(options.gap)||0)),minConfidence=Math.min(.98,Math.max(.81,Number(options.confidence)||.81));
+ let last=-Infinity,anchor=null,pending=null,segment=0,unknown=0,resets=0,unknownSince=null,frames=0;const readings=[],events=[];
+ function cut(){if(anchor||pending)segment++;anchor=pending=null;unknownSince=null;}
  function push(t,v){
-  if(!Number.isFinite(t)||t<=last+.000001)return;if(t-last>.20)cut();last=t;
-  if(!v||!Number.isInteger(v.value)||v.value<0||v.value>999999||!Number.isFinite(v.confidence)||v.confidence<.81){unknown++;cut();return;}
-  if(anchor&&anchor.value===v.value){pending=null;anchor.last=t;readings.push({time:t,value:v.value,segment});return;}
-  if(!pending||pending.value!==v.value||t-pending.last>.12){pending={value:v.value,first:t,last:t};return;}
-  if(anchor){if(v.value<anchor.value||v.value-anchor.value>100){resets++;segment++;}else if(v.value>anchor.value){events.push({from:anchor.last,to:pending.first,delta:v.value-anchor.value,segment});}}
-  anchor={value:v.value,last:t};readings.push({time:pending.first,value:v.value,segment},{time:t,value:v.value,segment});pending=null;
+  if(!Number.isFinite(t)||t<=last+.000001)return;frames++;
+  if(t-last>.20)cut();last=t;
+  if(!v||!Number.isInteger(v.value)||v.value<0||v.value>999999||!Number.isFinite(v.confidence)||v.confidence<minConfidence){
+   unknown++;pending=null;if(unknownSince===null)unknownSince=t;
+   if(!maxGap||!anchor||t-anchor.last>maxGap+.000001)cut();return;
+  }
+  if(unknownSince!==null&&anchor&&t-anchor.last>maxGap+.000001)cut();unknownSince=null;
+  if(anchor&&anchor.value===v.value){pending=null;anchor.last=t;readings.push({time:t,value:v.value,segment,confidence:v.confidence});return;}
+  if(!pending||pending.value!==v.value||t-pending.last>.12){pending={value:v.value,first:t,last:t,confidence:v.confidence};return;}
+  if(anchor){
+   if(v.value<anchor.value||v.value-anchor.value>100){resets++;segment++;}
+   else if(v.value>anchor.value)events.push({from:anchor.last,to:pending.first,delta:v.value-anchor.value,segment,confidence:Math.min(pending.confidence,v.confidence)});
+  }
+  anchor={value:v.value,last:t};readings.push({time:pending.first,value:v.value,segment,confidence:pending.confidence},{time:t,value:v.value,segment,confidence:v.confidence});pending=null;
  }
- return {push,finish:()=>({readings,events,unknown,resets,notGroundTruth:true})};
+ return {push,finish:()=>({readings,events,unknown,resets,frames,notGroundTruth:true})};
 }
-// Upper bound (rather than a guessed exact tick phase) for possible selected
-// chart events. Unknown BPM suppresses warnings in overlapping holds.
-function comboMismatch13765(data,list,scopes,bpm){
- const step=Number.isFinite(bpm)&&bpm>=30&&bpm<=400?30/bpm:null,notes=list.filter(q=>q&&q.guideOnly316!==true&&q.selected!==false&&Number.isFinite(q.time)&&Number.isFinite(q.d)&&q.d>=0),pad=.10,maxWarn=200,missing=[],bands=[];
- const inScope=(a,b)=>scopes.some(s=>a>=s.start-.000001&&b<=s.end+.000001);
- let total=0,uncovered=0,checked=0;
- // Use sorted note heads and an active-hold set. Each event preserves all simultaneous taps.
- const ordered=notes.slice().sort((a,b)=>a.time-b.time),active=[];let index=0;
- for(const ev of data.events){
-  if(!Number.isFinite(ev.from)||!Number.isFinite(ev.to)||ev.to<ev.from||!Number.isInteger(ev.delta)||ev.delta<=0)continue;
-  const a=ev.from-pad,b=ev.to+pad;if(!inScope(a,b)){uncovered++;continue;}
-  while(index<ordered.length&&ordered[index].time<=b)active.push(ordered[index++]);
-  for(let i=active.length-1;i>=0;i--)if(active[i].time+active[i].d<a)active.splice(i,1);
+// Conservative maximum count, with disjoint time-window aggregation to
+// reveal omissions which individual overlapping event windows can hide.
+function comboMismatch13765(data,list,scopes,bpm,options={}){
+ const ticks=[1,2,4].includes(options.ticks)?options.ticks:2,pad=[.05,.10,.15,.20].includes(options.pad)?options.pad:.10;
+ const step=Number.isFinite(bpm)&&bpm>=30&&bpm<=400?60/(bpm*ticks):null,notes=list.filter(q=>q&&q.guideOnly316!==true&&q.selected!==false&&Number.isFinite(q.time)&&Number.isFinite(q.d)&&q.d>=0),maxWarn=200,missing=[],bands=[];
+ const inScope=(a,b)=>scopes.some(s=>a>=s.start-.000001&&b<=s.end+.000001),events=(data.events||[]).filter(e=>Number.isFinite(e.from)&&Number.isFinite(e.to)&&e.to>=e.from&&Number.isInteger(e.delta)&&e.delta>0).sort((a,b)=>a.from-b.from);
+ let total=0,uncovered=0,checked=0,uncertainCount=0,grouped=0;
+ const ordered=notes.slice().sort((a,b)=>a.time-b.time);
+ function countIn(a,b,active){
   let possible=0,uncertain=false;
-  for(const q of active){if(q.time>=a&&q.time<=b)possible++;if(q.d>0){const end=q.time+q.d;if(end>=a&&end<=b)possible++;const span=Math.min(end,b)-Math.max(q.time,a);if(span>0){if(!step){uncertain=true;break;}possible+=Math.ceil(span/step)+1;}}}
-  if(uncertain)continue;checked++;
-  if(ev.delta>possible){total++;if(missing.length<maxWarn)missing.push({time:ev.to,from:ev.from,delta:ev.delta,possible,minimum:ev.delta-possible});}
+  for(const q of active){const end=q.time+q.d;
+   if(q.time>=a&&q.time<=b)possible++;if(q.d<=0)continue;if(end>=a&&end<=b)possible++;
+   const span=Math.min(end,b)-Math.max(q.time,a);if(span<=0)continue;
+   const ticks=q.holdTicks;if(Array.isArray(ticks)&&ticks.length<=16000&&ticks.every(v=>Number.isFinite(v)&&v>0&&v<q.d)){
+    // Hold ticks are seconds after the head. Keep a one-tick uncertainty
+    // margin if BPM is known, since the source need not share edited ticks.
+    const explicit=ticks.filter(v=>q.time+v>=a&&q.time+v<=b).length;
+    if(step)possible+=Math.max(explicit,Math.ceil(span/step)+1);else {uncertain=true;break;}
+   }else if(step)possible+=Math.ceil(span/step)+1;else {uncertain=true;break;}
+  }
+  return {possible,uncertain};
  }
+ function scanWindows(windows,isGroup){
+  let index=0,active=[];
+  for(const ev of windows){
+   const a=ev.from-pad,b=ev.to+pad;if(!inScope(a,b)){if(!isGroup)uncovered++;continue;}
+   while(index<ordered.length&&ordered[index].time<=b)active.push(ordered[index++]);
+   active=active.filter(q=>q.time+q.d>=a);
+   const {possible,uncertain}=countIn(a,b,active);
+   if(uncertain){if(!isGroup)uncertainCount++;continue;}
+   if(!isGroup)checked++;else grouped++;
+   if(ev.delta>possible){
+    if(isGroup&&missing.some(m=>m.from>=ev.from&&m.time<=ev.to))continue;
+    total++;if(missing.length<maxWarn)missing.push({time:ev.to,from:ev.from,delta:ev.delta,possible,minimum:ev.delta-possible,grouped:isGroup});
+   }
+  }
+ }
+ scanWindows(events,false);
+ const groups=[];let g=null;
+ for(const e of events){
+  if(!g||e.segment!==g.segment||e.from-g.to>Math.min(.35,2*pad+.08)||e.to-g.from>1.25){if(g?.n>=2)groups.push(g);g={...e,n:1};}
+  else{g.to=e.to;g.delta+=e.delta;g.n++;}
+ }
+ if(g?.n>=2)groups.push(g);scanWindows(groups,true);
  if(step){
-  const readings=data.readings,lower=t=>{let l=0,r=readings.length;while(l<r){const m=(l+r)>>1;if(readings[m].time<t)l=m+1;else r=m;}return l;};
+  const readings=data.readings||[],lower=t=>{let l=0,r=readings.length;while(l<r){const m=(l+r)>>1;if(readings[m].time<t)l=m+1;else r=m;}return l;};
   const validRows=list.filter(q=>q&&Number.isFinite(q.time)&&Number.isFinite(q.d)&&q.d>=0);
-  for(const q of validRows){if(bands.length>=120)break;if(q.d<1||q.d>60||(!q.guideOnly316&&q.selected!==false&&q.type!=='unknown'))continue;
-   const a=q.time+.15,b=q.time+q.d-.15;if(!inScope(a,b)||validRows.some(r=>r!==q&&r.time<b+.05&&r.time+r.d>a-.05))continue;
+  // Evidence for isolated ribbons only: other notes could contribute combos.
+  const sorted=validRows.slice().sort((a,b)=>a.time-b.time),prefixEnd=[];for(let i=0;i<sorted.length;i++)prefixEnd[i]=Math.max(i?prefixEnd[i-1]:-Infinity,sorted[i].time+sorted[i].d);
+  for(let qi=0;qi<sorted.length;qi++){const q=sorted[qi];if(bands.length>=120)break;
+   if(q.d<.65||q.d>60||(!q.guideOnly316&&q.selected!==false&&q.type!=='unknown'&&!/hold|tailflick/i.test(q.type||'')))continue;
+   const a=q.time+.15,b=q.time+q.d-.15;if(!inScope(a,b))continue;
+   // Scan overlapping earlier and later notes, including unselected/unknown.
+   let overlapped=qi>0&&prefixEnd[qi-1]>a-.05;for(let k=qi+1;!overlapped&&k<sorted.length&&sorted[k].time<b+.05;k++){const r=sorted[k];if(r.time+r.d>a-.05)overlapped=true;}if(overlapped)continue;
    const i=lower(a),j=lower(b)-1,L=readings[i],R=readings[j];if(!L||!R||j<=i||L.time-a>.13||b-R.time>.13||L.segment!==R.segment)continue;
    let good=true;for(let k=i+1;k<=j;k++)if(readings[k].time-readings[k-1].time>.20||readings[k].segment!==L.segment){good=false;break;}if(!good)continue;
    const observed=R.value-L.value,expected=(R.time-L.time)/step;if(expected<3||observed<0)continue;
-   if(observed===0)bands.push({time:q.time,d:q.d,observed,expected,kind:'guide-or-missed-hold'});else if(Math.abs(observed-expected)<=Math.max(1,expected*.17))bands.push({time:q.time,d:q.d,observed,expected,kind:'hold-like'});
+   if(observed===0)bands.push({time:q.time,d:q.d,observed,expected,kind:q.guideOnly316?'guide-like':'guide-or-missed-hold'});
+   else if(Math.abs(observed-expected)<=Math.max(1,expected*.17))bands.push({time:q.time,d:q.d,observed,expected,kind:'hold-like',conflict:q.guideOnly316===true});
   }
  }
- return {missing,bands,total,checked,uncovered,bpm:step?bpm:null};
+ missing.sort((a,b)=>a.time-b.time||a.from-b.from);
+ return {missing,bands,total,checked,grouped,uncovered,uncertainCount,bpm:step?bpm:null,ticks,rate:step?1/step:null};
 }
 let comboState13765=null,comboFont13765=null;
-function comboOwner13765(){if(comboState13765&&(comboState13765.file!==file||comboState13765.revision!==revision)){comboState13765=null;const c=$('comboCanvas13765');if(c){c.hidden=true;c.onpointerdown=c.onpointermove=c.onpointerup=c.onpointercancel=null;}const p=$('comboPreview13765');if(p)p.textContent='動画または設定が変わりました。数字の範囲を再指定してください。';}if(!file)return null;if(!comboState13765)comboState13765={file,revision,roi:null,templates:[],data:null};return comboState13765;}
+function comboOwner13765(){
+ if(comboState13765&&comboState13765.file!==file){comboState13765=null;const c=$('comboCanvas13765');if(c){c.hidden=true;c.onpointerdown=c.onpointermove=c.onpointerup=c.onpointercancel=null;}if($('comboRegionConfirmed13766'))$('comboRegionConfirmed13766').checked=false;if($('comboPreset13766'))$('comboPreset13766').value='custom';const p=$('comboPreview13765');if(p)p.textContent='新しい録画です。コンボ数字の範囲を指定してください。';}
+ if(!file)return null;
+ if(!comboState13765)comboState13765={file,revision,roi:null,templates:[],data:null};
+ else if(comboState13765.revision!==revision){comboState13765.revision=revision;comboState13765.data=null;}
+ return comboState13765;
+}
+function comboMode13766(){return $('comboMode13766')?.value||'off';}
+function comboConfirmed13766(o){return !!o?.roi&&!!$('comboRegionConfirmed13766')?.checked;}
+function comboAuditOptions13766(){return {ticks:Number($('comboTick13766').value),pad:Number($('comboPad13766').value),confidence:Number($('comboConfidence13766').value),gap:Number($('comboGap13766').value)};}
+function comboRateText13766(){
+ const bpm=Number($('comboBpm13765').value),ticks=Number($('comboTick13766').value),ok=Number.isFinite(bpm)&&bpm>=30&&bpm<=400&&[1,2,4].includes(ticks);
+ $('comboRate13766').textContent=ok?'BPM '+bpm+' × '+ticks+' ÷60 = 1秒あたり '+(bpm*ticks/60).toFixed(2)+' コンボ（中間判定の目安）。BPM変化がある曲は空欄にしてください。':'BPM未指定・ロング中間判定の回数は推定しません。短ノーツの漏れは検査できます。';
+}
+function comboSetROI13766(o,r){
+ if(!o||!Array.isArray(r)||r.length!==4||!r.every(Number.isFinite)||r[0]<0||r[1]<0||r[2]<=0||r[3]<=0||r[0]+r[2]>1.000001||r[1]+r[3]>1.000001||r[2]*canvas.width<6||r[3]*canvas.height<7)return false;
+ o.roi=r.slice();o.templates=[];o.data=null;$('comboRegionConfirmed13766').checked=false;
+ ['comboX13766','comboY13766','comboW13766','comboH13766'].forEach((id,i)=>$(id).value=+(r[i]*100).toFixed(2));return true;
+}
+function comboPreset13766(){
+ const o=comboOwner13765();if(!o||busy)return;
+ const preset=$('comboPreset13766').value,r={right:[.70,.31,.24,.11],left:[.06,.31,.24,.11],center:[.38,.27,.24,.11]}[preset];
+ if(r&&comboSetROI13766(o,r)){comboCapture13765();comboInspect13765();comboShow13765();}
+}
+async function comboSeek13766(){
+ const o=comboOwner13765(),v=Number($('comboSampleTime13766').value);if(busy||!o||!Number.isFinite(v)||v<0||!Number.isFinite(video.duration)||v>=video.duration){status('comboPreview13765','録画の範囲内の秒数を指定してください。');return;}
+ const rev=revision;try{const ok=await runSeek(v);if(ok&&comboOwner13765()===o&&rev===revision&&!busy){comboCapture13765();comboInspect13765();comboShow13765();}}catch(e){status('comboPreview13765',safeError(e));}
+}
 function comboBuiltin13765(){
  if(comboFont13765)return comboFont13765;const c=document.createElement('canvas');c.width=100;c.height=96;const g=c.getContext('2d',{willReadFrequently:true});const bank=[];
  for(const family of ['Arial','sans-serif','monospace','Verdana'])for(const weight of [400,700,900])for(let digit=0;digit<10;digit++){
@@ -6934,54 +7013,63 @@ function comboReadFrame13765(owner,pixels,W,H,settings){
  const glyphs=comboGlyphs13765(pixels,W,H,owner.roi,settings.threshold,settings.dark);if(!glyphs){settings.lastGlyphs=null;settings.lastValue=null;return null;}
  const prev=settings.lastGlyphs;if(prev&&prev.length===glyphs.length&&glyphs.every((g,i)=>g.aspect===prev[i].aspect&&g.bits.every((v,j)=>v===prev[i].bits[j])))return settings.lastValue;settings.lastGlyphs=glyphs;return settings.lastValue=comboRead13765(glyphs,settings.templates);
 }
-function comboSettings13765(owner){return {threshold:Math.min(250,Math.max(5,Number($('comboThreshold13765').value)||150)),dark:$('comboDark13765').checked,templates:[...comboBuiltin13765(),...owner.templates]};}
+function comboSettings13765(owner){return {threshold:Math.min(250,Math.max(5,Number($('comboThreshold13765').value)||150)),dark:$('comboDark13765').checked,templates:[...comboBuiltin13765(),...owner.templates],...comboAuditOptions13766()};}
 function beginComboAuto13765(){
- const o=comboOwner13765();if(!o?.roi||!$('rights').checked)return null;
- try{const settings=comboSettings13765(o),timeline=createComboTimeline13765();return {push(t,p,actual){if(comboOwner13765()===o)timeline.push(t,actual?comboReadFrame13765(o,p,canvas.width,canvas.height,settings):null);},finish(){if(comboOwner13765()===o&&!cancelled){o.data=timeline.finish();comboShow13765();}}};}catch{return null;}
+ const o=comboOwner13765();if(comboMode13766()!=='auto'||!comboConfirmed13766(o)||!$('rights').checked)return null;
+ try{const settings=comboSettings13765(o),timeline=createComboTimeline13765(settings),rev=revision;return {push(t,p,actual){if(comboOwner13765()===o&&revision===rev)timeline.push(t,actual?comboReadFrame13765(o,p,canvas.width,canvas.height,settings):null);},finish(){if(comboOwner13765()===o&&revision===rev&&!cancelled){o.data=timeline.finish();comboShow13765();}}};}catch{return null;}
 }
 function comboScope13765(){
- if(!rows.length)return [];
  const c=variableConversion320?.file===file?variableConversion320:null;
  if(c?.islands324)return c.islands324.map(r=>({start:r.map.start,end:r.map.end}));
  if(c?.map)return [{start:c.map.start,end:c.map.end}];
- if(c?.partial)return [];
- return variableMode313()?[]:[{start:num('scanStart'),end:num('scanEnd')}];
+ if(c?.partial||variableMode313())return [];
+ // No chart rows is not proof that scanning was never done. A successful
+ // all-frame scan can have zero candidates; still surface combo omissions.
+ const s=scanDiagnostic?.stats;if(!s||s.cancelled||s.error||busy||!(s.requested>0&&s.processed===s.requested))return [];
+ return [{start:num('scanStart'),end:num('scanEnd')}];
 }
 function comboShow13765(){
- const o=comboOwner13765(),out=$('comboResults13765'),list=$('comboWarnings13765');if(!out||!list)return;list.replaceChildren();
- $('comboRead13765').disabled=busy||!o?.roi||!$('rights').checked;
- if(!o?.data){out.textContent='コンボの数字だけを範囲指定し、読み取ります。未読取。';return;}
- const scopes=comboScope13765(),bpm=Number($('comboBpm13765').value),r=comboMismatch13765(o.data,rows,scopes,bpm);
- out.textContent='確定候補の数値観測 '+o.data.readings.length+'件／増加 '+o.data.events.length+'回／不明フレーム '+o.data.unknown+'件／リセット・大変化 '+o.data.resets+'回。'+(r.bpm?'BPM '+r.bpm+'（一定と仮定）。':'BPM未指定・ロング中間判定は不明。')+' 譜面と照合 '+r.checked+'回、範囲外 '+r.uncovered+'回、⚠ 漏れ疑い '+r.total+'か所。OCRは要確認です。';
+ const o=comboOwner13765(),out=$('comboResults13765'),list=$('comboWarnings13765');if(!out||!list)return;list.replaceChildren();comboRateText13766();
+ const mode=comboMode13766(),confirmed=comboConfirmed13766(o),enabled=mode!=='off';
+ $('comboRead13765').disabled=busy||!enabled||!confirmed||!$('rights').checked;
+ $('comboSetupState13766').textContent=!enabled?'OFF':confirmed?(o?.data?'観測済み':'設定済み'):'数字の位置を指定';
+ for(const id of ['comboSeek13766','comboCapture13765','comboInspect13765','comboApplyROI13766','comboCalibrate13765'])$(id).disabled=busy||!o||!enabled;
+ if(!enabled){out.textContent='コンボ検査はOFFです。譜面作成に影響しません。';return;}
+ if(!confirmed){out.textContent='録画を選び、コンボ数字を囲って確認欄にチェックしてください。';return;}
+ if(!o?.data){out.textContent=mode==='auto'?'設定済み。通常の動画解析でコンボも読み取ります。すでに解析済みならコンボだけ再読取してください。':'設定済み。「コンボだけ再読取」で検査できます。';return;}
+ const scopes=comboScope13765(),bpm=Number($('comboBpm13765').value),r=comboMismatch13765(o.data,rows,scopes,bpm,comboAuditOptions13766());
+ const count=o.data.readings.length,events=o.data.events.length,frames=o.data.frames||count+o.data.unknown,coverage=frames?Math.min(100,Math.round(count/frames*100)):0;
+ out.textContent='数値観測 '+count+'/'+frames+'フレーム（'+coverage+'%）、増加 '+events+'回、不明 '+o.data.unknown+'、リセット・大変化 '+o.data.resets+'回。'+(r.bpm?'BPM '+r.bpm+' × '+r.ticks+'／拍。':'BPM未指定・ロング中間判定は不明。')+' 照合 '+r.checked+'回・連続区間 '+r.grouped+'件／保留 '+(r.uncovered+r.uncertainCount)+'回。⚠ 漏れ疑い '+r.total+'か所。'+(!scopes.length?' 譜面解析済み区間がないため照合は保留。':'')+(coverage<60?' 数値の読取率が低いため範囲・明るさ・録画を確認してください。':' OCRと候補の照合は推定です。');
  function add(text,time){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{if(!busy&&Number.isFinite(time))revealVariableFrame13717(time);};list.append(b);}
- for(const m of r.missing.slice(0,60))add('⚠ '+m.time.toFixed(3)+'秒：動画 +'+m.delta+'／選択譜面 最大'+m.possible+'（不足候補 '+m.minimum+'以上・要確認）',m.time);
- for(const m of r.bands.slice(0,60))add(m.time.toFixed(3)+'秒：'+(m.kind==='hold-like'?'ロングらしい':'ガイド帯または元動画で未判定')+'（実測 +'+m.observed+'／中間判定目安 '+m.expected.toFixed(1)+'、自動変更なし）',m.time);
+ for(const m of r.missing.slice(0,60))add('⚠ '+m.from.toFixed(3)+'〜'+m.time.toFixed(3)+'秒：動画 +'+m.delta+'／譜面 最大'+m.possible+'（不足候補 '+m.minimum+'以上'+(m.grouped?'・連続区間':'')+'・要確認）',Math.max(0,m.from));
+ for(const m of r.bands.slice(0,60))add(m.time.toFixed(3)+'秒：'+(m.conflict?'⚠ ガイド候補だがロングの可能性':m.kind==='hold-like'?'ロングらしい':m.kind==='guide-like'?'ガイド帯らしい':'ガイド帯または元動画で未判定')+'（実測 +'+m.observed+'／中間判定目安 '+m.expected.toFixed(1)+'、自動変更なし）',m.time);
+ if(r.total>60){const p=document.createElement('p');p.textContent='先頭60件を表示（全 '+r.total+'件）。';list.append(p);}
 }
 function comboCapture13765(){
  const o=comboOwner13765();if(!o||busy||!video.videoWidth)return;
- const c=$('comboCanvas13765'),g=c.getContext('2d',{willReadFrequently:true});c.width=Math.min(700,video.videoWidth);c.height=Math.round(video.videoHeight*c.width/video.videoWidth);g.drawImage(video,0,0,c.width,c.height);c.hidden=false;o.snapshot=g.getImageData(0,0,c.width,c.height);o.snapshotTime=video.currentTime;
+ const c=$('comboCanvas13765'),g=c.getContext('2d',{willReadFrequently:true});c.width=Math.min(700,video.videoWidth);c.height=Math.round(video.videoHeight*c.width/video.videoWidth);g.drawImage(video,0,0,c.width,c.height);c.hidden=false;o.snapshot=g.getImageData(0,0,c.width,c.height);o.snapshotTime=video.currentTime;$('comboSampleTime13766').value=+video.currentTime.toFixed(3);
  const draw=()=>{g.putImageData(o.snapshot,0,0);if(o.roi){const [x,y,w,h]=o.roi;g.strokeStyle='#ffcf42';g.lineWidth=2;g.strokeRect(x*c.width,y*c.height,w*c.width,h*c.height);}};draw();
  let p=null;const point=e=>{const b=c.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))];};
  c.onpointerdown=e=>{if(comboOwner13765()!==o||busy)return;p=point(e);c.setPointerCapture(e.pointerId);};
  c.onpointermove=e=>{if(!p)return;const a=point(e);g.putImageData(o.snapshot,0,0);g.strokeStyle='#ffcf42';g.lineWidth=2;g.strokeRect(Math.min(p[0],a[0])*c.width,Math.min(p[1],a[1])*c.height,Math.abs(p[0]-a[0])*c.width,Math.abs(p[1]-a[1])*c.height);};
  c.onpointercancel=()=>{p=null;draw();};
- c.onpointerup=e=>{if(!p)return;const a=point(e),r=[Math.min(p[0],a[0]),Math.min(p[1],a[1]),Math.abs(p[0]-a[0]),Math.abs(p[1]-a[1])];p=null;if(r[2]*c.width<6||r[3]*c.height<7){draw();return;}o.roi=r;o.templates=[];o.data=null;draw();comboInspect13765();comboShow13765();};
+ c.onpointerup=e=>{if(!p)return;const a=point(e),r=[Math.min(p[0],a[0]),Math.min(p[1],a[1]),Math.abs(p[0]-a[0]),Math.abs(p[1]-a[1])];p=null;if(r[2]*c.width<6||r[3]*c.height<7){draw();return;}if(!comboSetROI13766(o,r)){draw();return;}$('comboPreset13766').value='custom';draw();comboInspect13765();comboShow13765();};
 }
 function comboInspect13765(calibrate=false){
  const o=comboOwner13765();if(!o?.roi||busy||!video.videoWidth)return;
  const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(video,0,0,c.width,c.height);
  const settings=comboSettings13765(o),glyphs=comboGlyphs13765(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,o.roi,settings.threshold,settings.dark);
  if(calibrate){const v=$('comboLabel13765').value.trim();if(!/^\d{1,6}$/.test(v)||!glyphs||glyphs.length!==v.length){status('comboPreview13765','数字の個数と切り出しが一致しません。範囲・しきい値を調整してください。');return;}glyphs.forEach((x,i)=>o.templates.push({...x,digit:Number(v[i])}));o.templates=o.templates.slice(-100);o.data=null;settings.templates=[...comboBuiltin13765(),...o.templates];comboShow13765();}
- const value=comboRead13765(glyphs,settings.templates);status('comboPreview13765',value?'現在フレーム：'+value.value+'（信頼目安 '+Math.round(value.confidence*100)+'%）':'現在フレーム：不明。数字だけの範囲に調整してください。');
+ const value=comboRead13765(glyphs,settings.templates);status('comboPreview13765',value&&value.confidence>=settings.confidence?'現在フレーム：'+value.value+'（信頼目安 '+Math.round(value.confidence*100)+'%） 数字と一致するか確認してください。':'現在フレーム：不明。数字だけの範囲に調整してください。');
 }
 async function comboScan13765(){
- const o=comboOwner13765();if(busy||!o?.roi||!$('rights').checked)return;
+ const o=comboOwner13765();if(busy||comboMode13766()==='off'||!comboConfirmed13766(o)||!$('rights').checked)return;
  const settings=comboSettings13765(o),was=video.currentTime,valid=()=>!cancelled&&file===o.file&&revision===o.revision&&comboState13765===o&&$('rights').checked;
  let reader=null;cancelled=false;setBusy(true);$('progress').value=0;status('comboPreview13765','コンボ数字を読み取り中…');
  try{
   if(sourceClockFile266!==file){const meta=await mp4FrameClock266(file,video.duration);if(!valid())throw Error('中止しました。');sourceClock266=meta.clock;sourceClockFile266=file;}
   const plan=sourceClock266?clockPlan266(sourceClock266,num('scanStart'),num('scanEnd'),60):null;if(!plan?.length)throw Error('正確なMP4の時刻表が必要です。数値照合は行いません。');
-  const W=canvas.width,H=canvas.height,cache=variableCacheFor13742(file,revision,W,H),missing=plan.filter(j=>!cache?.has(j)),indices=new Map(missing.map((j,i)=>[j.index,i])),perf=scanPerf512(),timeline=createComboTimeline13765();
+  const W=canvas.width,H=canvas.height,cache=variableCacheFor13742(file,revision,W,H),missing=plan.filter(j=>!cache?.has(j)),indices=new Map(missing.map((j,i)=>[j.index,i])),perf=scanPerf512(),timeline=createComboTimeline13765(settings);
   reader=createConversionReader13764(missing,file,W,H,perf,{submit:()=>Promise.resolve([])},video,ctx,scanMode13735(),'combo-ocr');
   const seekOne=async j=>{const measured=await seek(j.seek,true,true);if(!valid())throw Error('中止しました。');ctx.drawImage(video,0,0,W,H);return {measured,pixels:ctx.getImageData(0,0,W,H).data};};
   for(let i=0;i<plan.length;i++){if(!valid())throw Error('中止しました。');const j=plan[i];let p=cache?.getSync(j)??null;
@@ -6993,8 +7081,15 @@ async function comboScan13765(){
  }catch(e){status('comboPreview13765',safeError(e)+' 以前のコンボ観測を維持しました。');}
  finally{await reader?.close();if(file===o.file)await seek(was).catch(()=>{});setBusy(false);comboShow13765();queueQuick407();}
 }
-$('comboCapture13765').onclick=comboCapture13765;$('comboInspect13765').onclick=()=>comboInspect13765();$('comboCalibrate13765').onclick=()=>comboInspect13765(true);$('comboRead13765').onclick=()=>void comboScan13765();$('comboBpm13765').onchange=comboShow13765;
-for(const key of ['comboThreshold13765','comboDark13765'])$(key).onchange=()=>{const o=comboOwner13765();if(o){o.data=null;o.templates=[];}comboInspect13765();comboShow13765();};
+$('comboCapture13765').onclick=comboCapture13765;$('comboInspect13765').onclick=()=>comboInspect13765();$('comboCalibrate13765').onclick=()=>comboInspect13765(true);$('comboRead13765').onclick=()=>void comboScan13765();$('comboSeek13766').onclick=()=>void comboSeek13766();
+$('comboPreset13766').onchange=comboPreset13766;
+$('comboApplyROI13766').onclick=()=>{const o=comboOwner13765(),r=['comboX13766','comboY13766','comboW13766','comboH13766'].map(id=>Number($(id).value)/100);if(!comboSetROI13766(o,r)){status('comboPreview13765','位置と幅・高さを画面内に指定してください。');return;}$('comboPreset13766').value='custom';comboCapture13765();comboInspect13765();comboShow13765();};
+$('comboRegionConfirmed13766').onchange=()=>{const o=comboOwner13765();if(o)o.data=null;comboShow13765();queueQuick407();};
+$('comboReset13766').onclick=()=>{const o=comboOwner13765();if(o){o.roi=null;o.templates=[];o.data=null;}$('comboRegionConfirmed13766').checked=false;$('comboPrepare13766').checked=false;$('comboPreset13766').value='custom';$('comboMode13766').value='auto';$('comboTick13766').value='2';$('comboBpm13765').value='';$('comboThreshold13765').value=150;$('comboDark13765').checked=false;$('comboConfidence13766').value='.81';$('comboGap13766').value='.10';$('comboPad13766').value='.10';$('comboSampleTime13766').value=1;$('comboCanvas13765').hidden=true;status('comboPreview13765','コンボ設定を初期化しました。');comboShow13765();};
+for(const id of ['comboBpm13765','comboTick13766','comboPad13766'])$(id).onchange=comboShow13765;
+$('comboMode13766').onchange=()=>{comboShow13765();queueQuick407();};$('comboPrepare13766').onchange=()=>{if($('comboPrepare13766').checked)$('comboMode13766').value='auto';comboShow13765();queueQuick407();};
+for(const id of ['comboThreshold13765','comboDark13765','comboConfidence13766','comboGap13766'])$(id).onchange=()=>{const o=comboOwner13765();if(o){o.data=null;if(id==='comboThreshold13765'||id==='comboDark13765')o.templates=[];}comboInspect13765();comboShow13765();};
+
 
 let localAuto13763=null;
 function localAutoFrame13763(ctx,notes,t){
@@ -13003,7 +13098,7 @@ function markQuickChanged571(previewOnly=false){
  quickPreview510=null;quickAction407='modified';
  if(typeof queueQuick407==='function')queueQuick407();return true;
 }
-function autoScanEnabled565(){return workflowAutoMode513()&&$('quickAuto407').checked;}
+function autoScanEnabled565(){return workflowAutoMode513()&&$('quickAuto407').checked&&!($('comboPrepare13766')?.checked&&comboMode13766()==='auto'&&!comboConfirmed13766(comboOwner13765()));}
 let failedConversion521=null,quickScanFailure557=null;
 function scanKey557(){return conversionKey521()+'|'+[num('colorTol'),num('bgDelta'),num('sourceK242'),num('variableCheckpoints313'),$('scanModel219')?.value,variableMode313(),scanMode13735(),$('sourceMotionModel313')?.value].join('|');}
 function currentScanFailure557(){
