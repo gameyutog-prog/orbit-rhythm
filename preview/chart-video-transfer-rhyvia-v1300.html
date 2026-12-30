@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.93（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.94（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.93 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.94 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -7151,7 +7151,7 @@ function comboOwner13765(){
 }
 function comboMode13766(){return $('comboMode13766')?.value||'off';}
 function comboConfirmed13766(o){return !!o?.roi&&!!$('comboRegionConfirmed13766')?.checked;}
-function comboAuditOptions13766(){return {ticks:Number($('comboTick13766').value),pad:Number($('comboPad13766').value),confidence:Number($('comboConfidence13766').value),gap:Number($('comboGap13766').value)};}
+function comboAuditOptions13766(){const frame=sourceClockFile266===file&&Number.isFinite(sourceClock266?.median)&&sourceClock266.median>0?sourceClock266.median:1/Math.max(15,Number($('fps')?.value)||60);return {ticks:Number($('comboTick13766').value),pad:Number($('comboPad13766').value),confidence:Number($('comboConfidence13766').value),gap:Number($('comboGap13766').value),timingTolerance:Math.min(.08,Math.max(.012,2*frame))};}
 function comboRateText13766(){
  const bpm=Number($('comboBpm13765').value),ticks=Number($('comboTick13766').value),ok=Number.isFinite(bpm)&&bpm>=30&&bpm<=400&&[1,2,4].includes(ticks);
  $('comboRate13766').textContent=ok?'BPM '+bpm+' × '+ticks+' ÷60 = 1秒あたり '+(bpm*ticks/60).toFixed(2)+' コンボ（中間判定の目安）。BPM変化がある曲は空欄にしてください。':'BPM未指定・ロング中間判定の回数は推定しません。短ノーツの漏れは検査できます。';
@@ -7365,7 +7365,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.7.93',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.7.94',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -7954,9 +7954,10 @@ function comboStableReads13789(data){
  return {raw,strict,mixed:raw.filter(r=>r.confidence>=.88||supported.has(r))};
 }
 function comboGroupRange13778(data,list,scopes,bpm,options={}){
- const out=[],step=Number.isFinite(bpm)&&bpm>=30&&bpm<=400?60/(bpm*([1,2,4].includes(options.ticks)?options.ticks:2)):0,pad=[.05,.10,.15,.20].includes(options.pad)?options.pad:.10;
+ const out=[],boundary=[],step=Number.isFinite(bpm)&&bpm>=30&&bpm<=400?60/(bpm*([1,2,4].includes(options.ticks)?options.ticks:2)):0,pad=[.05,.10,.15,.20].includes(options.pad)?options.pad:.10;
  if(!Array.isArray(list)||list.length>16000||!Array.isArray(data?.readings)||!Array.isArray(scopes))return {out,checked:0,withheld:0};
  const allowed=new Set(['tap','gold','flick','goldFlick','trace','goldTrace','traceFlick','goldTraceFlick','hold','goldHold','tailFlick','goldTailFlick']);
+ const timingTolerance=Number.isFinite(options.timingTolerance)?Math.max(0,Math.min(.08,options.timingTolerance)):.025;
  const rows=list.filter(q=>q&&q.selected!==false&&!q.guideOnly316&&Number.isFinite(q.time)&&Number.isFinite(q.d)&&q.d>=0).sort((a,b)=>a.time-b.time);
  const evidence=comboStableReads13789(data),lower=(reads,t)=>{let l=0,r=reads.length;while(l<r){const m=(l+r)>>1;if(reads[m].time<t)l=m+1;else r=m;}return l;};
  function bracket(reads,a,b,prev,next,corroborated=false){
@@ -7975,21 +7976,26 @@ function comboGroupRange13778(data,list,scopes,bpm,options={}){
   const prev=groups[index-1],next=groups[index+1],strict=bracket(evidence.strict,a,b,prev,next),fallback=!strict?bracket(evidence.mixed,a,b,prev,next,true):null,observedPair=strict||fallback;
   if(!observedPair){withheld++;continue;}
   const {L,R}=observedPair;let good=true;
-  let min=0,max=0,holds=0;
+  let min=0,max=0,nominalMin=0,nominalMax=0,holds=0,borderline=0;
   for(const q of g.rows){
    if(!allowed.has(q.type)||q.visual224?.ambiguous||q.visual224?.choices232?.length||q.passiveConfirmed1944||q.d>0&&!/hold|tailflick/i.test(q.type)){good=false;break;}
-   if(!q.d){min++;max++;continue;}
+   if(!q.d){min++;max++;nominalMin++;nominalMax++;continue;}
    holds++;
    const t=q.holdTicks;
-   if(Array.isArray(t)&&t.length<=16000&&t.every((x,k)=>Number.isFinite(x)&&x>0&&x<q.d&&(!k||x>t[k-1]))){min+=2+t.length;max+=2+t.length;}
+   if(Array.isArray(t)&&t.length<=16000&&t.every((x,k)=>Number.isFinite(x)&&x>0&&x<q.d&&(!k||x>t[k-1]))){min+=2+t.length;max+=2+t.length;nominalMin+=2+t.length;nominalMax+=2+t.length;}
    else if(t!==undefined||!step){good=false;break;}
-   else{const n=q.d/step;min+=2+Math.max(0,Math.ceil(n-1e-6)-1);max+=2+Math.max(0,Math.ceil(n+1e-6));}
+   else{
+    const n=q.d/step,margin=Math.min(timingTolerance,step*.40),low=2+Math.max(0,Math.ceil(n-1e-6)-1),high=2+Math.max(0,Math.ceil(n+1e-6));
+    const lo=2+Math.max(0,Math.ceil(Math.max(0,q.d-margin)/step-1e-6)-1),hi=2+Math.max(0,Math.ceil((q.d+margin)/step+1e-6));
+    nominalMin+=low;nominalMax+=high;min+=lo;max+=hi;borderline+=+(lo!==low||hi!==high);
+   }
   }
   if(!good){withheld++;continue;}
   const observed=R.value-L.value;checked++;if(fallback)corroboratedChecked++;
-  if((observed<min||observed>max)&&out.length<100)out.push({from:g.start,to:g.end,observed,min,max,holds,kind:observed<min?'excess':'omission',notGroundTruth:true,...(fallback?{quality:'corroborated'}:{})});
+  if((observed<min||observed>max)&&out.length<100)out.push({from:g.start,to:g.end,observed,min,max,holds,kind:observed<min?'excess':'omission',notGroundTruth:true,...(fallback?{quality:'corroborated'}:{}),...(borderline?{nominalMin,nominalMax,borderline}:{})});
+  else if((observed<nominalMin||observed>nominalMax)&&boundary.length<100)boundary.push({from:g.start,to:g.end,observed,min,max,nominalMin,nominalMax,holds,borderline,marginMs:Math.round(Math.min(timingTolerance,step*.40)*1000),notGroundTruth:true});
  }
- return {out,checked,withheld,corroboratedChecked,truncated:out.length===100};
+ return {out,boundary,checked,withheld,corroboratedChecked,truncated:out.length===100||boundary.length===100};
 }
 // 13779: local cadence is measured only inside an isolated observed ribbon.
 // It is a tick period, not necessarily the musical BPM. Never use it to
@@ -8093,6 +8099,7 @@ function comboShow13765(){
  for(const h of denseInScope.slice(0,30)){const detail=h.parts.map(p=>p.to.toFixed(3)+'秒 +'+p.delta).join('／');add({kind:'dense-combo',from:h.from,to:h.to,label:h.from.toFixed(3)+'〜'+h.to.toFixed(3)+'秒：確認済み +'+h.delta+'、中間の概算 '+h.parts.length+'変化（単フレーム・自動修正なし） '+detail.slice(0,300)});}
  for(const u of unique.missing.slice(0,60)){if(r.missing.some(m=>m.quality!=='weak'&&m.from<=u.from+.001&&m.time>=u.to-.001&&m.minimum>=u.minimum))continue;add({kind:'unique-combo-gap',from:u.from,to:u.to,label:'⚠ '+u.from.toFixed(3)+'〜'+u.to.toFixed(3)+'秒：重複なしの短ノーツ照合 '+u.matched+'/'+u.delta+'（不足疑い '+u.minimum+'・候補の再利用を除外）'});}
  const groupedRange=comboGroupRange13778(o.data,rows,scopes,bpm,opt),heldRange=groupedRange.out.filter(g=>cadenceConflict13780(cadence,g.from,g.to));out.textContent+=' 連続候補の総数範囲照合 '+groupedRange.checked+'区間（うち反復確認 '+(groupedRange.corroboratedChecked||0)+'）・要確認 '+(groupedRange.out.length-heldRange.length)+'件（保留 '+(groupedRange.withheld+heldRange.length)+'区間'+(groupedRange.truncated?'・上限到達':'')+'）。';for(const g of groupedRange.out){add({kind:cadenceConflict13780(cadence,g.from,g.to)?'combo-cadence':'combo-group-range',from:g.from,to:g.to,label:'⚠ '+g.from.toFixed(3)+'〜'+g.to.toFixed(3)+'秒：実測コンボ +'+g.observed+'／選択候補の判定目安 '+g.min+'〜'+g.max+'（'+(cadenceConflict13780(cadence,g.from,g.to)?'設定周期差・操作数の判断保留':g.kind==='excess'?'候補が多い・分断の可能性':'不足の可能性')+(g.quality==='corroborated'?'・低めの認識値は連続3枚以上で再確認、警告のみ':'')+'・設定BPMと元の操作が異なる場合は保留、形状は別検査）'});}
+ if(groupedRange.boundary?.length){out.textContent+=' 周期境界の時刻誤差で説明できる '+groupedRange.boundary.length+'区間（不足・過多の断定は保留）。';for(const g of groupedRange.boundary.slice(0,30)){add({kind:'combo-cadence',from:g.from,to:g.to,label:g.from.toFixed(3)+'〜'+g.to.toFixed(3)+'秒：コンボ +'+g.observed+'／通常目安 '+g.nominalMin+'〜'+g.nominalMax+'・端点時刻±'+g.marginMs+'msの目安 '+g.min+'〜'+g.max+'（周期境界の丸め・検出時刻差で説明可能。種別／不足の断定は保留）'});}}
  out.textContent+=' 独立ロングの中間判定周期 '+cadence.length+'区間（入力BPMとの差 '+cadence.filter(x=>x.disagrees).length+'区間）。';for(const m of cadence.slice(0,40)){add({kind:'combo-cadence',q:m.q,from:m.from,to:m.to,label:m.from.toFixed(3)+'〜'+m.to.toFixed(3)+'秒：独立したコンボ周期 '+(m.period*1000).toFixed(1)+'ms・'+m.intervals+'間隔'+(m.corroborated?'／安定前後の追加根拠 '+m.corroborated+'回':'')+(m.declared!==null?'／設定 '+(m.declared*1000).toFixed(1)+'ms':'')+(m.disagrees?'（⚠ BPM/中間判定の設定差・変化の可能性）':'（操作・BPM自体は未確定）')+'。自動変更なし'});}
  const stronger=comboRibbonWindows13767(o.data,rows,scopes,bpm,opt);
  for(const m of stronger.slice(0,60)){const q=m.q,e=q.bandEvidence13737?.signature===guideFingerprint316(q)?q.bandEvidence13737.status:q.guideEvidence316?.signature===guideFingerprint316(q)?q.guideEvidence316.result.status:null;
