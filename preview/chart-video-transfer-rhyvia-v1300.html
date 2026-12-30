@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.37（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.38（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1138,7 +1138,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.37</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.38</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -1156,7 +1156,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
  <div data-auto-stage617="1"><b>01</b><span>録画</span></div><div data-auto-stage617="2"><b>02</b><span>自動解析</span></div><div data-auto-stage617="7"><b>07</b><span>AUTO・保存</span></div></div>
 <div class="workflow513"><strong>作り方を選ぶ</strong><label><input type="radio" name="workflow513" id="workflowAuto513" value="auto" checked> おまかせ作成（自動ダウンロード）</label><p>自分の録画を選ぶだけ。解析できた候補を試作として保存します。未確認候補を含み、判定不能なものは除外されます。AUTO試遊も可能です。</p><label><input type="radio" name="workflow513" id="workflowManual513" value="manual"> 細かく設定して作成</label><p>解析・候補修正・AUTO・保存を自分の順番で進めます。</p></div><p class="guide510">録画・読み取り設定・候補の確認を必要に応じて調整できます。</p>
 <div class="quickSteps407" aria-label="詳細作成の流れ"><div data-manual-stage619="1"><b>01</b><span>録画</span></div><div data-manual-stage619="2"><b>02</b><span>背景</span></div><div data-manual-stage619="3"><b>03</b><span>読み取り</span></div><div data-manual-stage619="4"><b>04</b><span>候補</span></div><div data-manual-stage619="5"><b>05</b><span>音声</span></div><div data-manual-stage619="6"><b>06</b><span>保存</span></div><div data-manual-stage619="7"><b>07</b><span>AUTO</span></div></div>
-<div id="studioWorkbench619"><div id="studioScene619" aria-hidden="true"><svg class="flowLanes619" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="flowLaneInk619" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b3ffe7" stop-opacity=".10"/><stop offset="1" stop-color="#a9cdfb" stop-opacity=".75"/></linearGradient><radialGradient id="flowGlow619"><stop stop-color="#68dfcf" stop-opacity=".38"/><stop offset="1" stop-color="#3473d1" stop-opacity="0"/></radialGradient></defs><ellipse cx="240" cy="130" rx="240" ry="150" fill="url(#flowGlow619)"/><path d="M210 45 L270 45 L462 300 L18 300 Z" fill="#122f48" fill-opacity=".72" stroke="#6897b6" stroke-width="1"/><g fill="none" stroke="url(#flowLaneInk619)" stroke-width="1"><path d="M210 45 L18 300" /><path d="M215 45 L55 300" /><path d="M220 45 L92 300" /><path d="M225 45 L129 300" /><path d="M230 45 L166 300" /><path d="M235 45 L203 300" /><path d="M240 45 L240 300" /><path d="M245 45 L277 300" /><path d="M250 45 L314 300" /><path d="M255 45 L351 300" /><path d="M260 45 L388 300" /><path d="M265 45 L425 300" /><path d="M270 45 L462 300" /></g><g class="flowPulses619" transform="translate(240 45)"><rect class="flowP619 p1" x="-35" y="-4" width="70" height="8" rx="3" fill="#b1ffe3"/><rect class="flowP619 p2" x="-35" y="-4" width="70" height="8" rx="3" fill="#b8ceff"/><rect class="flowP619 p3" x="-35" y="-4" width="70" height="8" rx="3" fill="#f3b4dc"/></g><path d="M18 300 L462 300" stroke="#b3ffe6" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#a9c9ff" stroke-opacity=".32"><ellipse cx="240" cy="46" rx="45" ry="12" /><ellipse cx="240" cy="46" rx="65" ry="19" /></g></svg><div class="flowSceneText619"><span id="flowNumber619">01</span><strong id="flowCaption619">録画を入れる</strong><span id="flowProgress619">ファイル待ち</span></div><span id="flowPhase627" class="flowPhase627"></span><div class="flowPreview627" aria-hidden="true"><span>▶</span></div><small class="flowSceneLabel619">RHYVIA / SIGNAL FLOW · 演出表示</small></div><div id="studioControls619"><p id="videoReject1364" class="status warn" role="alert" hidden></p><div id="studioResult619" hidden><span class="resultIndex619">07</span><div><strong id="studioResultTitle13719">AUTOで試遊・保存</strong><small id="studioResultText619">作成された候補を確認します。</small></div></div><button id="studioChange619" type="button" hidden>別の録画を選ぶ</button><details id="quickUpload409" open><summary>録画を選ぶ・変更する</summary><div class="quickInputs407"><label><input id="rights" type="checkbox">この録画・創作譜面・音声は自作または使用許可があります</label><p id="studioRightsHint625" class="small" hidden>上の確認欄にチェックを入れると、録画を選べます。動画を選んだ後は自動で読み取ります。</p><div class="quickFile407"><label>自分のプレイ・AUTO録画（MP4/WEBMなど）<input id="videoFile" type="file" accept="video/*"></label><small>選んだ音声・映像は端末内だけで処理します。512MBまで。</small></div><div class="row" id="parallelOptions13735"><label>録画の落下速度<select id="sourceMotionModel313"><option value="auto" selected>おまかせ（変速を検査）</option><option value="fixed">変速なし・一定速度</option><option value="variable">変速あり・時間変速</option></select></label><label>処理性能<select id="parallelMode13735"><option value="auto">自動（推奨）</option><option value="max" selected>最大並列（PC・高負荷）</option><option value="serial">従来・単独読取</option></select></label></div><small>最大並列はCPUコアとメモリに応じて複数の動画デコーダ・分類Workerを使います。動画のGPUデコードはブラウザ・ドライバーに依存します。画質・サンプルを削りません。</small><div class="studioAdvanced617"><p class="small">速度が変わる録画では「時間変速」を選びます。</p><div class="row"><label>変速の確認地点数<select id="variableCheckpoints313" disabled><option value="5" selected>5地点</option><option value="6">6地点</option><option value="7">7地点</option><option value="8">8地点</option><option value="9">9地点</option><option value="10">10地点</option><option value="11">11地点</option><option value="12">12地点</option><option value="13">13地点</option><option value="14">14地点</option><option value="15">15地点</option><option value="16">16地点</option><option value="17">17地点</option><option value="18">18地点</option><option value="19">19地点</option><option value="20">20地点</option></select></label></div><p class="small">一定速度は通常の録画。曲中で落下速度が変わるなら時間変速を選びます。</p></div><details id="quickProfile493" class="studioAdvanced617"><summary>読み取り設定（画質・精密さを変更する時だけ）</summary><label><input id="quickAuto407" type="checkbox" checked>おまかせモードでは録画を選ぶと自動解析（最大5分。処理時間は端末・設定によります）</label>
+<div id="studioWorkbench619"><div id="studioScene619" aria-hidden="true"><svg class="flowLanes619" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="flowLaneInk619" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b3ffe7" stop-opacity=".10"/><stop offset="1" stop-color="#a9cdfb" stop-opacity=".75"/></linearGradient><radialGradient id="flowGlow619"><stop stop-color="#68dfcf" stop-opacity=".38"/><stop offset="1" stop-color="#3473d1" stop-opacity="0"/></radialGradient></defs><ellipse cx="240" cy="130" rx="240" ry="150" fill="url(#flowGlow619)"/><path d="M210 45 L270 45 L462 300 L18 300 Z" fill="#122f48" fill-opacity=".72" stroke="#6897b6" stroke-width="1"/><g fill="none" stroke="url(#flowLaneInk619)" stroke-width="1"><path d="M210 45 L18 300" /><path d="M215 45 L55 300" /><path d="M220 45 L92 300" /><path d="M225 45 L129 300" /><path d="M230 45 L166 300" /><path d="M235 45 L203 300" /><path d="M240 45 L240 300" /><path d="M245 45 L277 300" /><path d="M250 45 L314 300" /><path d="M255 45 L351 300" /><path d="M260 45 L388 300" /><path d="M265 45 L425 300" /><path d="M270 45 L462 300" /></g><g class="flowPulses619" transform="translate(240 45)"><rect class="flowP619 p1" x="-35" y="-4" width="70" height="8" rx="3" fill="#b1ffe3"/><rect class="flowP619 p2" x="-35" y="-4" width="70" height="8" rx="3" fill="#b8ceff"/><rect class="flowP619 p3" x="-35" y="-4" width="70" height="8" rx="3" fill="#f3b4dc"/></g><path d="M18 300 L462 300" stroke="#b3ffe6" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#a9c9ff" stroke-opacity=".32"><ellipse cx="240" cy="46" rx="45" ry="12" /><ellipse cx="240" cy="46" rx="65" ry="19" /></g></svg><div class="flowSceneText619"><span id="flowNumber619">01</span><strong id="flowCaption619">録画を入れる</strong><span id="flowProgress619">ファイル待ち</span></div><span id="flowPhase627" class="flowPhase627"></span><div class="flowPreview627" aria-hidden="true"><span>▶</span></div><small class="flowSceneLabel619">RHYVIA / SIGNAL FLOW · 演出表示</small></div><div id="studioControls619"><p id="videoReject1364" class="status warn" role="alert" hidden></p><div id="studioResult619" hidden><span class="resultIndex619">07</span><div><strong id="studioResultTitle13719">AUTOで試遊・保存</strong><small id="studioResultText619">作成された候補を確認します。</small></div></div><button id="studioChange619" type="button" hidden>別の録画を選ぶ</button><details id="quickUpload409" open><summary>録画を選ぶ・変更する</summary><div class="quickInputs407"><label><input id="rights" type="checkbox">この録画・創作譜面・音声は自作または使用許可があります</label><p id="studioRightsHint625" class="small" hidden>上の確認欄にチェックを入れると、録画を選べます。動画を選んだ後は自動で読み取ります。</p><div class="quickFile407"><label>自分のプレイ・AUTO録画（MP4/WEBMなど）<input id="videoFile" type="file" accept="video/*"></label><small>選んだ音声・映像は端末内だけで処理します。512MBまで。</small></div><div class="row" id="parallelOptions13735"><label>録画の落下速度<select id="sourceMotionModel313"><option value="auto" selected>おまかせ（変速を検査）</option><option value="fixed">変速なし・一定速度</option><option value="variable">変速あり・時間変速</option></select></label><label>処理性能<select id="parallelMode13735"><option value="auto">自動（推奨）</option><option value="max" selected>最大並列（PC・高負荷）</option><option value="serial">従来・単独読取</option></select></label><label>画像分類の計算方式<select id="gpuMode13738"><option value="cpu" selected>CPU（従来・推奨）</option><option value="auto">自動判定（GPU試算）</option><option value="gpu">GPU実験（全画素検算）</option></select></label><label class="small"><input id="streamDecode13738" type="checkbox"> 連続読み取り（実験・MP4）</label></div><small>GPU実験はWebGPUで色分類を計算し、使用する全画素を従来のCPU式と照合します。未対応・不一致・エラーはCPUへ復帰。GPUが必ず高速とは限りません。動画デコード方式とは別の設定です。</small><small>最大並列はCPUコアとメモリに応じて複数の動画デコーダ・分類Workerを使います。動画のGPUデコードはブラウザ・ドライバーに依存します。画質・サンプルを削りません。</small><details class="studioAdvanced617"><summary>映像の連続読み取り（実験）</summary><small>4地点で時刻・画素の一致を確認してから連続読み取りします。開始前の不一致・非対応時は従来読取へ戻ります。途中で不一致が出た場合は未確定結果を破棄し、従来読取で自動再解析します。通常はオフのまま使えます。</small></details><div class="studioAdvanced617"><p class="small">速度が変わる録画では「時間変速」を選びます。</p><div class="row"><label>変速の確認地点数<select id="variableCheckpoints313" disabled><option value="5" selected>5地点</option><option value="6">6地点</option><option value="7">7地点</option><option value="8">8地点</option><option value="9">9地点</option><option value="10">10地点</option><option value="11">11地点</option><option value="12">12地点</option><option value="13">13地点</option><option value="14">14地点</option><option value="15">15地点</option><option value="16">16地点</option><option value="17">17地点</option><option value="18">18地点</option><option value="19">19地点</option><option value="20">20地点</option></select></label></div><p class="small">一定速度は通常の録画。曲中で落下速度が変わるなら時間変速を選びます。</p></div><details id="quickProfile493" class="studioAdvanced617"><summary>読み取り設定（画質・精密さを変更する時だけ）</summary><label><input id="quickAuto407" type="checkbox" checked>おまかせモードでは録画を選ぶと自動解析（最大5分。処理時間は端末・設定によります）</label>
 <section class="profile432" aria-label="読み取り設定"><strong>読み取り設定（録画を選ぶ前）</strong><p>標準は元フレームをなるべく保持する精密60fps。MP4の時刻表で元録画が30fpsなら重複読取を減らします。落下速度はおまかせ・一定・変速ありから選択。</p><label>解析速度<select id="fps"><option value="15">高速（15fps・ざっくり確認）</option><option value="30">標準（30fps）</option><option value="60" selected>精密（最大60fps・元フレーム優先）</option></select></label><details class="profileAdvanced432"><summary>初期速度を追加検査（任意）</summary><label><input id="preflightOpt419" type="checkbox">初回解析前に速度を調べる（追加時間あり・全5区間の根拠が揃ったときだけ初期速度を調整）</label><p id="preflightStatus419" class="small">標準は従来の速度のまま。曲中の変速は別の変速モデルを選択してください。</p></details></section>
 <div class="row"><button id="quickScan407" class="primary" type="button" disabled>自動解析を開始</button><button id="quickDetail407" type="button">詳しい解析設定・動画位置</button></div></details></div></details>
 <div id="quickState407" data-stage="waiting" role="status" aria-live="polite"><div class="studioScan617" aria-hidden="true"><div class="studioScanTrack617"><span></span><span></span><span></span><i></i></div><b>RHYVIA SIGNAL</b></div><div class="quickStatusHead409"><strong id="quickStatusTitle407">録画を選択してください</strong><button id="quickCancel407" type="button" hidden>解析を中止</button></div><progress id="quickProgress407" max="1" value="0" hidden></progress><p id="quickStatusText407">使用許可を確認してから、MP4などのファイルを選びます。</p><p class="small" id="quickElapsed464" role="status" hidden></p><p class="small" id="quickEstimate464"></p><section id="studioLive745" hidden aria-label="解析の最新ログ" aria-live="off"><header><span>LIVE / 読み取り状況</span><output id="studioPercent745">—</output></header><div id="studioDetail745"></div><div id="studioLane745" aria-hidden="true"><small>頭部形状の位置目安・最大3件</small><div id="studioLaneRows745"></div></div><ol id="studioLog745" aria-live="off"></ol></section><div id="quickCoverage587" hidden><strong>速度の確認済み範囲</strong><div id="quickCoverageBar587" role="img" aria-label="速度の確認済み範囲" style="height:14px;border:1px solid #776b9b;border-radius:7px;background:#45405a;margin:8px 0"></div><p class="small" id="quickCoverageText587"></p></div><details id="perfDetail512" hidden><summary>処理時間の内訳（診断）</summary><p id="perfText512" class="small"></p><small>CPUの使用率を固定する設定ではありません。映像デコード待ちと並列分類を分けて測ります。解析速度・精度設定は変えていません。</small></details>
@@ -1790,23 +1790,24 @@ async function captureStableBackground212(duration,seekFrame,readFrame,isCurrent
 }
 function whiteComponents212(frame,W,H,background,profile=WHITE_PROFILE212){
  if(!(frame instanceof Uint8ClampedArray)||!(background instanceof Uint8ClampedArray)||frame.length!==W*H*4||background.length!==frame.length)return [];
- const y0=Math.max(0,Math.floor(H*.089)),y1=Math.min(H,Math.ceil(H*.718)),runs=[],parent=[];
+ const y0=Math.max(0,Math.floor(H*.089)),y1=Math.min(H,Math.ceil(H*.718)),cap=50000;
+ let pool=whiteComponents212.runPool13737;if(!pool){pool=Array.from({length:4},()=>new Int32Array(1024));whiteComponents212.runPool13737=pool;}let [starts,ends,ys,parent]=pool,count=0;
+ const grow=()=>{const size=Math.min(cap,starts.length*2);pool=pool.map(a=>{const b=new Int32Array(size);b.set(a);return b;});[starts,ends,ys,parent]=pool;whiteComponents212.runPool13737=pool;};
  const root=i=>{let j=i;while(parent[j]!==j)j=parent[j];while(parent[i]!==i){let p=parent[i];parent[i]=j;i=p;}return j;};
- const add=(x0,x1,y)=>{const i=runs.length;runs.push({x0,x1,y});parent.push(i);return i;};
- let previous=[];
- const bright=(i)=>{const r=frame[i],g=frame[i+1],b=frame[i+2],diff=Math.max(Math.abs(r-background[i]),Math.abs(g-background[i+1]),Math.abs(b-background[i+2]));return diff>=30&&r>=125&&g>=145&&b>=155&&b-r<105&&Math.max(r,g,b)>=185;};
+ let prevStart=0,prevEnd=0;
+ const bright=(i)=>{const r=frame[i],g=frame[i+1],b=frame[i+2];if(r<125||g<145||b<155||b-r>=105||(r<185&&g<185&&b<185))return false;return Math.max(Math.abs(r-background[i]),Math.abs(g-background[i+1]),Math.abs(b-background[i+2]))>=30;};
  for(let y=y0;y<y1;y++){
-  const left=(.536-.58*y/H)*W,right=W-left,current=[];
-  for(let x=Math.max(0,Math.ceil(left-4*W/1036));x<Math.min(W,Math.floor(right+4*W/1036));){
-   if(!bright((y*W+x)*4)){x++;continue;}
-   const a=x;while(x<Math.min(W,Math.floor(right+4*W/1036))&&bright((y*W+x)*4))x++;
-   const idx=add(a,x-1,y);current.push(idx);
-   for(const j of previous){const p=runs[j];if(p.x1<a)continue;if(p.x0>x-1)break;const r=root(idx),s=root(j);if(r!==s)parent[r]=s;}
+  const left=(.536-.58*y/H)*W,right=W-left,rowStart=count,limit=Math.min(W,Math.floor(right+4*W/1036)),offset=y*W*4;
+  let pj=prevStart,x=Math.max(0,Math.ceil(left-4*W/1036)),isBright=x<limit&&bright(offset+x*4);
+  while(x<limit){if(!isBright){x++;isBright=x<limit&&bright(offset+x*4);continue;}
+   const a=x++;while(x<limit&&(isBright=bright(offset+x*4)))x++;
+   if(count>=cap)return [];if(count===starts.length)grow();const idx=count++;starts[idx]=a;ends[idx]=x-1;ys[idx]=y;parent[idx]=idx;
+   while(pj<prevEnd&&ends[pj]<a)pj++;
+   for(let j=pj;j<prevEnd;j++){if(starts[j]>x-1)break;const r=root(idx),s=root(j);if(r!==s)parent[r]=s;}
   }
-  previous=current;
-  if(runs.length>50000)return []; // effects-heavy frame: withhold rather than overload
+  prevStart=rowStart;prevEnd=count;
  }
- const comps=new Map();for(let i=0;i<runs.length;i++){const r=runs[i],k=root(i),o=comps.get(k)||{l:r.x0,r:r.x1,t:r.y,b:r.y,area:0};o.l=Math.min(o.l,r.x0);o.r=Math.max(o.r,r.x1);o.t=Math.min(o.t,r.y);o.b=Math.max(o.b,r.y);o.area+=r.x1-r.x0+1;comps.set(k,o);}
+ const comps=new Map();for(let i=0;i<count;i++){const l=starts[i],r=ends[i],y=ys[i],k=root(i),o=comps.get(k)||{l,r,t:y,b:y,area:0};o.l=Math.min(o.l,l);o.r=Math.max(o.r,r);o.t=Math.min(o.t,y);o.b=Math.max(o.b,y);o.area+=r-l+1;comps.set(k,o);}
  const out=[];for(const o of comps.values()){
   const w=o.r-o.l+1,h=o.b-o.t+1,x=(o.l+o.r)/2,y=(o.t+o.b)/2;
   if(w<Math.max(2,2*W/1036)||h<1||w<1.15*h||h>58*H/720||w>240*W/1036||o.area<3||o.area/(w*h)<.22)continue;
@@ -2164,15 +2165,15 @@ function componentGeometry219(W,H){
   rows.push({y,l:Math.max(0,Math.ceil(W/2-cell*6-15*W/1036)),r:Math.min(W,Math.floor(W/2+cell*6+15*W/1036)),offset:y*W*4});
  }return rows;
 }
-function multiComponents219(frame,W,H,bg,geometry=null){
+function multiComponents219(frame,W,H,bg,geometry=null,classifiedMask13738=null){
  if(!(frame instanceof Uint8ClampedArray)||!(bg instanceof Uint8ClampedArray)||frame.length!==W*H*4||bg.length!==frame.length)return [];
  const runs=[],parents=[],scale=H/720,colors=['white','gold','green','pink'];
  function root(i){let a=i;while(parents[a]!==a)a=parents[a];while(parents[i]!==i){const k=parents[i];parents[i]=a;i=k;}return a}
- function cls(i){const r=frame[i],g=frame[i+1],b=frame[i+2];if(r<135&&g<150)return -1;let c=-1;
+ const cls=classifiedMask13738?i=>classifiedMask13738[i/4]-1:function(i){const r=frame[i],g=frame[i+1],b=frame[i+2];if(r<135&&g<150)return -1;let c=-1;
   if(r>=165&&g>=145&&r-b>=24&&g-b>=15)c=1;else if(g>=150&&g-r>=25&&b>=105&&g-b>=-20)c=2;else if(r>=165&&r-g>=30&&b>=100&&b-g>=4)c=3;
   else if(r>=135&&g>=145&&b>=165&&b-r<105)c=0;
   if(c<0)return -1;const dr=r-bg[i],dg=g-bg[i+1],db=b-bg[i+2];return dr*dr+dg*dg+db*db<1225?-1:c;
- }
+ };
  let prev=[];
  for(const {y,l,r,offset} of geometry||componentGeometry219(W,H)){
   const now=[];let pj=0;
@@ -2208,23 +2209,29 @@ function multiComponents219(frame,W,H,bg,geometry=null){
  return list;
 }
 function componentWorkerSource512(){
- return 'const WHITE_PROFILE212='+JSON.stringify(WHITE_PROFILE212)+';const med212='+med212.toString()+';'+componentGeometry219.toString()+';'+multiComponents219.toString()+';let W,H,bg,geometry;self.onmessage=e=>{const m=e.data;try{if(m.kind==="init"){W=m.W;H=m.H;bg=new Uint8ClampedArray(m.bg);geometry=componentGeometry219(W,H);self.postMessage({kind:"ready"});return;}if(m.kind==="frame"){const start=performance.now();const rows=multiComponents219(new Uint8ClampedArray(m.pixels),W,H,bg,geometry);self.postMessage({id:m.id,rows,ms:performance.now()-start});}}catch(err){self.postMessage({id:m.id,error:true});}}';
+ return 'const WHITE_PROFILE212='+JSON.stringify(WHITE_PROFILE212)+';const med212='+med212.toString()+';'+componentGeometry219.toString()+';'+multiComponents219.toString()+';let W,H,bg,geometry;self.onmessage=e=>{const m=e.data;try{if(m.kind==="init"){W=m.W;H=m.H;bg=new Uint8ClampedArray(m.bg);geometry=componentGeometry219(W,H);self.postMessage({kind:"ready"});return;}if(m.kind==="frame"){const start=performance.now();const rows=multiComponents219(new Uint8ClampedArray(m.pixels),W,H,bg,geometry);self.postMessage({id:m.id,rows,ms:performance.now()-start,recycle:m.pixels},[m.pixels]);}}catch(err){self.postMessage({id:m.id,error:true});}}';
 }
 function componentWorker512(W,H,bg,perf,options={}){
- let worker=null,objectUrl=null,pending=null,id=0,closed=false;
+ let worker=null,objectUrl=null,pending=null,id=0,closed=false,recycled13738=null;
  const geometry=componentGeometry219(W,H),now=()=>performance.now(),pure=pixels=>{const t=now(),rows=multiComponents219(pixels,W,H,bg,geometry);perf.workerFallbackMs+=now()-t;perf.workerFallbackFrames++;return rows;};
  function revoke(){if(objectUrl!==null){try{URL.revokeObjectURL(objectUrl)}catch{}objectUrl=null}}
- function fail(){if(worker){try{worker.terminate()}catch{}worker=null;}revoke();if(pending){const q=pending;pending=null;clearTimeout(q.timer);q.resolve(closed?[]:pure(q.original));}}
+ function fail(){recycled13738=null;if(worker){try{worker.terminate()}catch{}worker=null;}revoke();if(pending){const q=pending;pending=null;clearTimeout(q.timer);q.resolve(closed?[]:pure(q.original));}}
  try{
   if(options.enabled!==false&&typeof Worker==='function'&&typeof Blob==='function'&&typeof URL?.createObjectURL==='function'&&(typeof navigator==='undefined'||!navigator.hardwareConcurrency||navigator.hardwareConcurrency>=2)){
    objectUrl=URL.createObjectURL(new Blob([componentWorkerSource512()],{type:'text/javascript'}));worker=new Worker(objectUrl);
-   worker.onmessage=e=>{const m=e.data;if(m?.kind==='ready'){perf.workerAvailable=true;return;}if(!pending||m?.id!==pending.id)return;if(m.error||!Array.isArray(m.rows)){fail();return;}const q=pending;pending=null;clearTimeout(q.timer);perf.workerFrames++;perf.workerCpuMs+=Number.isFinite(m.ms)?m.ms:0;q.resolve(m.rows);};
+   worker.onmessage=e=>{const m=e.data;if(m?.kind==='ready'){perf.workerAvailable=true;return;}if(!pending||m?.id!==pending.id)return;if(m.error||!Array.isArray(m.rows)){fail();return;}const q=pending;pending=null;clearTimeout(q.timer);perf.workerFrames++;perf.workerCpuMs+=Number.isFinite(m.ms)?m.ms:0;if(m.recycle instanceof ArrayBuffer&&m.recycle.byteLength===W*H*4)recycled13738=m.recycle;q.resolve(m.rows);};
    worker.onerror=()=>fail();worker.onmessageerror=()=>fail();const copy=bg.slice();worker.postMessage({kind:'init',W,H,bg:copy.buffer},[copy.buffer]);
   }
  }catch(e){fail();}
  return {submit(pixels){
   if(closed||!worker||pending)return Promise.resolve(pure(pixels));
-  const begin=now(),copy=pixels.slice();perf.workerCopyMs+=now()-begin;
+  const begin=now();let copy;
+  // Retain the decoded input on the caller for layout, geometry and fallback.
+  // Transfer one staging allocation, then recycle precisely that detached
+  // buffer when the worker returns ownership. No extra structured clone.
+  if(recycled13738&&recycled13738.byteLength===pixels.byteLength){copy=new Uint8ClampedArray(recycled13738);recycled13738=null;copy.set(pixels);perf.workerReused13738=(perf.workerReused13738||0)+1;}
+  else{recycled13738=null;copy=pixels.slice();perf.workerAllocated13738=(perf.workerAllocated13738||0)+1;}
+  perf.workerCopyMs+=now()-begin;
   return new Promise(resolve=>{const q={id:++id,original:pixels,resolve,timer:null};pending=q;q.timer=setTimeout(()=>{if(pending===q)fail();},5000);try{worker.postMessage({kind:'frame',id:q.id,pixels:copy.buffer},[copy.buffer]);}catch(e){fail();}});
  },close(){closed=true;fail();}};
 }
@@ -2295,10 +2302,340 @@ function createOrderedClassification13736(limit,perf,commit,valid=()=>true){
  };
 }
 function scanMode13735(){return typeof document==='undefined'?'auto':document.getElementById('parallelMode13735')?.value||'auto';}
-function analysisPool13735(W,H,bg,perf){return componentPool13735(W,H,bg,perf,{mode:scanMode13735()});}
+// Optional, strictly verified WebGPU classification only. Decoding and temporal
+// accumulation stay on their prior paths. The GPU classifier is never trusted
+// without checking every used pixel against the original integer CPU predicate.
+const GPU_MASK_WGSL13738=`
+@group(0) @binding(0) var<storage, read> frame: array<u32>;
+@group(0) @binding(1) var<storage, read> background: array<u32>;
+@group(0) @binding(2) var<storage, read_write> packedMask: array<u32>;
+fn unpackChannel13738(v:u32, shift:u32)->i32 { return i32((v >> shift) & 255u); }
+fn classify(i:u32)->u32 {
+ if (i >= arrayLength(&frame)) {return 0u;}
+ let pixel=frame[i]; let base=background[i];
+ let r=unpackChannel13738(pixel,0u); let g=unpackChannel13738(pixel,8u); let b=unpackChannel13738(pixel,16u);
+ if(r<135 && g<150){return 0u;}
+ var c=0u;
+ if(r>=165 && g>=145 && r-b>=24 && g-b>=15){c=2u;}
+ else if(g>=150 && g-r>=25 && b>=105 && g-b>=-20){c=3u;}
+ else if(r>=165 && r-g>=30 && b>=100 && b-g>=4){c=4u;}
+ else if(r>=135 && g>=145 && b>=165 && b-r<105){c=1u;}
+ if(c==0u){return 0u;}
+ let dr=r-unpackChannel13738(base,0u); let dg=g-unpackChannel13738(base,8u); let db=b-unpackChannel13738(base,16u);
+ if(dr*dr+dg*dg+db*db<1225){return 0u;}
+ return c;
+}
+@compute @workgroup_size(64)
+fn main(@builtin(global_invocation_id) id:vec3<u32>){
+ let word=id.x;
+ if(word>=arrayLength(&packedMask)){return;}
+ let i=word*4u;
+ packedMask[word]=classify(i)|(classify(i+1u)<<8u)|(classify(i+2u)<<16u)|(classify(i+3u)<<24u);
+}
+`;
+function cpuMaskCode13738(frame,bg,i){
+ const r=frame[i],g=frame[i+1],b=frame[i+2];if(r<135&&g<150)return 0;let c=0;
+ if(r>=165&&g>=145&&r-b>=24&&g-b>=15)c=2;else if(g>=150&&g-r>=25&&b>=105&&g-b>=-20)c=3;else if(r>=165&&r-g>=30&&b>=100&&b-g>=4)c=4;
+ else if(r>=135&&g>=145&&b>=165&&b-r<105)c=1;
+ if(c===0)return 0;const dr=r-bg[i],dg=g-bg[i+1],db=b-bg[i+2];return dr*dr+dg*dg+db*db<1225?0:c;
+}
+function verifyGpuMask13738(mask,frame,bg,W,H,geometry){
+ if(!(mask instanceof Uint8Array)||mask.length!==W*H||frame.length!==W*H*4||bg.length!==frame.length)return false;
+ for(const {l,r,offset} of geometry)for(let x=l;x<r;x++){const i=offset+x*4;if(mask[i/4]!==cpuMaskCode13738(frame,bg,i))return false;}
+ return true;
+}
+function gpuMode13738(){return typeof document==='undefined'?'cpu':document.getElementById('gpuMode13738')?.value||'cpu';}
+function gpuProbeText13738(perf){
+ if(!perf?.gpu13738)return '';
+ const g=perf.gpu13738;
+ return 'GPU分類 '+g.status+' ／ 検算一致 '+g.verified+'枚・GPU結果採用 '+g.accepted+'枚・CPU復帰 '+g.fallback+'枚 ／ GPU転送・計算・読戻し '+(g.gpuMs/1000).toFixed(1)+'秒／CPU検算 '+(g.checkMs/1000).toFixed(1)+'秒 ／ ';
+}
+function gpuWithTimeout13738(promise,timeout){
+ let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('GPU処理の時間超過')),timeout)})]).finally(()=>clearTimeout(timer));
+}
+async function webGpuMask13738(W,H,bg,alive,provider=globalThis.navigator?.gpu){
+ if(!provider)throw Error('WebGPU非対応');
+ const pixels=W*H,bytes=pixels*4,packed=Math.ceil(pixels/4)*4,groups=Math.ceil(packed/4/64);
+ if(!Number.isSafeInteger(pixels)||pixels<=0||bytes>24*1024*1024||bg.length!==bytes)throw Error('画像容量がGPU試験の範囲外');
+ const adapter=await gpuWithTimeout13738(provider.requestAdapter({powerPreference:'high-performance'}),3000);
+ if(!alive())throw Error('解析終了');
+ if(!adapter)throw Error('WebGPUアダプタなし');
+ if(adapter.info?.isFallbackAdapter===true||adapter.isFallbackAdapter===true)throw Error('ソフトウェアGPUのみ');
+ const limits=adapter.limits;
+ if(!limits||bytes>limits.maxBufferSize||bytes>limits.maxStorageBufferBindingSize||groups>limits.maxComputeWorkgroupsPerDimension)throw Error('GPUバッファ・計算制限');
+ const request=adapter.requestDevice();
+ let device;
+ try{device=await gpuWithTimeout13738(request,3000)}catch(e){request.then(d=>{try{d.destroy()}catch{}},()=>{});throw e;}
+ const buffers=[];let dead=false,lost=false;
+ function close(){if(dead)return;dead=true;for(const b of buffers)try{b.destroy()}catch{}try{device.destroy()}catch{}}
+ try{
+  if(!alive())throw Error('解析終了');
+  if(device.limits.maxBufferSize<bytes||device.limits.maxStorageBufferBindingSize<bytes||device.limits.maxComputeWorkgroupsPerDimension<groups)throw Error('GPUデバイス制限');
+  device.lost.then(()=>{lost=true;close()}).catch(()=>{lost=true;close()});
+  const U=globalThis.GPUBufferUsage,M=globalThis.GPUMapMode;
+  if(!U||!M)throw Error('WebGPUバッファ機能なし');
+  device.pushErrorScope('validation');
+  try{
+   const shader=device.createShaderModule({code:GPU_MASK_WGSL13738});
+   if(shader.getCompilationInfo){const info=await gpuWithTimeout13738(shader.getCompilationInfo(),3000);if(info.messages.some(m=>m.type==='error'))throw Error('GPUシェーダー検証失敗');}
+   const pipeline=await gpuWithTimeout13738(device.createComputePipelineAsync({layout:'auto',compute:{module:shader,entryPoint:'main'}}),4000);
+   if(!alive()||lost)throw Error('GPU初期化中断');
+   function buf(size,usage){const b=device.createBuffer({size,usage});buffers.push(b);return b;}
+   const a=buf(bytes,U.STORAGE|U.COPY_DST),b=buf(bytes,U.STORAGE|U.COPY_DST),out=buf(packed,U.STORAGE|U.COPY_SRC),read=buf(packed,U.MAP_READ|U.COPY_DST);
+   device.queue.writeBuffer(b,0,bg);
+   const binding=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:a}},{binding:1,resource:{buffer:b}},{binding:2,resource:{buffer:out}}]});
+   const err=await gpuWithTimeout13738(device.popErrorScope(),2500);if(err)throw Error('GPU初期化エラー');
+   return {async mask(frame){
+    if(dead||lost||!alive()||!(frame instanceof Uint8ClampedArray)||frame.length!==bytes)throw Error('GPU試験終了・画像不正');
+    try{
+     device.queue.writeBuffer(a,0,frame);
+     const encoder=device.createCommandEncoder(),pass=encoder.beginComputePass();
+     pass.setPipeline(pipeline);pass.setBindGroup(0,binding);pass.dispatchWorkgroups(groups);pass.end();
+     encoder.copyBufferToBuffer(out,0,read,0,packed);
+     device.queue.submit([encoder.finish()]);
+     await gpuWithTimeout13738(read.mapAsync(M.READ),2500);
+     if(dead||lost||!alive())throw Error('GPU読戻し中断');
+     const mask=new Uint8Array(read.getMappedRange()).slice(0,pixels);read.unmap();return mask;
+    }catch(e){close();throw e;}
+   },close};
+  }catch(e){try{device.popErrorScope().catch(()=>{})}catch{}throw e;}
+ }catch(e){close();throw e;}
+}
+// Keep CPU pool independent and untouched. GPU submits are serialized because
+// one staging/readback buffer is reused; ordinary CPU fallback remains parallel.
+function verifiedGpuPool13738(cpu,W,H,bg,perf,mode,open=webGpuMask13738){
+ if(mode==='cpu'||!['auto','gpu'].includes(mode))return cpu;
+ const now=()=>performance.now(),geometry=componentGeometry219(W,H);
+ const g=perf.gpu13738={status:'WebGPU確認中',verified:0,accepted:0,fallback:0,gpuMs:0,checkMs:0,autoSamples:0};
+ let closed=false,disabled=false,engine=null,init=null,chain=Promise.resolve(),autoCpu=0,autoGpu=0;
+ function abandon(msg){g.status=msg;disabled=true;engine?.close();engine=null;}
+ function fallback(frame){g.fallback++;return closed?[]:cpu.submit(frame);}
+ async function run(frame){
+  if(closed)return [];
+  if(disabled)return fallback(frame);
+  try{
+   if(!init)init=open(W,H,bg,()=>!closed&&!disabled);
+   engine=await init;
+   if(closed){engine.close();return [];}
+   const start=now(),mask=await engine.mask(frame),gpuEnd=now();g.gpuMs+=gpuEnd-start;
+   if(closed)return [];
+   const valid=verifyGpuMask13738(mask,frame,bg,W,H,geometry);g.checkMs+=now()-gpuEnd;
+   if(!valid){abandon('GPU不一致・以後CPU');return fallback(frame);}
+   g.verified++;
+   const rows=multiComponents219(frame,W,H,bg,geometry,mask);
+   const elapsed=now()-start;
+   if(mode==='auto'&&g.autoSamples<3){
+    const a=now(),baseline=await cpu.submit(frame);autoCpu+=now()-a;autoGpu+=elapsed;g.autoSamples++;
+    // Cross-check complete connected-component data including all float values.
+    if(JSON.stringify(rows)!==JSON.stringify(baseline)){abandon('GPU部品照合不一致・以後CPU');g.fallback++;return baseline;}
+    if(g.autoSamples===3){if(autoGpu>=autoCpu*.8/Math.max(1,perf.workerPool13735||1))abandon('GPU検算込みの利点なし・CPU継続');else g.status='GPUを選択（3枚の計測、毎フレーム照合）';}
+    else g.status='GPU試算中（CPU照合） '+g.autoSamples+'/3';
+    if(disabled){g.fallback++;return baseline;}
+   }else g.status=mode==='gpu'?'GPU実験・全画素CPU検算付き':'GPUを選択（毎フレーム照合）';
+   g.accepted++;return rows;
+  }catch(e){
+   if(closed)return [];
+   abandon('CPUへ復帰：'+(e?.message||'GPUエラー').slice(0,90));return fallback(frame);
+  }
+ }
+ return {submit(frame){
+  if(closed)return Promise.resolve([]);
+  // Disabled mode bypasses the serial queue and preserves CPU concurrency.
+  if(disabled)return Promise.resolve(fallback(frame));
+  const task=chain.then(()=>run(frame));chain=task.catch(()=>{});return task;
+ },close(){
+  if(closed)return;closed=true;engine?.close();if(init)init.then(d=>d.close(),()=>{});cpu.close();
+ }};
+}
+
+function analysisPool13735(W,H,bg,perf){return verifiedGpuPool13738(componentPool13735(W,H,bg,perf,{mode:scanMode13735()}),W,H,bg,perf,gpuMode13738());}
 function frameBytesEqual13735(a,b){if(!a||!b||a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}
 const activeReaders13735=new Set();
+// Experimental local continuous AVC demux/decode. No network or media changes.
+// Strict subset: unfragmented MP4, a single avc1 sample description, unique
+// source PTS, valid media offsets. Any unsupported representation falls back.
+function parseAvcTrack13738(bytes,duration,mediaRanges){
+ const clock=parseMoovClock266(bytes,duration),v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ const list=b=>boxes266(v,b.start,b.end),one=(b,type,optional=false)=>{const a=list(b).filter(x=>x.type===type);if(a.length!==1&&!(optional&&a.length===0))throw Error('MP4 '+type);return a[0]||null;};
+ const root={start:0,end:v.byteLength},need=(b,o,n)=>{if(!b||!Number.isSafeInteger(o)||!Number.isSafeInteger(n)||o<0||n<0||b.start+o+n>b.end)throw Error('MP4 truncated');return b.start+o;};
+ const U=(b,o)=>v.getUint32(need(b,o,4)),H=(b,o)=>v.getUint16(need(b,o,2)),B=(b,o)=>v.getUint8(need(b,o,1));
+ const str=(b,o)=>String.fromCharCode(...new Uint8Array(v.buffer,v.byteOffset+need(b,o,4),4));
+ const scale=b=>{const version=B(b,0);if(version!==0&&version!==1)throw Error('MP4 time version');const s=U(b,version?20:12);if(!s)throw Error('MP4 time scale');return s;};
+ const tracks=list(root).filter(x=>x.type==='trak'&&str(one(one(x,'mdia'),'hdlr'),8)==='vide');
+ if(tracks.length!==1)throw Error('MP4 multiple video tracks');
+ const track=tracks[0],mdia=one(track,'mdia'),ts=scale(one(mdia,'mdhd')),movieScale=scale(one(root,'mvhd')),stbl=one(one(mdia,'minf'),'stbl');
+ const entries=(b,stride,max=CLOCK_MAX_FRAMES266)=>{const n=U(b,4);if(n>max)throw Error('MP4 table limit');need(b,8,n*stride);return n;};
+ const stsd=one(stbl,'stsd');if(U(stsd,4)!==1)throw Error('MP4 multiple sample descriptions');
+ const kinds=boxes266(v,need(stsd,8,8),stsd.end);if(kinds.length!==1||kinds[0].type!=='avc1')throw Error('MP4 not avc1');
+ const avc=kinds[0],width=H(avc,24),height=H(avc,26);
+ if(width<16||height<16||width*height>16777216)throw Error('MP4 dimensions');
+ const nested=boxes266(v,need(avc,78,8),avc.end),configs=nested.filter(b=>b.type==='avcC');
+ if(configs.length!==1||configs[0].end-configs[0].start<7||configs[0].end-configs[0].start>1048576)throw Error('MP4 AVC configuration');
+ const conf=configs[0],description=bytes.slice(conf.start,conf.end);if(description[0]!==1)throw Error('MP4 AVC version');
+ const codec='avc1.'+[description[1],description[2],description[3]].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const stsz=one(stbl,'stsz'),constant=U(stsz,4),n=U(stsz,8);if(!n||n>CLOCK_MAX_FRAMES266)throw Error('MP4 sample count');
+ if(!constant)need(stsz,12,n*4);
+ const samples=Array.from({length:n},(_,i)=>{const size=constant||U(stsz,12+i*4);if(!size||size>16*1024*1024)throw Error('MP4 sample size');return {size};});
+ const stsc=one(stbl,'stsc'),chunks32=one(stbl,'stco',true),chunks64=one(stbl,'co64',true);if(!!chunks32===!!chunks64)throw Error('MP4 chunk offsets');
+ const stride=chunks64?8:4,co=chunks64||chunks32,chunkCount=entries(co,stride),scCount=entries(stsc,12);
+ if(!chunkCount||!scCount)throw Error('MP4 missing chunks');
+ const sc=Array.from({length:scCount},(_,i)=>{const o=8+i*12,first=U(stsc,o),count=U(stsc,o+4),desc=U(stsc,o+8);if(!first||first>chunkCount||!count||count>n||desc!==1)throw Error('MP4 sample chunk map');return {first,count};});
+ if(sc[0].first!==1||sc.some((q,i)=>i&&q.first<=sc[i-1].first))throw Error('MP4 chunk order');
+ let ci=0,si=0,lastEnd=0,mi=0;
+ for(let chunk=1;chunk<=chunkCount;chunk++){
+  if(ci+1<sc.length&&chunk>=sc[ci+1].first)ci++;
+  const o=8+(chunk-1)*stride;let off=chunks64?Number(v.getBigUint64(need(co,o,8))):U(co,o);
+  for(let j=0;j<sc[ci].count;j++){
+   const q=samples[si++];if(!q||!Number.isSafeInteger(off)||off<lastEnd)throw Error('MP4 overlapping sample offsets');
+   const end=off+q.size;if(!Number.isSafeInteger(end))throw Error('MP4 sample overflow');
+   while(mi<mediaRanges.length&&off>=mediaRanges[mi].end)mi++;
+   if(mi>=mediaRanges.length||off<mediaRanges[mi].start||end>mediaRanges[mi].end)throw Error('MP4 sample outside mdat');
+   q.offset=off;lastEnd=off=end;
+  }
+ }
+ if(si!==n)throw Error('MP4 sample count mismatch');
+ const stts=one(stbl,'stts'),ctts=one(stbl,'ctts',true),ctv=ctts?B(ctts,0):0;
+ if(B(stts,0)!==0||ctv>1)throw Error('MP4 timestamp version');
+ function expand(box,signed,apply){let s=0;for(let i=0,k=entries(box,8);i<k;i++){const o=8+i*8,count=U(box,o),value=signed?v.getInt32(need(box,o+4,4)):U(box,o+4);if(!count||s+count>n)throw Error('MP4 timestamp count');for(let j=0;j<count;j++)apply(samples[s++],value);}if(s!==n)throw Error('MP4 timestamp count mismatch');}
+ let dts=0;expand(stts,false,(q,d)=>{if(!d||d>ts*60)throw Error('MP4 sample duration');q.dts=dts;q.pts=dts;q.durationUs=Math.max(1,Math.round(d*1e6/ts));dts+=d;if(!Number.isSafeInteger(dts))throw Error('MP4 timestamp overflow');});
+ if(ctts)expand(ctts,ctv===1,(q,offset)=>{q.pts+=offset;if(!Number.isSafeInteger(q.pts))throw Error('MP4 composition overflow');});
+ const stss=one(stbl,'stss',true);
+ if(stss){let prev=0;for(let i=0,k=entries(stss,4);i<k;i++){const s=U(stss,8+i*4);if(!s||s>n||s<=prev)throw Error('MP4 sync sample map');samples[s-1].key=true;prev=s;}}
+ else for(const q of samples)q.key=true;
+ if(!samples[0].key)throw Error('MP4 no initial sync frame');
+ const el=one(track,'edts',true),elst=el&&one(el,'elst',true);let mediaStart=0,mediaEnd=Infinity,movieAt=0;
+ if(elst){const version=B(elst,0),count=U(elst,4),w=version?20:12;let at=0,found=false;
+  if(![0,1].includes(version)||count<1||count>8)throw Error('MP4 edit list');
+  for(let i=0;i<count;i++){const o=8+i*w,d=version?Number(v.getBigUint64(need(elst,o,8))):U(elst,o),m=version?Number(v.getBigInt64(need(elst,o+8,8))):v.getInt32(need(elst,o+4,4)),rate=v.getInt16(need(elst,o+(version?16:8),2)),fraction=v.getInt16(need(elst,o+(version?18:10),2));if(!Number.isSafeInteger(d)||!Number.isSafeInteger(m)||d<0||m< -1||rate!==1||fraction!==0)throw Error('MP4 edit rate');
+   if(m>=0){if(found)throw Error('MP4 multiple edits');found=true;mediaStart=m;mediaEnd=m+d/movieScale*ts;movieAt=at;}
+   at+=d/movieScale;
+  }
+  if(!found)throw Error('MP4 no media edit');
+ }
+ const ptsMap=new Map(),visible=[];
+ for(let i=0,lastKey=0;i<n;i++){
+  const q=samples[i];if(q.key)lastKey=i;q.keyIndex=lastKey;
+  const t=movieAt+(q.pts-mediaStart)/ts,valid=q.pts>=mediaStart-.1&&q.pts<mediaEnd-.1&&t>=-1e-5&&t<duration+.002;
+  // Preserve decode-only samples before/after edit ranges; report only visible PTS.
+  q.time=valid?Math.max(0,t):t;q.timestamp=Math.round(q.time*1e6);
+  if(!Number.isSafeInteger(q.timestamp)||ptsMap.has(q.timestamp))throw Error('MP4 duplicate PTS');
+  ptsMap.set(q.timestamp,i);
+  if(valid)visible.push({time:q.time,timestamp:q.timestamp,index:i});
+ }
+ visible.sort((a,b)=>a.time-b.time);
+ if(visible.length!==clock.count||visible.some((q,i)=>Math.abs(q.time-clock.times[i])>1e-9))throw Error('MP4 presentation table mismatch');
+ return {config:{codec,codedWidth:width,codedHeight:height,description},samples,visible,ptsMap};
+}
+async function avcTrack13738(file,duration){
+ let at=0,count=0,moov=null;const mediaRanges=[];
+ while(at+8<=file.size&&++count<=4096){
+  const h=new DataView(await file.slice(at,Math.min(file.size,at+16)).arrayBuffer());let size=h.getUint32(0),head=8;const type=String.fromCharCode(h.getUint8(4),h.getUint8(5),h.getUint8(6),h.getUint8(7));
+  if(size===1){if(h.byteLength<16)throw Error('MP4 short header');size=Number(h.getBigUint64(8));head=16;}else if(!size)size=file.size-at;
+  if(!Number.isSafeInteger(size)||size<head||size>file.size-at)throw Error('MP4 box range');
+  if(type==='moof')throw Error('fragmented MP4');
+  if(type==='mdat')mediaRanges.push({start:at+head,end:at+size});
+  if(type==='moov'){if(moov||size>CLOCK_MAX_MOOV266)throw Error('MP4 metadata limit');moov={start:at+head,end:at+size};}
+  at+=size;
+ }
+ if(at!==file.size||!moov||!mediaRanges.length)throw Error('MP4 incomplete file');
+ return parseAvcTrack13738(new Uint8Array(await file.slice(moov.start,moov.end).arrayBuffer()),duration,mediaRanges);
+}
+// Independent decoder session, from a preceding sync sample, in decode order.
+// Only requested presentation frames are copied; decode queue and RGBA memory bounded.
+function openAvcSession13738(file,track,wanted,start,W,H,perf,alive){
+ const cap=Math.max(2,Math.min(16,Math.floor(48*1024*1024/(W*H*4)))),C=document.createElement('canvas');C.width=W;C.height=H;const ctx=C.getContext('2d',{willReadFrequently:true});
+ let ptr=start,closed=false,failure=null,flushed=false,pending=0,delivered=0,feedCount=0;const frames=new Map(),fed=new Set(),signals=new Set();
+ const notify=()=>{for(const f of [...signals])f();},fail=e=>{failure=e instanceof Error?e:Error(String(e));notify();};
+ const decoder=new VideoDecoder({error:fail,output(frame){try{
+   if(closed)return;const timestamp=frame.timestamp,index=track.ptsMap.get(timestamp);if(index===undefined||!fed.delete(index))throw Error('AVC unexpected PTS');
+   delivered++;
+   if(wanted.has(timestamp)){if(frames.has(timestamp)||frames.size>=cap)throw Error('AVC frame buffer limit');const began=performance.now();ctx.drawImage(frame,0,0,W,H);const pixels=ctx.getImageData(0,0,W,H).data;perf.readMs+=performance.now()-began;frames.set(timestamp,pixels);}
+  }catch(e){fail(e)}finally{frame.close();notify();}}});
+ decoder.addEventListener('dequeue',notify);
+ try{decoder.configure(track.config)}catch(e){decoder.close();throw e;}
+ function close(){if(closed)return;closed=true;frames.clear();fed.clear();try{decoder.close()}catch{}notify();}
+ function check(){if(closed||!alive())throw Error('AVC cancelled');if(failure)throw failure;}
+ function pause(){return new Promise(resolve=>{const end=()=>{clearTimeout(timer);signals.delete(end);resolve();},timer=setTimeout(end,25);signals.add(end);});}
+ async function feed(){
+  let end=ptr,byteCount=0,adds=0;const samples=track.samples;
+  while(end<samples.length&&end-ptr<8&&decoder.decodeQueueSize+end-ptr<8&&feedCount-delivered+end-ptr<64){
+   const q=samples[end],span=q.offset+q.size-samples[ptr].offset,chosen=wanted.has(q.timestamp)?1:0;
+   if(end>ptr&&(span>16*1024*1024||pending+adds+chosen>cap))break;
+   if(pending+adds+chosen>cap)break;
+   byteCount=span;adds+=chosen;end++;
+  }
+  if(end===ptr)return false;
+  const offset=samples[ptr].offset,buffer=new Uint8Array(await file.slice(offset,offset+byteCount).arrayBuffer());check();
+  if(buffer.length!==byteCount)throw Error('AVC short file read');
+  for(;ptr<end;ptr++){
+   const q=samples[ptr],data=buffer.subarray(q.offset-offset,q.offset-offset+q.size);
+   fed.add(ptr);feedCount++;if(wanted.has(q.timestamp))pending++;
+   decoder.decode(new EncodedVideoChunk({type:q.key?'key':'delta',timestamp:q.timestamp,duration:q.durationUs,data}));
+  }
+  return true;
+ }
+ async function pull(timestamp){
+  if(!wanted.has(timestamp))throw Error('AVC unplanned frame');const deadline=performance.now()+8000;
+  try{while(!frames.has(timestamp)){
+    check();if(performance.now()>deadline)throw Error('AVC frame timeout');
+    if(ptr>=track.samples.length){if(flushed)throw Error('AVC missing output frame');flushed=true;let timer;try{await Promise.race([decoder.flush(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('AVC flush timeout')),8000);})]);}finally{clearTimeout(timer);}}
+    else if(!await feed())await pause();
+   }
+   check();const p=frames.get(timestamp);frames.delete(timestamp);pending--;return p;
+  }catch(e){close();throw e;}
+ }
+ return {pull,close};
+}
+// Stream only after four independent native seeks confirm exact rendered pixels
+// at the requested PTS. Subsequent periodic compares and every output timestamp
+// protect against browser changes. Unsupported, untrusted or slow sessions fall
+// back to the established native-reader path, without changing analysis settings.
+const streamRejected13738=new WeakSet(),streamRetryToken13738=Symbol("stream retry");
+function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback){
+ let closed=false,disabled=false,session=null,probe=null,legacy=null,track=null,targets=null,started=false;
+ const alive=()=>!closed&&!disabled,stopStream=()=>{session?.close();probe?.close();session=probe=null;};
+ const stop=()=>{if(closed)return;closed=true;stopStream();legacy?.close();activeReaders13735.delete(stop);};
+ activeReaders13735.add(stop);perf.streamStatus13738='AVC 検証待ち';perf.streamFrames13738=0;perf.streamChecks13738=0;
+ const disable=e=>{disabled=true;stopStream();if(!closed)streamRejected13738.add(source);perf.streamStatus13738='従来読取へ戻る：'+String(e?.message||e).slice(0,100);};
+ async function original(i,verify){legacy??=fallback();return legacy?legacy.get(i,verify):null;}
+ const exact=(packet,pts,pixels)=>packet&&Number.isFinite(packet.measured?.pts)&&Math.abs(packet.measured.pts-pts)<=.0000011&&frameBytesEqual13735(packet.pixels,pixels);
+ async function init(verify,i){
+  track=await avcTrack13738(source,main.duration);if(!alive())throw Error('中止');
+  if(track.config.codedWidth!==main.videoWidth||track.config.codedHeight!==main.videoHeight)throw Error('映像サイズ・回転が未対応');
+  const supports=await VideoDecoder.isConfigSupported(track.config);if(!supports.supported||!alive())throw Error('この端末の AVC デコード非対応');
+  targets=plan.map(q=>{const sample=track.visible[q.index];if(!sample||Math.abs(sample.time-q.time)>1e-9)throw Error('フレーム計画の時刻が不一致');return sample;});
+  if(targets.some((q,j)=>j&&q.time<=targets[j-1].time))throw Error('フレーム計画が重複');
+  if(targets.length<4)throw Error('検証用フレーム不足');
+  const indices=[0,Math.floor((targets.length-1)/3),Math.floor((targets.length-1)*2/3),targets.length-1];
+  for(const j of indices){if(!alive())throw Error('中止');const q=targets[j],begin=track.samples[q.index].keyIndex;
+   // Bound sync-distance during random-access verification; no unbounded pre-roll.
+   if(q.index-begin>600)throw Error('キーフレーム間隔が長すぎます');
+   probe=openAvcSession13738(source,track,new Set([q.timestamp]),begin,W,H,perf,alive);
+   const px=await probe.pull(q.timestamp);probe.close();probe=null;
+   const p=await verify(plan[j]);if(!exact(p,q.timestamp/1e6,px))throw Error('検証フレームの時刻・画素不一致');perf.streamChecks13738++;
+  }
+  if(!alive())throw Error('中止');
+  const wanted=new Set(targets.slice(i).map(q=>q.timestamp)),first=targets[i];session=openAvcSession13738(source,track,wanted,track.samples[first.index].keyIndex,W,H,perf,alive);
+  perf.streamStatus13738='連続デコード（4点・RGBA一致）';
+ }
+ return {async get(i,verify){
+  if(closed)return null;if(disabled)return original(i,verify);
+  try{
+   if(!started){started=true;await init(verify,i);}
+   if(!alive()||!session)throw Error('中止');
+   const q=targets[i],pixels=await session.pull(q.timestamp);let measured={pts:q.timestamp/1e6,requested:plan[i].seek,current:plan[i].seek,continuous13738:true};
+   if(i%120===119){const p=await verify(plan[i]);if(!exact(p,measured.pts,pixels))throw Error('定期検証で画素・時刻不一致');perf.streamChecks13738++;measured=p.measured;}
+   const promise=pool.submit(pixels);promise?.catch(()=>{});perf.streamFrames13738++;return {measured,pixels,promise};
+  }catch(e){disable(e);if(closed)return null;/* A late mismatch may discredit prior pixels: never commit a mixed result. The next run of this file uses native seek. */if(perf.streamFrames13738>0){const retry=Error('連続読み取りの整合性を確認できませんでした。既存候補はそのまま、従来方式で自動再解析します。');retry.streamRetry13738=true;throw retry;}return original(i,verify);}
+ },close:stop};
+}
+
 function createParallelFrameReader13735(plan,source,W,H,perf,pool,main,mainCtx,mode=scanMode13735()){
+ if(mode!=='serial'&&typeof document!=='undefined'&&document.getElementById('streamDecode13738')?.checked&&typeof VideoDecoder==='function'&&typeof EncodedVideoChunk==='function'&&Array.isArray(plan)&&plan.length>=4&&source&&!streamRejected13738.has(source)&&typeof main.requestVideoFrameCallback==='function')return createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,()=>createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode));
+ if(mode!=='serial'&&typeof document!=='undefined'&&document.getElementById('streamDecode13738')?.checked)perf.streamStatus13738=source&&streamRejected13738.has(source)?'前回の検証不一致・従来読取':'対応条件外・従来読取';
+ return createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode);
+}
+function createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode){
  if(mode==='serial'){perf.decoderCheck13735='単独設定';return null;}
  if(!Array.isArray(plan)||!plan.length){perf.decoderCheck13735='元動画のフレーム時刻表なし';return null;}
  if(!source){perf.decoderCheck13735='元動画なし';return null;}
@@ -2326,7 +2663,13 @@ function createParallelFrameReader13735(plan,source,W,H,perf,pool,main,mainCtx,m
 }
 
 function scanPerf512(){return {seekMs:0,readMs:0,serialMs:0,workerWaitMs:0,workerCpuMs:0,workerCopyMs:0,workerFallbackMs:0,workerFrames:0,workerFallbackFrames:0,workerAvailable:false,workerAdaptiveOff:false,extraMs:0,finishMs:0,convertMs:0};}
-function scanPerfText512(p){if(!p)return '';const s=v=>(v/1000).toFixed(1)+'秒';return (p.decoderPool13735?'デコーダ '+p.decoderPool13735+'並列／PTS確認 '+p.decoderVerified13735+'枚／通常読取へ戻した '+p.decoderFallback13735+'枚／'+p.decoderCheck13735+' ／ ':(p.decoderCheck13735?'映像デコーダ単独（'+p.decoderCheck13735+'） ／ ':''))+(p.classifierQueueLimit13736?'順序付き分類待ち '+p.classifierQueuePeak13736+'/'+p.classifierQueueLimit13736+'枠 ／ ':'')+(p.workerPool13735?'分類Worker '+p.workerPool13735+'枠（同時処理最大 '+p.workerPeak13735+'） ／ ':'')+'映像取得待ち '+s(p.seekMs)+' ／ 画像取得 '+s(p.readMs)+' ／ 本体画像処理 '+s(p.serialMs)+' ／ Worker '+(p.workerAvailable?'起動確認済み':'未起動・同期処理')+' ／ 並列分類 '+p.workerFrames+'フレーム（計算 '+s(p.workerCpuMs)+'、受取待ち '+s(p.workerWaitMs)+'）・同期 '+p.workerFallbackFrames+'フレーム ／ 集計 '+s(p.finishMs||0)+' ／ 追加照合 '+s(p.extraMs)+'（並列時間は重複します）'+(p.convertMs?' ／ 変速譜面変換 '+s(p.convertMs)+(p.convertParallel519?'（分類待ち '+(p.convertParallel519.classifierQueuePeak13736??0)+'/'+(p.convertParallel519.classifierQueueLimit13736??1)+'枠 ／ 並列分類 '+p.convertParallel519.workerFrames+'／同期 '+p.convertParallel519.workerFallbackFrames+'、映像取得 '+s(p.convertParallel519.seekMs)+'、集計 '+s(p.convertParallel519.finishMs)+'、追加確認 '+s(p.convertParallel519.extraMs)+'）':''):'')+(p.refineCache517?' ／ 確認済み同一フレーム再利用 '+p.refineCache517.hits+'回':'');}
+function scanWallText13738(p){
+ const wall=p.wall13738;if(!wall||!Number.isFinite(wall.ms)||wall.ms<=0)return '';
+ const rate=Number.isFinite(wall.frames)?(wall.frames/(wall.ms/1000)).toFixed(1):null;
+ const speed=Number.isFinite(wall.span)&&wall.span>0?(wall.span/(wall.ms/1000)).toFixed(2):null;
+ return '計測 '+(wall.ms/1000).toFixed(1)+'秒'+(rate?'／'+rate+'フレーム/秒':'')+(speed?'／指定区間の長さ÷処理時間 '+speed+'倍':'')+(wall.interrupted?'（中断・失敗を含む）':'')+' ／ ';
+}
+function scanPerfText512(p){if(!p)return '';const s=v=>(v/1000).toFixed(1)+'秒';return scanWallText13738(p)+(p.convertParallel519?scanWallText13738(p.convertParallel519):'')+gpuProbeText13738(p)+(p.convertParallel519?gpuProbeText13738(p.convertParallel519):'')+(p.streamStatus13738?'連続映像 '+p.streamStatus13738+'／処理 '+(p.streamFrames13738||0)+'枚・検証 '+(p.streamChecks13738||0)+'点 ／ ':'')+(p.decoderPool13735?'デコーダ '+p.decoderPool13735+'並列／PTS確認 '+p.decoderVerified13735+'枚／通常読取へ戻した '+p.decoderFallback13735+'枚／'+p.decoderCheck13735+' ／ ':(p.decoderCheck13735?'映像デコーダ単独（'+p.decoderCheck13735+'） ／ ':''))+(p.classifierQueueLimit13736?'順序付き分類待ち '+p.classifierQueuePeak13736+'/'+p.classifierQueueLimit13736+'枠 ／ ':'')+(p.workerPool13735?'分類Worker '+p.workerPool13735+'枠（同時処理最大 '+p.workerPeak13735+'） ／ ':'')+'映像取得待ち '+s(p.seekMs)+' ／ 画像取得 '+s(p.readMs)+' ／ 本体画像処理 '+s(p.serialMs)+' ／ 転送バッファ再利用 '+(p.workerReused13738||0)+'回（新規 '+(p.workerAllocated13738||0)+'） ／ Worker '+(p.workerAvailable?'起動確認済み':'未起動・同期処理')+' ／ 並列分類 '+p.workerFrames+'フレーム（計算 '+s(p.workerCpuMs)+'、受取待ち '+s(p.workerWaitMs)+'）・同期 '+p.workerFallbackFrames+'フレーム ／ 集計 '+s(p.finishMs||0)+' ／ 追加照合 '+s(p.extraMs)+'（並列時間は重複します）'+(p.convertMs?' ／ 変速譜面変換 '+s(p.convertMs)+(p.convertParallel519?'（分類待ち '+(p.convertParallel519.classifierQueuePeak13736??0)+'/'+(p.convertParallel519.classifierQueueLimit13736??1)+'枠 ／ 並列分類 '+p.convertParallel519.workerFrames+'／同期 '+p.convertParallel519.workerFallbackFrames+'、映像取得 '+s(p.convertParallel519.seekMs)+'、集計 '+s(p.convertParallel519.finishMs)+'、追加確認 '+s(p.convertParallel519.extraMs)+'）':''):'')+(p.refineCache517?' ／ 確認済み同一フレーム再利用 '+p.refineCache517.hits+'回':'');}
 function multiObjects219(comps,W,H){
  const scale=H/720,caps=[],ribbons=[];
  // Dense frames may have thousands of fragments. Arrow evidence needs
@@ -4663,6 +5006,7 @@ $('fps').onchange=()=>{const f=num('fps');status('speedHint220',f===15?'高速�
 $('cancel').onclick=()=>{cancelled=true;for(const stop of [...activeReaders13735])stop();cancelActiveSeek1403?.();status('scanStatus','中止処理中…');};
 $('scan').onclick=async()=>{
  if(busy||!file)return;
+ const retryFile13738=file,retryRevision13738=revision;let retryScan13738=false;
  const start=Math.max(num('scanStart'),backgroundInfo?.kind==='auto-fallback'?backgroundInfo.time:0),end=num('scanEnd'),fps=num('fps'),travelA=num('travelA'),travelB=num('travelB'),tol=num('tolerance'),colorTol=num('colorTol');
  if(points.some(p=>p.length!==2)||points[0][0].y>=points[1][0].y||points[1][0].y>=points[2][0].y||points[0][1].y>=points[1][1].y||points[1][1].y>=points[2][1].y||!Number.isFinite(start)||!Number.isFinite(end)||start<0||end>video.duration+.001||end<=start||end-start>300||!Number.isFinite(colorTol)||colorTol<10||colorTol>150){status('scanStatus','検出線3本、上→中→判定線の順序、範囲（最大5分）を確認してください。');return;}
  if(![15,30,60].includes(fps)){status('scanStatus','解析速度を選択してください。');return;}
@@ -4688,7 +5032,7 @@ const tr=[0,1,2].map(()=>createTracker(fps)),white=method==='white'?createWhiteT
   if(multi){worker512=analysisPool13735(canvas.width,canvas.height,reference,perf512);reader13735=createParallelFrameReader13735(plan266,file,canvas.width,canvas.height,perf512,worker512,video,ctx);}
   for(let i=0;i<total;i++){
    if(cancelled)throw Error('中止しました。候補は変更していません。');
-   const seekBegin512=performance.now(),job=plan266?.[i],t=job?.time??(start+i/fps),precision=!!multi&&(ptsFailures<3||i%Math.max(1,Math.round(fps))===0)&&typeof video.requestVideoFrameCallback==='function',packet=reader13735?await reader13735.get(i,async j=>{const measured=await seek(j.seek,true,true);ctx.drawImage(video,0,0,canvas.width,canvas.height);return {measured,pixels:ctx.getImageData(0,0,canvas.width,canvas.height).data};}):null,measured=packet?.measured??(cancelled?(()=>{throw Error('中止しました。')})():await seek(job?.seek??t,precision||i%Math.max(1,Math.round(fps))===0,true));perf512.seekMs+=performance.now()-seekBegin512;if(measured){stats.seekCount++;stats.maxSeekMs=Math.max(stats.maxSeekMs,Math.abs(measured.current-measured.requested)*1000);if(Number.isFinite(measured.pts))stats.ptsErrors.push((measured.pts-(job?.time??measured.requested))*1000);}stats.processed=i+1;
+   const seekBegin512=performance.now(),job=plan266?.[i],t=job?.time??(start+i/fps),precision=!!multi&&(ptsFailures<3||i%Math.max(1,Math.round(fps))===0)&&typeof video.requestVideoFrameCallback==='function',packet=reader13735?await reader13735.get(i,async j=>{const measured=await seek(j.seek,true,true);ctx.drawImage(video,0,0,canvas.width,canvas.height);return {measured,pixels:ctx.getImageData(0,0,canvas.width,canvas.height).data};}):null,measured=packet?.measured??(cancelled?(()=>{throw Error('中止しました。')})():await seek(job?.seek??t,precision||i%Math.max(1,Math.round(fps))===0,true));perf512.seekMs+=performance.now()-seekBegin512;if(measured){if(!measured.continuous13738){stats.seekCount++;stats.maxSeekMs=Math.max(stats.maxSeekMs,Math.abs(measured.current-measured.requested)*1000);}if(Number.isFinite(measured.pts))stats.ptsErrors.push((measured.pts-(job?.time??measured.requested))*1000);}stats.processed=i+1;
    let observeTime=t,duplicate=false,actual13737=false;
    if(multi){let ft=frameTime233(t,measured?.pts,lastPts,fps,!!job);
     if(ft.mismatch&&job&&sourceClock266){const next=Math.min(sourceClock266.duration,sourceClock266.times[job.index+1]??job.time+sourceClock266.median),retryAt=job.time+(next-job.time)*.75;if(retryAt<next&&retryAt>job.seek+.0005){stats.ptsRetry13734=(stats.ptsRetry13734||0)+1;const retry=await seek(retryAt,true,true);if(cancelled)throw Error('中止しました。候補は変更していません。');const checked=frameTime233(t,retry?.pts,lastPts,fps,true);if(checked.actual){ft=checked;stats.ptsRetryRecovered13734=(stats.ptsRetryRecovered13734||0)+1;}}}
@@ -4748,7 +5092,8 @@ const tr=[0,1,2].map(()=>createTracker(fps)),white=method==='white'?createWhiteT
   // Don't replace reviewed data. Avoid re-adding exact same proposal.
   const unique=combined.filter(q=>!rows.some(r=>Math.abs(r.time-q.time)<.035&&r.x===q.x&&r.w===q.w&&r.type===q.type));if(rows.length+unique.length>16000)throw Error('候補数が多すぎます。');
   rows.push(...unique);render();status('scanStatus','白ノーツ個別追跡 '+(whiteResult?.accepted||0)+'件（判定線付近 '+(whiteResult?.nearJudge||0)+'件）／3地点一致 '+result.rows.length+'件（追加 '+unique.length+'件）\n未照合：上 '+result.unmatched[0]+'／中 '+result.unmatched[1]+'／判定線 '+result.unmatched[2]+'\n測定移動秒：'+(result.observedTravelA?.toFixed(3)??'不明')+' / '+(result.observedTravelB?.toFixed(3)??'不明')+'\n上端初検出：'+(result.firstTop?.toFixed(3)??'なし')+'秒／3地点で確認できた最初の上端：'+(result.firstMatchedTop?.toFixed(3)??'なし')+'秒。実際の出現時刻は録画から確認。\n未照合は生成していません。候補を確認してください。');
- }catch(e){stats.cancelled=cancelled;stats.error=!cancelled;if(!cancelled)logIssue('scan',e);status('scanStatus',e.message)}finally{motionAudit?.clear?.();reader13735?.close();worker512?.close();fifo512.close();setBusy(false);await seek(was).catch(e=>logIssue('restore-frame',e));queueDiagnostics();}
+ }catch(e){retryScan13738=!!e.streamRetry13738&&!cancelled&&file===retryFile13738&&streamRejected13738.has(file);stats.cancelled=cancelled;stats.error=!cancelled;if(!cancelled)logIssue('scan',e);status('scanStatus',e.message)}finally{motionAudit?.clear?.();reader13735?.close();worker512?.close();fifo512.close();perf512.wall13738={ms:Date.now()-startWall,frames:stats.processed,span:end-start,interrupted:stats.error||stats.cancelled||cancelled};setBusy(false);await seek(was).catch(e=>logIssue('restore-frame',e));queueDiagnostics();}
+ if(retryScan13738&&!cancelled&&file===retryFile13738&&revision===retryRevision13738&&background===reference)return $('scan').onclick();
 };
 $('useTravel').onclick=()=>{if(!busy&&scanResult?.observedTravelA&&scanResult?.observedTravelB){automaticTravel=false;set('travelA',scanResult.observedTravelA.toFixed(3));set('travelB',scanResult.observedTravelB.toFixed(3));status('scanStatus','実際に一致したノーツの移動時間の中央値を設定しました。');}};
 function choiceDiagram232(rows,visible=[]){
@@ -5136,8 +5481,8 @@ function updateVariableSelection313(){if(!$('sourceMotionModel313'))return;clear
 if($('sourceMotionModel313')){$('sourceMotionModel313').onchange=()=>{if(!busy)updateVariableSelection313();};$('variableCheckpoints313').onchange=()=>{if(!busy){clearVariableMotion313();draw();}};}
 document.addEventListener('change',e=>{if(!busy&&['scanStart','scanEnd','fps','sourceK242','videoFile','zero','duration','bgDelta','adaptive335'].includes(e?.target?.id))clearVariableMotion313();});
 async function scanVariableMotion313(start,end,fps,reference){
- const runFile521=file,runRevision521=revision;clearVariableMotion313();const count=variableCheckpointCount313();let adaptive335Result=null;let audit,clock,calibration,multi324,fast325,boundary331,all332,color332,field333,cap334;try{audit=createDualVariableMotionAudit313(canvas.width,canvas.height,start,end,sourceK242,count);clock=createDualTrackClock320(canvas.width,canvas.height,start,end,count,sourceK242);calibration=createVPCalibration320(canvas.width,canvas.height,start,end);multi324=createIslandDual324(canvas.width,canvas.height,start,end,count,sourceK242);fast325=createFastDual325(canvas.width,canvas.height,start,end,count,sourceK242);boundary331=createBoundaryAudit331(canvas.width,canvas.height,start,end,sourceK242);all332=createBoundaryAudit332(canvas.width,canvas.height,start,end,sourceK242,"all");color332=createBoundaryAudit332(canvas.width,canvas.height,start,end,sourceK242,"color");field333=createFieldAudit333(canvas.width,canvas.height,start,end,sourceK242);cap334=createCapValidator334(canvas.width,canvas.height,start,end);}catch(e){variableScanFailure521={file:runFile521,revision:runRevision521,reason:String(e?.message||e).slice(0,300)};status('scanStatus',e.message);return;}
- const fileAtStart=file,was=video.currentTime,stats={requested:0,real:0,container:0,withheld:0,duplicate:0,decoded:0};let last=-Infinity,ptsFailures=0;const perf515=stats.performance512=scanPerf512();variablePerf515={file,revision,perf:perf515};let worker515=null,reader515=null,lastProgress515=-Infinity,finishStart515=null;const replay589=geometryReplay589();
+ const runFile521=file,runRevision521=revision;let retryVariable13738=false;clearVariableMotion313();const count=variableCheckpointCount313();let adaptive335Result=null;let audit,clock,calibration,multi324,fast325,boundary331,all332,color332,field333,cap334;try{audit=createDualVariableMotionAudit313(canvas.width,canvas.height,start,end,sourceK242,count);clock=createDualTrackClock320(canvas.width,canvas.height,start,end,count,sourceK242);calibration=createVPCalibration320(canvas.width,canvas.height,start,end);multi324=createIslandDual324(canvas.width,canvas.height,start,end,count,sourceK242);fast325=createFastDual325(canvas.width,canvas.height,start,end,count,sourceK242);boundary331=createBoundaryAudit331(canvas.width,canvas.height,start,end,sourceK242);all332=createBoundaryAudit332(canvas.width,canvas.height,start,end,sourceK242,"all");color332=createBoundaryAudit332(canvas.width,canvas.height,start,end,sourceK242,"color");field333=createFieldAudit333(canvas.width,canvas.height,start,end,sourceK242);cap334=createCapValidator334(canvas.width,canvas.height,start,end);}catch(e){variableScanFailure521={file:runFile521,revision:runRevision521,reason:String(e?.message||e).slice(0,300)};status('scanStatus',e.message);return;}
+ const fileAtStart=file,was=video.currentTime,stats={requested:0,real:0,container:0,withheld:0,duplicate:0,decoded:0};let last=-Infinity,ptsFailures=0;const scanBegin13738=performance.now(),perf515=stats.performance512=scanPerf512();variablePerf515={file,revision,perf:perf515};let worker515=null,reader515=null,lastProgress515=-Infinity,finishStart515=null;const replay589=geometryReplay589();
  const fifo515=createOrderedClassification13736(orderedClassifyLimit13736(canvas.width,canvas.height),perf515,(q,comps)=>{
   const before=performance.now(),at=q.at;
   if(q.withheld){
@@ -5172,8 +5517,9 @@ async function scanVariableMotion313(start,end,fps,reference){
   }
   if(cancelled||file!==fileAtStart)throw Error('中止しました。候補は変更していません。');
   finishStart515=performance.now();status('scanStatus','変速時計・独立検査の集計中…');const result=audit.finish(),geometry=calibration.finish(),estimate=clock.finish(geometry);variableMotionReport313={stats,adaptive335:adaptive335Result?.report??($('adaptive335')?.checked?{fallback:true,reason:'PTS不明または解析上限'}:null),audit:result,geometry,trackClock:{...estimate,map:null},boundary331:boundary331.finish(geometry)};variableMotionReport313.boundary332=mergeBoundary332(variableMotionReport313.boundary331,all332.finish(geometry),color332.finish(geometry),result.status);variableMotionReport313.boundary333=reconcileField333(variableMotionReport313.boundary331,variableMotionReport313.boundary332,field333.finish(),{globalStatus:result.status,calibratedVP:geometry.vp});variableMotionReport313.small336=reconcileSmall336(smallBoundary336(field333.links(),sourceK242),variableMotionReport313.boundary331,variableMotionReport313.boundary332,variableMotionReport313.boundary333,{globalStatus:result.status,calibratedVP:geometry.vp});const initialIslands589=multi324.finish(geometry),calibrated589=calibratedAssociation589(initialIslands589,replay589,geometry,canvas.width,canvas.height,start,end,count,sourceK242,result,estimate);replay589.clear();const baseIslands=calibrated589.base,fastResult=fast325.finish(geometry),islands324=supplementIslands325(baseIslands,fastResult);islands324.limitedRuns=(baseIslands.limitedRuns??0)+(fastResult.limitedGroups??0);const capData=cap334.finish(),fieldClock=['non-global','stream-conflict'].includes(result.status)?{islands:[],rejected:[],globalConflict:true}:buildFieldIslands334(field333.links(),capData,sourceK242,geometry);variableEstimate320={file,result:estimate,geometry,islands324,calibratedAssociation589:calibrated589.report,field334:fieldClock,fieldCap334:capData,fieldLinks337:field333.links()};variableMotionReport313.small337={details:variableMotionReport313.small336.ranges.map(p=>detailSmall337(p,field333.links(),null,sourceK242)),additional:[],withheld:[],automaticCorrection:false};variableMotionReport313.field334={count:fieldClock.islands.length,rejected:fieldClock.rejected.length,geometryConflict:!!fieldClock.geometryConflict,globalConflict:!!fieldClock.globalConflict,intervals:fieldClock.islands.map(r=>({start:r.observedStart,end:r.observedEnd,validation:r.validation,holdout:r.holdout})),notGroundTruth:true,automaticCorrection:false};variableMotionReport313.islands324={count:islands324.islands.length,calibratedAssociation589:calibrated589.report,fastAdded:islands324.added,fastReviewCandidates:islands324.reviewCandidates.length,conflicts:islands324.conflicts,limitedRuns:islands324.limitedRuns,intervals:islands324.islands.map(r=>({start:r.observedStart,end:r.observedEnd,validation:r.validation}))};/* A dominant observed plateau may be a slow section, not the ordinary slider speed. Do not overwrite the separate baseline. */showVariableEstimate320(estimate,geometry);status('scanStatus','変速の試験検査が完了しました。下の速度検査結果をご覧ください。譜面・判定・音は変更していません。');
- }catch(e){if(file===runFile521&&revision===runRevision521){variableMotionReport313=null;variableEstimate320=null;if(!cancelled)variableScanFailure521={file:runFile521,revision:runRevision521,reason:String(e?.message||e).slice(0,300)};}if(!cancelled)logIssue('variable-source313',e);status('scanStatus',e.message+'（既存候補は変更していません。）');}
- finally{replay589.clear();if(finishStart515!==null)perf515.finishMs+=performance.now()-finishStart515;reader515?.close();worker515?.close();fifo515.close();setBusy(false);if(variableMotionReport313)showVariableMotion313(variableMotionReport313);await seek(was).catch(e=>logIssue('restore-frame',e));queueDiagnostics();}
+ }catch(e){retryVariable13738=!!e.streamRetry13738&&!cancelled&&file===runFile521&&streamRejected13738.has(file);if(file===runFile521&&revision===runRevision521){variableMotionReport313=null;variableEstimate320=null;if(!cancelled)variableScanFailure521={file:runFile521,revision:runRevision521,reason:String(e?.message||e).slice(0,300)};}if(!cancelled)logIssue('variable-source313',e);status('scanStatus',e.message+'（既存候補は変更していません。）');}
+ finally{replay589.clear();if(finishStart515!==null)perf515.finishMs+=performance.now()-finishStart515;reader515?.close();worker515?.close();fifo515.close();perf515.wall13738={ms:performance.now()-scanBegin13738,frames:stats.decoded,span:end-start,interrupted:cancelled||!variableMotionReport313};setBusy(false);if(variableMotionReport313)showVariableMotion313(variableMotionReport313);await seek(was).catch(e=>logIssue('restore-frame',e));queueDiagnostics();}
+ if(retryVariable13738&&!cancelled&&file===runFile521&&revision===runRevision521&&background===reference)return scanVariableMotion313(start,end,fps,reference);
 }
 // Full ORBIT game iframe; no separate Canvas renderer.
 let autoState217=null,quickPreview510=null;
@@ -7300,7 +7646,7 @@ async function variableFlickDirections320(virtual,map,reference,statusId517='var
  }
  const reused517={...cache517.stats};cache517.clear();return {observed:found,uncertain:uncertain+Math.max(0,targets.length-limit),limited:targets.length>limit,refineCache517:reused517};
 }
-$('variableConvert320').onclick=async()=>{
+$('variableConvert320').onclick=async(retryToken)=>{
  if(busy||!file||!background||!variableMode313())return;
  const start=num('scanStart'),end=num('scanEnd'),fps=num('fps'),reference=background,was=video.currentTime,originalFile=file;
  if(![15,30,60].includes(fps)||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end>video.duration+.001||end-start>300){status('variableConvertStatus320','解析範囲・速度を確認してください。');return;}
@@ -7310,15 +7656,15 @@ $('variableConvert320').onclick=async()=>{
  else throw Error('使用可能な変速時計がありません。');}catch(e){status('variableConvertStatus320',safeError(e));return;}
  if(map.baseK<1.2||(kind==='観測による推定'&&num('variableBaseK320')<1.2)){status('variableConvertStatus320','低速域は通常変換が不安定です。低速白タップ専用試験を利用してください。');return;}
  const partial=map.start>start+.02||map.end<end-.02||map.extrapolated===true;
- if(partial&&!confirm('変速の根拠がある '+map.start.toFixed(3)+'〜'+map.end.toFixed(3)+' 秒だけを変換します。範囲外は欠ける可能性があります。不完全な試験譜面として作成しますか？'))return;
- if(rows.length&&!confirm('現在の候補を変速解析の結果に置き換えますか？ 先に下書き保存すると前の候補は残ります。'))return;
- cancelled=false;setBusy(true);$('progress').value=0;const convertStart517=performance.now(),convertRevision517=revision;let convertPipe519=null,convertReader13735=null;const convertPerf519=scanPerf512();if(variablePerf515?.file!==file||variablePerf515.revision!==revision)variablePerf515={file,revision,perf:scanPerf512()};
+ if(retryToken!==streamRetryToken13738&&partial&&!confirm('変速の根拠がある '+map.start.toFixed(3)+'〜'+map.end.toFixed(3)+' 秒だけを変換します。範囲外は欠ける可能性があります。不完全な試験譜面として作成しますか？'))return;
+ if(retryToken!==streamRetryToken13738&&rows.length&&!confirm('現在の候補を変速解析の結果に置き換えますか？ 先に下書き保存すると前の候補は残ります。'))return;
+ cancelled=false;setBusy(true);$('progress').value=0;const convertStart517=performance.now(),convertRevision517=revision;let convertPipe519=null,convertReader13735=null,convertProcessed13738=0,retryConvert13738=false,failedConvert13738=false;const convertPerf519=scanPerf512();if(variablePerf515?.file!==file||variablePerf515.revision!==revision)variablePerf515={file,revision,perf:scanPerf512()};
  try{
   const C=createVariableConverter320(map,canvas.width,canvas.height,reference,fps);let last=-Infinity;
   if(sourceClockFile266!==file){const meta=await mp4FrameClock266(file,video.duration);sourceClock266=meta.clock;sourceClockFile266=file;}
   const plan=sourceClock266?clockPlan266(sourceClock266,map.start,map.end,fps):null,total=plan?.length??Math.ceil((map.end-map.start)*fps);
   let actual=0,container=0,skipped=0,mismatch=0;const pool13735=analysisPool13735(canvas.width,canvas.height,reference,convertPerf519);convertPipe519=createBufferedVariablePipeline13736(C,pool13735,convertPerf519,canvas.width,canvas.height,()=>!cancelled&&file===originalFile);convertReader13735=createParallelFrameReader13735(plan,file,canvas.width,canvas.height,convertPerf519,pool13735,video,ctx);
-  for(let i=0;i<total;i++){if(cancelled||file!==originalFile)throw Error('中止しました。既存候補は変更していません。');
+  for(let i=0;i<total;i++){convertProcessed13738=i+1;if(cancelled||file!==originalFile)throw Error('中止しました。既存候補は変更していません。');
    const seekBegin519=performance.now(),job=plan?.[i],t=job?.time??map.start+i/fps,packet=convertReader13735?await convertReader13735.get(i,async j=>{const measured=await seek(j.seek,true,true);ctx.drawImage(video,0,0,canvas.width,canvas.height);return {measured,pixels:ctx.getImageData(0,0,canvas.width,canvas.height).data};}):null,m=packet?.measured??(cancelled?(()=>{throw Error('中止しました。')})():await seek(job?.seek??t,typeof video.requestVideoFrameCallback==='function',true)),stamp=presentedFrameTime323(m,t,!!job,job ? .003 : .045),good=stamp.kind==='presented',at=stamp.time;convertPerf519.seekMs+=performance.now()-seekBegin519;if(stamp.kind==='mismatch')mismatch++;
    if(at===null||at<=last+.0003){skipped++;continue;}last=at;const readBegin519=performance.now();let pixels=packet?.pixels;if(!pixels){ctx.drawImage(video,0,0,canvas.width,canvas.height);pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;convertPerf519.readMs+=performance.now()-readBegin519;}await convertPipe519.drain();if(cancelled||file!==originalFile)throw Error('中止しました。既存候補は変更していません。');
    convertPipe519.submit(at,pixels,packet?.promise,()=>{if(good)actual++;else container++;},()=>{skipped++;});
@@ -7332,7 +7678,8 @@ $('variableConvert320').onclick=async()=>{
   const token322=autoTicket218();rows=remapped.rows.map(q=>({...q,variableSource320:{...q.variableSource320,partial,token322}}));variableConversion320={map,file,kind,partial,token322,zero322:num('zero'),duration322:num('duration'),profile322,normalK323:num('variableBaseK320'),normalConfirmed323:$('normalKConfirmation323')?.checked===true,validation322:variableEstimate320?.result?.validation,meta:{...r.meta,partial,actual,container,skipped,mismatch,flick,withheld:remapped.withheld.length}};
   attachTimingSuggestions326(rows,r.capObservations323,map,canvas.height);scanDiagnostic=null;scanResult=null;if($('visualPack322')){try{const v=eligibleVisualProfile322(variableConversion320,file,num('zero'),num('duration'),rows);$('visualPack322').checked=!!v.profile;status('visualStatus322',v.kind+'／'+v.intervals+'区間。速度を確認できます。');}catch(e){$('visualPack322').checked=false;status('visualStatus322',safeError(e)+' 判定のみの試験再生は可能です。');}}render();
   status('variableConvertStatus320','変速試験変換 '+rows.length+'候補／時計範囲外・交差保留 '+remapped.withheld.length+'件／フリック方向 '+flick.observed+'確認・'+flick.uncertain+'保留。'+(partial?'部分変換です。曲全体の完全変換ではありません。':'判定は元動画の秒、音声はそのままです。')+' PTS不一致 '+mismatch+'フレームを除外。高速通過の観測不足 '+remapped.rows.filter(q=>q.cadenceReview323?.status==='review').length+'候補、特殊帯・種別の独立観測不足 '+remapped.rows.filter(q=>q.specialReview329).length+'候補は初期OFF。ガイドは候補を検査・確認してください。 欠落補完 '+rows.filter(q=>q.recovery13734).length+'候補（初期チェックOFF）。'+(map.extrapolated?' 末端の仮推定候補は初期チェックOFF。':''));
- }catch(e){status('variableConvertStatus320',safeError(e));}finally{convertReader13735?.close();convertPipe519?.close();if(variablePerf515?.file===originalFile&&variablePerf515.revision===convertRevision517){variablePerf515.perf.convertMs=performance.now()-convertStart517;variablePerf515.perf.convertParallel519={...convertPerf519};}setBusy(false);await seek(was).catch(()=>{});queueDiagnostics();}
+ }catch(e){failedConvert13738=true;retryConvert13738=!!e.streamRetry13738&&!cancelled&&file===originalFile&&streamRejected13738.has(file);status('variableConvertStatus320',safeError(e));}finally{convertReader13735?.close();convertPipe519?.close();if(variablePerf515?.file===originalFile&&variablePerf515.revision===convertRevision517){variablePerf515.perf.convertMs=performance.now()-convertStart517;convertPerf519.wall13738={ms:variablePerf515.perf.convertMs,frames:convertProcessed13738,span:map.end-map.start,interrupted:cancelled||failedConvert13738};variablePerf515.perf.convertParallel519={...convertPerf519};}setBusy(false);await seek(was).catch(()=>{});queueDiagnostics();}
+ if(retryConvert13738&&!cancelled&&file===originalFile&&revision===convertRevision517&&background===reference)return $('variableConvert320').onclick(streamRetryToken13738);
 };
 
 $('variableSpeedGuess320').onclick=()=>{if(busy)return;const speed=num('variableSpeedHint320');if(!Number.isFinite(speed)||speed<1||speed>20){status('variableConvertStatus320','設定速度を確認してください。');return;}const k=3.519*speed/10;if(k<.65||k>10){status('variableConvertStatus320','比例推定の範囲外です。通過解析で測定してください。');return;}set('variableBaseK320',k.toFixed(3));if($('normalKConfirmation323'))$('normalKConfirmation323').checked=false;if(variableConversion320?.kind==='観測による推定'){variableConversion320.normalConfirmed323=false;$('visualPack322').checked=false;autoStop217('通常速度の係数が変わりました。再確認してください。');}status('variableConvertStatus320','基準10の係数3.519からの仮推定です。実際の録画から奥行き・速度を校正してください。');};
@@ -7417,7 +7764,7 @@ $('islandConvert324').onclick=async()=>{
   if(!valid603())throw Error('中止しました。現在の候補は変更していません。');$('progress').value=1;const result=addFastReview325(mergeIslandRows324(groups,token),fastReview,token);if(!result.length||result.length>16000)throw Error('有効な部分候補がないか上限を超えました。現在の候補を維持します。');
   rows=result;variableConversion320={file,map:null,islands324:groups.map(g=>({id:g.id,map:g.map,validation:g.validation})),kind:'複数区間観測',partial:true,token322:token,zero322:num('zero'),duration322:num('duration'),meta:{partial:true,islands:groups.length,fastReview:result.filter(q=>q.variableSource320?.fastReview325).length,scanned,mismatch,withheld,notGroundTruth:true,intervals:groups.map(g=>({start:g.map.start,end:g.map.end,validation:g.validation,count:g.rows.length}))}};
   $('visualPack322').checked=false;scanDiagnostic=null;scanResult=null;render();status('islandStatus324','部分変換 '+groups.length+'区間から '+result.length+'候補（高速個体の終点要確認 '+result.filter(q=>q.variableSource320?.fastReview325).length+'、初期OFF）。時計間の未観測部分を判定として補完せず、速度パック化もできません。候補を確認してください。');
- }catch(e){if(file===originalFile&&revision===runRevision603){finalError1383=safeError(e);status('islandStatus324',finalError1383);}}finally{pipe603?.close();worker603?.close();if(variablePerf515?.file===originalFile&&variablePerf515.revision===runRevision603){variablePerf515.perf.convertMs=performance.now()-began603;variablePerf515.perf.convertParallel519={...perf603};}setBusy(false);if(finalError1383!==null&&file===originalFile&&revision===runRevision603)status('islandStatus324',finalError1383);if(file===originalFile)await seek(was).catch(e=>logIssue('restore-frame',e));queueDiagnostics();}
+ }catch(e){if(file===originalFile&&revision===runRevision603){finalError1383=safeError(e);status('islandStatus324',finalError1383);}}finally{pipe603?.close();worker603?.close();if(variablePerf515?.file===originalFile&&variablePerf515.revision===runRevision603){variablePerf515.perf.convertMs=performance.now()-began603;perf603.wall13738={ms:variablePerf515.perf.convertMs,frames:scanned,span:selected.reduce((sum,r)=>sum+r.map.end-r.map.start,0),interrupted:cancelled||finalError1383!==null};variablePerf515.perf.convertParallel519={...perf603};}setBusy(false);if(finalError1383!==null&&file===originalFile&&revision===runRevision603)status('islandStatus324',finalError1383);if(file===originalFile)await seek(was).catch(e=>logIssue('restore-frame',e));queueDiagnostics();}
 };
 
 function timingSignature326(q){return JSON.stringify([q.time,q.x,q.w,q.type,q.d,q.variableSource320?.clockStart,q.variableSource320?.clockEnd]);}
