@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.39（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.40（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1138,7 +1138,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.39</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.40</span></header><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -2245,6 +2245,45 @@ function parallelBudget13735(W,H,cores=2,mode='auto',memory=4){
  const slots=mode==='serial'?1:Math.max(1,Math.min(mode==='max'?8:4,Math.floor(safeCores/2)||1,Math.floor(limit/Math.max(1,bytes*5))||1));
  return {workers,slots,limit};
 }
+// Keep decoder slots working independently. Ordered consumption still uses
+// original plan indices, and a decoded slot is never reused until it resolves.
+function dynamicFrameQueue13740(plan,slots,read,perf,onDispose=()=>{}){
+ const capacity=Math.max(slots,Math.min(16,slots*2)),jobs=new Map(),working=Array(slots).fill(false),activePromises=Array(slots).fill(null);let stopped=false,started=false,next=0,last=-1,issued=0;
+ perf.decoderQueueLimit13740=capacity;perf.decoderQueuePeak13740=0;perf.decoderActivePeak13740=0;
+ function pump(){
+  if(stopped||!started)return;
+  for(let k=0;k<slots;k++){
+   if(working[k]||jobs.size>=capacity||next>=plan.length)continue;
+   const index=next++;working[k]=true;issued++;
+   const p=Promise.resolve().then(()=>stopped?null:read(plan[index],k,index)).catch(()=>null);
+   jobs.set(index,p);activePromises[k]=p;
+   perf.decoderQueuePeak13740=Math.max(perf.decoderQueuePeak13740,jobs.size);
+   perf.decoderActivePeak13740=Math.max(perf.decoderActivePeak13740,working.filter(Boolean).length);
+   p.finally(()=>{working[k]=false;activePromises[k]=null;pump();});
+  }
+ }
+ return {async get(i){
+  if(stopped||!Number.isInteger(i)||i<0||i>=plan.length||i<=last)return null;
+  if(!started){started=true;next=i;}
+  // A fallback reader can be called only for missing frames, not every
+  // index. Retire earlier buffered work while its slot remains occupied.
+  for(const j of jobs.keys())if(j<i)jobs.delete(j);
+  if(next<i)next=i;
+  pump();
+  // If all slots are still resolving retired jobs, wait for those exact
+  // slots rather than scheduling overlapping seeks on a clone.
+  while(!jobs.has(i)&&!stopped){
+   if(next>i)return null;
+   const inFlight=activePromises.filter(Boolean);
+   if(!inFlight.length)return null;await Promise.race(inFlight);
+   pump();
+  }
+  if(stopped)return null;
+  const promise=jobs.get(i),packet=await promise;if(stopped)return null;
+  jobs.delete(i);last=i;pump();return packet;
+ },close(){if(stopped)return;stopped=true;jobs.clear();onDispose();},get issued(){return issued;}};
+}
+
 function orderedFrameQueue13735(plan,slots,read,onDispose=()=>{}){
  let stopped=false,batch=null,next=null,issued=0;
  function begin(at){if(stopped||at>=plan.length)return null;const items=plan.slice(at,at+slots).map((job,k)=>Promise.resolve().then(()=>stopped?null:read(job,k,at+k)).catch(()=>null));issued+=items.length;return {at,items};}
@@ -2454,6 +2493,86 @@ const activeReaders13735=new Set();
 // Experimental local continuous AVC demux/decode. No network or media changes.
 // Strict subset: unfragmented MP4, a single avc1 sample description, unique
 // source PTS, valid media offsets. Any unsupported representation falls back.
+// Extract only the AVC SPS fields needed to know whether color metadata
+// is explicitly signalled. Any unreadable, conflicting or unsupported value
+// locks interpretation overrides; native defaults are still available.
+function spsColor13740(description){
+ try{
+  if(!description||description[0]!==1||description.length<8)throw Error('avcC');
+  let at=6;const count=description[5]&31,records=[];if(!count||count>31)throw Error('SPS count');
+  for(let n=0;n<count;n++){
+   const size=description[at]*256+description[at+1];at+=2;if(!size||at+size>description.length||size>65536||(description[at]&31)!==7)throw Error('SPS size');
+   const data=[];for(let i=at+1,zeros=0;i<at+size;i++){const b=description[i];if(zeros>=2&&b===3){zeros=0;continue;}data.push(b);zeros=b===0?zeros+1:0;}at+=size;
+   let bit=0;const read=k=>{if(k<0||k>32||bit+k>data.length*8)throw Error('SPS bits');let x=0;while(k--){x=x*2+((data[bit>>3]>>(7-(bit&7)))&1);bit++;}return x;};
+   const ue=()=>{let k=0;while(!read(1))if(++k>24)throw Error('SPS ue');return 2**k-1+read(k);},se=()=>{const u=ue();return u&1?(u+1)/2:-u/2;};
+   const profile=read(8);read(8);read(8);ue();
+   if([100,110,122,244,44,83,86,118,128,138,139,134,135].includes(profile)){
+    const chroma=ue();if(chroma>3)throw Error('SPS chroma');if(chroma===3)read(1);
+    ue();ue();read(1);if(read(1))for(let j=0;j<(chroma===3?12:8);j++)if(read(1)){let last=8,next=8;for(let k=0;k<(j<6?16:64);k++){if(next!==0)next=(last+se()+256)%256;last=next===0?last:next;}}
+   }else if(![66,77,88].includes(profile))throw Error('SPS profile');
+   ue();const order=ue();if(order===0)ue();else if(order===1){read(1);se();se();const cycle=ue();if(cycle>256)throw Error('SPS POC');for(let k=0;k<cycle;k++)se();}else if(order!==2)throw Error('SPS POC');
+   ue();read(1);ue();ue();if(!read(1))read(1);read(1);if(read(1)){ue();ue();ue();ue();}
+   const meta={};
+   if(read(1)){
+    if(read(1)){if(read(8)===255){read(16);read(16);}}
+    if(read(1))read(1);
+    if(read(1)){read(3);meta.fullRange=!!read(1);if(read(1)){const p=read(8),t=read(8),m=read(8);if(p!==2)meta.primaries=p;if(t!==2)meta.transfer=t;if(m!==2)meta.matrix=m;}}
+   }
+   records.push(meta);
+  }
+  const first=JSON.stringify(records[0]);if(records.some(q=>JSON.stringify(q)!==first))return {locked:true};
+  return records[0];
+ }catch{return {locked:true};}
+}
+function containerColor13740(bytes,boxes){
+ try{
+  const colors=boxes.filter(x=>x.type==='colr');if(!colors.length)return {};
+  if(colors.length!==1)return {locked:true};const c=colors[0],n=c.end-c.start;if(n<10)return {locked:true};
+  const v=new DataView(bytes.buffer,bytes.byteOffset+c.start,n),type=String.fromCharCode(...bytes.subarray(c.start,c.start+4));
+  if(type!=='nclx'&&type!=='nclc')return {locked:true};if(type==='nclx'&&n<11)return {locked:true};
+  const meta={},p=v.getUint16(4),t=v.getUint16(6),m=v.getUint16(8);if(p!==2)meta.primaries=p;if(t!==2)meta.transfer=t;if(m!==2)meta.matrix=m;if(type==='nclx')meta.fullRange=!!(v.getUint8(10)&128);return meta;
+ }catch{return {locked:true};}
+}
+function combineColor13740(sps,container){
+ if(sps.locked||container.locked)return {locked:true};
+ const out={...sps};
+ for(const k of Object.keys(container)){if(Object.hasOwn(out,k)&&out[k]!==container[k])return {locked:true};out[k]=container[k];}
+ return out;
+}
+function streamVariants13740(track,W,H){
+ const c=track.config,meta=track.color13740??{locked:true},list=[{name:'標準Canvas',config:c,render:'canvas'}];
+ if(W===c.codedWidth&&H===c.codedHeight)list.push({name:'直接RGBA',config:c,render:'rgba'});
+ list.push({name:'CPU優先Canvas',config:{...c,hardwareAcceleration:'prefer-software'},render:'canvas'});
+ // Explicit metadata isn't inferred or overridden. In known containers
+ // the first candidate supplies it to WebCodecs when representable.
+ const enumMap={primaries:{1:'bt709',5:'bt470bg',6:'smpte170m',9:'bt2020',12:'smpte432'},transfer:{1:'bt709',6:'smpte170m',8:'linear',13:'iec61966-2-1',16:'pq',18:'hlg'},matrix:{0:'rgb',1:'bt709',5:'bt470bg',6:'smpte170m',9:'bt2020-ncl'}};
+ const mapped={},keys=['primaries','transfer','matrix','fullRange'];let locked=!!meta.locked;
+ for(const k of keys)if(Object.hasOwn(meta,k)){const value=k==='fullRange'?meta[k]:enumMap[k]?.[meta[k]];if(value===undefined)locked=true;else mapped[k]=value;}
+ if(locked)return list;
+ if(Object.keys(mapped).length){list.unshift({name:'記録色空間Canvas',config:{...c,colorSpace:mapped},render:'canvas'});}
+ if(keys.every(k=>Object.hasOwn(mapped,k)))return list;
+ // Candidate defaults for untagged SDR AVC, not a claim about true color.
+ // The native reference must match every byte at all four verification points.
+ const options=[
+  {name:'601/sRGB',matrix:'smpte170m',primaries:'bt709',transfer:'iec61966-2-1',fullRange:false},
+  {name:'709/sRGB',matrix:'bt709',primaries:'bt709',transfer:'iec61966-2-1',fullRange:false},
+  {name:'601/709',matrix:'smpte170m',primaries:'bt709',transfer:'bt709',fullRange:false},
+  {name:'709/709',matrix:'bt709',primaries:'bt709',transfer:'bt709',fullRange:false}
+ ];
+ const seen=new Set();for(const {name,...defaults} of options){const colorSpace={...defaults,...mapped},key=JSON.stringify(colorSpace);if(seen.has(key))continue;seen.add(key);list.push({name:name+' Canvas',config:{...c,colorSpace},render:'canvas'});}
+ return list.slice(0,6);
+}
+// copyTo is an alternate implementation of RGB conversion, not an image edit.
+// Use direct RGBA only for the exact unrotated analysis size and layout.
+async function streamPixels13740(frame,W,H,ctx,render){
+ if(render==='canvas'){ctx.drawImage(frame,0,0,W,H);return ctx.getImageData(0,0,W,H).data;}
+ if(render!=='rgba'||typeof frame.copyTo!=='function'||typeof frame.allocationSize!=='function'||frame.displayWidth!==W||frame.displayHeight!==H||frame.visibleRect?.width!==W||frame.visibleRect?.height!==H||frame.rotation||frame.flip)throw Error('直接RGBAは映像サイズ・配置未対応');
+ const options={format:'RGBA',colorSpace:'srgb',layout:[{offset:0,stride:W*4}]},size=frame.allocationSize(options);if(size!==W*H*4)throw Error('直接RGBAのサイズ不一致');
+ const pixels=new Uint8ClampedArray(size),layout=await frame.copyTo(pixels,options);
+ if(!Array.isArray(layout)||layout.length!==1||layout[0].offset!==0||layout[0].stride!==W*4)throw Error('直接RGBAの配置不一致');
+ return pixels;
+}
+
 function parseAvcTrack13738(bytes,duration,mediaRanges){
  const clock=parseMoovClock266(bytes,duration),v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  const list=b=>boxes266(v,b.start,b.end),one=(b,type,optional=false)=>{const a=list(b).filter(x=>x.type===type);if(a.length!==1&&!(optional&&a.length===0))throw Error('MP4 '+type);return a[0]||null;};
@@ -2524,7 +2643,7 @@ function parseAvcTrack13738(bytes,duration,mediaRanges){
  }
  visible.sort((a,b)=>a.time-b.time);
  if(visible.length!==clock.count||visible.some((q,i)=>Math.abs(q.time-clock.times[i])>1e-9))throw Error('MP4 presentation table mismatch');
- return {config:{codec,codedWidth:width,codedHeight:height,description},samples,visible,ptsMap};
+ return {config:{codec,codedWidth:width,codedHeight:height,description},samples,visible,ptsMap,color13740:combineColor13740(spsColor13740(description),containerColor13740(bytes,nested))};
 }
 async function avcTrack13738(file,duration){
  let at=0,count=0,moov=null;const mediaRanges=[];
@@ -2542,18 +2661,18 @@ async function avcTrack13738(file,duration){
 }
 // Independent decoder session, from a preceding sync sample, in decode order.
 // Only requested presentation frames are copied; decode queue and RGBA memory bounded.
-function openAvcSession13738(file,track,wanted,start,W,H,perf,alive){
+function openAvcSession13738(file,track,wanted,start,W,H,perf,alive,variant={config:track.config,render:"canvas"}){
  const cap=Math.max(2,Math.min(16,Math.floor(48*1024*1024/(W*H*4)))),C=document.createElement('canvas');C.width=W;C.height=H;const ctx=C.getContext('2d',{willReadFrequently:true});
- let ptr=start,closed=false,failure=null,flushed=false,pending=0,delivered=0,feedCount=0;const frames=new Map(),fed=new Set(),signals=new Set();
+ let ptr=start,closed=false,failure=null,flushed=false,pending=0,delivered=0,feedCount=0;const frames=new Map(),fed=new Set(),signals=new Set(),copying=new Set();
  const notify=()=>{for(const f of [...signals])f();},fail=e=>{failure=e instanceof Error?e:Error(String(e));notify();};
- const decoder=new VideoDecoder({error:fail,output(frame){try{
-   if(closed)return;const timestamp=frame.timestamp,index=track.ptsMap.get(timestamp);if(index===undefined||!fed.delete(index))throw Error('AVC unexpected PTS');
+ const decoder=new VideoDecoder({error:fail,async output(frame){try{
+   if(closed){try{frame.close()}catch{}return;}const timestamp=frame.timestamp,index=track.ptsMap.get(timestamp);if(index===undefined||!fed.delete(index))throw Error('AVC unexpected PTS');
    delivered++;
-   if(wanted.has(timestamp)){if(frames.has(timestamp)||frames.size>=cap)throw Error('AVC frame buffer limit');const began=performance.now();ctx.drawImage(frame,0,0,W,H);const pixels=ctx.getImageData(0,0,W,H).data;perf.readMs+=performance.now()-began;frames.set(timestamp,pixels);}
-  }catch(e){fail(e)}finally{frame.close();notify();}}});
+   if(wanted.has(timestamp)){if(frames.has(timestamp)||frames.size+copying.size>=cap)throw Error('AVC frame buffer limit');const began=performance.now();copying.add(frame);const pixels=await streamPixels13740(frame,W,H,ctx,variant.render);if(!closed){perf.readMs+=performance.now()-began;frames.set(timestamp,pixels);}}
+  }catch(e){if(!closed)fail(e)}finally{if(copying.delete(frame)||!closed)try{frame.close()}catch{}notify();}}});
  decoder.addEventListener('dequeue',notify);
- try{decoder.configure(track.config)}catch(e){decoder.close();throw e;}
- function close(){if(closed)return;closed=true;frames.clear();fed.clear();try{decoder.close()}catch{}notify();}
+ try{decoder.configure(variant.config)}catch(e){decoder.close();throw e;}
+ function close(){if(closed)return;closed=true;frames.clear();fed.clear();for(const frame of copying)try{frame.close()}catch{}copying.clear();try{decoder.close()}catch{}notify();}
  function check(){if(closed||!alive())throw Error('AVC cancelled');if(failure)throw failure;}
  function pause(){return new Promise(resolve=>{const end=()=>{clearTimeout(timer);signals.delete(end);resolve();},timer=setTimeout(end,25);signals.add(end);});}
  async function feed(){
@@ -2578,7 +2697,7 @@ function openAvcSession13738(file,track,wanted,start,W,H,perf,alive){
   if(!wanted.has(timestamp))throw Error('AVC unplanned frame');const deadline=performance.now()+8000;
   try{while(!frames.has(timestamp)){
     check();if(performance.now()>deadline)throw Error('AVC frame timeout');
-    if(ptr>=track.samples.length){if(flushed)throw Error('AVC missing output frame');flushed=true;let timer;try{await Promise.race([decoder.flush(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('AVC flush timeout')),8000);})]);}finally{clearTimeout(timer);}}
+    if(ptr>=track.samples.length){if(flushed){if(copying.size){await pause();continue;}throw Error('AVC missing output frame');}flushed=true;let timer;try{await Promise.race([decoder.flush(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('AVC flush timeout')),8000);})]);}finally{clearTimeout(timer);}}
     else if(!await feed())await pause();
    }
    check();const p=frames.get(timestamp);frames.delete(timestamp);pending--;return p;
@@ -2604,20 +2723,21 @@ function compareStreamFrame13739(packet,pts,pixels){
  for(let i=0;i<pixels.length;i++){const d=Math.abs(native[i]-pixels[i]);if(!d)continue;if(first<0)first=i;changed++;max=Math.max(max,d);sum+=d;const px=i>>2;if(px!==last){last=px;pixelCount++;}}
  return {kind:'pixels',message:'PTS一致・RGBA差 '+pixelCount+'/'+(pixels.length/4)+'画素（'+changed+'バイト・最大Δ'+max+'・平均Δ'+(sum/changed).toFixed(2)+'・先頭#'+(first>>2)+'）'};
 }
-async function verifyStreamFrame13739(verify,plan,index,pts,pixels,alive,perf){
+async function nativeStreamReference13740(verify,plan,index,pts,alive,perf){
  const run=async j=>{if(!alive())throw Error('中止');perf.streamNativeChecks13739=(perf.streamNativeChecks13739||0)+1;const packet=await verify(plan[j]);if(!alive())throw Error('中止');return packet;};
- let packet=await run(index),issue=compareStreamFrame13739(packet,pts,pixels);
+ let packet=await run(index),issue=compareStreamFrame13739(packet,pts,packet?.pixels);
  // A seek to an already displayed frame can legitimately supply no new
  // requestVideoFrameCallback. Force the decoder through another actual
  // presentation frame, then seek back; never accept its earlier pixels.
  if(issue?.kind==='pts'){
   let alternate=-1;
   for(let d=1;d<plan.length;d++){for(const j of [index+d,index-d])if(j>=0&&j<plan.length&&Math.abs(plan[j].time-plan[index].time)>=.12){alternate=j;break;}if(alternate!==-1)break;}
-  if(alternate!==-1){perf.streamNativeRetries13739=(perf.streamNativeRetries13739||0)+1;await run(alternate);packet=await run(index);issue=compareStreamFrame13739(packet,pts,pixels);}
+  if(alternate!==-1){perf.streamNativeRetries13739=(perf.streamNativeRetries13739||0)+1;await run(alternate);packet=await run(index);issue=compareStreamFrame13739(packet,pts,packet?.pixels);}
  }
  if(issue)throw Error('照合点 '+(index+1)+'/'+plan.length+'：'+issue.message);
  return packet;
 }
+async function verifyStreamFrame13739(verify,plan,index,pts,pixels,alive,perf){const packet=await nativeStreamReference13740(verify,plan,index,pts,alive,perf),issue=compareStreamFrame13739(packet,pts,pixels);if(issue)throw Error('照合点 '+(index+1)+'/'+plan.length+'：'+issue.message);return packet;}
 
 const streamRejected13738=new WeakSet(),streamRetryToken13738=Symbol("stream retry");
 function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback){
@@ -2630,21 +2750,35 @@ function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx
  async function init(verify,i){
   track=await avcTrack13738(source,main.duration);if(!alive())throw Error('中止');
   if(track.config.codedWidth!==main.videoWidth||track.config.codedHeight!==main.videoHeight)throw Error('映像サイズ・回転が未対応');
-  const supports=await VideoDecoder.isConfigSupported(track.config);if(!supports.supported||!alive())throw Error('この端末の AVC デコード非対応');
+  if(!alive())throw Error('中止');
   targets=plan.map(q=>{const sample=track.visible[q.index];if(!sample||Math.abs(sample.time-q.time)>1e-9)throw Error('フレーム計画の時刻が不一致');return sample;});
   if(targets.some((q,j)=>j&&q.time<=targets[j-1].time))throw Error('フレーム計画が重複');
   if(targets.length<4)throw Error('検証用フレーム不足');
   const indices=[0,Math.floor((targets.length-1)/3),Math.floor((targets.length-1)*2/3),targets.length-1];
-  for(const j of indices){if(!alive())throw Error('中止');const q=targets[j],begin=track.samples[q.index].keyIndex;
-   // Bound sync-distance during random-access verification; no unbounded pre-roll.
-   if(q.index-begin>600)throw Error('キーフレーム間隔が長すぎます');
-   probe=openAvcSession13738(source,track,new Set([q.timestamp]),begin,W,H,perf,alive);
-   const px=await probe.pull(q.timestamp);probe.close();probe=null;
-   await verifyStreamFrame13739(verify,plan,j,q.timestamp/1e6,px,alive,perf);perf.streamChecks13738++;
+  const variants=streamVariants13740(track,W,H),refs=new Map(),audit=[];let selected=null;
+  perf.streamColorAudit13740=audit;const deadline=performance.now()+18000;
+  for(const variant of variants){
+   if(!alive())throw Error('中止');if(audit.length&&performance.now()>deadline)break;
+   let support=false;try{support=(await VideoDecoder.isConfigSupported(variant.config)).supported;}catch{}
+   if(!support){audit.push(variant.name+'：非対応');continue;}
+   let checked=0,mismatch=null;
+   for(const j of indices){
+    if(!alive())throw Error('中止');if(checked&&performance.now()>deadline){mismatch='検証時間上限';break;}
+    const q=targets[j],begin=track.samples[q.index].keyIndex;
+    if(q.index-begin>600)throw Error('キーフレーム間隔が長すぎます');
+    // At most one native reference per gate, shared by all tested renderers.
+    if(!refs.has(j))refs.set(j,await nativeStreamReference13740(verify,plan,j,q.timestamp/1e6,alive,perf));
+    let px=null;try{probe=openAvcSession13738(source,track,new Set([q.timestamp]),begin,W,H,perf,alive,variant);px=await probe.pull(q.timestamp);}catch(e){mismatch=String(e?.message||e).slice(0,90);}finally{probe?.close();probe=null;}
+    if(mismatch)break;const issue=compareStreamFrame13739(refs.get(j),q.timestamp/1e6,px);if(issue){mismatch=issue.message;break;}
+    checked++;
+   }
+   audit.push(variant.name+'：'+checked+'/4'+(mismatch?' '+mismatch:' 一致'));
+   if(checked===4){selected=variant;break;}
   }
-  if(!alive())throw Error('中止');
-  const wanted=new Set(targets.slice(i).map(q=>q.timestamp)),first=targets[i];session=openAvcSession13738(source,track,wanted,track.samples[first.index].keyIndex,W,H,perf,alive);
-  perf.streamStatus13738='連続デコード（4点・RGBA一致）';
+  if(!selected)throw Error('色・画素の厳密一致方式なし（'+audit.length+'方式試験）');
+  if(!alive())throw Error('中止');perf.streamChecks13738=4;perf.streamColorSelected13740=selected.name;
+  const wanted=new Set(targets.slice(i).map(q=>q.timestamp)),first=targets[i];session=openAvcSession13738(source,track,wanted,track.samples[first.index].keyIndex,W,H,perf,alive,selected);
+  perf.streamStatus13738='連続デコード（'+selected.name+'・4点RGBA一致）';
  }
  return {async get(i,verify){
   if(closed)return null;if(disabled)return original(i,verify);
@@ -2671,7 +2805,7 @@ function nativePlan13739(plan,duration,W,H){
  }
  // Aim for <=30 source frames per second, even if the requested plan skips
  // frames. Use real source PTS spacing, not an assumed video frame rate.
- const rate=Math.max(.25,Math.min(1,fastest*30));
+ const rate=Math.max(.25,Math.min(.75,fastest*30));
  const capacity=Math.max(2,Math.min(8,Math.floor(24*1024*1024/(W*H*4))));
  return {rate,capacity};
 }
@@ -2692,13 +2826,14 @@ async function nativeVerify13739(verify,plan,index,W,H,alive,perf){
 }
 function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory=null){
  let closed=false,finished=false,failure=null,next=from,callback=null,started=false,paused=false,starting=null,cleanup=null,ready=null,v=null,c=null,ctx=null,url=null;
- const queue=new Map(),waiters=new Set(),pending=new Set();
+ const queue=new Map(),missed=new Set(),window13740=[],waiters=new Set(),pending=new Set();let consecutive13740=0;
+ function outcome13740(gap){window13740.push(gap?1:0);if(window13740.length>20)window13740.shift();consecutive13740=gap?consecutive13740+1:0;return consecutive13740>=4||window13740.length>=12&&window13740.reduce((sum,n)=>sum+n,0)>window13740.length*.25;}
  const notify=()=>{for(const fn of [...waiters])fn();};
  function cancelCallback(){if(callback!==null){try{v.cancelVideoFrameCallback(callback)}catch{}callback=null;}}
  function pause(){cancelCallback();try{v?.pause()}catch{}paused=true;}
  function stopMedia(){pause();if(cleanup){try{cleanup()}catch{}cleanup=null;}for(const fn of [...pending])fn(false);pending.clear();}
  function fail(reason){if(!failure){failure=String(reason?.message||reason);stopMedia();notify();}}
- function close(){if(closed)return;closed=true;queue.clear();stopMedia();notify();}
+ function close(){if(closed)return;closed=true;queue.clear();missed.clear();stopMedia();notify();}
  function waitUntil(event,test,ms){
   return new Promise(resolve=>{
    if(closed||failure){resolve(false);return;}
@@ -2713,11 +2848,20 @@ function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory
  function onFrame(_,metadata){
   callback=null;if(closed||finished||failure||paused)return;
   try{
-   const pts=metadata?.mediaTime,job=plan[next];
+   const pts=metadata?.mediaTime;let job=plan[next];
    if(!job){finished=true;pause();notify();return;}
    if(!Number.isFinite(pts))throw Error('表示時刻なし');
+   // Late presentation does not license using it for an earlier target.
+   // Mark only the missing planned indices, then continue to the actual frame.
+   while(job&&pts>job.time+NATIVE_PTS_TOL13739){
+    if(missed.size>=policy.capacity+8)throw Error('未取得フレームの待ち行列が上限');
+    missed.add(next);next++;perf.nativePlayMissed13740++;notify();
+    if(outcome13740(true))throw Error('必要フレームの抜け率が高いため従来読取へ');
+    job=plan[next];
+   }
+   if(!job){finished=true;pause();notify();return;}
    if(pts<job.time-NATIVE_PTS_TOL13739){schedule();return;} // unrequested frame
-   if(Math.abs(pts-job.time)>NATIVE_PTS_TOL13739)throw Error('必要フレームの表示が抜けました ('+job.time.toFixed(6)+'秒)');
+   if(Math.abs(pts-job.time)>NATIVE_PTS_TOL13739)throw Error('必要フレームの時刻不一致');
    if(queue.size>=policy.capacity)throw Error('画像バッファ上限');
    if(v.videoWidth!==main.videoWidth||v.videoHeight!==main.videoHeight||v.readyState<2)throw Error('表示サイズ・映像状態が変更');
    // Synchronous canvas read inside the presentation callback. Same HTMLVideoElement
@@ -2725,7 +2869,7 @@ function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory
    const t=performance.now();ctx.drawImage(v,0,0,W,H);const pixels=ctx.getImageData(0,0,W,H).data;perf.readMs+=performance.now()-t;
    if(!(pixels instanceof Uint8ClampedArray)||pixels.length!==W*H*4)throw Error('画素取得失敗');
    queue.set(next,{measured:{pts,requested:job.seek,current:v.currentTime,continuous13738:true,nativePlay13739:true},pixels});
-   next++;perf.nativePlayCaptured13739++;perf.nativePlayQueue13739=Math.max(perf.nativePlayQueue13739,queue.size);
+   next++;outcome13740(false);perf.nativePlayCaptured13739++;perf.nativePlayQueue13739=Math.max(perf.nativePlayQueue13739,queue.size);
    if(next>=plan.length){finished=true;pause();}else if(queue.size>=policy.capacity){perf.nativePlayPauses13739++;pause();}else schedule();
    notify();
   }catch(e){fail(e);}
@@ -2752,7 +2896,9 @@ function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory
    if(v.videoWidth!==main.videoWidth||v.videoHeight!==main.videoHeight)throw Error('動画サイズ不一致');
    // Frame 0 came from the independent reference reader. Begin just before
    // the next planned target, so the first callback can observe that target.
-   const before=plan[from-1].seek;
+   // Pre-roll avoids racing the first requested presentation against play().
+   // Six initial reference frames remain in the output, never replaced.
+   const before=Math.max(0,plan[from].time-.17);
    if(Math.abs(v.currentTime-before)>.001){v.currentTime=before;if(!await waitUntil('seeked',()=>!v.seeking&&Math.abs(v.currentTime-before)<.015,3000))throw Error('再生開始位置へ移動できません');}
    if(closed||failure)return false;
    v.playbackRate=policy.rate;if(Math.abs(v.playbackRate-policy.rate)>.001)throw Error('再生速度設定非対応');
@@ -2764,7 +2910,9 @@ function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory
   if(!await ready||closed)return null;
   const deadline=performance.now()+4500;
   while(!queue.has(i)){
-   if(closed||failure||finished||i<from||i<next)return null;
+   if(closed||failure)return null;
+   if(missed.has(i)){missed.delete(i);return {gap13740:true,index:i};}
+   if(finished||i<from||i<next)return null;
    const left=deadline-performance.now();if(left<=0){fail('フレーム待ち時間超過');return null;}
    await new Promise(resolve=>{let timer;const end=()=>{clearTimeout(timer);waiters.delete(end);resolve()};waiters.add(end);timer=setTimeout(end,left);});
   }
@@ -2777,8 +2925,8 @@ function nativePlayQueue13739(plan,from,W,H,perf,policy,source,main,videoFactory
 function createNativePlaybackReader13739(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback,queueFactory=nativePlayQueue13739){
  const policy=nativePlan13739(plan,main.duration,W,H);
  if(!policy)return fallback();
- let closed=false,disabled=false,legacy=null,stream=null,expected=0;
- perf.nativePlayStatus13739='連続再生の検証待ち';perf.nativePlayCaptured13739=0;perf.nativePlayAccepted13739=0;perf.nativePlayVerified13739=0;perf.nativePlayFallback13739=0;perf.nativePlayPauses13739=0;perf.nativePlayQueue13739=0;perf.nativePlayCapacity13739=policy.capacity;
+ let closed=false,disabled=false,legacy=null,stream=null,expected=0,lastCheck13740=-1;const warmup13740=Math.min(6,Math.max(1,plan.length-2));
+ perf.nativePlayStatus13739='連続再生の検証待ち';perf.nativePlayCaptured13739=0;perf.nativePlayAccepted13739=0;perf.nativePlayVerified13739=0;perf.nativePlayFallback13739=0;perf.nativePlayPauses13739=0;perf.nativePlayQueue13739=0;perf.nativePlayCapacity13739=policy.capacity;perf.nativePlaySeed13740=0;perf.nativePlayMissed13740=0;perf.nativePlayRecovered13740=0;
  function stop(){if(closed)return;closed=true;stream?.close();legacy?.close();activeReaders13735.delete(stop);}
  activeReaders13735.add(stop);
  function disable(reason,reject=false){
@@ -2802,25 +2950,33 @@ function createNativePlaybackReader13739(plan,source,W,H,perf,pool,main,mainCtx,
   if(closed)return null;
   if(i!==expected++){disable('呼び出し順序不一致',true);return baseline(i,verify);}
   if(disabled)return baseline(i,verify);
-  if(i===0){
-   const p=await nativeVerify13739(verify,plan,0,W,H,()=>!closed,perf);if(closed)return null;
-   if(!nativePacketExact13739(p,plan[0],W,H)){disable('先頭フレームの時刻不一致',true);return baseline(0,verify);}
-   stream=queueFactory(plan,1,W,H,perf,policy,source,main);
-   perf.nativePlayStatus13739='先頭は従来方式・連続再生を準備';
+  if(i<warmup13740){
+   const p=await nativeVerify13739(verify,plan,i,W,H,()=>!closed,perf);if(closed)return null;
+   if(!nativePacketExact13739(p,plan[i],W,H)){disable('準備フレームの時刻不一致',true);return baseline(i,verify);}
+   perf.nativePlaySeed13740++;
+   if(i+1===warmup13740)stream=queueFactory(plan,warmup13740,W,H,perf,policy,source,main);
+   perf.nativePlayStatus13739='従来読取で準備 '+(i+1)+'/'+warmup13740+'枚';
    return p;
   }
   let p=await stream.pull(i);if(closed)return null;
+  if(p?.gap13740&&p.index===i){
+   // Fill the single missing frame using the established main native seek.
+   // The clone continues in the background with its bounded buffer.
+   const q=await nativeVerify13739(verify,plan,i,W,H,()=>!closed,perf);if(closed)return null;
+   if(nativePacketExact13739(q,plan[i],W,H)){perf.nativePlayRecovered13740++;return q;}
+   disable('不足フレームの再取得失敗',true);return baseline(i,verify);
+  }
   if(!nativePacketExact13739(p,plan[i],W,H)){disable(stream.failure||'必要な表示フレーム不足',true);return baseline(i,verify);}
   // Sample exact RGBA equivalence against the established main-seek path.
   // Any mismatch discredits the earlier stream and requires complete re-analysis.
-  if(i===1||i===plan.length-1||i%120===119){
+  if(lastCheck13740<0||i-lastCheck13740>=120||i>=plan.length-3&&lastCheck13740<plan.length-3||i===plan.length-1){
    const q=await nativeVerify13739(verify,plan,i,W,H,()=>!closed,perf);if(closed)return null;
    if(!nativePacketExact13739(q,plan[i],W,H)||!frameBytesEqual13735(p.pixels,q.pixels)){
     disable('検証時刻・RGBA不一致',true);
     if(perf.nativePlayAccepted13739){streamRejected13738.add(source);const e=Error('連続再生の画素照合が不一致。従来方式で自動再解析します。');e.streamRetry13738=true;throw e;}
     if(nativePacketExact13739(q,plan[i],W,H))return q;return baseline(i,verify);
    }
-   perf.nativePlayVerified13739++;
+   perf.nativePlayVerified13739++;lastCheck13740=i;
   }
   perf.nativePlayAccepted13739++;perf.nativePlayStatus13739='連続再生（表示PTS一致・RGBA照合）';
   const promise=pool.submit(p.pixels);promise?.catch(()=>{});return {...p,promise};
@@ -2828,7 +2984,7 @@ function createNativePlaybackReader13739(plan,source,W,H,perf,pool,main,mainCtx,
 }
 function nativePlayText13739(p){
  if(!p?.nativePlayStatus13739)return '';
- return '連続再生 '+p.nativePlayStatus13739+' ／ 取得 '+p.nativePlayCaptured13739+'枚・採用 '+p.nativePlayAccepted13739+'枚・RGBA照合 '+p.nativePlayVerified13739+'枚・従来読取 '+p.nativePlayFallback13739+'枚・照合再シーク '+(p.nativePlayNativeRetries13739||0)+'回 ／ バッファ '+p.nativePlayQueue13739+'/'+p.nativePlayCapacity13739+'枚・一時停止 '+p.nativePlayPauses13739+'回 ／ '+(p.nativePlayRate13739?p.nativePlayRate13739.toFixed(2)+'倍再生 ／ ':'');
+ return '連続再生 '+p.nativePlayStatus13739+' ／ 取得 '+p.nativePlayCaptured13739+'枚・採用 '+p.nativePlayAccepted13739+'枚・RGBA照合 '+p.nativePlayVerified13739+'枚・準備 '+(p.nativePlaySeed13740||0)+'枚・抜け '+(p.nativePlayMissed13740||0)+'枚・個別再取得 '+(p.nativePlayRecovered13740||0)+'枚・従来読取 '+p.nativePlayFallback13739+'枚・照合再シーク '+(p.nativePlayNativeRetries13739||0)+'回 ／ バッファ '+p.nativePlayQueue13739+'/'+p.nativePlayCapacity13739+'枚・一時停止 '+p.nativePlayPauses13739+'回 ／ '+(p.nativePlayRate13739?p.nativePlayRate13739.toFixed(2)+'倍再生 ／ ':'');
 }
 
 function createParallelFrameReader13735(plan,source,W,H,perf,pool,main,mainCtx,mode=scanMode13735()){
@@ -2859,7 +3015,7 @@ function createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mod
   const beginRead=performance.now();slot.ctx.drawImage(v,0,0,W,H);const pixels=slot.ctx.getImageData(0,0,W,H).data;perf.readMs+=performance.now()-beginRead;
   const promise=checked?pool.submit(pixels):null;promise?.catch(()=>{});return {measured,pixels,promise};
  }
- const queue=orderedFrameQueue13735(plan,budget.slots,read,()=>{for(const slot of clones){for(const stop of [...slot.pending])stop();try{slot.v.pause();slot.v.removeAttribute('src');slot.v.load();slot.v.remove();}catch{}}URL.revokeObjectURL(url);});
+ const makeQueue13740=mode==='max'?(p,n,r,d)=>dynamicFrameQueue13740(p,n,r,perf,d):orderedFrameQueue13735;const queue=makeQueue13740(plan,budget.slots,read,()=>{for(const slot of clones){for(const stop of [...slot.pending])stop();try{slot.v.pause();slot.v.removeAttribute('src');slot.v.load();slot.v.remove();}catch{}}URL.revokeObjectURL(url);});
  function stop(){if(closed)return;closed=true;activeReaders13735.delete(stop);queue.close();}activeReaders13735.add(stop);
  return {async get(i,verify){if(closed||disabled)return null;const packet=await queue.get(i);if(closed||disabled)return null;
   if(!packet){perf.decoderFallback13735++;if(++errors>=Math.max(4,budget.slots)){disabled=true;perf.decoderCheck13735='fallback: timing or decoder unavailable';stop();}return null;}
@@ -2875,7 +3031,7 @@ function scanWallText13738(p){
  const speed=Number.isFinite(wall.span)&&wall.span>0?(wall.span/(wall.ms/1000)).toFixed(2):null;
  return '計測 '+(wall.ms/1000).toFixed(1)+'秒'+(rate?'／'+rate+'フレーム/秒':'')+(speed?'／指定区間の長さ÷処理時間 '+speed+'倍':'')+(wall.interrupted?'（中断・失敗を含む）':'')+' ／ ';
 }
-function scanPerfText512(p){if(!p)return '';const s=v=>(v/1000).toFixed(1)+'秒';return nativePlayText13739(p)+(p.convertParallel519?nativePlayText13739(p.convertParallel519):'')+scanWallText13738(p)+(p.convertParallel519?scanWallText13738(p.convertParallel519):'')+gpuProbeText13738(p)+(p.convertParallel519?gpuProbeText13738(p.convertParallel519):'')+(p.streamStatus13738?'連続映像 '+p.streamStatus13738+'／処理 '+(p.streamFrames13738||0)+'枚・検証 '+(p.streamChecks13738||0)+'点（実測 '+(p.streamNativeChecks13739||0)+'回・再試行 '+(p.streamNativeRetries13739||0)+'回） ／ ':'')+(p.decoderPool13735?'デコーダ '+p.decoderPool13735+'並列／PTS確認 '+p.decoderVerified13735+'枚／通常読取へ戻した '+p.decoderFallback13735+'枚／'+p.decoderCheck13735+' ／ ':(p.decoderCheck13735?'映像デコーダ単独（'+p.decoderCheck13735+'） ／ ':''))+(p.classifierQueueLimit13736?'順序付き分類待ち '+p.classifierQueuePeak13736+'/'+p.classifierQueueLimit13736+'枠 ／ ':'')+(p.workerPool13735?'分類Worker '+p.workerPool13735+'枠（同時処理最大 '+p.workerPeak13735+'） ／ ':'')+'映像取得待ち '+s(p.seekMs)+' ／ 画像取得 '+s(p.readMs)+' ／ 本体画像処理 '+s(p.serialMs)+' ／ 転送バッファ再利用 '+(p.workerReused13738||0)+'回（新規 '+(p.workerAllocated13738||0)+'） ／ Worker '+(p.workerAvailable?'起動確認済み':'未起動・同期処理')+' ／ 並列分類 '+p.workerFrames+'フレーム（計算 '+s(p.workerCpuMs)+'、受取待ち '+s(p.workerWaitMs)+'）・同期 '+p.workerFallbackFrames+'フレーム ／ 集計 '+s(p.finishMs||0)+' ／ 追加照合 '+s(p.extraMs)+'（並列時間は重複します）'+(p.convertMs?' ／ 変速譜面変換 '+s(p.convertMs)+(p.convertParallel519?'（分類待ち '+(p.convertParallel519.classifierQueuePeak13736??0)+'/'+(p.convertParallel519.classifierQueueLimit13736??1)+'枠 ／ 並列分類 '+p.convertParallel519.workerFrames+'／同期 '+p.convertParallel519.workerFallbackFrames+'、映像取得 '+s(p.convertParallel519.seekMs)+'、集計 '+s(p.convertParallel519.finishMs)+'、追加確認 '+s(p.convertParallel519.extraMs)+'）':''):'')+(p.refineCache517?' ／ 確認済み同一フレーム再利用 '+p.refineCache517.hits+'回':'');}
+function scanPerfText512(p){if(!p)return '';const s=v=>(v/1000).toFixed(1)+'秒';return nativePlayText13739(p)+(p.convertParallel519?nativePlayText13739(p.convertParallel519):'')+scanWallText13738(p)+(p.convertParallel519?scanWallText13738(p.convertParallel519):'')+gpuProbeText13738(p)+(p.convertParallel519?gpuProbeText13738(p.convertParallel519):'')+(p.streamColorAudit13740?'色変換試験 '+p.streamColorAudit13740.join(' ／ ')+' ／ ':'')+(p.streamStatus13738?'連続映像 '+p.streamStatus13738+'／処理 '+(p.streamFrames13738||0)+'枚・検証 '+(p.streamChecks13738||0)+'点（実測 '+(p.streamNativeChecks13739||0)+'回・再試行 '+(p.streamNativeRetries13739||0)+'回） ／ ':'')+(p.decoderPool13735?'デコーダ '+p.decoderPool13735+'並列／PTS確認 '+p.decoderVerified13735+'枚／通常読取へ戻した '+p.decoderFallback13735+'枚／'+p.decoderCheck13735+' ／ ':(p.decoderCheck13735?'映像デコーダ単独（'+p.decoderCheck13735+'） ／ ':''))+(p.decoderQueueLimit13740?'映像先読み '+p.decoderQueuePeak13740+'/'+p.decoderQueueLimit13740+'枚・同時取得 '+p.decoderActivePeak13740+' ／ ':'')+(p.classifierQueueLimit13736?'順序付き分類待ち '+p.classifierQueuePeak13736+'/'+p.classifierQueueLimit13736+'枠 ／ ':'')+(p.workerPool13735?'分類Worker '+p.workerPool13735+'枠（同時処理最大 '+p.workerPeak13735+'） ／ ':'')+'映像取得待ち '+s(p.seekMs)+' ／ 画像取得 '+s(p.readMs)+' ／ 本体画像処理 '+s(p.serialMs)+' ／ 転送バッファ再利用 '+(p.workerReused13738||0)+'回（新規 '+(p.workerAllocated13738||0)+'） ／ Worker '+(p.workerAvailable?'起動確認済み':'未起動・同期処理')+' ／ 並列分類 '+p.workerFrames+'フレーム（計算 '+s(p.workerCpuMs)+'、受取待ち '+s(p.workerWaitMs)+'）・同期 '+p.workerFallbackFrames+'フレーム ／ 集計 '+s(p.finishMs||0)+' ／ 追加照合 '+s(p.extraMs)+'（並列時間は重複します）'+(p.convertMs?' ／ 変速譜面変換 '+s(p.convertMs)+(p.convertParallel519?'（分類待ち '+(p.convertParallel519.classifierQueuePeak13736??0)+'/'+(p.convertParallel519.classifierQueueLimit13736??1)+'枠 ／ 並列分類 '+p.convertParallel519.workerFrames+'／同期 '+p.convertParallel519.workerFallbackFrames+'、映像取得 '+s(p.convertParallel519.seekMs)+'、集計 '+s(p.convertParallel519.finishMs)+'、追加確認 '+s(p.convertParallel519.extraMs)+'）':''):'')+(p.refineCache517?' ／ 確認済み同一フレーム再利用 '+p.refineCache517.hits+'回':'');}
 function multiObjects219(comps,W,H){
  const scale=H/720,caps=[],ribbons=[];
  // Dense frames may have thousands of fragments. Arrow evidence needs
