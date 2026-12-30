@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8'),range=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);if(i<0||j<0)throw Error(a);return html.slice(i,j)};
+const core=process.env.RHYVIA_TEST_CORE?html:[range('function wideCapFrame13816','\nfunction disjointBandLanes13825'),range('function guideShape316','\nfunction guideTargets316'),range('function toVirtualRow320','\nif(typeof module'),range('function clockTarget266','\nfunction clockPlan266'),range('function interiorSearchPlan13844','\nasync function interiorSearchUI13844'),range('function unknownGoldProposal13840','\nfunction unknownGoldName13840'),range('function unknownPinkProposal13828','\nfunction applyUnknownPink13828'),range('function crossColorRow13786','\nfunction crossColorConsensus13786'),range('function observeGuideEndpoint316','\nfunction setGuideOnly316')].join('\n');
+const {createBlindColorTracks13823,blindExactPlan13817,blindExactFinish13817,widePulseAttach13816,widePulseCollect13816,guideFingerprint316,toVirtualRow320,observeGuideEndpoint316,summarizeGuide316,interiorSearchPlan13844,interiorSearchCandidates13844,interiorSearchVerified13844,interiorGuideKind13849,interiorGuideAttach13849,interiorGuideCollect13849,interiorGuideFinish13849,interiorGuideEvidenceLive13849}=new Function(core+';return {createBlindColorTracks13823,blindExactPlan13817,blindExactFinish13817,widePulseAttach13816,widePulseCollect13816,guideFingerprint316,toVirtualRow320,observeGuideEndpoint316,summarizeGuide316,interiorSearchPlan13844,interiorSearchCandidates13844,interiorSearchVerified13844,interiorGuideKind13849,interiorGuideAttach13849,interiorGuideCollect13849,interiorGuideFinish13849,interiorGuideEvidenceLive13849};')();
+const W=576,H=400,L=W*H*4,F=60,duration=7,k=3.519,vp=41/720,bg=new Uint8Array(L);
+for(let i=0;i<L;i+=4){bg[i]=12;bg[i+1]=18;bg[i+2]=30;bg[i+3]=255;}
+const X=(y,l)=>W/2+(l-6)*W*(-7.68015491/1036+.14421598*720/1036*y),S=t=>Math.min(t,1.4)+Math.max(0,Math.min(t,2.7)-1.4)*1.35+Math.max(0,Math.min(t,3.32)-2.7)*.70+Math.max(0,t-3.32)*1.20,I=s=>s<=1.4?s:s<=S(2.7)?1.4+(s-1.4)/1.35:s<=S(3.32)?2.7+(s-S(2.7))/.70:3.32+(s-S(3.32))/1.20;
+const map={start:0,end:duration,baseK:k,vp,judge:.709,clock:S,inverse:I},hold={time:1,d:5,x:1,w:3,dx:1,type:'goldHold',selected:true},guide={time:1.6,d:3.8,x:8,w:3,dx:0,type:'hold',selected:false,guideOnly316:true,guideSelection316:true,guideColor316:'#a8f2be'};
+function paint(f,l,r,y,c){if(y<0||y>=H)return;for(let x=Math.max(0,Math.ceil(l));x<=Math.min(W-1,Math.floor(r));x++){const i=(y*W+x)*4;f[i]=c[0];f[i+1]=c[1];f[i+2]=c[2];}}
+function picture(t,body=true){const f=bg.slice(),y=at=>vp+(.709-vp)*Math.exp(k*(S(t)-S(at)));
+ if(body)for(let p=Math.max(Math.ceil(.15*H),Math.ceil(y(guide.time+guide.d)*H));p<=Math.min(Math.floor(.709*H),Math.floor(y(guide.time)*H));p++)paint(f,X(p/H,guide.x),X(p/H,guide.x+guide.w),p,[55,152,105]);
+ for(const at of [2.63,4.5]){const d=y(at);if(d<.15||d>.709)continue;for(let p=Math.round(d*H)-3;p<=Math.round(d*H)+3;p++)paint(f,X(d,9),X(d,11),p,[245,248,255]);}return f;}
+const vg=toVirtualRow320(guide,map),obs=[[],[]];for(let i=0;i<duration*F;i++)for(const e of [0,1]){const a=i/F,p=observeGuideEndpoint316(picture(a),bg,W,H,vg,e,S(a),k);if(p)obs[e].push(p);}
+guide.guideEvidence316={signature:guideFingerprint316(guide),result:summarizeGuide316(obs)};assert.equal(interiorGuideKind13849(guide),'green');
+function search(from,to,list,body=true,skipBody=false){
+ const q=list[0],record={q,from,to,signature:guideFingerprint316(q),kind:'test'},plan=interiorSearchPlan13844({q,interiorPulse13841:{record}},list,()=>map,duration);assert(plan);
+ const scan=createBlindColorTracks13823(W,H,bg,k);for(let i=Math.ceil(plan.from*F);i<=Math.floor(plan.to*F);i++)scan.push(i/F,S(i/F),picture(i/F,body));
+ const a=interiorSearchCandidates13844(plan,scan.finish()),check=blindExactPlan13817(a,()=>map,duration),jobs=new Map();widePulseAttach13816(check,jobs,t=>({time:Math.round(t*F)/F}),'blind13817');interiorGuideAttach13849(check,plan);
+ for(const j of jobs.values()){const f=picture(j.f.time,body);widePulseCollect13816(check,j,j.f.time,f,bg,W,H,'blind13817');if(!skipBody)interiorGuideCollect13849(check,j,j.f.time,f,bg,W,H);}
+ blindExactFinish13817(check,'supplied');interiorGuideFinish13849(check);return a.filter(interiorSearchVerified13844);}
+const list=[hold,guide],before=JSON.stringify(list),a=search(2.6166667,2.6333333,list),b=search(4.4833333,4.5,list);
+assert.equal(a.length,1);assert.equal(b.length,1);assert([a[0],b[0]].every(q=>q.x===9&&q.w===2&&q.selected===false&&interiorGuideEvidenceLive13849(q,list)&&q.interiorGuideEvidence13849.sections.every(z=>z.result.frames>=4)));
+assert.equal(JSON.stringify(list),before);assert.equal(search(2.6166667,2.6333333,list,false).length,0);assert.equal(search(2.6166667,2.6333333,list,true,true).length,0);
+const unconfirmed={...guide,guideOnly316:false};assert.equal(search(2.6166667,2.6333333,[hold,unconfirmed]).length,0);
+const stale={...guide,w:4};assert.equal(search(2.6166667,2.6333333,[hold,stale]).length,0);assert(!interiorGuideEvidenceLive13849(a[0],[hold,stale]));
+const wrong={...guide,guideColor316:'#ffc96a'};assert.equal(search(2.6166667,2.6333333,[hold,wrong]).length,0);
+assert.equal(search(2.6166667,2.6333333,[hold,guide,{time:1.8,d:1.2,x:9,w:2,type:'hold',selected:true}]).length,0);
+console.log('white cap over confirmed capless guide with independent before/after sections; negative body/guide color/stale/competing controls PASS');
