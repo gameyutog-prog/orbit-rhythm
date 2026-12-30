@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.8.4（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.8.5（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.4 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.8.5 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -7084,10 +7084,10 @@ function overlapFeasibility13797(bands,windows,step,tolerance=.025,options={}){
   if(!w||w.evidence!=='independent-numeric'||w.uncertain!==false||!Number.isInteger(w.segment)||!Number.isFinite(w.from)||!Number.isFinite(w.to)||w.to-w.from<3*localStep||w.from<previous||!Number.isSafeInteger(w.observed)||w.observed<0||w.observed>128)continue;
   const inside=bands.map(b=>{const a=b.time,z=a+b.d;if(w.to<a-tol||w.from>z+tol)return false;if(w.from>a+.18+tol&&w.to<z-.18-tol)return true;return null;});
   if(inside.includes(null)||!inside.includes(true))continue;
-  const d=w.to-w.from,min=Math.max(0,Math.floor((d-2*tol)/localStep+1e-9)),max=Math.ceil((d+2*tol)/localStep+1e-9);
+  const d=w.to-w.from,rate=options.autoRate13805===true?bracketCountEnvelope13805(d,{min:w.periodMin13805,max:w.periodMax13805},tol):null;if(options.autoRate13805===true&&!rate)continue;const min=rate?.min??Math.max(0,Math.floor((d-2*tol)/localStep+1e-9)),max=rate?.max??Math.ceil((d+2*tol)/localStep+1e-9);
   if(min<2)continue;
   const shortMin=w.shortMin??0,shortMax=w.shortMax??0;if(!Number.isInteger(shortMin)||!Number.isInteger(shortMax)||shortMin<0||shortMax<shortMin||shortMax>12)continue;
-  used.push({from:w.from,to:w.to,observed:w.observed,inside,min,max,quality:w.quality==='corroborated'?'corroborated':'strict',segment:w.segment,...(shortMax?{shortMin,shortMax}:{}),...(variable?{period13804:localStep,bpm13804:w.bpm13804}:{})});previous=w.to;
+  used.push({from:w.from,to:w.to,observed:w.observed,inside,min,max,quality:w.quality==='corroborated'?'corroborated':'strict',segment:w.segment,...(shortMax?{shortMin,shortMax}:{}),...(variable?{period13804:localStep,bpm13804:w.bpm13804}:{}),...(rate?{periodMin13805:w.periodMin13805,periodMax13805:w.periodMax13805}:{})});previous=w.to;
  }
  if(!used.some(w=>w.inside.filter(Boolean).length>=2)||used.length<2||new Set(used.map(w=>w.segment)).size!==1)return null;
  const consistent=[];
@@ -7144,15 +7144,72 @@ function overlapShortBounds13799(shorts,w,tol){
 }
 // A BPM region is an independently supplied interval, not a result inferred
 // from the combo or the visual scroll speed. Keep a guard on both boundaries.
-function overlapTempoPeriods13804(regions,ticks,tolerance){
+function bracketCadenceHint13805(cadence,group,scopes,raw,ticks=2){
+ if(!Array.isArray(cadence)||cadence.length>120||!Array.isArray(group)||group.length<2||group.length>4||!Array.isArray(scopes)||!Array.isArray(raw)||raw.length>40000||![1,2,4].includes(ticks))return null;
+ if(group.some(q=>!q||!Number.isFinite(q.time)||!Number.isFinite(q.d)||q.d<.9))return null;
+ const from=Math.min(...group.map(q=>q.time)),to=Math.max(...group.map(q=>q.time+q.d));if(to-from>12)return null;
+ const ref=cadence.filter(m=>m&&!group.includes(m.q)&&Number.isFinite(m.period)&&m.period>=.071&&m.period<=1&&Number.isFinite(m.from)&&Number.isFinite(m.to)&&m.to>m.from&&m.intervals>=6&&(m.corroborated===0||m.intervals>=8));
+ const before=ref.filter(m=>m.to<=from-.05&&from-m.to<=1.5).sort((a,b)=>b.to-a.to)[0],after=ref.filter(m=>m.from>=to+.05&&m.from-to<=1.5).sort((a,b)=>a.from-b.from)[0];
+ if(!before||!after||before.q===after.q||!scopes.some(s=>s.start<=before.from&&s.end>=after.to))return null;
+ const p=(before.period+after.period)/2,limit=Math.max(.012,.04*p);
+ if(Math.abs(before.period-after.period)>limit||ref.some(m=>m!==before&&m!==after&&m.to>before.to&&m.from<after.from&&Math.abs(m.period-p)>limit))return null;
+ // Do not obtain the period from the candidate's window. Check only that
+ // the source digits represent one continuous observation through it.
+ const around=raw.filter(r=>r.time>=before.from-.05&&r.time<=after.to+.05).sort((a,b)=>a.time-b.time);
+ if(around.length<2||around[0].time>before.from||around.at(-1).time<after.to||around.some((r,i)=>!Number.isFinite(r.time)||!Number.isInteger(r.segment)||!Number.isSafeInteger(r.value)||!Number.isFinite(r.confidence)||r.confidence<.85||i&&(r.segment!==around[i-1].segment||r.time<=around[i-1].time||r.time-around[i-1].time>.10||r.value<around[i-1].value)))return null;
+ return {from,to,period:p,assumedBpm:60/(p*ticks),before,after,notGroundTruth:true,reviewOnly:true};
+}
+function bracketRateEnvelope13805(hint,frame=1/60){
+ if(!hint||!Number.isFinite(frame)||frame<=0||frame>.08||!hint.before||!hint.after)return null;
+ const {before:a,after:b}=hint;if(!Number.isFinite(a.period)||!Number.isFinite(b.period)||!Number.isInteger(a.intervals)||!Number.isInteger(b.intervals)||a.intervals<6||b.intervals<6)return null;
+ const padA=Math.max(.002,2*frame/a.intervals),padB=Math.max(.002,2*frame/b.intervals);
+ const min=Math.min(a.period-padA,b.period-padB),max=Math.max(a.period+padA,b.period+padB);
+ if(min<.07||max>1||max-min>Math.max(.024,.10*((min+max)/2)))return null;
+ return {min,max};
+}
+function bracketCountEnvelope13805(duration,period,tol){
+ if(!Number.isFinite(duration)||duration<=0||!period||!Number.isFinite(period.min)||!Number.isFinite(period.max)||period.min<.07||period.max>1||period.min>period.max||!Number.isFinite(tol)||tol<0||tol>.08)return null;
+ return {min:Math.max(0,Math.floor((duration-2*tol)/period.max+1e-9)),max:Math.ceil((duration+2*tol)/period.min+1e-9)};
+}
+function comboAutoCadenceOverlap13805(data,list,scopes,cadence,opt){
+ const result={out:[],checked:0,withheld:0,truncated:false,hints:0,attempted:0};
+ if(!Array.isArray(list)||list.length>16000||!Array.isArray(cadence)||cadence.length>120||!Array.isArray(data?.readings)||data.readings.length>40000||!Array.isArray(scopes)||scopes.length>80||data.sampling13775?.mode==='adaptive'&&data.sampling13775.sampled<data.sampling13775.full)return result;
+ const eligible=list.filter(overlapBandEligible13797).sort((a,b)=>a.time-b.time),raw=comboStableReads13789(data).raw,groups=[];let cluster=[],end=-Infinity;
+ function flush(){if(cluster.length>=2){result.attempted++;if(cluster.length<=4)groups.push(cluster);}cluster=[];end=-Infinity;}
+ for(const q of eligible){if(cluster.length&&q.time>=end-.001)flush();cluster.push(q);end=Math.max(end,q.time+q.d);}flush();
+ const hints=new Map(),regions=[];
+ for(const group of groups.slice(0,20)){
+  const hint=bracketCadenceHint13805(cadence,group,scopes,raw,opt.ticks),envelope=bracketRateEnvelope13805(hint,Math.max(.006,(opt.timingTolerance||.025)/2));
+  if(!hint||!envelope||hint.assumedBpm<30||hint.assumedBpm>400)continue;
+  hints.set(group[0],{...hint,envelope});regions.push({start:hint.from,end:hint.to,bpm:hint.assumedBpm,periodMin13805:envelope.min,periodMax13805:envelope.max});
+ }
+ result.hints=hints.size;result.truncated=groups.length>20;
+ if(!regions.length)return result;
+ const strict=comboOverlapAudit13797(data,list,scopes,0,{...opt,tempoRegions13804:regions,autoRate13805:true}),byGroup=new Map(strict.out.filter(m=>hints.has(m.group[0])).map(m=>[m.group[0],m]));
+ if(strict.withheld||strict.out.some(m=>m.consistent>1)){
+  const relaxed=comboOverlapAudit13797(data,list,scopes,0,{...opt,tempoRegions13804:regions,autoRate13805:true,allowShortContributions13799:true});
+  for(const m of relaxed.out){if(!hints.has(m.group[0])||!m.windows.some(w=>w.shortMax>0))continue;const old=byGroup.get(m.group[0]);if(old&&(!m.consistent||old.consistent<=m.consistent||m.patterns.some(v=>!old.patterns.some(p=>p.every((b,i)=>b===v[i])))))continue;byGroup.set(m.group[0],m);}result.truncated||=relaxed.truncated;
+ }
+ result.out=[...byGroup.values()].map(m=>({...m,hint13805:hints.get(m.group[0])}));result.checked=result.out.length;result.withheld=hints.size-result.checked;result.truncated||=strict.truncated;return result;
+}
+function comboAutoOverlapIssues13805(add,data,list,scopes,cadence,opt){
+ const r=comboAutoCadenceOverlap13805(data,list,scopes,cadence,opt);
+ for(const m of r.out){
+  const h=m.hint13805,sig=comboOverlapIssueKey13797(list,m.group,m.from,m.to),ref=comboOverlapIssueKey13797(list,[h.before.q,h.after.q],h.before.from,h.after.to);if(!sig||!ref)continue;
+  const label=m.from.toFixed(3)+'〜'+m.to.toFixed(3)+'秒：重なり帯'+m.group.length+'本・自動周期参考（前後の独立ロングの共通周期を仮定・約 '+h.assumedBpm.toFixed(1)+' BPM）。'+(m.consistent?m.consistent+'通りの組合せが残る':'この仮定では整合する組合せなし')+'。'+m.possible.map((p,j)=>'帯'+(j+1)+' '+(!m.consistent?'未確定':p.guidePossible&&p.scoredPossible?'両方可能':p.guidePossible?'ガイドと整合':'判定ロングと整合')).join('／')+'。BPMの自動設定・譜面変更なし。';
+  add({kind:'combo-overlap',q:m.group[0],from:m.from,to:m.to,label,overlap13797:{file,revision,data,bpm:0,settings:JSON.stringify(opt),signature:sig,group:m.group,windows:m.windows,patterns:m.patterns,phase:null,variable13804:true,autoRate13805:true,reference13805:{before:h.before,after:h.after,envelope:h.envelope,signature:ref}}});
+ }
+ return r;
+}
+function overlapTempoPeriods13804(regions,ticks,tolerance,autoRate=false){
  if(!Array.isArray(regions)||!regions.length||regions.length>40||![1,2,4].includes(ticks)||!Number.isFinite(tolerance)||tolerance<0||tolerance>.08)return [];
  if(regions.some((r,i)=>!r||!Number.isFinite(r.start)||!Number.isFinite(r.end)||r.start<0||r.end-r.start<.3-1e-9||!Number.isFinite(r.bpm)||r.bpm<30||r.bpm>400||i&&r.start<regions[i-1].end-1e-8))return [];
  const out=[];
- for(const r of regions){const step=60/(r.bpm*ticks),margin=.03+Math.min(tolerance,step*.4);if(step>=.07&&step<=1&&r.end-r.start>2*margin+3*step+.02)out.push({start:r.start+margin,end:r.end-margin,bpm:r.bpm,step});}
+ for(const r of regions){const step=60/(r.bpm*ticks),margin=.03+Math.min(tolerance,step*.4);if(autoRate&&(!Number.isFinite(r.periodMin13805)||!Number.isFinite(r.periodMax13805)||r.periodMin13805<.07||r.periodMax13805>1||r.periodMin13805>step||r.periodMax13805<step||r.periodMax13805-r.periodMin13805>Math.max(.024,.10*step)))continue;const max=autoRate?r.periodMax13805:step;if(step>=.07&&step<=1&&r.end-r.start>2*margin+3*max+.02)out.push({start:r.start+margin,end:r.end-margin,bpm:r.bpm,step,...(autoRate?{periodMin13805:r.periodMin13805,periodMax13805:r.periodMax13805}:{})});}
  return out;
 }
 function comboOverlapAudit13797(data,list,scopes,bpm,options={}){
- const out=[],ticks=[1,2,4].includes(options.ticks)?options.ticks:2,tol0=Number.isFinite(options.timingTolerance)?Math.max(0,Math.min(.08,options.timingTolerance)):.025,variable=Object.hasOwn(options,'tempoRegions13804'),periods=variable?overlapTempoPeriods13804(options.tempoRegions13804,ticks,tol0):[],step=variable?(periods[0]?.step||0):Number.isFinite(bpm)&&bpm>=30&&bpm<=400?60/(bpm*ticks):0,tol=variable?Math.max(0,...periods.map(p=>Math.min(tol0,p.step*.4))):Math.min(tol0,step*.4);
+ const out=[],ticks=[1,2,4].includes(options.ticks)?options.ticks:2,tol0=Number.isFinite(options.timingTolerance)?Math.max(0,Math.min(.08,options.timingTolerance)):.025,variable=Object.hasOwn(options,'tempoRegions13804'),periods=variable?overlapTempoPeriods13804(options.tempoRegions13804,ticks,tol0,options.autoRate13805===true):[],step=variable?(periods[0]?.step||0):Number.isFinite(bpm)&&bpm>=30&&bpm<=400?60/(bpm*ticks):0,tol=variable?Math.max(0,...periods.map(p=>Math.min(tol0,p.step*.4))):Math.min(tol0,step*.4);
  if(step<.07||step>1||!Array.isArray(data?.readings)||data.readings.length>40000||!Array.isArray(list)||list.length>16000||!Array.isArray(scopes)||scopes.length>80||data.sampling13775?.mode==='adaptive'&&data.sampling13775.sampled<data.sampling13775.full)return {out,checked:0,withheld:0,truncated:false};
  // A malformed row cannot safely be excluded as a competing contribution.
  if(list.some(q=>!q||!Number.isFinite(q.time)||q.time<0||!Number.isFinite(q.d)||q.d<0))return {out,checked:0,withheld:0,truncated:false};
@@ -7189,10 +7246,10 @@ function comboOverlapAudit13797(data,list,scopes,bpm,options={}){
    for(let k=0;k<n&&windows.length<24;k++){
     const x=a+(b-a)*k/n+.001,y=a+(b-a)*(k+1)/n-.001;if(y-x<3*localStep)continue;
     const r=overlapNumericWindow13797(e,x,y,localStep);
-    if(r){const bounds=overlapShortBounds13799(shorts,r,tol);if(bounds)windows.push({...r,...(bounds.shortMax?bounds:{}),...(p?{period13804:p.step,bpm13804:p.bpm}:{})});}
+    if(r){const bounds=overlapShortBounds13799(shorts,r,tol);if(bounds)windows.push({...r,...(bounds.shortMax?bounds:{}),...(p?{period13804:p.step,bpm13804:p.bpm,...(options.autoRate13805===true?{periodMin13805:p.periodMin13805,periodMax13805:p.periodMax13805}:{})}:{})});}
    }
   }
-  const hypotheses=group.map((q,i)=>({id:String(i),time:q.time,d:q.d,role:overlapBandRole13797(q)})),result=overlapFeasibility13797(hypotheses,windows,step,tol0,{variable13804:variable,ticks});
+  const hypotheses=group.map((q,i)=>({id:String(i),time:q.time,d:q.d,role:overlapBandRole13797(q)})),result=overlapFeasibility13797(hypotheses,windows,step,tol0,{variable13804:variable,ticks,autoRate13805:options.autoRate13805===true});
   if(!result){withheld++;continue;}
   checked++;out.push({group,hypotheses,from:result.windows[0].from,to:result.windows.at(-1).to,...result,...(variable?{variable13804:true}:{})});
  }
@@ -7257,7 +7314,7 @@ function comboOverlapIssueKey13797(list,group,from,to){
  return JSON.stringify([group.map(q=>[guideFingerprint316(q),overlapBandRole13797(q),comboOverlapVisual13797(q)]),local.map(q=>[q.time,q.d,q.x,q.w,q.type,q.selected,q.guideOnly316,q.reviewed,overlapShortEligible13799(q)])]);
 }
 function comboOverlapIssueCurrent13797(i){
- const v=i?.overlap13797,o=comboOwner13765();if(!v||v.file!==file||v.revision!==revision||v.data!==o?.data||v.bpm!==(v.variable13804?0:Number($('comboBpm13765').value))||v.variable13804&&(!comboTempoSelection13803().requested||!comboTempoSelection13803().ok)||v.settings!==JSON.stringify(comboAuditOptions13766())||!v.signature)return false;
+ const v=i?.overlap13797,o=comboOwner13765();if(!v||v.file!==file||v.revision!==revision||v.data!==o?.data||v.bpm!==(v.variable13804?0:Number($('comboBpm13765').value))||v.variable13804&&!v.autoRate13805&&(!comboTempoSelection13803().requested||!comboTempoSelection13803().ok)||v.autoRate13805&&(comboTempoSelection13803().requested||String($('comboBpm13765').value).trim()!==''||!v.reference13805||v.reference13805.signature!==comboOverlapIssueKey13797(rows,[v.reference13805.before.q,v.reference13805.after.q],v.reference13805.before.from,v.reference13805.after.to))||v.settings!==JSON.stringify(comboAuditOptions13766())||!v.signature)return false;
  return v.signature===comboOverlapIssueKey13797(rows,v.group,i.from,i.to);
 }
 function comboOverlapIssues13797(add,data,list,scopes,bpm,opt,cadence){
@@ -7667,8 +7724,8 @@ function comboRepairRender13767(){
  }
  if(i.kind==='combo-overlap'){
   const p=document.createElement('p');p.className='small';p.textContent='独立した数字の観測区間だけで、候補の組合せを比較。演出・判定漏れ・周期差もあり得るため、種別や時刻は変更しません。';target.append(p);
-  if(comboOverlapIssueCurrent13797(i)){const v=i.overlap13797;for(const w of v.windows.slice(0,8)){
-   const line=document.createElement('div');line.style.cssText='padding:4px 0';line.textContent=w.from.toFixed(3)+'〜'+w.to.toFixed(3)+'秒：'+(w.bpm13804?'区間BPM '+w.bpm13804+'／':'')+'実測 +'+w.observed+'／判定帯1本の目安 '+w.min+'〜'+w.max+'、重なる帯 '+w.inside.map((x,j)=>x?j+1:null).filter(x=>x!==null).join('・')+(w.shortMax?'、短ノーツ寄与 '+w.shortMin+'〜'+w.shortMax+'（確認済み操作も仮定）':'')+(w.quality==='corroborated'?'（反復数字で確認）':'');target.append(line);
+  if(comboOverlapIssueCurrent13797(i)){const v=i.overlap13797;if(v.autoRate13805){const r=v.reference13805,p=document.createElement('p');p.textContent='独立周期の参考：'+r.before.from.toFixed(3)+'〜'+r.before.to.toFixed(3)+'秒と'+r.after.from.toFixed(3)+'〜'+r.after.to.toFixed(3)+'秒。共通周期範囲 '+(r.envelope.min*1000).toFixed(1)+'〜'+(r.envelope.max*1000).toFixed(1)+'msを仮定。';target.append(p);btn(target,'前の独立周期を表示',()=>{if(comboOverlapIssueCurrent13797(i))revealVariableFrame13717(r.before.from)});btn(target,'後の独立周期を表示',()=>{if(comboOverlapIssueCurrent13797(i))revealVariableFrame13717(r.after.from)});}for(const w of v.windows.slice(0,8)){
+   const line=document.createElement('div');line.style.cssText='padding:4px 0';line.textContent=w.from.toFixed(3)+'〜'+w.to.toFixed(3)+'秒：'+(w.periodMin13805?'仮定周期 '+(w.periodMin13805*1000).toFixed(1)+'〜'+(w.periodMax13805*1000).toFixed(1)+'ms／':w.bpm13804?'区間BPM '+w.bpm13804+'／':'')+'実測 +'+w.observed+'／判定帯1本の目安 '+w.min+'〜'+w.max+'、重なる帯 '+w.inside.map((x,j)=>x?j+1:null).filter(x=>x!==null).join('・')+(w.shortMax?'、短ノーツ寄与 '+w.shortMin+'〜'+w.shortMax+'（確認済み操作も仮定）':'')+(w.quality==='corroborated'?'（反復数字で確認）':'');target.append(line);
    btn(target,w.from.toFixed(3)+'秒：観測の開始',()=>{if(comboOverlapIssueCurrent13797(i))revealVariableFrame13717(w.from);});btn(target,w.to.toFixed(3)+'秒：観測の終了',()=>{if(comboOverlapIssueCurrent13797(i))revealVariableFrame13717(w.to);});}
   }else{const t=document.createElement('p');t.className='small';t.textContent='現在の候補・数字と根拠を再照合するには、新しく表示された重なり帯の検査を選び直してください。';target.append(t);}
  }
@@ -7756,7 +7813,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.4',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.8.5',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -8568,6 +8625,7 @@ function comboShow13765(){
  if(groupedRange.boundary?.length){const changedBoundaries=groupedRange.boundary.filter(g=>cadenceAggregateConflict13802(cadence,g.from,g.to)).length;out.textContent+=' 周期境界の時刻誤差で説明できる '+(groupedRange.boundary.length-changedBoundaries)+'区間'+(changedBoundaries?'・局所周期差で説明を保留 '+changedBoundaries+'区間':'')+'（不足・過多の断定は保留）。';for(const g of groupedRange.boundary.slice(0,30)){const conflict=cadenceAggregateConflict13802(cadence,g.from,g.to);add({kind:'combo-cadence',from:g.from,to:g.to,label:g.from.toFixed(3)+'〜'+g.to.toFixed(3)+'秒：コンボ +'+g.observed+'／一定BPM目安 '+g.nominalMin+'〜'+g.nominalMax+'・端点時刻±'+g.marginMs+'msの目安 '+g.min+'〜'+g.max+(conflict?'（局所周期差があるため一定周期・時刻差だけの説明は保留）':'（周期境界の丸め・検出時刻差で説明可能。種別／不足の断定は保留）')});}}
  out.textContent+=' 独立ロングの中間判定周期 '+cadence.length+'区間（入力BPMとの差 '+cadence.filter(x=>x.disagrees).length+'区間'+(cadence.some(x=>x.sectioned13801)?'、局所の周期変化候補 '+cadence.filter(x=>x.sectioned13801).length+'区間・区間間は未確定':'')+'）。';for(const m of cadence.slice(0,40)){add({kind:'combo-cadence',q:m.q,from:m.from,to:m.to,label:m.from.toFixed(3)+'〜'+m.to.toFixed(3)+'秒：'+(m.sectioned13801?'独立した局所コンボ周期（変化候補） ':'独立したコンボ周期 ')+(m.period*1000).toFixed(1)+'ms・'+m.intervals+'間隔'+(m.sectioned13801&&[1,2,4].includes(opt.ticks)?'／'+opt.ticks+'判定/拍を仮定すると約'+(60/(m.period*opt.ticks)).toFixed(1)+'BPM':'')+(m.corroborated?'／安定前後の追加根拠 '+m.corroborated+'回':'')+(m.declared!==null?'／設定 '+(m.declared*1000).toFixed(1)+'ms':'')+(m.disagrees?'（⚠ BPM/中間判定の設定差・変化の可能性）':'（操作・BPM自体は未確定）')+'。自動変更なし'});}
  if(!busy&&tempo.requested&&tempo.ok){const part=comboTempoIssues13803(add,o.data,rows,scopes,tempo,opt);out.textContent+=' 区間BPMの独立帯照合 '+part.checked+'組・根拠不足 '+part.withheld+'組'+(part.unsupported?'・周期が読取範囲外 '+part.unsupported+'区間':'')+(part.truncated?'（上限到達）':'')+'。';const mixed=comboOverlapIssues13797(add,o.data,rows,scopes,0,{...opt,tempoRegions13804:tempo.regions},cadence);if(mixed.checked||mixed.withheld)out.textContent+=' 区間別BPMの重なり帯照合 '+mixed.checked+'組・根拠不足 '+mixed.withheld+'組'+(mixed.truncated?'（上限到達）':'')+'。';}
+ if(!busy&&!tempo.requested&&String($('comboBpm13765').value).trim()===''){const auto=comboAutoOverlapIssues13805(add,o.data,rows,scopes,cadence,opt);if(auto.attempted)out.textContent+=' 自動局所周期参考 '+auto.checked+'組／対象 '+auto.attempted+'組・根拠不足 '+(auto.attempted-auto.checked)+'組'+(auto.truncated?'（処理上限あり）':'')+'（前後の独立周期が一致する場合のみ）。';}
  if(!busy&&!tempo.requested){const overlap=comboOverlapIssues13797(add,o.data,rows,scopes,bpm,opt,cadence);if(overlap.checked||overlap.withheld)out.textContent+=' 重なり帯の条件照合 '+overlap.checked+'組・根拠不足 '+overlap.withheld+'組'+(overlap.truncated?'（上限到達）':'')+'。コンボの組合せは候補として表示。';}
  const stronger=comboRibbonWindows13767(o.data,rows,scopes,bpm,opt);
  for(const m of stronger.slice(0,60)){const q=m.q,e=q.bandEvidence13737?.signature===guideFingerprint316(q)?q.bandEvidence13737.status:q.guideEvidence316?.signature===guideFingerprint316(q)?q.guideEvidence316.result.status:null;
