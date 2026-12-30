@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function diagnosticCategory13810('),b=html.indexOf('\nconst diagnosticLabels13810',a);assert(a>=0&&b>a);
+const {diagnosticCategory13810,diagnosticFilter13810}=new Function(html.slice(a,b)+';return {diagnosticCategory13810,diagnosticFilter13810};')();
+const all=[{kind:'combo-gap',from:1,to:2},{kind:'combo-overlap',from:2,to:5},{kind:'audio-cadence',from:4,to:8},{kind:'score-gap',from:8,to:9},{kind:'rail-effect',from:8.5,to:8.8},{kind:'combo-ocr-check',from:9,to:10}],snap=JSON.stringify(all);let r=diagnosticFilter13810(all,'all',4,8);assert.equal(r.total,6);assert.deepEqual(r.visible.map(x=>x.kind),['combo-overlap','audio-cadence','score-gap']);assert.equal(diagnosticFilter13810(all,'tempo').visible.length,1);assert.equal(diagnosticFilter13810(all,'band').visible[0].kind,'combo-overlap');assert.equal(JSON.stringify(all),snap);assert.equal(diagnosticFilter13810([{kind:'unexpected',from:NaN,to:NaN}],'all',2,3).visible.length,1);assert.equal(diagnosticCategory13810('unexpected'),'other');assert.equal(diagnosticFilter13810(all,'all',20,30).visible.length,0);
+assert(html.includes('表示だけで、解決や候補削除ではありません'));assert(html.includes('b.dataset.comboKind=i.kind'));assert(html.includes('e.button.hidden=!yes'));assert(html.includes('scopeReady:scopes.length>0'));assert(html.includes('コンボ数字'));assert(html.includes('AUTO・数への換算なし'));
+console.log('diagnostic UI categories, span filter, hidden warnings non-mutation and unobserved scope guards PASS');
+
