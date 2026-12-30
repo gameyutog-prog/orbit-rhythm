@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function comboCadence13780('),b=html.indexOf('\n// 13781:',a),c=html.indexOf('function createComboTimeline13765('),d=html.indexOf('\n// Conservative maximum count',c);
+assert(a>=0&&b>a&&c>=0&&d>c);
+const {comboCadence13780,cycle,createComboTimeline13765}=new Function(html.slice(a,b)+'\n'+html.slice(c,d)+';return {comboCadence13780,cycle:cadenceConflict13780,createComboTimeline13765};')();
+const q={time:1,x:2,w:3,d:7.8,type:'hold',selected:true},scope=[{start:0,end:10}];
+const seq=(from,period,n)=>Array.from({length:n},(_,i)=>from+period*i);
+const track=(times,{rate=60,confidence=.96,missing=null,reset=null}={})=>{const t=createComboTimeline13765({confidence:.81,gap:.1});for(let k=0;k<10*rate;k++){const time=k/rate;if(missing&&time>=missing[0]&&time<missing[1]){t.push(time,null);continue;}t.push(time,{value:times.filter(x=>x<=time+1e-8&&(!reset||time<reset||x>=reset)).length+10,confidence});}return t.finish();};
+const steady=seq(1.25,.25,28),mixed=[...seq(1.25,.25,12),...seq(4.25,.1666666667,25)];
+const stable=comboCadence13780(track(steady),[q],scope,120,2);
+assert.equal(stable.length,1);assert(!stable[0].sectioned13801);assert(Math.abs(stable[0].period-.25)<.002);
+let x=comboCadence13780(track(mixed),[q],scope,120,2);console.log('mixed',x.map(m=>[m.from,m.to,m.period,m.intervals,m.corroborated,m.disagrees]));
+assert.equal(x.length,2);assert(x.every(y=>y.sectioned13801));assert(x[0].to<x[1].from);assert(Math.abs(x[0].period-.25)<.004);assert(Math.abs(x[1].period-1/6)<.004);assert(!x[0].disagrees&&x[1].disagrees);
+assert.equal(cycle(x,x[0].from,x[0].to),null);assert.equal(cycle(x,x[1].from,x[1].to),x[1]);assert.equal(cycle(x,x[0].to,x[1].from),null);assert.equal(cycle(x,q.time,q.time+q.d),null);
+let blank=comboCadence13780(track(mixed),[q],scope,0,2);assert.equal(blank.length,2);assert(blank.every(v=>v.declared===null&&!v.disagrees));
+let reverse=comboCadence13780(track([...seq(1.25,1/6,17),...seq(4.3,.25,17)]),[q],scope,120,2);assert.equal(reverse.length,2);assert(reverse[0].period<reverse[1].period);
+let odd=steady.slice();odd[13]+=.11;assert(!comboCadence13780(track(odd),[q],scope,120,2).some(v=>v.sectioned13801));
+assert(!comboCadence13780(track([...seq(1.25,.25,12),...seq(4.25,.1666666667,4)]),[q],scope,120,2).some(v=>v.sectioned13801));
+assert(!comboCadence13780(track(mixed,{reset:4.25}),[q],scope,120,2).some(v=>v.sectioned13801));
+assert(!comboCadence13780(track(mixed,{missing:[4.0,4.5]}),[q],scope,120,2).some(v=>v.sectioned13801));
+const broken=track(mixed);broken.readings=broken.readings.filter(v=>v.time<2.2||v.time>3.9);assert(!comboCadence13780(broken,[q],scope,120,2).some(v=>v.sectioned13801));
+const fake=track(mixed);fake.readings=fake.readings.map(v=>v.time>4.5&&v.time<5.0?{...v,value:v.value+25}:v);let recovered=comboCadence13780(fake,[q],scope,120,2);assert.equal(recovered.length,2);assert(recovered.every(v=>v.to<4.5||v.from>5));assert.equal(cycle(recovered,4.5,5),null);
+assert(!comboCadence13780({...track(mixed),sampling13775:{mode:'adaptive',sampled:400,full:600}},[q],scope,120,2).some(v=>v.sectioned13801));
+assert.equal(comboCadence13780(track(mixed),[q,{time:2,d:0,x:7,w:2,type:'tap'}],scope,120,2).length,0);
+assert.equal(comboCadence13780(track(mixed),[{...q,guideOnly316:true}],scope,120,2).length,0);
+assert.equal(comboCadence13780(track(mixed),[q],[{start:0,end:3.8},{start:4.2,end:10}],120,2).length,0);
+// Scroll speed metadata cannot change the independently observed count cadence.
+assert.deepEqual(comboCadence13780({...track(mixed),scrollSpeed:10.5,variableMotion:[{t:3,speed:2}]},[q],scope,120,2),x);
+let mod=comboCadence13780(track(mixed,{confidence:.87}),[q],scope,120,2);assert.equal(mod.length,2);assert(mod.every(v=>v.corroborated>=9));
+let thirty=comboCadence13780(track(mixed,{rate:30}),[q],scope,120,2);assert.equal(thirty.length,2);assert(Math.abs(thirty[0].period-.25)<.005&&Math.abs(thirty[1].period-1/6)<.005);
+let seed=417;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);let truePass=0;
+for(let i=0;i<300;i++){
+ const p=.22+rnd()*.07,z=p*.64,start=1.25+ rnd()*.025,first=seq(start,p,10),second=seq(first.at(-1)+p,z,18),ev=[...first,...second];
+ const data=track(ev,{rate:60}),out=comboCadence13780(data,[q],scope,120,2);
+ assert(out.every(v=>!v.sectioned13801||Math.min(Math.abs(v.period-p),Math.abs(v.period-z))<.023));
+ if(out.filter(v=>v.sectioned13801).length>=2)truePass++;
+ const steadyTimes=seq(1.25,p,20).map(v=>v+(rnd()-.5)*.015);steadyTimes[10]+=.07;
+ assert(!comboCadence13780(track(steadyTimes),[q],scope,120,2).some(v=>v.sectioned13801));
+}
+assert(truePass>=285,'changed cases recovered '+truePass+'/300');console.log('randomized changes recovered '+truePass+'/300, steady/outlier false changes 0/300');
+assert(html.includes('局所の周期変化候補'));assert(html.includes('独立した局所コンボ周期（変化候補）'));
+console.log('local cadence: steady, change/reverse, unknown BPM, reset/gap, outlier, ambiguous overlap, raw count, 30fps, corroborated and scope tests PASS');
