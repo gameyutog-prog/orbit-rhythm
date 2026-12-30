@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8'),range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+const {wideCapTrajectory13816,widePulsePlan13816,widePulseAttach13816,widePulseFinish13816}=new Function(range('function wideCapFrame13816','\nfunction extraGuideTargets13812')+range('function guideShape316','\nfunction guideTargets316')+';return {wideCapTrajectory13816,widePulsePlan13816,widePulseAttach13816,widePulseFinish13816};')();
+const f={from:1.9,to:2.0},v=2.2,s=(t,d,thin=false,broad=false,clear=false)=>({time:t,expected:d,scroll:t,broad,clear,thin:thin?[{depth:d,arrival:v}]:[]});
+const clean=[s(1.75,.25,false,false,true),s(1.8,.31,false,false,true),s(1.85,.40,false,false,true),s(1.92,.42,false,true),s(1.94,.44,false,true),s(2.07,.53,false,false,true),s(2.10,.6,false,false,true)];
+assert.equal(wideCapTrajectory13816(clean,v,f).status,'flash-confounded-no-independent-cap');
+const real=clean.map((x,i)=>[0,1,2,5,6].includes(i)?{...x,thin:[{depth:x.expected,arrival:v}],clear:false}:x);assert.equal(wideCapTrajectory13816(real,v,f).status,'moving-cap-observed');
+assert.equal(wideCapTrajectory13816(clean.filter(x=>x.time<=2),v,f).status,'insufficient');
+assert.equal(wideCapTrajectory13816(clean.map((x,i)=>i===0?{...x,thin:[{depth:x.expected,arrival:v}],clear:false}:x),v,f).status,'partial-cap-uncertain');
+const map={start:0,end:8,baseK:3.519,clock:t=>t,inverse:t=>t},q={time:2.2,x:1,w:11,d:0,dx:0,type:'gold',visual224:{headCapWeak256:true}},pulse=[{...f,color:'gold',frames:6,peak:.9}],before=JSON.stringify(q);
+const p=widePulsePlan13816([q],pulse,()=>map,8);assert.equal(p.targets.length,1);assert(p.jobs.length<=22);const jobs=new Map();widePulseAttach13816(p,jobs,t=>({time:Math.round(t*60)/60}));assert(jobs.size<=22);assert([...jobs.values()].every(j=>j.wide13816.length===1));
+assert.equal(widePulsePlan13816([q],[],()=>map,8).targets.length,0);assert.equal(widePulsePlan13816([q],pulse,()=>null,8).targets.length,0);assert.equal(widePulsePlan13816([q],pulse,()=>({...map,observedRange:{start:2.05,end:8},extrapolated:true}),8).targets.length,0);assert.equal(widePulsePlan13816([q,{...q,x:1,w:10}],pulse,()=>map,8).targets.length,0);assert.equal(JSON.stringify(q),before);
+p.targets[0].samples=clean;const finish=widePulseFinish13816(p,'supplied');assert.equal(finish.confounded,1);assert.equal(q.selected,undefined);assert.equal(q.widePulseReview13816.result.autoCorrection,false);console.log('flash vs real cap trajectory, negative/partial evidence, exact map planning, ambiguity and nonmutation PASS');
