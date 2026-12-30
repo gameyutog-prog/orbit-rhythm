@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_SOURCE||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const p=html.indexOf('function comboStableReads13789('),q=html.indexOf('\n// 13779',p);assert(p>=0&&q>p);
+const audit=new Function(html.slice(p,q)+';return comboGroupRange13778;')();
+const e=Array.from({length:9},(_,i)=>4+i*.25),scope=[{start:0,end:8}],rows=d=>[{time:4,d,type:'hold',selected:true}],mk=(events,confidence=.97)=>({readings:Array.from({length:480},(_,i)=>({time:i/60,value:30+events.filter(t=>t<=i/60).length,confidence,segment:0}))});
+let r=audit(mk(e),rows(2.01),scope,120,{timingTolerance:2/60});assert.equal(r.out.length,0);assert.equal(r.boundary.length,1);assert.deepEqual([r.boundary[0].observed,r.boundary[0].min,r.boundary[0].nominalMin],[9,9,10]);assert.equal(r.boundary[0].marginMs,33);
+r=audit(mk(e),rows(2.09),scope,120,{timingTolerance:2/60});assert.equal(r.out.length,1);assert.equal(r.out[0].kind,'excess');assert.equal(r.boundary.length,0);
+r=audit(mk(e.slice(0,7)),rows(2.01),scope,120,{timingTolerance:2/60});assert.equal(r.out.length,1);assert.equal(r.out[0].observed,7);
+r=audit(mk(e),rows(2.01),scope,120,{timingTolerance:0});assert(r.out.length===1&&r.boundary.length===0);
+r=audit(mk(e),rows(2.0),scope,120,{timingTolerance:2/60});assert.equal(r.out.length,0);assert.equal(r.boundary.length,0);
+const explicit=[{...rows(2.01)[0],holdTicks:Array.from({length:8},(_,i)=>(i+1)*.25)}];r=audit(mk(e),explicit,scope,120,{timingTolerance:.08});assert.equal(r.out.length,1);assert.equal(r.boundary.length,0);
+const split=[{time:5.05,d:.891,type:'hold',selected:true},{time:6.089,d:.763,type:'hold',selected:true}],events=[5.05,5.3,5.55,5.8,6.05,6.3,6.55,6.8,6.85];
+r=audit(mk(events),split,scope,120,{timingTolerance:2/60});assert.equal(r.out.length,0);assert.equal(r.boundary.length,1);assert.equal(r.boundary[0].observed,9);
+assert(audit(mk(events.slice(0,6)),split,scope,120,{timingTolerance:2/60}).out.length===1);
+assert.equal(audit(mk(e,.86),rows(2.01),scope,120,{timingTolerance:2/60}).corroboratedChecked,1);
+console.log('14 cadence-boundary tolerance and exact tick guards PASS');
