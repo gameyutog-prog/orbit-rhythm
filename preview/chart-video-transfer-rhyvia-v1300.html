@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.7.87（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.7.88（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1139,7 +1139,7 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
 </style>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.87 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
+<header><a href="./rhyvia-cyber-v1300.html" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.7.88 コンボ設定試験版</span></header><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">高速化統合検証版：根拠区間の変速復元を高負荷Workerに分担。分類済みフレーム再利用・フリック追加照合も維持。密集区間の追加照合、画像キャッシュ・MP4情報の再利用も維持します。実機の全体速度・譜面精度は未確認です。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -6336,12 +6336,12 @@ const tr=[0,1,2].map(()=>createTracker(fps)),white=method==='white'?createWhiteT
    const extraBegin512=performance.now(),cache517=refinementFrameCache517(canvas.width,canvas.height,file,revision,sourceClock266);const flickAudit=await refineFlickDirections249(m.rows,fps,stats,reference,scoreStable278?.finish().times,cache517);
    stats.arrowAgreement444=annotateArrowAgreement444(m.rows,old.rows,canvas.height);
    let shapeResult279=null;if(shape279)try{shapeResult279=shape279.finish(m.rows);}catch(e){shapeResult279=null;}
-   const shortHoldHead312=await refineShortHoldHeads312(m.rows,fps,reference,cache517),shortLink13774=await refineShortBodyLinks13774(m.rows,fps,reference,cache517,rows);perf512.refineCache517={...cache517.stats};perf512.refinementBatch13756=[flickAudit?.batch13756,shortHoldHead312?.batch13756,shortLink13774?.batch13756].filter(Boolean);cache517.clear();perf512.extraMs+=performance.now()-extraBegin512;
+   const shortHoldHead312=await refineShortHoldHeads312(m.rows,fps,reference,cache517),shortLink13774=await refineShortBodyLinks13774(m.rows,fps,reference,cache517,rows);perf512.refineCache517={...cache517.stats};perf512.refinementBatch13756=[flickAudit?.batch13756,shortHoldHead312?.batch13756,shortLink13774?.batch13756].filter(Boolean);perf512.extraMs+=performance.now()-extraBegin512;
    const recovered13734=recoverIndependentCaps13734([...m.rows,...rows],old.rawCaps13734,{start,end,fps,limited:old.limited,allowAuto:stats.actualUniquePts>=Math.max(8,total-stats.duplicatePts)&&!stats.approxPtsCount&&!stats.containerPtsCount&&!stats.ptsRejected13734&&!stats.containerMismatch266});
    m.rows.push(...recovered13734.rows);const trace13745=recoverOppositeTrace13745([...m.rows,...rows],old.rawCaps13734,{start,end,fps,limited:old.limited});m.rows.push(...trace13745.rows);m.rows.sort((a,b)=>a.time-b.time||a.x-b.x);stats.independentCaps13734=recovered13734.audit;stats.oppositeTrace13745=trace13745.audit;
    for(const q of m.rows){if(q.type==='unknown')uncertain++;counts[q.type]=(counts[q.type]||0)+1;}
    scanDiagnostic={stats,shapeEvidence279:shapeResult279,shortHoldHead312,shortLink13774,matches:[],unmatched:[],travelA:null,travelB:null,estimate:'time-lane accumulation',multi:{accepted:m.rows.length,withheld:Math.max(0,m.regions-m.rows.length),unknown:uncertain,limited:false,counts,decomposition:m.decomposition||null},scoreProxy:scoreProxyAudit212(m.rows.filter(q=>!q.d&&q.selected!==false),scoreProxy.finish()),scoreCoverage276:scoreCoverage276(m.rows,scoreProxy.finish()),stableScore278:scoreStable278?{...scoreStable278.finish(),start,end}:null};if(scanDiagnostic.stableScore278?.times)scanDiagnostic.scoreSignals13744={stable:scanDiagnostic.stableScore278.times,proxy:scoreProxy.finish()};
-   const bandAdded13737=finishFixedBandAudit13737(fixedBand13737,m.rows,stats);const crossBegin13777=performance.now();try{stats.crossCaps13777=await refineCrossingCaps13777([...m.rows,...bandAdded13737],[{start,end}],fps,reference);}catch(e){if(cancelled)throw e;stats.crossCaps13777={status:'unavailable',reason:safeError(e)};}perf512.extraMs+=performance.now()-crossBegin13777;if(stats.guideSweep13737)status('guideStatus316',reportFixedBandAudit13737(stats));scanResult=null;if(!m.rows.length&&!bandAdded13737.length){status('scanStatus','候補がありません。背景・解析範囲を確認してください。');return;}
+   const bandAdded13737=finishFixedBandAudit13737(fixedBand13737,m.rows,stats);const crossBegin13777=performance.now();try{stats.crossCaps13777=await refineCrossingCaps13777([...m.rows,...bandAdded13737],[{start,end}],fps,reference,cache517);}catch(e){if(cancelled)throw e;stats.crossCaps13777={status:'unavailable',reason:safeError(e)};}finally{cache517.clear();}perf512.extraMs+=performance.now()-crossBegin13777;if(stats.guideSweep13737)status('guideStatus316',reportFixedBandAudit13737(stats));scanResult=null;if(!m.rows.length&&!bandAdded13737.length){status('scanStatus','候補がありません。背景・解析範囲を確認してください。');return;}
    const unique=[...m.rows,...bandAdded13737].filter(q=>!rows.some(r=>Math.abs(r.time-q.time)<.035&&r.x===q.x&&r.w===q.w&&r.type===q.type));if(rows.length+unique.length>16000)throw Error('候補数が多すぎます。');rows.push(...unique);render();checkClear243(clearAudit,m.rows,stats);
    const sampling=sourceSampling275(stats,start,end),effective=sampling.density;
    status('scanStatus','時間面重ね合わせ '+m.rows.length+'件（追加 '+unique.length+'件）／曲線ロング '+m.rows.filter(q=>q.ribbonPath).length+'件／unknown分類 '+uncertain+'件（その他の未確認候補は別）。'+(flickAudit?' フリック方向の観測成立 '+flickAudit.observed+'/'+flickAudit.targets+'対象（明示方向の保留 '+flickAudit.uncertain+'件・その他未観測を含む）・終点フリック補完 '+flickAudit.recoveredTails+'件、金フリック補完 '+flickAudit.recoveredHeads+'件、重複断片の初期除外 '+flickAudit.excludedFragments+'件（種類未確定 '+(flickAudit.tailUncertain+flickAudit.headUncertain)+'件）。':'')+(m.decomposition?.greenRibbon280||m.decomposition?.greenMergedFix280?' 緑ロング補完 '+(m.decomposition.greenRibbon280||0)+'本・接触分離 '+(m.decomposition.greenMergedFix280||0)+'組。':'')+(m.decomposition?.chainSplit281?' 双端キャップ連結分離 '+m.decomposition.chainSplit281+'組（追加 '+m.decomposition.chainExtra281+'）。':'')+(m.decomposition?.goldWhiteRepairs285?' 金ロングと白キャップ分離 '+m.decomposition.goldWhiteRepairs285+'組。':'')+(m.decomposition?.whiteCaps284?' 接触修正後の独立白キャップ '+m.decomposition.whiteCaps284+'件。':'')+(m.decomposition?.goldCaps282?' 独立金キャップ '+m.decomposition.goldCaps282+'件（矢印確認）。':'')+(m.decomposition?.seamCandidates268?' 同色境界 '+m.decomposition.seamCandidates268+'件、仮分離 '+(m.decomposition.seamAutoSplits269||0)+'組（要確認）。':'')+(m.decomposition?.markerScanLimited?' 中間点検査は処理上限のため省略。':' 中間点の映像候補 '+(m.decomposition?.midpointCandidates||0)+'件（未確認）。')+'\n実フレーム時刻 '+stats.actualUniquePts+'件 ／ MP4時刻指定 '+stats.containerPtsCount+'件 ／ 推定時刻 '+stats.approxPtsCount+'件 ／ 重複除外 '+stats.duplicatePts+'件。'+('\n指定 '+fps+'fps ／ 元録画 '+(sampling.native===null?'不明':sampling.native.toFixed(1)+'fps')+' ／ 読取密度 '+(effective===null?'不明':effective.toFixed(1)+'回/秒')+'。'+sampling.extra)+(effective!==null&&effective<22?'\n読取密度が低いため、細いノーツ・色・重なりは誤検出や見落としの危険があります。'+(sampling.atNative?'より高いFPSで録画した元動画が必要な場合があります。':''):'')+(stats.containerMismatch266?'\nMP4時刻とブラウザ観測時刻の不一致 '+stats.containerMismatch266+'件（観測側を使用）。':'')+(stats.approxPtsCount?'\n推定時刻が含まれるため、録画との完全一致は保証できません。':stats.containerPtsCount?'\nMP4時刻表に基づく読取。表示フレーム自体は未確認のものがあります。':'')+'\n個体追跡から欠落補完 '+recovered13734.audit.added+'件（仮採用 '+recovered13734.audit.selected+'／要選択 '+recovered13734.audit.reviewOnly+'／衝突・競合 '+(recovered13734.audit.conflict+recovered13734.audit.ambiguous)+'件）。'+(recovered13734.audit.limited?' 補完は処理上限または証拠不足のため停止。':'')+(stats.ptsRejected13734?'\n不一致フレーム '+stats.ptsRejected13734+'件を除外（再確認で回復 '+(stats.ptsRetryRecovered13734||0)+'件）。':'')+'\n精度は目視確認が必要です。');return;
@@ -7243,7 +7243,7 @@ function comboRepairRender13767(){
   btn(box,'映像と照合',()=>reviewJump414(q));btn(box,'候補を細かく編集',()=>revealReviewRow414(q));
   if(i.kind==='cross-ribbon'){for(const edge of [0,1])for(const e of nearCapObservations13785(q,edge,video.duration)){const ref=file,rev=revision,signature=guideFingerprint316(q);btn(box,e.last.toFixed(3)+'秒：実際の同色キャップを表示',()=>{if(file===ref&&revision===rev&&rows.includes(q)&&guideFingerprint316(q)===signature&&nearCapObservations13785(q,edge,video.duration).includes(e))revealVariableFrame13717(e.last);});btn(box,e.after.toFixed(3)+'秒：次の確認映像',()=>{if(file===ref&&revision===rev&&rows.includes(q)&&guideFingerprint316(q)===signature&&nearCapObservations13785(q,edge,video.duration).includes(e))revealVariableFrame13717(e.after);});}}
   if(i.kind==='cross-ribbon')for(const v of crossColorReview13786(q,rows,video.duration)){
-   const info=document.createElement('p');info.className='small';info.textContent='同色の明暗境界：'+v.sections.length+'地点（'+v.measured+'/'+v.planned+'地点を実測、'+(v.clock==='supplied'?'本人指定の速度':'観測時計')+'）。左右の可視幅のみ、境界が見えない部分やノーツの種別は未確定。';box.append(info);
+   const info=document.createElement('p');info.className='small';info.textContent='同色の明暗境界：'+v.sections.length+'地点（'+v.measured+'/'+v.planned+'地点を実測、'+(v.clock==='supplied'?'本人指定の速度':v.clock==='fixed'?'一定速度設定':'観測時計')+'）。左右の可視幅のみ、境界が見えない部分やノーツの種別は未確定。';box.append(info);
    const layers=crossColorLayers13787(v,video.duration);
    if(layers.length){
     const counts=[0,1].map(k=>layers.filter(t=>t.sides[k].length).length),p=document.createElement('p');p.className='small';p.textContent='独立した可視断面：暗い色 '+counts[0]+'/'+layers.length+'・明るい色 '+counts[1]+'/'+layers.length+'地点。未検出は遮蔽・不明を含みます。明暗だけでガイド／ロングとは判断しません。';box.append(p);
@@ -7294,7 +7294,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.7.87',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.7.88',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -7373,10 +7373,11 @@ function crossCapPair13777(m){
  const type=outer.every(x=>x?.status==='cap')?'両外端キャップあり・ロングらしい':outer.every(x=>x?.status==='no-cap')?'両外端にキャップなし・ガイドらしい':'端点の種類は未確定';
  return {outer,inner,type,label:'外端 '+outer.map(fmt).join('／')+'、交差側 '+inner.map(fmt).join('／')+'。'+type+'（接続・操作は未確定）',notGroundTruth:true,autoCorrection:false};
 }
-async function refineCrossingCaps13777(list,scopes,fps,reference){
+async function refineCrossingCaps13777(list,scopes,fps,reference,previousCache=null){
  if(fps===15||!sourceClock266||!reference)return {status:'not-run',reason:'実フレーム時刻表・標準以上が必要'};
  const pool=crossingRibbonAudit13776(list,scopes),single=openCrossAudit13783(list,scopes,pool.out),pairs=[...single.out.map(m=>({a:m.q,b:m.q,rival:m.rival})),...pool.out].slice(0,4),targets=[...new Set(pairs.flatMap(m=>[m.a,m.b]))].filter(q=>q.guideEvidence316?.signature!==guideFingerprint316(q));
- if(!targets.length)return {status:'no-targets',pairs:pool.out.length+single.out.length,checked:0,limited:pool.truncated||single.truncated};
+ const colors=crossColorPlan13786(pool.out,fixedColorMapFor13788(scopes,sourceK242,video.duration),video.duration);
+ if(!targets.length&&!colors.targets.length)return {status:'no-targets',pairs:pool.out.length+single.out.length,checked:0,limited:pool.truncated||single.truncated};
  const o=targets.map(q=>({q,signature:guideFingerprint316(q),occluders:guideOccluders317(q,list),ends:[[],[]]})),jobs=new Map();
  for(const [i,x] of o.entries())for(const e of [0,1]){
   if(!guideEndpointVisibility317(x.q,e,x.occluders).usable)continue;
@@ -7387,7 +7388,8 @@ async function refineCrossingCaps13777(list,scopes,fps,reference){
    const j=jobs.get(f.time);if(!j.targets.some(v=>v.i===i&&v.e===e))j.targets.push({i,e});
   }
  }
- const W=canvas.width,H=canvas.height,cache=refinementFrameCache517(W,H,file,revision,sourceClock266),batch=refinementBatchTelemetry13756(),provider=createRefinementProvider13761([...jobs.keys()],cache,batch);
+ crossColorAttach13788(colors,jobs,t=>clockTarget266(sourceClock266,t));
+ const W=canvas.width,H=canvas.height,cache=previousCache||refinementFrameCache517(W,H,file,revision,sourceClock266),batch=refinementBatchTelemetry13756(),provider=createRefinementProvider13761([...jobs.keys()],cache,batch);
  let measured=0,done=0,failed=0;
  try{
   for(const j of [...jobs.values()].sort((a,b)=>a.f.time-b.f.time)){
@@ -7400,11 +7402,13 @@ async function refineCrossingCaps13777(list,scopes,fps,reference){
    if(visualScene225(pixels,reference,W,H)<.60)continue;
    measured++;
    for(const {i,e} of j.targets){const x=o[i],v=observeGuideEndpoint317(pixels,reference,W,H,x.q,e,at,sourceK242,x.occluders);if(v)x.ends[e].push(v);}
-   if(done%8===0){$('progress').value=done/Math.max(1,jobs.size);status('scanStatus','交差帯の端点精密検査 '+done+' / '+jobs.size+' フレーム。');}
+   crossColorCollect13788(colors,j,at,pixels,reference,W,H);
+   if(done%8===0){$('progress').value=done/Math.max(1,jobs.size);status('scanStatus','交差帯の端点・明暗境界検査 '+done+' / '+jobs.size+' フレーム。');}
   }
   if(cancelled)throw Error('中止しました。候補は変更していません。');
   for(const x of o)if(guideFingerprint316(x.q)===x.signature)x.q.guideEvidence316={signature:x.signature,result:summarizeGuide317(x.ends)};
-  return {status:'measured',pairs:pool.out.length+single.out.length,checked:pairs.length,requested:jobs.size,measured,limited:pool.truncated||single.truncated||pool.out.length+single.out.length>pairs.length,batch,notGroundTruth:true};
+  const color13786=crossColorFinish13788(colors,'fixed');
+  return {color13786,cache:{...cache.stats},status:'measured',pairs:pool.out.length+single.out.length,checked:pairs.length,requested:jobs.size,measured,limited:pool.truncated||single.truncated||pool.out.length+single.out.length>pairs.length,batch,notGroundTruth:true};
  }finally{cache.clear();}
 }
 // 13782: plan exact cap-edge observations within one
@@ -7457,7 +7461,7 @@ async function refineVariableCrossCaps13782(list,conversion,fps,reference,prior=
  const o=plan.targets.map(x=>({...x,signature:guideFingerprint316(x.q),ends:[[],[]]})),jobs=new Map();
  for(const j of plan.jobs){const f=clockTarget266(sourceClock266,j.time);if(!f)continue;if(!jobs.has(f.time))jobs.set(f.time,{f,targets:[]});const k=jobs.get(f.time);for(const x of j.edges)if(!k.targets.some(y=>y.i===x.i&&y.edge===x.edge))k.targets.push(x);}
  const colors=crossColorPlan13786(pair.out,mapFor,video.duration);
- for(const z of colors.jobs){const f=clockTarget266(sourceClock266,z.time);if(!f)continue;if(!jobs.has(f.time))jobs.set(f.time,{f,targets:[]});const j=jobs.get(f.time);j.colors??=[];if(!j.colors.some(x=>x.i===z.i&&x.k===z.k))j.colors.push(z);}
+ crossColorAttach13788(colors,jobs,t=>clockTarget266(sourceClock266,t));
  const W=canvas.width,H=canvas.height,cache=refinementFrameCache517(W,H,file,revision,sourceClock266,48*1024*1024,prior),batch=refinementBatchTelemetry13756(),provider=createRefinementProvider13761([...jobs.keys()],cache,batch);
  let measured=0,done=0,failed=0;
  try{
@@ -7468,22 +7472,14 @@ async function refineVariableCrossCaps13782(list,conversion,fps,reference,prior=
    let pixels=cached?.pixels??packet?.pixels;if(!pixels){ctx.drawImage(video,0,0,W,H);pixels=ctx.getImageData(0,0,W,H).data;}if(!cached)cache.put(j.f,frame,pixels,true);
    if(visualScene225(pixels,reference,W,H)<.60)continue;measured++;
    for(const {i,edge} of j.targets){const x=o[i];if(at<x.range.start||at>x.range.end)continue;const t=x.map.clock(at);if(!Number.isFinite(t))continue;const v=observeGuideEndpoint317(pixels,reference,W,H,x.v,edge,t,x.map.baseK,x.occluders,x.map);if(v)x.ends[edge].push({...v,frameTime:at});}
-   if(Math.abs(at-j.f.time)<=.000001)for(const z of j.colors||[]){const x=colors.targets[z.i],section=x.sections[z.k];if(at<x.range.start||at>x.range.end)continue;const t=x.map.clock(at);if(!Number.isFinite(t))continue;const e=crossColorRow13786(pixels,reference,W,H,section.scroll,t,x.map.baseK,x.map.vp,x.m.kind,true);if(e!==null)section.observations.push({pts:at,...e});}
+   crossColorCollect13788(colors,j,at,pixels,reference,W,H);
    if(done%8===0){$('progress').value=done/Math.max(1,jobs.size);status(statusId,'変速交差帯の端点・明暗境界検査 '+done+' / '+jobs.size+' フレーム。');}
   }
   if(cancelled)throw Error('中止しました。既存候補は変更していません。');
   for(const x of o)if(guideFingerprint316(x.q)===x.signature)x.q.guideEvidence316={signature:x.signature,result:summarizeGuide317(x.ends),clock13782:conversion.kind==='本人設定'?'supplied':'observed'};
   const nearby=await inspectOpenCap13784(single.out,list,cache,fps,reference,W,H);if(cancelled)throw Error('中止しました。既存候補は変更していません。');for(const r of nearby.out){if(guideFingerprint316(r.q)!==r.signature)continue;const {q,...record}=r;q.nearCapReview13784=[...(Array.isArray(q.nearCapReview13784)?q.nearCapReview13784.filter(x=>x.edge!==r.edge):[]),record];}
-  let colorSections=0,colorPlanned=0,colorMeasured=0;
-  for(const x of colors.targets){
-   if(guideFingerprint316(x.m.a)!==x.signature||guideFingerprint316(x.m.b)!==x.other||guideFingerprint316(x.m.rival)!==x.rival)continue;
-   const all=x.sections.map(t=>({time:t.time,edges:crossColorConsensus13786(t.observations),observations:t.observations})),sections=all.filter(t=>t.edges.length).map(({time,edges})=>({time,edges}));
-   const modes=crossColorModes13787(all),layers=modes?all.map(t=>{const e=crossColorVisible13787(t.observations,modes);return e?{time:t.time,...e}:null;}).filter(Boolean):[];
-   const count=x.sections.filter(t=>new Set(t.observations.map(v=>v.pts)).size>=3).length;
-   x.m.a.crossColor13786=[...(Array.isArray(x.m.a.crossColor13786)?x.m.a.crossColor13786.filter(v=>v.signature===x.signature&&v.other!==x.other):[]),{signature:x.signature,other:x.other,rival:x.rival,from:x.m.from,to:x.m.to,clock:conversion.kind==='本人設定'?'supplied':'observed',planned:x.sections.length,measured:count,sections,...(modes?{modes,layers}:{})}].slice(-2);
-   colorSections+=sections.length;colorPlanned+=x.sections.length;colorMeasured+=count;
-  }
-  return {color13786:{sections:colorSections,planned:colorPlanned,measured:colorMeasured},nearCap13784:{requested:nearby.requested,measured:nearby.measured,candidates:nearby.out.reduce((n,r)=>n+r.observations.length,0)},status:'measured',pairs:pair.out.length+single.out.length,checked:o.length,requested:jobs.size,measured,withheld:plan.withheld,limited:pair.truncated||single.truncated||pair.out.length+single.out.length>4,cache:{...cache.stats},batch,notGroundTruth:true};
+  const color13786=crossColorFinish13788(colors,conversion.kind==='本人設定'?'supplied':'observed');
+  return {color13786,nearCap13784:{requested:nearby.requested,measured:nearby.measured,candidates:nearby.out.reduce((n,r)=>n+r.observations.length,0)},status:'measured',pairs:pair.out.length+single.out.length,checked:o.length,requested:jobs.size,measured,withheld:plan.withheld,limited:pair.truncated||single.truncated||pair.out.length+single.out.length>4,cache:{...cache.stats},batch,notGroundTruth:true};
  }finally{cache.clear();}
 }
 // Same-hue cross-section evidence. Each observation is measured from pixels
@@ -7706,6 +7702,37 @@ function crossColorUndo13787(q){
 
 
 
+
+// Shared fixed/variable observation runner. Geometry evidence uses exact PTS
+// only; the existing endpoint diagnostics may accept their original tolerance.
+function fixedColorMapFor13788(scopes,k,duration){
+ if(!Array.isArray(scopes)||scopes.length>80||!Number.isFinite(k)||k<1.2||k>10||!Number.isFinite(duration)||duration<=0)return ()=>null;
+ const maps=scopes.filter(t=>t&&Number.isFinite(t.start)&&Number.isFinite(t.end)&&t.start>=0&&t.end<=duration+.001&&t.end>t.start).map(({start,end})=>{
+  const clock=t=>Number.isFinite(t)&&t>=start&&t<=end?t:null;return {start,end,baseK:k,vp:41/720,clock,inverse:clock};
+ });
+ return q=>{if(!q||!Number.isFinite(q.time)||!Number.isFinite(q.d)||q.d<=0)return null;const a=maps.filter(m=>q.time>=m.start&&q.time+q.d<=m.end);return a.length===1?a[0]:null;};
+}
+function crossColorAttach13788(plan,jobs,targetFor){
+ for(const z of plan.jobs){const f=targetFor(z.time);if(!f||!Number.isFinite(f.time))continue;if(!jobs.has(f.time))jobs.set(f.time,{f,targets:[]});const j=jobs.get(f.time);j.colors??=[];if(!j.colors.some(x=>x.i===z.i&&x.k===z.k))j.colors.push(z);}
+}
+function crossColorCollect13788(plan,j,at,pixels,reference,W,H){
+ if(!Number.isFinite(at)||!Number.isFinite(j?.f?.time)||Math.abs(at-j.f.time)>.000001)return;
+ for(const z of j.colors||[]){const x=plan.targets[z.i],section=x?.sections[z.k];if(!section||at<x.range.start||at>x.range.end||section.observations.some(v=>v.pts===at))continue;const t=x.map.clock(at);if(!Number.isFinite(t))continue;const e=crossColorRow13786(pixels,reference,W,H,section.scroll,t,x.map.baseK,x.map.vp,x.m.kind,true);if(e!==null)section.observations.push({pts:at,...e});}
+}
+function crossColorFinish13788(plan,clock){
+ let colorSections=0,colorPlanned=0,colorMeasured=0,layerSections=0,alternatives=0;
+ if(!['fixed','observed','supplied'].includes(clock))return {sections:0,planned:0,measured:0,layers:0,alternatives:0};
+ for(const x of plan.targets){
+  if(guideFingerprint316(x.m.a)!==x.signature||guideFingerprint316(x.m.b)!==x.other||guideFingerprint316(x.m.rival)!==x.rival)continue;
+  const all=x.sections.map(t=>({time:t.time,edges:crossColorConsensus13786(t.observations),observations:t.observations})),sections=all.filter(t=>t.edges.length).map(({time,edges})=>({time,edges}));
+  const modes=crossColorModes13787(all),layers=modes?all.map(t=>{const e=crossColorVisible13787(t.observations,modes);return e?{time:t.time,...e}:null;}).filter(Boolean):[];
+  const count=x.sections.filter(t=>new Set(t.observations.map(v=>v.pts)).size>=3).length;
+  const record={signature:x.signature,other:x.other,rival:x.rival,from:x.m.from,to:x.m.to,clock,planned:x.sections.length,measured:count,sections,...(modes?{modes,layers}:{})};
+  x.m.a.crossColor13786=[...(Array.isArray(x.m.a.crossColor13786)?x.m.a.crossColor13786.filter(v=>v.signature===x.signature&&v.other!==x.other):[]),record].slice(-2);
+  colorSections+=sections.length;colorPlanned+=x.sections.length;colorMeasured+=count;layerSections+=layers.length;alternatives+=+(!!crossColorAlternative13787(x.m.rival,record,x.range.end));
+ }
+ return {sections:colorSections,planned:colorPlanned,measured:colorMeasured,layers:layerSections,alternatives};
+}
 // 13784: direct bright cap observation in actual screen coordinates.
 // Independent of a speed map; no guessed arrival, lane continuation, or
 // playable candidate. Detect only a moving bright horizontal component.
@@ -7796,7 +7823,7 @@ function nearCapReviewText13784(q,edge){
 }
 
 function crossReport13782(r){
- return !r?'':r.status==='measured'?' 変速交差の端点 '+r.checked+'候補・実フレーム '+r.measured+'/'+r.requested+'枚'+(r.withheld?'・時計根拠不足 '+r.withheld+'組保留':'')+(r.nearCap13784?.requested?'／周辺の直接映像 '+r.nearCap13784.measured+'/'+r.nearCap13784.requested+'枚・同色キャップ '+r.nearCap13784.candidates+'候補（接続未確定）':'')+(r.color13786?.planned?'／同色明暗分離 '+r.color13786.sections+'/'+r.color13786.measured+'地点（計画'+r.color13786.planned+'・接続は未推定）':'')+'。':r.status==='no-targets'&&r.withheld?' 変速交差 '+r.withheld+'組は時計根拠不足のため端点検査保留。':'';
+ return !r?'':r.status==='measured'?' 変速交差の端点 '+r.checked+'候補・実フレーム '+r.measured+'/'+r.requested+'枚'+(r.withheld?'・時計根拠不足 '+r.withheld+'組保留':'')+(r.nearCap13784?.requested?'／周辺の直接映像 '+r.nearCap13784.measured+'/'+r.nearCap13784.requested+'枚・同色キャップ '+r.nearCap13784.candidates+'候補（接続未確定）':'')+(r.color13786?.planned?'／同色明暗分離 '+r.color13786.sections+'/'+r.color13786.measured+'地点（計画'+r.color13786.planned+'）・可視断面 '+r.color13786.layers+'地点・形状代替 '+r.color13786.alternatives+'候補（未採用・接続は未推定）':'')+'。':r.status==='no-targets'&&r.withheld?' 変速交差 '+r.withheld+'組は時計根拠不足のため端点検査保留。':'';
 }
 function crossingPriority13781(m,evidence,excess){
  return !!m?.selected&&Array.isArray(evidence?.outer)&&evidence.outer.length===2&&evidence.outer.every(x=>x?.status==='cap')&&Array.isArray(excess)&&excess.some(g=>g.kind==='excess'&&Number.isFinite(g.from)&&Number.isFinite(g.to)&&g.from<=m.from&&g.to>=m.to);
@@ -8687,7 +8714,7 @@ function finishFixedBandAudit13737(audit,existing,stats){
 }
 function reportFixedBandAudit13737(stats){
  const s=stats.guideSweep13737;if(!s)return '';
- return s.error?'ガイド帯の同時検査を完了できませんでした（詳細検査を利用してください）。':'ガイド帯・ロングの追加検査：'+s.frames+'フレーム、判定外の帯候補 '+s.candidates+'件。端点キャップの観測は候補欄に表示。種類の確認が必要です。短い色演出候補 '+(s.railEffects13771?.length??0)+'件（判定ノーツへの自動変換なし、コンボ検査欄に表示）。発光と重なる短ロングの初期確認対象 '+(s.railFlashGuard13772?.withheld??0)+'件、証拠不足の警告 '+(s.railFlashGuard13772?.review??0)+'件。'+(s.limited?' 観測上限あり。':'')+(stats.crossCaps13777?.status==='measured'?' 交差端点精密検査 '+stats.crossCaps13777.checked+'組・実フレーム '+stats.crossCaps13777.measured+'/'+stats.crossCaps13777.requested+'枚'+(stats.crossCaps13777.limited?'（上限・残り未確認）':'')+'。':stats.crossCaps13777?.status==='unavailable'?' 交差端点の追加検査は未完了。':'');
+ return s.error?'ガイド帯の同時検査を完了できませんでした（詳細検査を利用してください）。':'ガイド帯・ロングの追加検査：'+s.frames+'フレーム、判定外の帯候補 '+s.candidates+'件。端点キャップの観測は候補欄に表示。種類の確認が必要です。短い色演出候補 '+(s.railEffects13771?.length??0)+'件（判定ノーツへの自動変換なし、コンボ検査欄に表示）。発光と重なる短ロングの初期確認対象 '+(s.railFlashGuard13772?.withheld??0)+'件、証拠不足の警告 '+(s.railFlashGuard13772?.review??0)+'件。'+(s.limited?' 観測上限あり。':'')+(stats.crossCaps13777?.status==='measured'?' 交差端点精密検査 '+stats.crossCaps13777.checked+'組・実フレーム '+stats.crossCaps13777.measured+'/'+stats.crossCaps13777.requested+'枚'+(stats.crossCaps13777.limited?'（上限・残り未確認）':'')+(stats.crossCaps13777.color13786?.planned?'／同色明暗分離 '+stats.crossCaps13777.color13786.sections+'地点・可視断面 '+stats.crossCaps13777.color13786.layers+'地点・形状代替 '+stats.crossCaps13777.color13786.alternatives+'候補（未採用）':'')+'。':stats.crossCaps13777?.status==='unavailable'?' 交差端点の追加検査は未完了。':'');
 }
 
 function createGuideSweep316(W,H,bg,start,end,k=3.519,geometry={}){
