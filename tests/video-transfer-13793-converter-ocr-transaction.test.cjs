@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_SOURCE||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function createComboTimeline13765('),b=html.indexOf('\n// Conservative maximum count',a),p=html.indexOf('// 13793: OCR coverage'),q=html.indexOf('\nfunction comboScope13765',p);assert(a>=0&&b>a&&p>=0&&q>p);
+const mock=`
+let file={},revision=1,cancelled=false,sourceClock266={},sourceClockFile266=file,canvas={width:576,height:400},owner={file,roi:[.7,.31,.24,.11],templates:[],smallTemplates:[],data:null},reads=0,shown=0;
+const inputs={'rights':{checked:true},'comboThreshold13765':{value:'150'},'comboDark13765':{checked:false},'comboConfidence13766':{value:'.81'},'comboGap13766':{value:'.10'}};
+let mode='auto',confirmed=true;
+const $=id=>inputs[id],num=id=>id==='scanStart'?0:2,comboOwner13765=()=>owner,comboMode13766=()=>mode,comboConfirmed13766=()=>confirmed,comboSettings13765=()=>({gap:.1,confidence:.81}),comboShow13765=()=>shown++,comboReadFrame13765=(o,p)=>{reads++;return p;};
+`;
+const api=new Function(mock+html.slice(a,b)+'\n'+html.slice(p,q)+';return {policy:comboCoveragePolicy13793,key:comboTimeKey13793,remember:comboRememberCoverage13793,begin:beginComboConvert13793,auto:beginComboAuto13765,owner,clock:sourceClock266,inputs,getReads:()=>reads,stop:()=>{cancelled=true;},reset:()=>{cancelled=false;},setMode:x=>mode=x,setConfirmed:x=>confirmed=x};')();
+const plan=Array.from({length:12},(_,i)=>({time:1+i/60,index:i})),range=[1,1.2],{policy,key,remember,begin,owner,clock}=api;
+assert.equal(policy(owner,clock,null,range),'no-clock');assert.equal(policy(owner,clock,plan,range),'read');
+let run=begin(plan,range);assert.equal(run.mode,'read');for(let i=0;i<12;i++)run.push(i,{value:i<6?20:21,confidence:.99},true);
+run.push(11,{value:999,confidence:.99},true);
+let r=run.finish();assert.equal(r.committed,true);assert.equal(r.frames,12);assert.equal(r.exact,12);assert.equal(owner.data.events.length,1);assert.equal(owner.data.events[0].delta,1);assert.equal(owner.data.events[0].to,plan[6].time);assert.equal(api.getReads(),12);
+let prior=owner.data;run=begin(plan,range);assert.equal(run.mode,'reuse-exact');run.push(0,{value:9,confidence:.99},true);assert.equal(run.finish().committed,false);assert.equal(owner.data,prior);assert.equal(api.getReads(),12);
+assert.equal(policy(owner,clock,plan.slice(2,7),[1.03,1.11]),'reuse-exact');assert.equal(policy(owner,clock,[{time:1.01}], [1.01,1.02]),'preserve-broader');
+assert.equal(policy(owner,{},plan,range),'preserve-existing');
+owner.coverage13793.exact.clear();assert.equal(policy(owner,clock,plan,range),'read');
+run=begin(plan,range);run.push(0,{value:3,confidence:.99},true);api.stop();assert.equal(run.finish().committed,false);assert.equal(owner.data,prior);api.reset();
+run=begin(plan,range);run.push(0,{value:3,confidence:.99},true);api.inputs.comboThreshold13765.value='160';assert.equal(run.finish().committed,false);assert.equal(owner.data,prior);api.inputs.comboThreshold13765.value='150';
+api.setMode('manual');assert.equal(begin(plan,range),null);api.setMode('auto');api.setConfirmed(false);assert.equal(begin(plan,range),null);api.setConfirmed(true);
+run=begin(plan,range);run.push(0,null,false);run.push(1,{value:5,confidence:.99},true);run.push(2,{value:5,confidence:.99},true);r=run.finish();assert.equal(r.frames,3);assert.equal(r.exact,2);assert.equal(owner.data.unknown,1);assert.equal(owner.coverage13793.exact.has(key(plan[0].time)),false);
+assert(html.includes('comboConvert13793?.push(i,pixels,good&&!!job'));assert(html.includes('rows=nextRows13782;variableConversion320=nextConversion13782;const comboMeta13793=comboConvert13793?.finish()'));
+console.log('27 converter OCR transaction, reuse, cancellation and exact-PTS guards PASS');
