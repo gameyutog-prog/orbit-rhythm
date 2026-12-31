@@ -2,6 +2,13 @@
 
 Updated 2026-12-30 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `preview/chart-video-transfer-rhyvia-v1300.html`.
 
+## 2026-12-31 JST — Codex development 1.3.8.82
+- Base .81 blob 4aabebe1d629f836dff623daf956b53ffb62d221. Source commit eba75d32f158f9e93c698aafaea9c5e0cae1d5ae / blob 4b8b0b51793100d4a75960750bee025af140f49d, test commit 996d7d4b02f8925d4511db2d09be36d38cd22ffe.
+- Unfold accumulates exact per-time-bin 4-bit color presence from actual accepted hits, on both raw and Worker paths. Positive-threshold connected region/chord-link/white scans skip rows whose relevant color cannot occur; green/gold/white recovery similarly skips rows with no relevant evidence or too little coverage. No frame skipping, note thresholds changed, or automatic repair introduced. Optional source-stage timing added to existing measured log (unfold and legacy tracker).
+- Independent actual .81 comparison: complete result objects equal on empty, sparse, dense, crossing and 95-s numeric evidence; raw/Worker arrays and per-row flags equal; 180-s sparse accumulation benchmark identical 143 candidates/regions: old 518/810/731 ms vs new 95/105/178 ms, medians 731→105 ms (~86% reduction in finish stage, not entire conversion). Numeric-only synthetic fixture; no real recording/CPU percent/GPU/accuracy claim. Timing variability and sparse workload dependence must be considered.
+- Final regression 120 files: 115 pass, five same pre-existing failures (13766,13773,13775,13790,13797), no new failures. New tests 3/3; preceding 7 and OCR staging tests also pass. All executable scripts parsed. Historical failures include outdated exact string guards and missing test harness dependencies, plus timeline semantics mismatch; do not claim resolved. No changes to password stable/game/saves.
+- Next: production user-owned recording, compare reported decode/read/ordered commit/finish and wall time across builds, including dense charts. Continue reducing actual bottlenecks, not artificially burning CPU.
+
 ## 2026-12-31 JST — Codex development 1.3.8.81
 - Source commit c95ab4f4d979f32107478584bf76033a0e653a2f, blob 4aabebe1d629f836dff623daf956b53ffb62d221; tests commit 21339ffca1efc4bf85a098a9f00a62a56e3af7bf. Base .80 blob 2be8d26357290fd053183826dc50ca5c3c19db0d. Private/game/saves unchanged.
 - Optimize independent blind color cap scan: impossible dark pixel rejection before difference, empty row fast path only when no active run. Keep all existing thresholds and widths. Worker lane hit-row flag skips empty accumulation only, while counting total and seam evidence identically. Optional unchecked blind cap Worker fusion; fallback to direct scan for missing/invalid evidence. Ordered begin/commit timing in performance display.
