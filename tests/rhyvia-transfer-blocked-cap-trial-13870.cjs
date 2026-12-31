@@ -1,0 +1,11 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function blockedCapTrialPlan13870'),b=html.indexOf('function blockedTrialAdd13870',a);assert(a>=0&&b>a);
+const {blockedCapTrialPlan13870}=new Function(html.slice(a,b)+';return {blockedCapTrialPlan13870};')();
+const r={palette:'white',actual:3.45104,x:5,w:2,frames:22},e={kind:'white',lane:5,w:2,frames:8,depthEnd:.67,last:3.4333,after:3.45},raw={frames:40,out:[e],occluded:[]};
+const p=blockedCapTrialPlan13870(r,raw);assert.equal(p.time,3.451);assert.equal(p.type,'unknown');assert.equal(p.selected,false);assert(p.blockedTrial13870.ownerConfirmationRequired&&p.blockedTrial13870.notGroundTruth&&!p.blockedTrial13870.automaticCorrection);
+const hidden={...e,noConnection:true,first:{frames:5},second:{frames:2,depthEnd:.67,last:3.4333},lineWitness13868:{actualSourceFrame:true,notHitTime:true,time:3.45}};assert(blockedCapTrialPlan13870(r,{...raw,out:[],occluded:[hidden]}).blockedTrial13870.occluded);
+for(const m of [{kind:'pink'},{lane:4},{w:3},{frames:3},{depthEnd:.60},{last:3.3,after:3.35},{last:3.40,after:3.49}])assert.equal(blockedCapTrialPlan13870(r,{...raw,out:[{...e,...m}]}),null);
+for(const m of [{noConnection:false},{first:{frames:2}},{second:{frames:1,depthEnd:.67,last:3.4333}},{lineWitness13868:null},{lineWitness13868:{...hidden.lineWitness13868,time:3.50}},{lineWitness13868:{...hidden.lineWitness13868,notHitTime:false}}])assert.equal(blockedCapTrialPlan13870(r,{...raw,out:[],occluded:[{...hidden,...m}]}),null);
+assert(!blockedCapTrialPlan13870(r,{...raw,out:[e,e]}));assert(!blockedCapTrialPlan13870(r,{...raw,occluded:[hidden]}));assert(!blockedCapTrialPlan13870(r,{...raw,frames:7}));assert(!blockedCapTrialPlan13870(r,{...raw,out:[],occluded:[],regions:[e]}));
+console.log('Independent actual moving-cap agreement plus known clock gives OFF unknown candidate only; unsupported, ambiguous, occluded-without-witness, stationary rejected PASS');
