@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const html=fs.readFileSync(process.env.SOURCE_HTML ?? new URL('./chart-video-transfer-rhyvia-v1300.html',import.meta.url),'utf8');
+const begin=html.indexOf('/*CPU_HIGH_LOAD_POLICY_14300_BEGIN*/'),end=html.indexOf('/*CPU_HIGH_LOAD_POLICY_14300_END*/');
+assert.ok(begin>=0&&end>begin,'CPU high load policy exists');
+const budgetBlock=html.slice(begin+'/*CPU_HIGH_LOAD_POLICY_14300_BEGIN*/'.length,end);
+const parallelBudget=vm.runInNewContext(budgetBlock+'\nparallelBudget13735');
+const evalFunction=(name,endMarker,stubs={})=>{const start=html.indexOf('function '+name);assert.ok(start>=0,name+' exists');const endAt=html.indexOf(endMarker,start);assert.ok(endAt>start,name+' end marker exists');return vm.runInNewContext(html.slice(start,endAt)+'\n'+name,{...stubs,document:{getElementById:id=>({value:({parallelMode13735:'serial',decodeMode13741:'auto',gpuMode13738:'gpu'})[id]})}});};
+test('max profile uses all logical cores up to its worker cap',()=>{const p=parallelBudget(640,360,4,'max',8);assert.equal(p.workers,4);assert.equal(p.slots,4);});
+test('two-core max profile no longer leaves a core idle',()=>{const p=parallelBudget(640,360,2,'max',8);assert.equal(p.workers,2);assert.equal(p.slots,2);});
+test('automatic profile remains responsive and serial remains single-slot',()=>{const a=parallelBudget(640,360,8,'auto',8),s=parallelBudget(1920,1080,16,'serial',8);assert.equal(a.workers,6);assert.equal(a.slots,4);assert.equal(s.workers,1);assert.equal(s.slots,1);});
+test('high-resolution maximum still respects frame-memory budget',()=>{const p=parallelBudget(1920,1080,32,'max',4),bytes=1920*1080*4;assert.ok(p.workers*bytes*4<=p.limit);assert.ok(p.slots*bytes*5<=p.limit);assert.equal(p.workers,2);assert.equal(p.slots,2);});
+test('automatic generation forces maximum parallelism and CPU classification',()=>{const workflow=()=>true,scan=evalFunction('scanMode13735','// Optional, strictly verified WebGPU classification only.',{workflowAutoMode513:workflow}),gpu=evalFunction('gpuMode13738','function gpuProbeText13738',{workflowAutoMode513:workflow}),decode=evalFunction('selectedDecodeMode13741','function streamDecodeEnabled13741',{workflowAutoMode513:workflow});assert.equal(scan(),'max');assert.equal(gpu(),'cpu');assert.equal(decode(),'webcodec-software');});
+test('manual mode keeps the user selected compatibility/GPU controls',()=>{const workflow=()=>false,scan=evalFunction('scanMode13735','// Optional, strictly verified WebGPU classification only.',{workflowAutoMode513:workflow}),gpu=evalFunction('gpuMode13738','function gpuProbeText13738',{workflowAutoMode513:workflow}),decode=evalFunction('selectedDecodeMode13741','function streamDecodeEnabled13741',{workflowAutoMode513:workflow});assert.equal(scan(),'serial');assert.equal(gpu(),'gpu');assert.equal(decode(),'auto');});
+test('UI explains CPU-only auto and verified fallback',()=>{assert.ok(html.includes('おまかせ作成ではCPU分類・最大並列を使い'));assert.ok(html.includes('ソフトウェア映像デコードを優先します'));});
