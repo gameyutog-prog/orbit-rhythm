@@ -396,3 +396,13 @@ Public transfer converter only. Tests use original silent synthetic recordings; 
 ### Current outcome
 
 The source audit and a targeted safety/telemetry change are complete. Converter source commit 46f9b2794a51c9d3e40080a749cfb90309cc6a47 adds a cancellable 20-second per-frame acquisition watchdog, stage wait progress, and aggregate/max/count metrics. Node regression tests: 6/6 passed; extracted inline JavaScript syntax check passed. Test source: preview/transfer-stage-watchdog.test.mjs (commit 354d42bc06fabfac7b255f8523886e71448d3b2d). Main source commit 3d1563fa9175f10d479dee553e6c204152d1023f advances the dev page to 1.3.29.4 and points to converter 1.3.10.4. This is not a measured throughput optimization: no user MP4 was supplied, so exact output parity and end-to-end speed remain unverified. A direct browser reload after the source commits showed Ver. 1.3.29.4 and the embedded Transfer Studio 1.3.10.4 page, so the public development Pages rollout is confirmed. GitHub Actions has no associated push workflow run. The password-protected deployment was not changed. The password-protected deployment was not changed.
+
+
+## 2027-01-01 CPU優先の自動生成プロファイル
+
+- Converterを1.3.10.5、埋め込み本編を1.3.29.5へ更新。公開開発ページの `?build=1.3.29.5#studio` で本編表示と埋め込み `build=1.3.10.5` を確認した。
+- 自動生成ワークフローではGPU分類指定をCPUへ固定し、最大並列モードを明示選択。メモリ予算内で論理コア数（上限12）まで解析workerを開き、動画decoder枠も最大12まで使う。既存のメモリ安全制約は維持するため、高解像度動画では実際の枠数が少なくなる。
+- 自動生成時はWebCodecsのソフトウェア優先デコードを選ぶ。ブラウザ/codecが対応しない場合や照合が崩れた場合は既存の安全なfallbackを使う。手動解析では既存のCPU/GPU・デコード・並列設定を維持。
+- 回帰テスト `preview/transfer-cpu-high-load.test.mjs` 7件を追加。watchdog既存6件と合わせNodeで13/13成功。論理コア全使用、12上限、2コア端末、1080pメモリ上限、自動生成のCPU/ソフトウェア方針、手動設定不変を確認。変換器inline JSの `node --check` も成功。
+- これはCPUを使える範囲を広げる制御であり、CPU使用率99%や必ず速くなることを保証しない。ストレージ読込、動画デコーダー、メモリ帯域、解析キュー待ち等が先に詰まるとCPU使用率は低いままになりうる。ソフトウェアデコードが一部動画で遅くなる可能性もある。
+- 代表的な利用者動画でのE2E所要時間・検出一致・長時間安定性は未測定。公開版へ適用したが、速度改善の実測完了とは記録しない。パス付き版は変更していない。
