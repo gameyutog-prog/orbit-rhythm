@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
 const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
-const {relativeCapEvidence13812,extraGuideTargets13812,guideFingerprint316}=new Function(range('function relativeCapEvidence13812','\nfunction observeGuideEndpoint317')+range('function extraGuideTargets13812','\nasync function refineCrossingCaps13777')+range('function guideFingerprint316','\nfunction guideTargets316')+';return {relativeCapEvidence13812,extraGuideTargets13812,guideFingerprint316};')();
+const {relativeCapEvidence13812,extraGuideTargets13812,guideFingerprint316}=new Function(range('function disjointBandLanes13825','\nfunction ')+range('function pairedGuideExtra13825','\nfunction pairNumericGuideAdvice13825')+range('function relativeCapEvidence13812','\nfunction observeGuideEndpoint317')+range('function extraGuideTargets13812','\nasync function refineCrossingCaps13777')+range('function guideShape316','\nfunction guideTargets316')+';return {relativeCapEvidence13812,extraGuideTargets13812,guideFingerprint316};')();
 const sample=(l,ratio,bright=0)=>({luma:l,bright,coverage:1,total:40,lumaValues:Array.from({length:Math.round(40*ratio)},()=>l)});
 assert.deepEqual(relativeCapEvidence13812({luma:134},[sample(134,0)]),{cap:false,noCap:true});
 assert.deepEqual(relativeCapEvidence13812({luma:134},[sample(187,.9,.02)]),{cap:true,noCap:false});
