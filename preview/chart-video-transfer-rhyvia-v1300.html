@@ -11798,11 +11798,12 @@ let localAuto13763=null;
 // of 10 corresponds to coefficient 3.519; a note's real hit time never changes.
 // Partial/island clocks are bounded: no guessed speed is drawn in gaps.
 const LOCAL_BASE_SPEED13887=3.519,LOCAL_LEAD13887=2.71/LOCAL_BASE_SPEED13887;
-function localPreviewMotion13887(conversion,source,zero,duration,list){
+function localPreviewMotion13887(conversion,source,zero,duration,list,allowFixedFallback=false){
  if(!Array.isArray(list)||!Number.isFinite(zero)||!Number.isFinite(duration)||duration<=0)throw Error('プレビュー範囲が不正です。');
  const bound=list.filter(q=>q?.variableSource320);
  if(!bound.length)return null;
- if(!conversion||conversion.file!==source||conversion.zero322!==zero||conversion.duration322!==duration||!conversion.token322||bound.some(q=>q.variableSource320.token322!==conversion.token322))return {zones:[],duration,partial:true,label:'変速時計が現在の候補と一致しません（参考速度で表示）'};
+ const fixedFallback13892=label=>allowFixedFallback?{zones:[],duration,partial:true,fixedFallback13892:true,label:'変速は未確認。一定速度の参考表示でノーツを確認できます（'+label+'）'}:{zones:[],duration,partial:true,label};
+ if(!conversion||conversion.file!==source||conversion.zero322!==zero||conversion.duration322!==duration||!conversion.token322||bound.some(q=>q.variableSource320.token322!==conversion.token322))return fixedFallback13892('変速時計が現在の候補と一致しません');
  const maps=conversion.map?[conversion.map]:(conversion.islands324??[]).map(q=>q.map),zones=[];
  const normal=conversion.normalConfirmed323===true&&Number.isFinite(conversion.normalK323)&&conversion.normalK323>0?conversion.normalK323:LOCAL_BASE_SPEED13887;
  // A declared original profile is already relative to the owner's normal
@@ -11829,8 +11830,10 @@ function localPreviewMotion13887(conversion,source,zero,duration,list){
   zones.push({start:start-zero,end:end-zero,distance,rate,horizon});
  }
  zones.sort((a,b)=>a.start-b.start);
- if(zones.some((q,i)=>i&&q.start<zones[i-1].end-1e-6))return {zones:[],duration,partial:true,label:'変速の独立区間が重複しています（参考速度で表示）'};
+ if(zones.some((q,i)=>i&&q.start<zones[i-1].end-1e-6))return fixedFallback13892('独立区間が重複');
+ if(!zones.length&&allowFixedFallback)return fixedFallback13892('使える変速区間がありません');
  const partial=conversion.partial===true||zones.length!==1||zones[0].start>.001||zones[0].end<duration-.002;
+ if(allowFixedFallback&&partial)return fixedFallback13892('全曲の変速時計がそろっていません');
  return {zones,duration,partial,label:!zones.length?'変速の観測時計がありません（参考速度で表示）':partial?'確認済み区間は変速、未観測区間は参考速度で表示':declared?'本人指定の変速を再現':conversion.normalConfirmed323?'確認した通常速度で変速を再現':'速度10基準の観測変速を再現'};
 }
 function localZone13887(motion,t){if(!motion)return null;let l=0,h=motion.zones.length;while(l<h){const m=(l+h)>>1;if(motion.zones[m].start<=t+1e-7)l=m+1;else h=m;}const q=motion.zones[l-1];return q&&t<=q.end+1e-7?q:null;}
@@ -11880,7 +11883,7 @@ function localAutoFrame13763(ctx,notes,t,motion=null,guides=[],indices=null){
  ctx.strokeStyle='#34435b';ctx.lineWidth=1;
  for(let i=0;i<=12;i++){ctx.beginPath();ctx.moveTo(laneX(i,0),top);ctx.lineTo(laneX(i,1),hit);ctx.stroke();}
  ctx.fillStyle='#f4f8ff';ctx.fillRect(0,hit,W,3);
- if(motion&&!zone){ctx.fillStyle='#edca79';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('変速未観測・参考速度10（候補のみ）',W/2,26);}
+ if(motion&&!zone){ctx.fillStyle='#edca79';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText(motion.fixedFallback13892?'一定速度の参考表示（変速は未確認）':'変速未観測・参考速度10（候補のみ）',W/2,26);}
  const from=t-.14,to=motion?display?.horizon(t):t+lead;if(!Number.isFinite(to))return;
  const ix=indices??{notes:localPreviewIndex13887(notes),guides:localPreviewIndex13887(guides)};
  function ribbon(n,color,alpha,guide){
@@ -11913,7 +11916,8 @@ function startLocalAuto13763(){
   rights();const d=num('duration'),z=num('zero'),source=file,rev=revision;
   if(!source||!Number.isFinite(d)||d<=0||d>3600||!Number.isFinite(z)||z<0||z+d>video.duration+.002)throw Error('録画と曲範囲を確認してください。');
   const a=autoCandidates217(rows,d,z,$('autoReviewed217').checked);
-  const motion=localPreviewMotion13887(variableConversion320,source,z,d,rows)??(variableMode313()?{zones:[],duration:d,partial:true,label:'変速時計未確定（参考速度で候補を表示）'}:null);if(motion)motion.display13891=localDisplayClock13891(motion);let guides=[];try{guides=guidesFromRows316(rows,d,z);}catch(e){logIssue('local-auto-guides',e);}const indices={notes:localPreviewIndex13887(a.notes),guides:localPreviewIndex13887(guides)};
+  const previewFixedFallback13892=document.body?.dataset?.studio617==='auto'&&workflowAutoMode513();
+  const motion=localPreviewMotion13887(variableConversion320,source,z,d,rows,previewFixedFallback13892)??(variableMode313()?{zones:[],duration:d,partial:true,label:'変速時計未確定（参考速度で候補を表示）'}:null);if(motion)motion.display13891=localDisplayClock13891(motion);let guides=[];try{guides=guidesFromRows316(rows,d,z);}catch(e){logIssue('local-auto-guides',e);}const indices={notes:localPreviewIndex13887(a.notes),guides:localPreviewIndex13887(guides)};
   if(!a.notes.length)throw Error('再生可能な候補がありません。再生条件・候補を確認してください。');
   const panel=document.createElement('div');panel.style.cssText='display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;gap:8px;overflow:auto';
   const c=document.createElement('canvas');c.width=480;c.height=640;c.style.cssText='min-height:0;max-height:77%;width:auto;max-width:100%;object-fit:contain;background:#101523';
@@ -11927,7 +11931,7 @@ function startLocalAuto13763(){
   const current=()=>localAuto13763===s&&file===source&&revision===rev&&$('rights').checked&&num('zero')===z&&num('duration')===d;
   const report=message=>{if(current())status('autoStatus217',message);};
   const render=()=>{if(!current()){if(localAuto13763===s)stopLocalAuto13763('元動画または条件が変更されました。');return;}
-   const t=Math.max(0,Math.min(d,media.currentTime-offset));localAutoFrame13763(ctx,a.notes,t,motion,guides,indices);const zone=localZone13887(motion,t),rate=zone?.rate(t),label=t.toFixed(2)+' / '+d.toFixed(2)+' 秒'+(motion?(rate?' ／ 速度 '+rate.multiplier.toFixed(2)+'倍（10換算 '+(10*rate.relative10).toFixed(1)+'）':' ／ 変速未観測・参考速度10'):'');if(clock.textContent!==label)clock.textContent=label;if(document.activeElement!==scrub||!media.paused)scrub.value=String(t);
+   const t=Math.max(0,Math.min(d,media.currentTime-offset));localAutoFrame13763(ctx,a.notes,t,motion,guides,indices);const zone=localZone13887(motion,t),rate=zone?.rate(t),label=t.toFixed(2)+' / '+d.toFixed(2)+' 秒'+(motion?(rate?' ／ 速度 '+rate.multiplier.toFixed(2)+'倍（10換算 '+(10*rate.relative10).toFixed(1)+'）':motion.fixedFallback13892?' ／ 一定速度の参考表示（変速未確認）':' ／ 変速未観測・参考速度10'):'');if(clock.textContent!==label)clock.textContent=label;if(document.activeElement!==scrub||!media.paused)scrub.value=String(t);
    if(t>=d-.001&&!s.done&&s.started){s.done=true;media.pause();report('簡易AUTOが曲の終了位置に到達しました。必要なら保存してください。');}
    s.raf=requestAnimationFrame(render);
   };
