@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+function range(a,b){const i=html.indexOf(a),j=html.indexOf(b,i);if(i<0||j<0)throw Error(a);return html.slice(i,j);}
+const core=process.env.RHYVIA_TEST_CORE?html:[range('function toVirtualRow320','\nif(typeof module'),range('function scoreGapPlan13852','\nfunction scoreGapCurrent13852'),range('function interiorSearchUnchanged13844','\nfunction interiorSearchFrames13844')].join('\n');
+const {scoreGapPlan13852,interiorSearchUnchanged13844}=new Function(core+';return {scoreGapPlan13852,interiorSearchUnchanged13844};')();
+const g={start:2,end:2,count:1},map={start:0,end:7,baseK:3.5,clock:t=>t,inverse:t=>t},list=[{time:1.1,d:0,x:1,w:2,type:'tap',selected:true}];
+let p=scoreGapPlan13852(g,list,map,()=>map,7);assert(p);assert.equal(p.event.kind,'score-image-change');assert.equal(p.event.from,1.94);assert.equal(p.event.to,2.035);assert.equal(p.clones.length,0);const p2=scoreGapPlan13852({...g,count:999},list,map,()=>map,7);assert.deepEqual(p.event,p2.event);assert.equal(p.from,p2.from);assert.equal(p.to,p2.to);assert(interiorSearchUnchanged13844(p,list));assert(!interiorSearchUnchanged13844(p,[...list,{time:2,d:0,x:8,w:2}]));
+assert.equal(scoreGapPlan13852({...g,end:2.2},list,map,()=>map,7),null);assert.equal(scoreGapPlan13852(g,list,{...map,extrapolated:true},()=>map,7),null);assert.equal(scoreGapPlan13852(g,list,{...map,start:1.9},()=>map,7),null);
+const nearby={time:2.03,d:.01,x:1,w:1,type:'tap',selected:true};p=scoreGapPlan13852(g,[nearby],map,()=>map,7);assert(p);assert.equal(p.clones.length,1);nearby.x=9;assert(!interiorSearchUnchanged13844(p,[nearby]));assert.equal(scoreGapPlan13852(g,[nearby],map,()=>({...map}),7),null);
+console.log('Score-image gap planning: no count conversion, bounded time, map coverage, no anchor needed, stale evidence controls PASS');
