@@ -24,7 +24,7 @@ test('worker computes the same object extraction before returning frame results'
  assert.ok(workerSource.includes('multiObjects219.toString()'));
  assert.ok(workerSource.includes('objects=multiObjects219(rows,W,H)'));
  assert.ok(workerSource.includes('objects13764:objects'));
- assert.ok(source.includes('componentObjectsCache13764.set(m.rows,m.objects13764)'));
+ assert.ok(source.includes('rememberComponentObjects13764(m.rows,m.objects13764)'));
  assert.ok(source.includes('objectsFromComponents13764(components,W,H)'));
 });
 
@@ -37,7 +37,7 @@ test('cached worker objects are reused and uncached fallback stays identical',()
  const fallback=context.objectsFromComponents13764(components,W,H);
  assert.equal(JSON.stringify(fallback),JSON.stringify(expected));
  const fromWorker={caps:[{lane:2,width:1}],ribbons:[]};
- context.componentObjectsCache13764.set(components,fromWorker);
+ context.rememberComponentObjects13764(components,fromWorker);
  assert.equal(context.objectsFromComponents13764(components,W,H),fromWorker);
  assert.equal(JSON.stringify(context.objectsFromComponents13764(components,W,H)),JSON.stringify(fromWorker));
 });
