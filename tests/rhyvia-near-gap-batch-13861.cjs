@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function trackVisibleCaps13784'),b=html.indexOf('function numericGapSignature13860',a),c=html.indexOf('function nearGapKey13861',b),d=html.indexOf('function nearGapState13861',c);assert(a>=0&&b>a&&c>b&&d>c);
+const {nearGapBatchPlan13861,nearGapBatchResults13861,nearGapSourceSame13861}=new Function(html.slice(a,b)+'\n'+html.slice(c,d)+';function clockTarget266(clock,t){return {time:t,seek:t,index:clock.times.indexOf(t)}};return {nearGapBatchPlan13861,nearGapBatchResults13861,nearGapSourceSame13861};')();
+const file={},stable=[],proxy=[],data={},clock={times:Array.from({length:420},(_,i)=>i/60)};
+const score=t=>({kind:'score-gap',scoreGap13852:{file,revision:1,start:t,end:t,count:1,stable,proxy}}),numeric=t=>({kind:'combo-gap',numericGap13860:{file,revision:1,start:t,end:t,delta:1,possible:0,signature:'a',data}});
+assert(nearGapSourceSame13861(score(2),score(2)));assert(!nearGapSourceSame13861(score(2),score(3)));assert(!nearGapSourceSame13861(score(2),{kind:'score-gap',scoreGap13852:{...score(2).scoreGap13852,stable:[]}}));assert(!nearGapSourceSame13861(numeric(2),{kind:'combo-gap',numericGap13860:{...numeric(2).numericGap13860,data:{}}}));
+const issues=[score(2),numeric(2.15),score(4.55),score(5.5)],p=nearGapBatchPlan13861(issues,clock,7);assert.equal(p.plans.length,4);assert(p.shared>0);assert.equal(p.total,p.jobs.length+p.shared);assert(p.jobs.every((v,i)=>!i||v.time>p.jobs[i-1].time));
+const frames=new Map(p.jobs.map(j=>[j.index,{time:j.time,caps:j.time>=1.9&&j.time<2?[{kind:'white',lane:8,w:2,y:.40+(j.time-1.9)*3.15}]:[]}]));
+const v=nearGapBatchResults13861(p,frames);assert.equal(v.length,4);assert.equal(v[0].result.out.length,1);assert.equal(v[3].result.out.length,0);assert.equal(v[0].result.autoCorrection,false);
+frames.delete(p.plans[0].plan.jobs[0].index);const partial=nearGapBatchResults13861(p,frames);assert.equal(partial[0].result,null);assert(partial[3].result);
+const hi={times:Array.from({length:120*15},(_,i)=>i/120)},more=nearGapBatchPlan13861([1,3,5,7,9,11].map(score),hi,15);assert(more.jobs.length<=360);assert(more.deferred.length>0);assert.equal(more.skipped.length,0);
+console.log('Frame union, source signature, partial coverage, no change and bounded deferred work PASS');
