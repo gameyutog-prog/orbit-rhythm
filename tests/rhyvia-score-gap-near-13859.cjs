@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function nearVisibleCaps13784('),b=html.indexOf('function scoreGapNearCurrent13859(',a);assert(a>=0&&b>a);
+const {scoreGapNearPlan13859,scoreGapNearAudit13859}=new Function(html.slice(a,b)+';function clockTarget266(clock,t){return {time:t,seek:t,index:clock.times.indexOf(t)}};return {scoreGapNearPlan13859,scoreGapNearAudit13859};')();
+const clock={times:Array.from({length:420},(_,i)=>i/60)},p=scoreGapNearPlan13859({start:2,end:2},clock,7);assert(p);assert.equal(p.jobs.length,40);
+const frames=p.jobs.map(j=>({time:j.time,caps:j.time>=1.90&&j.time<2?[{kind:'white',lane:8,w:2,y:.40+(j.time-1.9)*3.15}]:[]}));
+const result=scoreGapNearAudit13859(p,frames);assert.equal(result.out.length,1);assert.equal(result.out[0].lane,8);assert.equal(result.out[0].after,2);assert.equal(result.out[0].arrivalUnknown,true);assert.equal(result.autoCorrection,false);
+assert.equal(scoreGapNearAudit13859(p,frames.slice(1)),null);
+assert.equal(scoreGapNearAudit13859(p,frames.map((f,i)=>i===5?{...f,time:f.time+.007}:f)),null);
+assert.equal(scoreGapNearAudit13859(p,frames.map(f=>({...f,caps:f.caps.map(q=>({...q,y:.66}))}))).out.length,0);
+assert.equal(scoreGapNearAudit13859(p,frames.map(f=>({...f,caps:[...f.caps,...f.caps]}))).out.length,0);
+assert.equal(scoreGapNearPlan13859({start:2,end:2.2},clock,7),null);assert.equal(scoreGapNearPlan13859({start:2,end:2},{times:clock.times.filter((t,i)=>i%4===0)},7),null);
+console.log('Source-frame approach stays observation only: correct disappearance, no static/duplicate/PTS-gap assertion PASS');
