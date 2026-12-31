@@ -26,6 +26,8 @@ test('worker computes the same object extraction before returning frame results'
  assert.ok(workerSource.includes('objects13764:objects'));
  assert.ok(source.includes('rememberComponentObjects13764(m.rows,m.objects13764)'));
  assert.ok(source.includes('objectsFromComponents13764(components,W,H)'));
+ assert.ok(source.includes('perf.workerObjectFrames13764=(perf.workerObjectFrames13764||0)+1'));
+ assert.ok(source.includes('形状整理Worker'));
 });
 
 test('cached worker objects are reused and uncached fallback stays identical',()=>{
