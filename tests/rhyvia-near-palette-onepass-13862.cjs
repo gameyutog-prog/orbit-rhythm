@@ -12,5 +12,5 @@ const r=sample(576,400,[[[245,248,250],1,2,.48],[[140,245,180],4,2,.49],[[245,22
 for(const k of ['white','green','gold','pink'])assert(r.some(q=>q.kind===k));assert(r.some(q=>q.kind==='white'&&q.lane===3&&q.w===2));assert(r.some(q=>q.kind==='green'&&q.lane===3&&q.w===2));
 let seed=734681;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>24;};
 for(let n=0;n<36;n++){const W=240+n*8,H=160+n*6,f=new Uint8ClampedArray(W*H*4),bg=new Uint8ClampedArray(f.length);for(let i=0;i<f.length;i++){f[i]=rand();bg[i]=rand();}assert.deepEqual(nearVisibleCapsBatch13862(f,bg,W,H),old(f,bg,W,H));}
-assert.deepEqual(nearVisibleCapsBatch13862(new Uint8ClampedArray(4),new Uint8ClampedArray(4),240,160),[]);assert(html.includes('caps:nearVisibleCapsBatch13862(p.pixels,reference,W,H)'));
+assert.deepEqual(nearVisibleCapsBatch13862(new Uint8ClampedArray(4),new Uint8ClampedArray(4),240,160),[]);assert(/caps:nearVisibleCapsBatch13862\(p\.pixels,reference,W,H(?:,cover)?\)/.test(html));
 console.log('All palette overlaps, order and random masks exactly match previous four scans; visible shapes',count);
