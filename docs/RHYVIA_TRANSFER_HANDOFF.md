@@ -2,6 +2,12 @@
 
 Updated 2026-12-30 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `preview/chart-video-transfer-rhyvia-v1300.html`.
 
+## 2026-12-31 JST — Codex development 1.3.8.81
+- Source commit c95ab4f4d979f32107478584bf76033a0e653a2f, blob 4aabebe1d629f836dff623daf956b53ffb62d221; tests commit 21339ffca1efc4bf85a098a9f00a62a56e3af7bf. Base .80 blob 2be8d26357290fd053183826dc50ca5c3c19db0d. Private/game/saves unchanged.
+- Optimize independent blind color cap scan: impossible dark pixel rejection before difference, empty row fast path only when no active run. Keep all existing thresholds and widths. Worker lane hit-row flag skips empty accumulation only, while counting total and seam evidence identically. Optional unchecked blind cap Worker fusion; fallback to direct scan for missing/invalid evidence. Ordered begin/commit timing in performance display.
+- New regression 7/7, 119 historical+new files run: 114 passed, five failed on BOTH baseline and candidate (13766,13773,13775,13790,13797). Existing failures unresolved. Executable scripts syntax and embedded JSON checked. Numeric 660-frame scanner runs: old 178/143/159 ms, new 235/63/103 ms (median 159→103, about 35%); all 1323 caps per run. Independent initial runs also faster median. Actual 4-worker 120-frame synthetic test: legacy 1060/235 ms, normal 367/341 ms, fused 994/375 ms; exact output equality but noisy performance, so experimental fusion OFF by default. No full-recording end-to-end or Windows CPU/GPU utilization verification. No new protected content.
+- Next: use authorized real recording on user's Windows and compare reported begin/commit, worker wait, decode, end-to-end wall time, and actual output hash; resolve preexisting five tests independently. Never force CPU burn merely to raise utilization.
+
 ## Latest verified 2026-12-31 11:54 JST
 - **Development-only Transfer Studio 1.3.8.77:** https://gameyutog-prog.github.io/orbit-rhythm/preview/chart-video-transfer-rhyvia-v1300.html?build=c1dd47d5ed09dc61d44d0fea53d201bfda7b1052 (actual browser verified). Source commit `910c823d1dd19a49e947c7ab8f9e13e1dc9cc1e4`; blob `e8bdc76422c585f1832183798a844551a07447e8`. See chronological notes below. Main/stable/private/saves unchanged. This is not complete end-to-end chart accuracy.
 
