@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function nearMotionConsensus13867'),b=html.indexOf('function scoreGapNearPlan13859',a);assert(a>=0&&b>a);
+const {nearMotionConsensus13867}=new Function(html.slice(a,b)+';return {nearMotionConsensus13867};')();
+const mk=(lane,w,k,from=1,to=1.16,supported=true)=>({kind:'white',lane,w,arrivalUnknown:true,motion:{segments:[{from,to,k,frames:8,supported,notClock:true}]}});
+let r=nearMotionConsensus13867([mk(1,2,4.75),mk(8,2,4.76,1.04,1.2)]);assert.equal(r.length,1);assert.equal(r[0].from,1.04);assert.equal(r[0].to,1.16);assert(r[0].notClock&&r[0].notGroundTruth);assert(!Object.hasOwn(r[0],'arrival'));
+assert.equal(nearMotionConsensus13867([mk(1,2,4.75)]).length,0);
+assert.equal(nearMotionConsensus13867([mk(1,2,4.75),mk(3,2,4.76)]).length,0);
+assert.equal(nearMotionConsensus13867([mk(1,2,4.75),mk(8,2,3.5)]).length,0);
+assert.equal(nearMotionConsensus13867([mk(1,2,4.75),mk(8,2,4.76,1.11,1.2)]).length,0);
+assert.equal(nearMotionConsensus13867([mk(1,2,4.75),mk(8,2,4.76,1,1.2,false)]).length,0);
+console.log('Spatially distinct shapes with simultaneous observed rates; no inferred clock; adjacent/divergent/short/lone excluded PASS');
