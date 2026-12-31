@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; frame-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>RHYVIA | Transfer Studio 1.3.10.2（公開版・ローカル変換）</title>
+<title>RHYVIA | Transfer Studio 1.3.10.3（公開版・ローカル変換）</title>
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark;--bg:#121226;--surface:#1e1c35;--mint:#71ffdf;--pink:#ff8bc6;--yellow:#ffe461;--muted:#b9b5d1;--line:#494361}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#2b1c53,var(--bg) 55%);color:#f8f6ff;margin:0;padding:0 16px 44px}main{max-width:1050px;margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}a{color:var(--mint)}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:.5em 0}h2{font-size:20px;color:var(--mint);margin:0 0 14px}p{line-height:1.6;margin:8px 0}.badge{display:inline-block;background:#6842b4;border:1px solid #b59efb;padding:6px 10px;border-radius:16px;font-size:12px}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}button,input,select{background:#302b49;color:#fff;border:1px solid #81749b;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer;min-height:42px}button.primary{background:var(--mint);color:#101330;font-weight:800;border:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}label{display:flex;flex-direction:column;gap:5px;color:#d5cfeb;font-size:13px}input[type=checkbox]{width:19px;height:19px}input[type=number]{width:100%;min-width:80px}input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.row label{flex:1;min-width:120px}.small{font-size:12px;color:var(--muted)}.status{padding:12px;background:#101022;border:1px solid #3a345e;border-radius:10px;white-space:pre-wrap;line-height:1.6}.warn{color:var(--yellow)}canvas{width:100%;display:block;background:#090a16;touch-action:manipulation;max-height:70vh;object-fit:contain;border-radius:12px;cursor:crosshair}.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.cal-grid button{width:100%}.sample{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #565071}.tablewrap{max-height:420px;overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%}th{position:sticky;top:0;background:#272345;color:var(--mint)}td,th{border-bottom:1px solid #4a4266;padding:5px;text-align:left}td input,td select{width:83px;padding:5px}td select{width:125px}td button{font-size:12px;padding:5px;min-height:34px}td input[type=checkbox]{width:18px}.reviewed{background:#183c38}.row .toggle{flex:none;display:flex;flex-direction:row;align-items:center;min-width:0}progress{width:100%;accent-color:var(--mint)}@media(max-width:600px){body{padding:0 10px 24px}section{padding:12px}.row label{min-width:105px}header{align-items:start}h1{font-size:26px}}
 textarea{width:100%;resize:vertical;border-radius:8px;background:#19172d;color:#fff;border:1px solid #71698f;padding:10px;font:inherit}.diagChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:12px 0}.diagGroup{border:1px solid #4b4566;padding:10px;border-radius:10px;background:#161529}.diagGroup h3{font-size:14px;margin:0 0 6px;color:var(--mint)}.diagLine{font-size:13px;line-height:1.45;margin:5px 0;display:flex;align-items:start;gap:6px}.diagTag{min-width:48px;text-align:center;font-size:11px;padding:3px;border-radius:5px}.diag-pass{background:#265c4b;color:#b2ffe8}.diag-warn{background:#684f1f;color:#ffe9a0}.diag-fail{background:#722d43;color:#ffccd6}.diag-unknown{background:#38354f;color:#ded8f2}.auto217{overflow:hidden}.auto217 iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid #554d82;border-radius:12px;background:#090b20;margin-top:12px;max-height:80vh;min-height:300px}.auto217 .row{margin:10px 0}.auto217 input[type=range]{accent-color:var(--mint)}.auto217 .autoStats{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--mint)}.auto217 .autoStats span{padding:5px 9px;background:#12132e;border-radius:8px}#autoPlayerDialog372{padding:12px;width:min(96vw,1200px);height:min(94dvh,960px);max-width:96vw;max-height:96vh;border:1px solid #766bb0;border-radius:16px;background:#111229;color:#f3f4ff;overflow:hidden;box-sizing:border-box}
@@ -1137,10 +1137,10 @@ html[data-rhyvia-studio-theme=universal] body main > :not(dialog) *::after{
  }
 }
 </style>
-<script id="rhCanonical1328">(()=>{try{const q=new URLSearchParams(location.search);if(window.top===window&&q.get("standalone")!=="1")location.replace("./rhyvia-cyber-v1300.html?build=1.3.29.2#studio")}catch{}})();</script>
+<script id="rhCanonical1328">(()=>{try{const q=new URLSearchParams(location.search);if(window.top===window&&q.get("standalone")!=="1")location.replace("./rhyvia-cyber-v1300.html?build=1.3.29.3#studio")}catch{}})();</script>
 <script id="rhyviaStudioThemeInit673">(()=>{try{const value=localStorage.getItem('orbit.main-bridge-trial412:orbit.uiTheme.v1');if(value==='white'||value==='universal')document.documentElement.dataset.rhyviaStudioTheme=value;}catch{}})();</script>
 <body data-studio617="choose" data-public-transfer="true"><main>
-<header><a href="./rhyvia-cyber-v1300.html?build=1.3.29.2#studio" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.10.2 コンボ連動・高速化</span></header><details id="rhStudioEngineInfo1328" open><summary>解析エンジンの詳細・高速化設定</summary><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">通常変換：コンボと独立した映像根拠の両方が一致した候補だけ自動調整・取り消し対応。変速の時間窓検索を高速化。最大並列時の適応精密も読取を分担（設定で従来方式に戻せます）。未観測・曖昧な箇所は要確認。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p></details>
+<header><a href="./rhyvia-cyber-v1300.html?build=1.3.29.3#studio" class="home493">‹ RHYVIA 本編メニュー</a><span class="badge">STUDIO · 1.3.10.3 コンボ連動・高速化</span></header><details id="rhStudioEngineInfo1328" open><summary>解析エンジンの詳細・高速化設定</summary><p role="status" style="margin:8px 0;padding:10px;border:1px solid #a58c42;border-radius:10px;color:#ffe3a6">通常変換：コンボと独立した映像根拠の両方が一致した候補だけ自動調整・取り消し対応。変速の時間窓検索を高速化。最大並列時の適応精密も読取を分担（設定で従来方式に戻せます）。未観測・曖昧な箇所は要確認。<label class="toggle"><input type="checkbox" id="batchOpt13761" checked>追加照合の高速化（不一致時は通常方式）</label></p><p class="small" style="padding:10px 15px">公開版：録画は端末内で解析・譜面を書き出しできます。内蔵本編と見本動画は配布しません。</p></details>
 <div id="studioChoose617" aria-labelledby="studioTitle617">
  <div class="studioIntro617"><div class="studioOrbit617" aria-hidden="true"><i></i><i></i><i></i><b>◈</b></div><div><p class="studioEyebrow617"><span class="rhyviaStudioWord673"><span style="--n:0">R</span><span style="--n:1">H</span><span style="--n:2">Y</span><span style="--n:3">V</span><span style="--n:4">I</span><span style="--n:5">A</span></span><span class="rhyviaStudioTag673"> / TRANSFER STUDIO</span></p><h1 id="studioTitle617"><span class="rhyviaLine673">映像から、</span><br><span class="rhyviaLine673">遊べる譜面へ。</span></h1><p class="rhyviaFull673"><b style="--n:0">RHY</b>thm <b style="--n:1">V</b>oyage <b style="--n:2">I</b>nto <b style="--n:3">A</b>urora</p><p>自分で作った譜面の録画を取り込む。<br>最初に作り方を選んでください。</p></div></div>
  <div class="studioDoors617">
@@ -3548,7 +3548,7 @@ function createGopReadSession13878(groups,budget,makeWorker,variant,W,H,perf,ali
  return {isBoundary:ts=>boundary.has(ts),async pull(ts){check();if(pulling13880)throw Error('区間の同時消費は禁止');const i=positions.get(ts);if(!Number.isInteger(i)||i<cursor)throw Error('区間の読取順序不一致');pulling13880=true;try{while(cursor<i)await pop();return await pop();}finally{pulling13880=false;}},close};
 }
 
-function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback,useWorker13747=false,gpuCanvas13750=false,ahead13752=false,rgbaWorkers13753=false,software13755=false,tune13756=null,cacheSource13761=source,gop13878=false){
+function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,fallback,useWorker13747=false,gpuCanvas13750=false,ahead13752=false,rgbaWorkers13753=false,software13755=false,tune13756=null,cacheSource13761=source,gop13878=false,isolateRejection1416=false){
  let closed=false,disabled=false,session=null,probe=null,legacy=null,track=null,targets=null,started=false,workerHost13747=null,aheadGate13752=null,closing13752=null,rgbaHost13753=null,wholeFile13754=null,gopRefs13878=null,gopGates13879=[],gopGateIndex13879=0;
  const alive=()=>!closed&&!disabled,stopStream=()=>{session?.close();probe?.close();workerHost13747?.close();rgbaHost13753?.close();session=probe=workerHost13747=rgbaHost13753=wholeFile13754=gopRefs13878=null;};
  // Use only the existing native verifier and exactly one future checkpoint.
@@ -3568,7 +3568,7 @@ function createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx
   // also await native seek drain before another operation reuses main video.
   let priorClose;try{priorClose=legacy?.close();}catch{}closing13752=Promise.allSettled([drainAhead13752(),Promise.resolve(priorClose)]).then(()=>{});return closing13752;};
  activeReaders13735.add(stop);perf.streamStatus13738='AVC 検証待ち';perf.streamFrames13738=0;perf.streamChecks13738=0;
- const disable=e=>{disabled=true;stopStream();if(!closed)tune13756?.invalidate();if(!closed)(gop13878?gopRejected13878:useWorker13747?streamWorkerRejected13747:gpuCanvas13750?streamGpuCanvasRejected13750:combined13754?streamRgbaAheadRejected13754:aheadEnabled13752?streamAheadRejected13752:rgbaWorkers13753?streamRgbaRejected13753:software13755?streamSoftwareRejected13755:streamRejected13738).add(source);perf.streamStatus13738='従来読取へ戻る：'+String(e?.message||e).slice(0,100);if(gop13878&&!closed)perf.gopFallback13878=String(e?.message||e).slice(0,100);if(useWorker13747&&!closed&&!gop13878)perf.streamWorkerFallback13748=String(e?.message||e).slice(0,100);if(gpuCanvas13750&&!closed)perf.streamCanvasFallback13750=String(e?.message||e).slice(0,100);if(combined13754&&!closed)perf.streamRgbaAheadFallback13754=String(e?.message||e).slice(0,100);else{if(aheadEnabled13752&&!closed)perf.streamAheadFallback13752=String(e?.message||e).slice(0,100);if(rgbaWorkers13753&&!closed)perf.streamRgbaFallback13753=String(e?.message||e).slice(0,100);if(software13755&&!closed)perf.streamSoftwareFallback13755=String(e?.message||e).slice(0,100);}};
+ const disable=e=>{disabled=true;stopStream();if(!closed)tune13756?.invalidate();if(!closed&&!isolateRejection1416)(gop13878?gopRejected13878:useWorker13747?streamWorkerRejected13747:gpuCanvas13750?streamGpuCanvasRejected13750:combined13754?streamRgbaAheadRejected13754:aheadEnabled13752?streamAheadRejected13752:rgbaWorkers13753?streamRgbaRejected13753:software13755?streamSoftwareRejected13755:streamRejected13738).add(source);perf.streamStatus13738='従来読取へ戻る：'+String(e?.message||e).slice(0,100);if(gop13878&&!closed)perf.gopFallback13878=String(e?.message||e).slice(0,100);if(useWorker13747&&!closed&&!gop13878)perf.streamWorkerFallback13748=String(e?.message||e).slice(0,100);if(gpuCanvas13750&&!closed)perf.streamCanvasFallback13750=String(e?.message||e).slice(0,100);if(combined13754&&!closed)perf.streamRgbaAheadFallback13754=String(e?.message||e).slice(0,100);else{if(aheadEnabled13752&&!closed)perf.streamAheadFallback13752=String(e?.message||e).slice(0,100);if(rgbaWorkers13753&&!closed)perf.streamRgbaFallback13753=String(e?.message||e).slice(0,100);if(software13755&&!closed)perf.streamSoftwareFallback13755=String(e?.message||e).slice(0,100);}};
  async function original(i,verify){legacy??=fallback();return legacy?legacy.get(i,verify):null;}
  async function init(verify,i){
   track=await avcTrack13738(cacheSource13761,main.duration);if(!alive())throw Error('中止');
@@ -6209,7 +6209,7 @@ $('videoFile').onchange=async e=>{
  rejected1364.hidden=true;rejected1364.textContent='';
  if(rows.length&&!confirm('新しい動画に切り替えると現在の候補と設定を消去します。よろしいですか？')){e.target.value='';return;}
  if(typeof clearVariableMotion313==='function')clearVariableMotion313();
- clearTune13756();encodedTrial13760=null;latestFixedPerf13757=null;revision++;cancelActiveSeek1403?.();cancelled=false;clearReview543=null;sourceClock266=null;sourceClockFile266=null;overlayFrame235=null;durationManual243=false;clearEstimate243=null;$('useClear243').disabled=true;status('clearStatus243','解析後に終了位置を検査します。');sourceK242=3.519;sourceMotionEstimate242=null;set('sourceK242',sourceK242);$('useMotion242').disabled=true;status('sourceMotion242','解析後に実測速度を表示します。');invalidateAudio();background=null;backgroundInfo=null;scanDiagnostic=null;exportAudit=null;errorLog=[];status("bgStatus","0.01秒の空背景を自動取得します。");file=x;if($('packTitle223'))set('packTitle223',x.name.replace(/\.[^.]+$/,'').slice(0,80));points=[[],[],[]];samples=[[],[],[]];rows=[];travelMarks=[null,null,null];automaticTravel=true;$("advancedSetup").hidden=true;$("showAdvanced").hidden=true;scanResult=null;clickMode=null;renderSamples();render();if(url)URL.revokeObjectURL(url);if(sourceLoad541?.timer1415)clearTimeout(sourceLoad541.timer1415);url=URL.createObjectURL(x);const currentLoad=revision,load541={file:x,revision:currentLoad,failed:false,active:false,started1415:performance.now(),phase1415:'metadata',timer1415:null,flowStarted1415:null,flowFinished1415:null};sourceLoad541=load541;let autoBgAttempted=false;
+ clearTune13756();encodedTrial13760=null;latestFixedPerf13757=null;revision++;cancelActiveSeek1403?.();cancelled=false;clearReview543=null;sourceClock266=null;sourceClockFile266=null;overlayFrame235=null;durationManual243=false;clearEstimate243=null;$('useClear243').disabled=true;status('clearStatus243','解析後に終了位置を検査します。');sourceK242=3.519;sourceMotionEstimate242=null;set('sourceK242',sourceK242);$('useMotion242').disabled=true;status('sourceMotion242','解析後に実測速度を表示します。');invalidateAudio();background=null;backgroundInfo=null;scanDiagnostic=null;exportAudit=null;errorLog=[];status("bgStatus","録画のサイズ・再生時間を取得しています。");file=x;if($('packTitle223'))set('packTitle223',x.name.replace(/\.[^.]+$/,'').slice(0,80));points=[[],[],[]];samples=[[],[],[]];rows=[];travelMarks=[null,null,null];automaticTravel=true;$("advancedSetup").hidden=true;$("showAdvanced").hidden=true;scanResult=null;clickMode=null;renderSamples();render();if(url)URL.revokeObjectURL(url);if(sourceLoad541?.timer1415)clearTimeout(sourceLoad541.timer1415);url=URL.createObjectURL(x);const currentLoad=revision,load541={file:x,revision:currentLoad,failed:false,active:false,started1415:performance.now(),phase1415:'metadata',timer1415:null,flowStarted1415:null,flowFinished1415:null};sourceLoad541=load541;let autoBgAttempted=false;
  const owned541=()=>sourceLoad541===load541&&file===x;
  const current541=()=>owned541()&&revision===currentLoad;
  const clearLoadTimer1415=()=>{clearTimeout(load541.timer1415);load541.timer1415=null;};
@@ -8202,11 +8202,11 @@ function takeComboReplay13888(plan,reference){
  if(!cached.some(Boolean)){pool.clear();return null;}
  return {cached,missPlan,missIndex,pull(i){return cached[i]?pool.take(plan[i]):null;},close(){pool.clear();}};
 }
-async function comboROIHintsUI13854(automatic13885=false){
+async function comboROIHintsUI13854(automatic13885=false,forceNative1416=false){
  const o=comboOwner13765(),mode=comboMode13766();if(!o||!file||busy||quickTask407||['score','off'].includes(mode)||!$('rights').checked||$('comboDark13765')?.checked)return;
  const original=file,rev=revision,was=video.currentTime,W=canvas.width,H=canvas.height,start=num('scanStart'),end=num('scanEnd'),data=o.data,signature=comboConfigSignature13793(o),reference=background,threshold=Math.min(250,Math.max(5,Number($('comboThreshold13765').value)||150)),contrast=$('comboContrast13856')?.checked===true;
  const live=()=>!cancelled&&file===original&&revision===rev&&comboOwner13765()===o&&o.data===data&&mode===comboMode13766()&&signature===comboConfigSignature13793(o)&&canvas.width===W&&canvas.height===H&&reference===background&&num('scanStart')===start&&num('scanEnd')===end&&$('rights').checked;
- let clock=null,cache=null,result=null,msg='',done=0,seen=0,seedSeen=0;const started13888=performance.now();let roiTiming13888=null;
+ let clock=null,cache=null,result=null,msg='',done=0,seen=0,seedSeen=0;const started13888=performance.now();let roiTiming13888=null,retryShort1416=false,shortRoute1416=false,shortFrames1416=0;
  cancelled=false;setBusy(true);video.pause();$('progress').value=0;status('comboROIHintsStatus13854','数字候補を探しています。元のコンボ範囲・観測は変更しません。');
  try{
   if(sourceClockFile266!==original||!sourceClock266){const meta=await mp4FrameClock266(original,video.duration);if(!live())throw Error('中止しました。');sourceClock266=meta.clock;sourceClockFile266=original;}
@@ -8230,7 +8230,7 @@ async function comboROIHintsUI13854(automatic13885=false){
   }
   async function readPhase(list,onRead,keepCache=true){
    const todo=list.filter(j=>!cache.hasExact13756(j.f)).map(j=>j.f),indices=new Map(todo.map((f,i)=>[f.index,i])),perf=scanPerf512();
-   const reader=todo.length?createConversionReader13764(todo,original,W,H,perf,{submit:()=>Promise.resolve([])},video,ctx,scanMode13735(),'combo-roi'):null;metrics.readerPasses+=Number(todo.length>0);const readStart=performance.now();
+   const reader=todo.length?createConversionReader13764(todo,original,W,H,perf,{submit:()=>Promise.resolve([])},video,ctx,scanMode13735(),forceNative1416?'combo-roi-native':'combo-roi'):null;if(perf.convertReadRoute13764==='combo-continuous1416')shortRoute1416=true;metrics.readerPasses+=Number(todo.length>0);const readStart=performance.now();
    try{
     for(const j of list){if(!live()||sourceClock266!==clock)throw Error('中止しました。');
      const saved=cache.get(j.f,true);let packet=saved?{measured:saved.frame,pixels:saved.pixels}:null;if(saved)metrics.cache++;
@@ -8243,7 +8243,7 @@ async function comboROIHintsUI13854(automatic13885=false){
      if(reference&&visualScene225(packet.pixels,reference,W,H)<.60){metrics.scene++;await onRead(j,null);continue;}
      await onRead(j,packet.pixels,packet.measured);
     }
-   }finally{await reader?.close();metrics.imageMs+=performance.now()-readStart;}
+   }finally{await reader?.close();if(perf.convertReadRoute13764==='combo-continuous1416')shortFrames1416+=perf.streamFrames13738||0;metrics.imageMs+=performance.now()-readStart;}
   }
   const seedJobs=jobs.filter(j=>j.seed),seeds=[];
   const limit=(automatic13885&&scanMode13735()==='max'&&Number(navigator.deviceMemory)>=8&&Number(navigator.hardwareConcurrency)>=8?192:Number(navigator.deviceMemory)>=8?96:64)*1024*1024,whole=automatic13885&&scanMode13735()==='max'&&Number(navigator.deviceMemory)>=8?comboWholeBuffer13888(W,H,jobs,80*1024*1024):null,strip=whole??(automatic13885?comboStripBuffer13888(W,H,jobs.length,limit):null);
@@ -8261,11 +8261,11 @@ async function comboROIHintsUI13854(automatic13885=false){
   };
   if(strip){for(let i=0;i<jobs.length;i++){if(!live())throw Error('中止しました。');examine(jobs[i],strip.get(i));if(i%8===7)await cooperativeYield13892();}}
   else await readPhase(jobs,examine);
-  roiTiming13888={readers:metrics.readerPasses,readMs:metrics.imageMs,ocrMs:metrics.ocrMs,stripBytes:strip?.bytes??0,samples:jobs.length,actual:seen,onePass:!!strip,fullFrames:!!whole};
+  roiTiming13888={readers:metrics.readerPasses,readMs:metrics.imageMs,ocrMs:metrics.ocrMs,stripBytes:strip?.bytes??0,samples:jobs.length,actual:seen,onePass:!!strip,fullFrames:!!whole,compactRoute1416:shortRoute1416,compactFrames1416:shortFrames1416};
 
   if(seen<Math.ceil(jobs.length*.8))throw Error('実時刻・レーン確認済みの映像が不足 '+seen+'/'+jobs.length+'枚（時刻不一致 '+metrics.pts+'・画面差 '+metrics.scene+'・再照合 '+metrics.retry+'）。');
   result=comboROIChoose13854(records);if(whole&&live()&&sourceClock266===clock){o.roiReplay13888?.pool.clear();o.roiReplay13888={file:original,revision:rev,clock,reference,W,H,pool:whole};}msg=seen+'/'+jobs.length+'実フレーム、位置候補 '+records.length+'領域を比較。独立デコード '+metrics.native+'／キャッシュ '+metrics.cache+'／再照合 '+metrics.retry+'回。'+(result.total?'増加する数字 '+result.total+'領域（未確認）。':'十分な数字列の候補なし。')+' 映像読取 '+metrics.readerPasses+'回／照合 '+(metrics.ocrMs/1000).toFixed(1)+'秒。選択・数値観測・譜面は変更していません。';
- }catch(e){msg=safeError(e)+' 元のコンボ観測は変更していません。';}
+ }catch(e){retryShort1416=automatic13885&&!forceNative1416&&shortRoute1416&&e?.streamRetry13738===true&&live();msg=safeError(e)+' 元のコンボ観測は変更していません。';}
  finally{
   cache?.clear();
   if(file===original&&revision===rev){await seek(was).catch(()=>{});setBusy(false);
@@ -8273,6 +8273,7 @@ async function comboROIHintsUI13854(automatic13885=false){
    status('comboROIHintsStatus13854',msg);if(automatic13885&&o===comboOwner13765()&&roiTiming13888)o.roiTiming13888={...roiTiming13888,wallMs:performance.now()-started13888,revision:rev};
   }else setBusy(false);
  }
+ if(retryShort1416&&live()&&sourceClock266===clock){status('comboROIHintsStatus13854','連続画像取得の途中照合に失敗したため、候補を破棄して従来の事前検査を行います。');return comboROIHintsUI13854(true,true);}
  return automatic13885&&live()&&sourceClock266===clock?result:null;
 }
 
@@ -8811,7 +8812,7 @@ async function comboReportFingerprint13773(o,rev,progress){
 async function comboReportExport13773(copy=false){
  const o=comboRepairOwner13767();if(!o?.feedback.length||o.reportBusy||busy||quickTask407||!$('rights').checked)return;
  const rev=revision,records=o.feedback.map(q=>({...q}));o.reportBusy=true;comboReportRender13773();$('comboFeedbackCopyText13773').hidden=true;
- try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.10.2',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
+ try{const source=await comboReportFingerprint13773(o,rev,true);const value={format:'rhyvia-combo-feedback-v2',version:'1.3.10.3',source,duration:video.duration,frameSize:[canvas.width,canvas.height],feedback:records};feedbackValidate13773(value,source,video.duration,[canvas.width,canvas.height]);const data=JSON.stringify(value,null,2);
   if(copy){try{await navigator.clipboard.writeText(data);$('comboFeedbackStatus13773').textContent='指紋付き報告JSONをコピーしました。必要な相手へ貼り付けてください。';}catch{const t=$('comboFeedbackCopyText13773');t.value=data;t.hidden=false;t.select();$('comboFeedbackStatus13773').textContent='コピー制限のため、表示した報告を手動でコピーしてください。';}}else{download(new Blob([data],{type:'application/json'}),'RHYVIA-combo-feedback.json');$('comboFeedbackStatus13773').textContent='指紋付き報告を保存しました。動画・譜面は含みません。';}
  }catch(e){$('comboFeedbackStatus13773').textContent=String(e?.message||e);}finally{if(comboRepairOwner13767()===o){o.reportBusy=false;comboReportRender13773();}}
 }
@@ -14188,7 +14189,13 @@ function conversionReadRoute13764(plan,mode,decode,enabled){
  return 'normal';
 }
 function createConversionReader13764(plan,source,W,H,perf,pool,main,mainCtx,mode,scope){
- const route=conversionReadRoute13764(plan,mode,selectedDecodeMode13741(),$('variableParallel13764')?.checked===true);
+ const decode=selectedDecodeMode13741(),route=conversionReadRoute13764(plan,mode,decode,$('variableParallel13764')?.checked===true);
+ // For a short, sparse combo search, a continuous AVC decode avoids 80 independent seeks.
+ // Long sparse windows must not decode intervening minutes; keep the existing reader there.
+ const first=plan?.[0],last=plan?.at(-1),span=last&&first?last.time-first.time:Infinity,indexSpan=last&&first?last.index-first.index+1:Infinity;
+ if(scope==='combo-roi'&&route==='sparse'&&mode==='max'&&decode==='auto'&&plan.length>=8&&plan.length<=80&&span>0&&span<=18&&indexSpan<=1200&&source&&typeof VideoDecoder==='function'&&typeof EncodedVideoChunk==='function'&&typeof main.requestVideoFrameCallback==='function'&&!streamRejected13738.has(source)){
+  perf.convertReadRoute13764='combo-continuous1416';return createContinuousFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode,()=>createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode),false,false,false,false,false,null,source,false,true);
+ }
  perf.convertReadRoute13764=route;
  if(route==='direct')return null;
  if(route==='sparse')return createNativeFrameReader13738(plan,source,W,H,perf,pool,main,mainCtx,mode);
@@ -18762,7 +18769,7 @@ function quickComboRefresh13857(){
  for(const id of ['quickComboConfirm13857','quickComboScore13857','quickComboOpen13857'])$(id).hidden=true;
  if(auto&&$('comboTools13765')?.open&&!rows.length)$('comboTools13765').open=false;if(auto&&!file)$('comboSetupState13766').textContent='自動';
  p.textContent='コンボ検査：'+({search:'数字の位置を自動検索中',observe:'数字を映像と照合中',verified:'自動検査済み',score:'数字の確証なし・スコア画像検査',manual:'詳細設定の確認済み範囲を使用'}[st]||'自動（設定不要）');
- if(o?.roiTiming13888?.revision===revision&&st!=='search')p.textContent+=' ／ 事前検査 '+(o.roiTiming13888.wallMs/1000).toFixed(1)+'秒';
+ if(o?.roiTiming13888?.revision===revision&&st!=='search')p.textContent+=' ／ 事前検査 '+(o.roiTiming13888.wallMs/1000).toFixed(1)+'秒'+(o.roiTiming13888.compactFrames1416?'（連続取得 '+o.roiTiming13888.compactFrames1416+'枚）':o.roiTiming13888.compactRoute1416?'（互換読取へ復帰）':'');
  if(st==='verified'&&o?.autoROI13885?.period)p.textContent+=' ／ 観測した中間判定周期 '+Math.round(o.autoROI13885.period*1000)+'ms（2回/拍と仮定した参考BPM '+(30/o.autoROI13885.period).toFixed(1)+'）';
 }
 function quickComboSelect13857(){return false;}
@@ -18844,7 +18851,7 @@ function syncQuickTime464(active,stage){
 if(typeof document==='object'&&$('quickPerfCopy13739'))$('quickPerfCopy13739').onclick=async()=>{
  const p=currentQuickPerf13739();if(!p||busy)return;
  const roi=comboOwner13765()?.roiTiming13888;
- const text='RHYVIA Transfer Studio 1.3.10.2 速度計測\n'+bgPerfText1415(sourceLoad541)+'\n'+quickPerfSummary13739(p)+'\n'+scanPerfText512(p)+'\nCPU並列: '+(navigator.hardwareConcurrency||'不明')+'／映像解析サイズ '+canvas.width+'×'+canvas.height+'／実行開始時の設定は上段に記録（現在の設定とは別）'+'／CPU・GPU使用率は未測定'+(roi?.revision===revision?'\n自動コンボ事前検査 '+(roi.wallMs/1000).toFixed(2)+'秒（映像 '+(roi.readMs/1000).toFixed(2)+'秒、数値照合 '+(roi.ocrMs/1000).toFixed(2)+'秒、実フレーム '+roi.actual+'/'+roi.samples+'、読取 '+roi.readers+'回）':'');
+ const text='RHYVIA Transfer Studio 1.3.10.3 速度計測\n'+bgPerfText1415(sourceLoad541)+'\n'+quickPerfSummary13739(p)+'\n'+scanPerfText512(p)+'\nCPU並列: '+(navigator.hardwareConcurrency||'不明')+'／映像解析サイズ '+canvas.width+'×'+canvas.height+'／実行開始時の設定は上段に記録（現在の設定とは別）'+'／CPU・GPU使用率は未測定'+(roi?.revision===revision?'\n自動コンボ事前検査 '+(roi.wallMs/1000).toFixed(2)+'秒（映像 '+(roi.readMs/1000).toFixed(2)+'秒、数値照合 '+(roi.ocrMs/1000).toFixed(2)+'秒、実フレーム '+roi.actual+'/'+roi.samples+'、読取 '+roi.readers+'回）':'');
  try{await navigator.clipboard.writeText(text);$('quickPerfCopy13739').textContent='測定結果をコピーしました';}
  catch(e){$('quickPerfCopy13739').textContent='コピーできません。詳細の計測ログを確認してください。';}
 };
