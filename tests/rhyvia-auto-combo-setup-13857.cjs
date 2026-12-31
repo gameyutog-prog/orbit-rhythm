@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const a=html.indexOf('function quickComboChoice13857'),b=html.indexOf('\nfunction quickGate407()',a),core=process.env.RHYVIA_TEST_CORE?html:html.slice(a,b);
+const test=new Function(core+`
+let file={},revision=1,busy=false,quickTask407=false,quickLoading409=false,rows=[],video={readyState:2},background={},backgroundInfo={layoutCheck:{matchesExpected:true}},auto=true,o={roi:null,data:null},calls=0,starts=0;
+const nodes=new Map();function $(id){if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);}
+$('rights').checked=true;$('comboMode13766').value='auto';$('comboPrepare13766').checked=true;
+function comboOwner13765(){return o;}function comboMode13766(){return $('comboMode13766').value;}function workflowAutoMode513(){return auto;}function comboConfirmed13766(o){return !!o.roi&&!!$('comboRegionConfirmed13766').checked;}function currentVideoLoadFailure541(){return false;}function comboRepairOwner13767(){return null;}function comboShow13765(){}function queueQuick407(){}function comboROIHintsUI13854(){calls++;}function quickGate407(){return {ok:!quickComboWaiting13857()};}function quickRun407(){starts++;}
+return {quickComboWaiting13857,quickComboRefresh13857,quickComboStart13857,$,get:()=>({calls,starts}),setROI:r=>o.roi=r,setAuto:v=>auto=v,setBusy:v=>busy=v,setRevision:r=>revision=r};
+`)();
+(async()=>{assert(test.quickComboWaiting13857());test.quickComboRefresh13857();test.quickComboRefresh13857();await Promise.resolve();assert.equal(test.get().calls,1);assert(!test.$('comboRegionConfirmed13766').checked);assert.equal(test.quickComboStart13857(false),false);test.setROI([.7,.3,.2,.1]);assert(test.quickComboStart13857(false));assert(test.$('comboRegionConfirmed13766').checked);assert.equal(test.get().starts,1);assert.equal(test.quickComboStart13857(false),false);
+test.$('comboRegionConfirmed13766').checked=false;assert(test.quickComboStart13857(true));assert.equal(test.$('comboMode13766').value,'score');assert.equal(test.get().starts,2);assert.equal(test.$('comboPrepare13766').checked,false);
+test.$('comboPrepare13766').checked=true;test.$('comboMode13766').value='auto';test.setAuto(false);assert.equal(test.quickComboWaiting13857(),false);test.quickComboRefresh13857();await Promise.resolve();assert.equal(test.get().calls,1);console.log('Quick opt-in: exactly one search, no automatic confirmation, deliberate start or score fallback, manual unaffected PASS');})().catch(e=>{console.error(e);process.exit(1);});
