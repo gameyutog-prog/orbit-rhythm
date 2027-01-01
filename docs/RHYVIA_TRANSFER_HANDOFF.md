@@ -5,6 +5,17 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 ## Standing release rules (user request, 2027-01-01 JST)
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
+- After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
+
+## 2027-01-01 JST — 1.3.41.0 light on big screens, shorter wait after a key press
+
+- Request: a lag between input and reaction while playing; stuttering and very heavy in full screen, without a video.
+- Cause found by measuring: painting, not the game logic. At 1920x1080 with double pixel density the canvas had 6.2 million points and the whole stage was painted again for every picture. The game fell to 33-41 pictures a second and a key press waited up to 27 ms (median 8-13 ms) before it was handled. Judgement already used the time of the press itself.
+- `stageLayers1341()` paints everything that stands still once (background, jacket, road, line, key names) and copies it. When something moves between background and road (effects, video) there are two layers. Anything that changes the stage must be in the key list in `frame()`. The global `ctx` is now `let`, and is swapped while a layer is painted.
+- `rasterScale1341()`: at most 4 million points. `rasterPace1341()`: below about 50 pictures a second for 45 pictures it goes one step lighter (1, .8, .64, .5), and back when that did not help. Kept for a day per screen size in `orbit.raster.v1`.
+- After: 60 pictures a second in the same test, key wait at most 5-6 ms. 15 combinations of background, stage, skin and effects were compared with the former version: the same picture on a normal screen.
+- Measured in a browser without a graphics card. Not checked: the user's own machine, a real phone. Delay of wireless headphones is outside the game.
+- No archive was added (small improvement). Tests: `tests/light-screen-1341.test.cjs`.
 
 ## 2027-01-01 JST — 1.3.40.0 Masterra (trial), the difficulty after MASTER
 

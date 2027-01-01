@@ -1,0 +1,13 @@
+// A big screen must not make the game slow, and the limit must never touch timing.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8'),src=html.slice(html.indexOf('/* ---- a light screen'),html.indexOf('\nfunction resize(){'));
+const make=(saved={})=>{const store={...saved},c={width:0,height:0};const s=vm.runInNewContext(src+';({scale:rasterScale1341,fit:rasterFit1341,recall:rasterRecall1341,pace:rasterPace1341,layers:stageLayers1341,step:()=>rasterStep1341,KEY:RASTER_KEY1341})',{$:()=>c,ctx:{setTransform(){}},W:1920,H:1080,cfg:{},state:'play',devicePixelRatio:2,Date,Math,JSON,Object,Number,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v},removeItem:k=>{delete store[k]}},document:{createElement:()=>({getContext:()=>({setTransform(){},save(){},restore(){}})})}});return {...s,c,store};};
+const run=(s,ms,n,from)=>{let t=from;for(let i=0;i<n;i++)s.pace(t+=typeof ms==='function'?ms():ms);return t;};
+test('small screens keep every point; large ones stay under four million',()=>{const s=make();assert.equal(s.scale(390,780,3,false),3);assert.equal(s.scale(1280,720,1,false),1);assert.equal(s.scale(1280,720,2,true),1);for(const [w,h,d] of [[1920,1080,2],[3840,2160,1],[2560,1440,2],[5120,2880,2]]){const k=s.scale(w,h,d,false);assert.ok(w*h*k*k<=4000001&&k>=.5,`${w} ${k}`);}for(const v of [0,NaN,-1])assert.equal(s.scale(v,100,1,false),1);});
+test('gets lighter only while that helps, and remembers it',()=>{
+ const s=make();s.recall();s.fit();const full=s.c.width;let t=run(s,16.7,400,1000);assert.equal(s.step(),0);
+ t=run(s,()=>40*(s.c.width/full)**2,600,t);assert.ok(s.step()>0&&s.c.width<full);assert.equal(JSON.parse(s.store[s.KEY]).step,s.step());
+ const again=make(s.store);again.recall();assert.equal(again.step(),s.step());
+ const other=make();other.recall();other.fit();run(other,33.3,900,1000);assert.equal(other.step(),0);assert.equal(other.c.width,full);assert.ok(!(other.KEY in other.store));});
+test('the stage is painted once until something about it changes',()=>{const s=make();s.fit();let a=0,b=0;const go=(key,split)=>s.layers(key,split,()=>a++,()=>b++);go([1,2],false);go([1,2],false);assert.deepEqual([a,b],[1,1]);go([1,3],false);go([1,3,true],true);assert.deepEqual([a,b],[3,3]);});
+test('nothing of this is read by clocks or judgement',()=>{for(const f of ['hit','release','grade','outputTime','judge','award']){const i=html.indexOf('function '+f+'(');assert.ok(i>0,f);assert.doesNotMatch(html.slice(i,html.indexOf('\nfunction ',i+9)),/1341/,f);}});
