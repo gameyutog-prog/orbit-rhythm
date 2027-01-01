@@ -9,6 +9,15 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-01 JST — 1.3.44.0 automatic play video, new stage
+
+- Request: recording the screen by hand for every play is a nuisance; and a better design.
+- `video1347`: when 「プレイを自動で録画する」 is on (`cfg.autoVideo1347`, off at first, kept), each play is recorded from the game canvas with song and tap sounds (MP4 where the browser can, else WebM; long side 960, 30 fps, about 1.7 Mbit/s, 240 MB limit). It pauses with the game. Pause and result offer save, and share where the device can. Only the latest play is kept, in memory; nothing is sent.
+- Tap sounds go through `sfxOut1347()`; the player hears them directly, only the copy for the file is delayed by `lag`.
+- Design: stars, orbits and glow behind the road, lit road edges, soft sides (`paintSky1347`, `paintEdges1347`, in the cached still picture). Preparation: no badge over the song title, difficulty colours, level without the technical comparison (now in the details), larger start button, on phones the preparation comes before the song. Home: three cards in a row on wide screens.
+- Measured here at 1920x1080: 60 fps with and without recording; at double density 57 fps while recording.
+- Tests: `tests/auto-video-1347.test.cjs`.
+
 ## 2027-01-01 JST — 1.3.43.0 easier to see, easier to pause
 
 - Request: make it easier to play, and improve the design.
