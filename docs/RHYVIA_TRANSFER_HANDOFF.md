@@ -8,6 +8,16 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
+## 2027-01-01 JST — 1.3.41.2 a press belongs to the note you see
+
+- Request: still feels late, judgement is odd, notes do not disappear at once.
+- Keys accepted only notes whose middle lay on that key. About 30% of the notes in the built-in NORMAL/HARD charts also cover a neighbouring key and ignored it. `onKey1342()` accepts a covered key (a third of a key or more, within the GREAT window) when that key has no note of its own.
+- The nearest note in time was taken, so a press 60 ms late in a fast run hit the next note and left the present one. `earlierHead1342()` takes the earlier note within its late GREAT window, unless the press is within 20 ms of the next. At 80 ms late with notes 100 ms apart it is still ambiguous.
+- `keyLane1342()` uses the place of the key when the Japanese input mode hides the letter; before, such presses did nothing.
+- Picture only: notes are drawn one and a half frames ahead (`paintLead1342`, at most 25 ms) because a picture reaches the eye late; judgement does not use it. A passed note fades within 160 ms; the flat band of the hit effect, which looked like the note, ends after 85 ms instead of 220.
+- Not measured: sound output delay on the user's computer. Hit sounds start at once, but the device adds its own delay.
+- Tests: `tests/press-1342.test.cjs`.
+
 ## 2027-01-01 JST — 1.3.41.1 a window in the background is not a slow computer
 
 - Checked on the user's computer (Windows 11, Chrome 159, AMD Radeon Graphics, 1920x1080 at 60 Hz) with 1.3.41.0: 59.94 pictures a second in a window and in full screen, no task over 50 ms, key press to next draw 2.5-13.4 ms, no console errors. What a person sees and hears was not measured.

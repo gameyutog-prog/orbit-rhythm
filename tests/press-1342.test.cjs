@@ -1,0 +1,9 @@
+// Which note a press belongs to.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8'),a=html.indexOf('// A key may play any note that visibly'),src=html.slice(a,html.indexOf('\nfunction hit(l,id,f=false,',a));
+const s=vm.runInNewContext(src+';({on:onKey1342,key:keyLane1342,early:earlierHead1342,lead:paintLead1342})',{rate:1,keys:'dfjk',pos:n=>n.x+n.w/2});
+test('a note is on every key it covers by at least a third',()=>{const n={x:1,w:4};assert.deepEqual([0,1,2,3].map(l=>s.on(n,l)),[true,true,false,false]);assert.deepEqual([0,1,2,3].map(l=>s.on({x:3,w:3},l)),[false,true,false,false]);assert.equal(s.on({x:2.5,w:3},0),false);});
+test('the Japanese input mode does not swallow keys',()=>{assert.equal(s.key({key:'D',code:'KeyD'}),0);assert.equal(s.key({key:'Process',code:'KeyJ'}),2);assert.equal(s.key({key:'ｋ',code:'KeyK'}),3);assert.equal(s.key({key:'e',code:'KeyD'}),-1);assert.equal(s.key({key:'Enter',code:'Enter'}),-1);});
+test('a late press takes the note at the line, a clean press on the next one does not',()=>{const x={t:1},y={t:1.1};assert.equal(s.early(x,y,1.06),x);assert.equal(s.early(x,y,1.095),y);assert.equal(s.early(undefined,y,1.06),y);assert.equal(s.early(x,x,1.06),x);});
+test('the picture leads by a frame and a half at most',()=>{let v;for(let i=1;i<400;i++)v=s.lead(i*16.667);assert.ok(Math.abs(v-.025)<.0006);for(let i=1;i<400;i++)v=s.lead(1e5+i*100);assert.ok(v<=.0256);});
+test('judgement never uses the picture lead',()=>{for(const f of ['hit','release','outputTime','now','judge']){const i=html.indexOf('\nfunction '+f+'(');assert.ok(i>0,f);assert.doesNotMatch(html.slice(i,html.indexOf('\nfunction ',i+9)),/lead1342|paintLead/);}});
