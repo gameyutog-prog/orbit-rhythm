@@ -6,6 +6,7 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
+- Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
 ## 2027-01-01 JST — 1.3.41.0 light on big screens, shorter wait after a key press
 
