@@ -8,6 +8,13 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
+## 2027-01-01 JST — 1.3.42.1 copyable timing record
+
+- The user still feels the lag, the wrong judgement and the slow disappearance after 1.3.42.0. None of it can be reproduced here, added songs included. Do not guess again: ask for the record first.
+- The result screen and the pause screen have a button that copies the timing of the last play (`RHYVIA-LOG1 {...}`). Memory only, nothing is sent, no song name.
+- `press`: [key or touch place, ms from the note before the automatic fit, result (-1 none, 0-4 grades, 9 caught again), note kind@x+width, ms until the page got the event, ms from the press to the next picture]. For a refused press the note is the nearest one in time on any key. `clock`: [ms between engine and the time used, ms engine to device timestamp, age of that timestamp].
+- Tests: `tests/timing-record-1345.test.cjs`.
+
 ## 2027-01-01 JST — 1.3.42.0 tap sounds with the music, judgement that fits the player
 
 - Request: judgement is off, notes do not disappear at once, and tap sounds come late.
