@@ -6,6 +6,16 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.39.0 harder MASTER, the former MASTER is now EXPERT
+
+- Request: MASTER was as easy as an EXPERT; make it harder and use the former MASTER as EXPERT.
+- `SONG_LEVELS1337` has a `tier` per difficulty. EXPERT uses tier 3, the former MASTER, and gives exactly the same notes as before. MASTER is tier 4. The former EXPERT settings are gone; EASY and NORMAL are unchanged.
+- MASTER: quick notes lead into beats (`fill`), more two-handed beats, fewer and longer holds, no run for one hand alone. 80-98 % of its moments sit on a sound that was heard; the rest are the lead-in notes.
+- Measured on 7 songs without lyrics: MASTER 6.1-7.8 notes/s (former MASTER 3.4-5.0), 1.3-1.8 times the notes, always 5 stars, no overlaps. The game's own estimate for one song went from Lv.26 to Lv.29. In MASTER the lanes follow the tune less closely than in EXPERT, because hands take turns.
+- Loudness ranks in tier 4 use the middle of ties, so a song that is equally loud all the way is not treated as quiet.
+- `songRenew1339()` runs after a song is opened: automatic charts from an earlier version (`reading.ver` below `SONG_VERSION1339`) are made again from the stored reading, without listening again. Charts that somebody changed, and charts that were undone, are left alone. Raise `SONG_VERSION1339` when the composer changes.
+- No archive was added; 1.3.37.1 is still in the version list.
+
 ## 2027-01-01 JST — 1.3.38.0 one simple way to add a song, video behind the notes for everybody
 
 - Requests: an MP4 behind the notes must work for everybody, not only in admin mode; the new automatic charts must live where the automatic chart always was, without the many settings; the song must appear in the list under "ライブを遊ぶ".
