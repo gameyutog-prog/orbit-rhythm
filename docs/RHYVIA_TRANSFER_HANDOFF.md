@@ -7,6 +7,16 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
+- This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
+
+## 2027-01-01 JST — 1.3.43.0 easier to see, easier to pause
+
+- Request: make it easier to play, and improve the design.
+- Play: the lane of a pressed key and its key plate light at once, also without a note (`laneLight1346`, off with the input feedback setting). Darker road so the background does not hide notes (unchanged when a video plays). Clearer D F J K zones.
+- Pause: resume first and focused, speed with − and + buttons, everything else folded (`pauseLook1346`). Result: retry stands out.
+- Both screens use the colours of the theme, all seven included (`--*1346` in `#look1346`). White theme: the graph labels were unreadable, fixed.
+- The lag, judgement and disappearance reports are still open; the timing record of the user is needed.
+- Tests: `tests/pause-look-1346.test.cjs`.
 
 ## 2027-01-01 JST — 1.3.42.1 copyable timing record
 
