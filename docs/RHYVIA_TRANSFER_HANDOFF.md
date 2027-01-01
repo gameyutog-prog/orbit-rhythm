@@ -6,6 +6,19 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.40.0 Masterra (trial), the difficulty after MASTER
+
+- Request: a difficulty after MASTER as a trial for better quality. MASTER itself stays as it is. About two seconds without notes where it suits the song, normally none; slow notes too.
+- Archive of the version just before: `*-v133900`. Live URLs unchanged.
+- `songCompose1337` level 4 makes the notes (MASTER rules, busier where loud, lighter where quiet). `songTerra1340(reading,notes,duration)` adds the special places and returns `{notes,rests,slow,scroll}`.
+  - Stop: 1.6-2.6 s, always whole beats, ending on the first beat of a bar after which the song is clearly louder. Not while somebody is singing a lot, not in the first 15 s. One per song under 100 s, otherwise at most two, 40 s apart. The way back in is a golden two-handed beat.
+  - Speed: 0.55 in a stop, 1.15 for eight beats after it, 0.75 in long quiet parts (7 s or more, at most two). It uses the existing `orbit-scroll-speed-v1` clock, so timing and judgement do not change.
+  - A song that is equally loud all the way gets neither. On the 7 test songs: 6 had stops, 1 had a slow part, 1 had none.
+- It plays as `level===3` with `terraKey1340` set to the song. `terraNow1340()` is the only switch. Notes, best score (`_Terra`), run history and replays (`MASTERRA`) are separate from MASTER.
+- Nothing is stored: it is made again from the song reading when chosen. Changing its rules therefore changes the chart and makes old replays of it unplayable, which is accepted for a trial.
+- Only for added songs. Without a reading the button opens the simple automatic screen. Buttons: song list (both editions), preparation screen (public edition; the locked one chooses difficulty in the list). `cfg.terraSpeed1340=false` switches the speed change off.
+- Not checked: a real phone, or how it feels to a person.
+
 ## 2027-01-01 JST — 1.3.39.0 harder MASTER, the former MASTER is now EXPERT
 
 - Request: MASTER was as easy as an EXPERT; make it harder and use the former MASTER as EXPERT.
