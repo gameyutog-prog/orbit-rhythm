@@ -8,6 +8,15 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
+## 2027-01-01 JST — 1.3.42.0 tap sounds with the music, judgement that fits the player
+
+- Request: judgement is off, notes do not disappear at once, and tap sounds come late.
+- `cueAhead1344()` schedules each tap sound for the exact time of its note, so music and tap sound share the delay of the device. Before, the sound started after the press and the device delay was added. After a MISS nothing sounds until the player hits again. Setting `cfg.cueMode1344`: `song` (default) or `press` (former way).
+- `judgeShift1344()`: the median of the last 24 presses slowly moves the judgement, at most 80 ms, kept in `orbit.judge.fit.v1`, separate for each offset/sync setting. Not for replays or AUTO. The picture does not move. Setting `cfg.judgeFit1344` (default on).
+- A note now ends at the line and fades within 75 ms; it never runs on below it.
+- Simulated players 55 ms late and 50 ms early: 329 of 345 taps PERFECT in MASTER. Sounds: at least 95% exactly on the note, none twice.
+- Not checked on the user's computer. No archive (small improvement). Tests: `tests/sound-judge-fit-1344.test.cjs`.
+
 ## 2027-01-01 JST — 1.3.41.3 long notes forgive small timing errors
 
 - Request: better, but still odd. Whole songs were played by a simulated person with small random errors, and every wrong result was listed.
