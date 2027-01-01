@@ -1,0 +1,13 @@
+Ciada
+Copyright 2026 Bill Sun
+
+The models in ciada/weights are derived from or were trained with:
+
+- ZIPA small (zipa-small-crctc-500k), CC BY 4.0, https://github.com/lingjzhu/zipa. speech.onnx is a smaller version of it, changed by
+  cutting it down and training it further.
+- The CMU Pronouncing Dictionary, copyright 1993-2015 Carnegie Mellon University, used to teach letters.onnx.
+
+The recordings the models learned from are listed in docs/TRAINING-DATA.md.
+
+The optional extra "any" installs the universal romanizer software 'uroman' written by Ulf Hermjakob, USC Information
+Sciences Institute (2015-2020).

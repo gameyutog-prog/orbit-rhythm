@@ -1,0 +1,39 @@
+RHYVIA song reader - third-party parts
+Everything here runs inside the browser; songs and lyrics are not sent anywhere.
+
+voice.onnx    Open-Unmix UMX-HQ, vocals (Inria / F.-R. Stoeter, S. Uhlich, A. Liutkus, Y. Mitsufuji). MIT License.
+              https://github.com/sigsep/open-unmix-pytorch
+              ONNX export: https://huggingface.co/MixDirective/open-unmix-umxhq-vocals-onnx
+              Changed here: weights stored as 8-bit integers to make the download smaller.
+              The network was trained on MUSDB18-HQ, a dataset offered for educational use. No audio of it is included.
+
+speech.onnx, listen.onnx, pairs.onnx, letters.onnx, and the tables in tables.json
+              Ciada 0.3.1. Apache License 2.0 (licenses/CIADA_LICENSE, licenses/CIADA_NOTICE).
+              https://pypi.org/project/ciada/
+              The speech network comes from ZIPA small, CC BY 4.0 (see CIADA_NOTICE for its authors).
+              Changed here: the networks are unchanged; the alignment around them was written anew for songs
+              in reader_worker.js, and the tables were rewritten as JSON.
+
+drums.onnx    Magenta "Onsets and Frames", drum model trained on E-GMD (Google). Apache License 2.0.
+              https://github.com/magenta/magenta
+              Changed here: only the onset part was kept and it was converted to ONNX.
+
+kuromoji.js, dict/
+              kuromoji.js (Takuya Asano) as packaged in @sglkc/kuromoji. Apache License 2.0
+              (licenses/KUROMOJI_LICENSE). The dictionary is mecab-ipadic (licenses/KUROMOJI_NOTICE.md).
+              The package bundles fflate, Copyright (c) Arjun Barrett, MIT License (same terms as below).
+
+The ONNX Runtime Web files are shared with ../beat-this/ (MIT License, see ORT_WEB_LICENSE there).
+
+MIT License (Open-Unmix)
+Copyright (c) 2019 Inria (Fabian-Robert Stoeter, Antoine Liutkus)
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
