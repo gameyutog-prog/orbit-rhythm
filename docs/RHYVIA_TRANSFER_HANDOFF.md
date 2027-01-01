@@ -8,6 +8,15 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
+## 2027-01-01 JST — ORBIT 3D trial 1 (separate page, the game itself is unchanged)
+
+- Request: a 3D prototype that runs on GitHub Pages. New page `preview/orbit-3d-trial1.html`; no version number, no change to the RHYVIA pages or `orbit4.html`.
+- Songs, EASY/NORMAL/EXPERT charts and judgement windows are copied from `orbit4.html`. The stage is three.js r188, kept in `preview/assets/orbit-3d/` (MIT; `three-entry.js` is the esbuild entry it was made from), so nothing loads from outside.
+- The road lies on a cylinder (`put()`, `strip()`, radius `R`): notes rise over the horizon. All models are built in code. Settings and best scores are in `orbit3d.v1`.
+- Not in the trial: own music files, MASTER, mirror, strict flick direction, automatic delay measurement.
+- Checked in a browser without a graphics card only. Not checked: a real phone, real frame rate, sound delay.
+- Tests: `node tests/orbit-3d-trial1.test.cjs` (about 45 seconds).
+
 ## 2027-01-01 JST — 1.3.41.2 a press belongs to the note you see
 
 - Request: still feels late, judgement is odd, notes do not disappear at once.
