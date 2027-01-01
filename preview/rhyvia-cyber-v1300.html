@@ -2065,6 +2065,14 @@ function visualLead321(clock,from,flight,rate){
 
 // Public local preview: unsupported private-only note geometry is rejected before
 // the legacy decoder can strip it. No writes, no copying any private material.
+function sameNoteField1012(key,value,source){
+ // Point order and every coordinate matter. JSON property order does not.
+ if(key!=='ribbonPath')return JSON.stringify(value)===JSON.stringify(source);
+ return Array.isArray(value)&&Array.isArray(source)&&value.length===source.length&&value.every((p,i)=>{
+  const q=source[i];
+  return q&&Object.keys(q).sort().join(',')==='u,w,x'&&p.u===q.u&&p.x===q.x&&p.w===q.w;
+ });
+}
 async function decodePublicVisual1326(blob){
  const decoded=await readVisualPack321(blob,async p=>{
   const head=new Uint8Array(await p.slice(0,14).arrayBuffer());
@@ -2081,7 +2089,7 @@ async function decodePublicVisual1326(blob){
   }
   const d=await packDecode(p),row=d.rows[0],events=packNoteRows(row.portable.frozen,row.duration);
   // Compare every original attribute, not only the legacy hash.
-  if(events.length!==c.frozen.length||events.some((n,i)=>Object.keys(c.frozen[i]).some(k=>JSON.stringify(n[k])!==JSON.stringify(c.frozen[i][k]) && !(c.frozen[i][k]===false && n[k]===undefined && ['trace','tailFlick','traceFlick'].includes(k)))))throw Error('譜面の互換性がありません。');
+  if(events.length!==c.frozen.length||events.some((n,i)=>Object.keys(c.frozen[i]).some(k=>!sameNoteField1012(k,n[k],c.frozen[i][k]) && !(c.frozen[i][k]===false && n[k]===undefined && ['trace','tailFlick','traceFlick'].includes(k)))))throw Error('譜面の互換性がありません。');
   if(noteHash(events)!==row.portable.frozenHash||Math.abs(row.duration-row.portable.duration)>.001)throw Error('譜面の整合性が一致しません。');
   return {duration:row.duration,events,decoded:d};
  });
@@ -17916,7 +17924,7 @@ body[data-orbit-theme=universal] #rhUnifiedStudio1328 .rhWorkspaceLinks button{f
 <script id="rhUnifiedStudio1328Controller">
 (()=>{
  const dialog=document.getElementById('rhUnifiedStudio1328'),frame=document.getElementById('rhUnifiedStudioFrame1328'),status=document.getElementById('rhUnifiedStudioStatus1328'),mode=document.getElementById('rhUnifiedStudioMode1328');
- const studioURL="./chart-video-transfer-rhyvia-v1300.html?embedded=1&build=1.3.10.7";
+ const studioURL="./chart-video-transfer-rhyvia-v1300.html?embedded=1&build=1.3.10.13";
  let loaded=false,wasRoute='',opening=false;
  const announce=t=>{status.textContent=t};
  const actualTheme=()=>{const b=document.body.dataset,v=b.orbitTheme;return (v==='command'||v==='admin')&&b.orbitAdmin!=='true'?(b.orbitThemeBase||'matte'):v||'matte'};

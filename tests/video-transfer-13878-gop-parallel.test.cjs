@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{test}=require('node:test'),{Worker}=require('node:worker_threads');
-const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8').replace(/\r\n/g,'\n');
 const start=html.indexOf('function gopPlan13878('),end=html.indexOf('function createContinuousFrameReader13738(',start);
 assert(start>=0&&end>start);
 const {gopPlan13878,gopBudget13878,createGopReadSession13878}=new Function(html.slice(start,end)+';return {gopPlan13878,gopBudget13878,createGopReadSession13878};')();

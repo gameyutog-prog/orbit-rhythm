@@ -43,7 +43,7 @@ test('ribbons clipped by actual time and guides stay noninteractive',()=>{
 });
 test('preview reads source conversion independently from export controls and does not retime the media',()=>{
  const t=cut('function startLocalAuto13763(){','function showAutoDialog372(');
- assert(t.includes('localPreviewMotion13887(variableConversion320,source,z,d,rows)'));assert(t.includes('localAutoFrame13763(ctx,a.notes,t,motion,guides,indices)'));assert(!t.includes('visualPack322'));assert(!t.includes('playbackRate'));assert(t.includes('media.currentTime-offset'));
+ assert(t.includes('localPreviewMotion13887(variableConversion320,source,z,d,rows,previewFixedFallback13892)'));assert(t.includes('localAutoFrame13763(ctx,a.notes,t,motion,guides,indices)'));assert(!t.includes('visualPack322'));assert(!t.includes('playbackRate'));assert(t.includes('media.currentTime-offset'));
 });
 test('only independently validated full observed map may be saved as baseline-10 visual profile',()=>{
  const f=new Function(cut('const BASE_K320=3.519;','// Unambiguous white cap tracks;')+'\n'+cut('function validateScrollSpeed313(','function scrollPoints313(')+'\n'+cut('function profileForMap322(','function normalKFromInterval323(')+'return eligibleVisualProfile322')();

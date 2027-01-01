@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8').replace(/\r\n/g,'\n');
 const source=s=>s.slice(s.indexOf('function observedPart232('),s.indexOf("if(typeof module==='object')module.exports={UV225"));
 const remove=[
  ['if(i%L===0&&(total[i/L]<6||rowColors13882&&!(rowColors13882[i/L]&4))){i+=L-1;continue;}',''],

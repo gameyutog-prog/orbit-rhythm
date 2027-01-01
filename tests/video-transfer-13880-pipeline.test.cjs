@@ -1,10 +1,10 @@
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict'), {test}=require('node:test'), {Worker:Thread}=require('node:worker_threads'), {performance}=require('node:perf_hooks');
-const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const html=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8').replace(/\r\n/g,'\n');
 const fn=name=>{const a=html.indexOf('function '+name+'('), b=html.indexOf('\n}',a);assert(a>=0&&b>a,name);return html.slice(a,b+2);};
 const constLine=name=>{const a=html.indexOf('\nconst '+name+'=')+1;return html.slice(a,html.indexOf('\n',a));};
 const profile=html.slice(html.indexOf('const WHITE_PROFILE212='),html.indexOf('\n});',html.indexOf('const WHITE_PROFILE212='))+4);
-const funcs=['componentGeometry219','multiComponents219','scoreCropIndices13746','scoreCropPattern13746','makeFieldSampler333','packGopFrame13879','gopPackBytes13879','unpackGopFrame13879','componentWorkerSource512','componentWorker512','parallelBudget13735','verifiedGpuPool13738','gopBudget13878','createGopReadSession13878'];
-const prefix=[profile,constLine('med212'),constLine('Z333'),...funcs.map(fn)].join('\n');
+const funcs=['componentGeometry219','multiComponents219','multiObjects219','scoreCropIndices13746','scoreCropPattern13746','makeFieldSampler333','packGopFrame13879','gopPackBytes13879','unpackGopFrame13879','componentWorkerSource512','componentWorker512','parallelBudget13735','verifiedGpuPool13738','gopBudget13878','createGopReadSession13878'];
+const prefix=[html.slice(html.indexOf('const componentObjectsCache13764='),html.indexOf('function componentWorkerSource512(')),profile,constLine('med212'),constLine('Z333'),...funcs.map(fn)].join('\n');
 const source=prefix+'\nreturn {'+funcs.join(',')+'};';
 const W=432,H=300,N=W*H*4,base=new Uint8ClampedArray(N);
 for(let i=3;i<N;i+=4)base[i]=255;

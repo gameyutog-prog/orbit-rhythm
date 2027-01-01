@@ -1,5 +1,5 @@
 const fs=require('node:fs'),A=require('node:assert/strict'),path=require('node:path'),test=require('node:test');
-const source=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8');
+const source=fs.readFileSync(process.env.RHYVIA_TEST_HTML||path.join(__dirname,'../preview/chart-video-transfer-rhyvia-v1300.html'),'utf8').replace(/\r\n/g,'\n');
 const old="const arrival=o.s+Math.log((judge-vp)/(c.y/H-vp))/k;\n     if(Math.abs(arrival-at)>.045||Math.abs(c.lane-(g.x+g.w/2))>.45||Math.abs(c.width-g.w)>.65)continue;",neo="if(Math.abs(c.lane-(g.x+g.w/2))>.45||Math.abs(c.width-g.w)>.65)continue;\n     const arrival=o.s+Math.log((judge-vp)/(c.y/H-vp))/k;if(Math.abs(arrival-at)>.045)continue;";
 function cut(src,x,y){let i=src.indexOf(x),j=src.indexOf(y,i);A(i>=0&&j>i);return src.slice(i,j)}
 const band=cut(source,'function applyBandCapEvidence13737(','function finishFixedBandAudit13737(');A.equal(band.split(neo).length,2);
