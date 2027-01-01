@@ -27,5 +27,8 @@ assert.equal(comboOverlapAudit13797(mk(ticks(1,3.8)),[...both,q(1,3.8,5,'unknown
 assert.equal(comboOverlapAudit13797(mk(ticks(1,3.8)),both,[{start:0,end:3},{start:2,end:5}],120).out.length,0);
 const wrong=mk(ticks(1,3.8));for(const v of wrong.readings)if(v.time>2.2&&v.time<2.6)v.value-=15;assert.equal(comboOverlapAudit13797(wrong,both,scope,120).out.length,0);
 const heavy=Array.from({length:15000},(_,i)=>q(i*.001,0,i%10,'tap'));assert.equal(comboOverlapAudit13797(mk(ticks(8,2.8)),[...rows,...heavy],scope,120).out.length,0);
-assert(html.includes("'combo-ocr-check','combo-overlap'].includes(o.issue.kind)"));assert(html.includes("'combo-ocr-check','combo-overlap'].includes(i.kind)"));assert(html.includes("'combo-ocr-check','combo-overlap']),out=[]"));
+// Every direct-repair guard must cover the review-only kinds, wherever they sit in the list.
+const guards=[...html.matchAll(/\[('rail-effect','dense-combo',[^\]]*)\]\.includes\((o\.issue|i)\.kind\)/g)];assert.equal(guards.filter(m=>m[2]==='o.issue').length,1);assert.equal(guards.filter(m=>m[2]==='i').length,5);
+const signals=html.match(/signals=new Set\(\[([^\]]*)\]\),out=\[\]/);assert(signals);
+for(const kind of ['combo-ocr-check','combo-overlap'])for(const list of [...guards.map(m=>m[1]),signals[1]])assert(list.split(',').includes("'"+kind+"'"),kind+' guard missing');
 console.log('overlap role assumption, contradiction, dense negative, UI no direct repair safeguards PASS');

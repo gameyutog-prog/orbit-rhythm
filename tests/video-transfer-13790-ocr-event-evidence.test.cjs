@@ -13,5 +13,8 @@ let m=mismatch(d,[],scopes,120).missing;assert.equal(m.length,1);assert.equal(m[
 m=mismatch({...d,readings:[]},[],scopes,120).missing;assert.equal(m.length,1);assert.equal(m[0].quality,'weak');
 m=mismatch({...d,events:[{...ev,confidence:.93}]},[],scopes,120).missing;assert.equal(m[0].quality,undefined);
 const events=[{...ev,to:1,from:.98,confidence:.92},{...ev,to:1.1,from:1.08,confidence:.82}];const g=mismatch({...d,events},[{...q,time:1.04}],scopes,120).missing;assert(g.some(x=>x.grouped&&x.quality==='weak'));
-assert(html.includes("'combo-cadence','combo-ocr-check'].includes(o.issue.kind)"));assert(html.includes("'combo-cadence','combo-ocr-check'].includes(i.kind)"));assert(html.includes("'combo-cadence','combo-ocr-check']),out=[]"));
+// Every direct-repair guard must cover the review-only kinds, wherever they sit in the list.
+const guards=[...html.matchAll(/\[('rail-effect','dense-combo',[^\]]*)\]\.includes\((o\.issue|i)\.kind\)/g)];assert.equal(guards.filter(m=>m[2]==='o.issue').length,1);assert.equal(guards.filter(m=>m[2]==='i').length,5);
+const signals=html.match(/signals=new Set\(\[([^\]]*)\]\),out=\[\]/);assert(signals);
+for(const kind of ['combo-cadence','combo-ocr-check'])for(const list of [...guards.map(m=>m[1]),signals[1]])assert(list.split(',').includes("'"+kind+"'"),kind+' guard missing');
 console.log('16 event proof and weak warning safeguards PASS');
