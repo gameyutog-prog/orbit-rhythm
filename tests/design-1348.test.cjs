@@ -1,7 +1,7 @@
 // Rank on the result, home picture, notes: looks only, never stored and never part of judgement.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8');
-const src=html.slice(html.indexOf('function heroArt1348('),html.indexOf('// Tap sounds start together with the music'));
+const src=html.slice(html.indexOf('function heroArt1348('),html.indexOf('// Slow movement behind the menus'));
 test('rank follows the score',()=>{const f=new Function('return '+src.match(/function rank1348[^\n]*/)[0])();assert.deepEqual([1e6,98e4,979999,93e4,85e4,7e5,699999,0].map(f),['SS','SS','S','S','A','B','C','C']);});
 test('result look stores nothing and changes no counts',()=>{assert.doesNotMatch(src,/localStorage|save\(|cfg\[|cfg\.\w+=|count\[[^\]]*\]\s*[+-]?=[^=]|points\s*=/);assert.match(src,/if\(!auto\)/);});
 test('home picture rests for reduced motion and during play',()=>{assert.match(html,/prefers-reduced-motion:reduce\)\{\.fall1348\{animation:none/);assert.match(html,/body\.playing \.sky1348\{display:none\}/);assert.doesNotMatch(src,/requestAnimationFrame|setInterval/);});

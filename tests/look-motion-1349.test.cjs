@@ -1,0 +1,9 @@
+// Readable text and movement on the menus: light, quiet when asked, and off during play.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8');
+const cut=(a,b)=>{const i=html.indexOf(a);assert.ok(i>0,a);return html.slice(i,html.indexOf(b,i));},css=cut('<style id="look1346">','</style>');
+test('nothing as large as the screen fades or turns',()=>{const big=[...css.matchAll(/\.air1349 \.stars[^{]*\{([^}]*)\}/g)];assert.ok(big.length);for(const m of big)assert.doesNotMatch(m[1],/animation/);});
+test('movement stops in play, under a window, in universal and for reduced motion',()=>{assert.match(css,/body\.playing \.air1349\{display:none\}/);assert.match(css,/body:has\(dialog\[open\]\) \.air1349 \*\{animation-play-state:paused\}/);assert.match(css,/data-orbit-theme=universal\] :is\(\.air1349 \*[^{]*\{animation:none!important\}/);assert.match(css,/prefers-reduced-motion:reduce\)\{body :is\(\.air1349 \*/);});
+test('the copied picture has its own gradient names',()=>{const s=cut('function air1349(','\n}');assert.match(s,/e\.id=id\+'lab'/);});
+test('titles keep their words, only the breaks are set',()=>{const s=cut('function phrases1349(','\n}')+'\n}';const mk=t=>({textContent:t,children:[],append(x){this.textContent+=x.textContent;this.n=(this.n||0)+1}});const all=['曲を追加・自動で譜面を作る','▶ 動画から譜面を作る','曲を選ぶだけ。MP4は後ろでMVになります','設定'].map(mk),want=all.map(e=>e.textContent);new Function('document',s+';phrases1349()')({querySelectorAll:()=>all,createElement:()=>({})});assert.deepEqual(all.map(e=>e.textContent),want);assert.deepEqual(all.map(e=>e.n||0),[2,2,2,0]);});
+test('score counting never changes the score',()=>{const s=cut('function scoreUp1349(','\n}');assert.match(s,/e\.textContent=text;return/);assert.doesNotMatch(s,/points|count\[|cfg/);});

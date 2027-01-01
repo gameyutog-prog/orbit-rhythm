@@ -9,6 +9,16 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-01 JST — 1.3.46.0 readable text, line breaks, movement
+
+- Request: bad line breaks, text that is hard to read, no animation, plain backgrounds.
+- Every menu screen was measured in all seven themes (contrast at least 4.5, 3 for large text; no text under 11 px; no last line of one or two characters). Worst cases fixed: music guide and quick commands in white, menu highlight in pop.
+- Breaks: `word-break:auto-phrase` and `text-wrap:pretty`, also in the automatic chart screen; `phrases1349` for titles.
+- Movement: `air1349` behind the menus, falling notes, a turning record for songs without a picture, light over the main button, rank ring and score on the result; `paintAir1349` moves the orbit points during play (effects setting). Off in the universal theme and for reduced motion, resting under a window, hidden during play.
+- Keep moving things small: fading a layer as large as the screen gave 28 instead of 60 fps without a graphics chip (now about 55).
+- Quick commands, records, replays, backup and practice use the theme. Fixed from 1.3.45.0: planet and glow were missing on the home screen (gradient names used twice).
+- Tests: `tests/look-motion-1349.test.cjs`.
+
 ## 2027-01-01 JST — 1.3.45.0 home picture, rank, clearer notes
 
 - Request: a better design. Everything uses the theme variables `--*1346`, so all seven themes follow.
