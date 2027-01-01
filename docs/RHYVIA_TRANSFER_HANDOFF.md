@@ -8,6 +8,15 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
+## 2027-01-01 JST — 1.3.41.3 long notes forgive small timing errors
+
+- Request: better, but still odd. Whole songs were played by a simulated person with small random errors, and every wrong result was listed.
+- A long note ending in a flick broke when its key was let go even 2 ms early: it asked to press again, stayed 150 ms and became a MISS. Letting go of a key now counts within the usual release window.
+- Holding past the end became a MISS. `heldPast1343()` now ends it as GREAT at the end of the late GREAT window. Touch still has to flick when the end is a flick.
+- A long note not yet caught waits at the line instead of sliding past it.
+- `earlierHead1342()` also keeps the present note for presses 83-125 ms late when the next one is more than 45 ms away.
+- Result in the simulation: no broken long notes, and no press taken by the next note. Presses over 125 ms late are still a MISS.
+
 ## 2027-01-01 JST — 1.3.41.2 a press belongs to the note you see
 
 - Request: still feels late, judgement is odd, notes do not disappear at once.
