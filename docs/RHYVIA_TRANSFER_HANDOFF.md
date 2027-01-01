@@ -16,6 +16,7 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - `reader_worker.js` must be copied to both editions (bump `?v=` when it changes).
 - Measured on the songs of 1.3.36.0. MASTER, sung word starts with a note, real songs (no lyrics given): 68/81/79 % in the original generator, 88/89/88 % in 1.3.36.0, 93/88/93 % now. Two notes for one hand within 0.17 s in those three songs: 244 originally, 494 in 1.3.36.0, 167 now. Beat This! gave the right tempo where the built-in estimate was double (92 and 110 BPM). Composing takes about 20 ms; listening to a 1-minute song took 13-23 s here. First download is about 55 MB (17 MB more for kanji).
 - Designs: `STUDIO_SKINS1330` has one colour table per design (matte, classic, universal, white, admin, command); `pop` is the studio's own colours. Every `[data-orbit-theme=admin]` rule also matches `pop`; `rhPop1337` sets its colours and round shapes. In the light design the note field stays dark.
+- 1.3.37.1: readable words on the BEST badge (pop, admin, universal) and on the chosen settings tab (command). All seven designs were looked at, studio and automatic screen included; the admin ones need admin mode on, otherwise the page falls back to matte.
 - Not checked: a real Japanese song, a real phone. Two converter tests (`rhyvia-auto-combo-setup-13857`, `video-transfer-13887-islands-ab`) fail the same way before this change.
 - Tests: `tests/song-chart-1337.test.cjs` (7).
 
