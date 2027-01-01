@@ -6,6 +6,10 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.31.0 chart studio redesign
+- Plum/lime look; tool buttons glow in their note colour. Phones show six main tools, with the rare note kinds under 「その他」, and selection actions fit one row without scrolling.
+- Pads (D F J K) under the playfield enter a note on the current beat and step forward once every pad is released, so chords work; 「休み」/Enter skips. Undo also returns the playhead. First use shows a three-step guide instead of a long help text. The default beat division is now 8th notes.
+
 ## 2027-01-01 JST — 1.3.30.0 chart studio
 - `openStudio1330` (script `#rhStudioScript1330`, end of the game page) replaces the everyday chart editor. The block is byte-for-byte identical in the public and locked editions; change both together. Its UI sits in a shadow root so theme rules cannot affect it.
 - Saved charts keep the `orbit.take.*` format. New keys: `orbit.studio.drafts.v1:<song>` (latest 5 drafts), `.names.v1` (chart names), `.grid.v1:<song>` (manual tempo), `.pref.v1`. Curved holds, custom hold ticks, guides and speed data are preserved, but are still edited in the older editors, which stay under 「以前の作り方・詳しい機能」.
