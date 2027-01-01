@@ -258,6 +258,19 @@ function vowels(voice){
  return out;
 }
 const energy=(x,sr)=>{const h=Math.round(sr/50),n=Math.ceil(x.length/h),o=new Float32Array(n);for(let i=0;i<n;i++){let v=0;const e=Math.min(x.length,(i+1)*h);for(let j=i*h;j<e;j++)v+=x[j]*x[j];o[i]=Math.sqrt(v/h);}return o;};
+/* How high the voice sings, every 20 ms, in tenths of a semitone (0 = no clear note). Own autocorrelation, 75-900 Hz. */
+function melody(x,ev){
+ const N=2048,w=1024,win=hann(w),fft=new FFT(N),re=new Float64Array(N),im=new Float64Array(N),n=Math.floor(x.length/320),raw=new Float32Array(n),out=new Array(n).fill(0),r0=new Float64Array(w/2);
+ win.fill(0);for(let i=0;i<w;i++)win[i]=.5-.5*Math.cos(2*Math.PI*(i+.5)/w);im.fill(0);re.fill(0);re.set(win);fft.run(re,im);for(let k=0;k<N;k++){re[k]=re[k]*re[k]+im[k]*im[k];im[k]=0;}fft.run(re,im);for(let i=0;i<w/2;i++)r0[i]=re[i]/re[0];
+ const top=percentile(ev,95);
+ for(let t=0;t<n;t++){if((ev[t]||0)<top*.06)continue;re.fill(0);im.fill(0);const a=t*320+160-w/2;let m=0;for(let i=0;i<w;i++)m+=x[a+i]||0;m/=w;for(let i=0;i<w;i++)re[i]=((x[a+i]||0)-m)*win[i];
+  fft.run(re,im);for(let k=0;k<N;k++){re[k]=re[k]*re[k]+im[k]*im[k];im[k]=0;}fft.run(re,im);const z=re[0];if(z<=1e-9)continue;let best=0,at=0;
+  for(let l=17;l<214;l++){const v=re[l]/z/r0[l];if(v>=re[l-1]/z/r0[l-1]&&v>=re[l+1]/z/r0[l+1]){const q=v-.0006*l;if(q>best){best=q;at=l;}}}
+  if(best>.55){const f=l=>re[l]/z/r0[l],p=f(at-1),q=f(at),s=f(at+1),d=p-2*q+s,l=at+(d?(p-s)/2/d:0);raw[t]=69+12*Math.log2(16000/l/440);}}
+ // the middle of five frames, so single wrong octaves go
+ for(let t=0;t<n;t++){if(!raw[t])continue;const q=[];for(let k=-2;k<=2;k++)if(raw[t+k])q.push(raw[t+k]);q.sort((a,b)=>a-b);out[t]=Math.round(q[q.length>>1]*10);}
+ return out;
+}
 /* Stretches where something goes on: [{t,e}] with gaps shorter than `gap` closed and short ones left out. */
 function stretches(ts,gap,least,count){const out=[];for(const t of ts){const l=out.at(-1);if(l&&t-l.e<gap){l.e=t;l.n++;}else out.push({t,e:t,n:1});}return out.filter(s=>s.e-s.t>=least&&s.n>=count).map(s=>({t:s.t,e:+s.e.toFixed(2)}));}
 
@@ -266,9 +279,9 @@ self.onmessage=async e=>{
   if(m.type==='listen'){
    heard=null;const {L,R}=m;say('聴き取りの準備（初回だけ約28MB）',.01);await runtime();let v=await separate(L,R);await drop('voice');
    const mix=L,rest=R;for(let i=0;i<L.length;i++){const a=(L[i]+R[i])/2;L[i]=a;R[i]=a-v[i];}
-   const hits=await drums(rest),key=keyChanges(mix),ev=energy(v,44100),em=energy(mix,44100),x=to16k(v);v=null;heard=await hear(x);
+   const hits=await drums(rest),key=keyChanges(mix),ev=energy(v,44100),em=energy(mix,44100),x=to16k(v);v=null;const mel=melody(x,ev);heard=await hear(x);
    let top=0;for(const q of em)top=Math.max(top,q);const vs=vowels(ev).filter(a=>{const k=Math.round(a.t*50);let p=0,q=0;for(let j=k;j<k+6;j++){p+=ev[j]||0;q+=em[j]||0;}return p>q*.18&&p/6>top*.01;});
-   const beat=hits.filter(h=>h.k!=='cymbal');self.postMessage({type:'heard',duration:L.length/44100,drums:hits,vowels:vs,key,voice:stretches(vs.map(a=>a.t),4,1.5,4),beat:stretches(beat.map(h=>h.t),3,3,8)});
+   const beat=hits.filter(h=>h.k!=='cymbal'),loud=[];for(let i=0;i<em.length;i+=10){let p=0;for(let j=i;j<i+10;j++)p+=(em[j]||0)**2;loud.push(Math.round(Math.sqrt(p/10)*1e4));}self.postMessage({type:'heard',melody:mel,loud,duration:L.length/44100,drums:hits,vowels:vs,key,voice:stretches(vs.map(a=>a.t),4,1.5,4),beat:stretches(beat.map(h=>h.t),3,3,8)});
   }else if(m.type==='lyrics'){
    if(!heard)throw Error('先に曲を聴き取ってください。');const lines=await readLyrics(m.text);if(!lines.length)throw Error('歌詞が入っていません。');
    if(lines.reduce((n,l)=>n+l.words.flat().length,0)>3000)throw Error('歌詞が長すぎます（3000字まで）。');self.postMessage({type:'aligned',lines:await align(lines,m.pins)});

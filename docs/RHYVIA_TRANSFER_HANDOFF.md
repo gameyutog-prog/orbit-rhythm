@@ -6,6 +6,19 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.37.0 simple automatic charts (EASY to MASTER), studio follows the chosen design, design "pop"
+
+- Requests: better automatic charts made with the open-source parts, an easy way in for beginners, a new look; the chart studio must look like the home screen, and its violet/lime look must stay as a design that covers every menu.
+- Archive of the version just before: `*-v133600`. Live URLs unchanged.
+- Way in: `openAuto1337()` (home card `rhAutoHome1337`, button `rhAutoPrep1337` on the preparation screen). Song -> follow all/voice/drums -> optional lyrics -> one button -> four charts with stars, moving preview with sound, play, edit in the studio, undo. The old `#orbitGen` settings are folded into `#rhAutoOld1337`.
+- Charts: `songCompose1337(reading, {level, style, duration, events, holds})` in the studio block. Beats come from Beat This! (`songBeats1337` evens out its 20 ms steps), drums from Magenta, voice from Open-Unmix + Ciada, voice pitch and bar loudness from the worker (`melody`, `loud`). Bars that sound alike are charted alike; lanes follow the tune; fast notes change hands.
+- `songApply1337` / `songUndo1337` put all four in place / take them out. MASTER goes through `genSongUse1336` with `reading.master`; `reading.origin` keeps the frozen data of the chart that was there, so undo is exact. EASY-EXPERT live in `songLows1337` and `reading.low` (IndexedDB `orbit.songreader.v1`); `chart()` and `portableLowGrades()` read them. They must be set before the MASTER change, because that starts the portable save.
+- `reader_worker.js` must be copied to both editions (bump `?v=` when it changes).
+- Measured on the songs of 1.3.36.0. MASTER, sung word starts with a note, real songs (no lyrics given): 68/81/79 % in the original generator, 88/89/88 % in 1.3.36.0, 93/88/93 % now. Two notes for one hand within 0.17 s in those three songs: 244 originally, 494 in 1.3.36.0, 167 now. Beat This! gave the right tempo where the built-in estimate was double (92 and 110 BPM). Composing takes about 20 ms; listening to a 1-minute song took 13-23 s here. First download is about 55 MB (17 MB more for kanji).
+- Designs: `STUDIO_SKINS1330` has one colour table per design (matte, classic, universal, white, admin, command); `pop` is the studio's own colours. Every `[data-orbit-theme=admin]` rule also matches `pop`; `rhPop1337` sets its colours and round shapes. In the light design the note field stays dark.
+- Not checked: a real Japanese song, a real phone. Two converter tests (`rhyvia-auto-combo-setup-13857`, `video-transfer-13887-islands-ab`) fail the same way before this change.
+- Tests: `tests/song-chart-1337.test.cjs` (7).
+
 ## 2027-01-01 JST — 1.3.36.0 song reader (lyrics, held vowels, drums, rhymes, key changes)
 
 - Request: marks beside the waveform for where the lyrics are (a triangle per kana), held sounds, drums, rhymes and key changes, built from public programs, and the same evidence in automatic charts.
