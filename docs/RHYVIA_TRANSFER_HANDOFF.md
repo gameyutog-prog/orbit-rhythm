@@ -15,15 +15,6 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - `press`: [key or touch place, ms from the note before the automatic fit, result (-1 none, 0-4 grades, 9 caught again), note kind@x+width, ms until the page got the event, ms from the press to the next picture]. For a refused press the note is the nearest one in time on any key. `clock`: [ms between engine and the time used, ms engine to device timestamp, age of that timestamp].
 - Tests: `tests/timing-record-1345.test.cjs`.
 
-
-## 2027-01-01 JST — ORBIT 3D trial 1 (separate page, the game itself is unchanged)
-
-- Request: a 3D prototype that runs on GitHub Pages. New page `preview/orbit-3d-trial1.html`; no version number, no change to the RHYVIA pages or `orbit4.html`.
-- Songs, EASY/NORMAL/EXPERT charts and judgement windows are copied from `orbit4.html`. The stage is three.js r188, kept in `preview/assets/orbit-3d/` (MIT; `three-entry.js` is the esbuild entry it was made from), so nothing loads from outside.
-- The road lies on a cylinder (`put()`, `strip()`, radius `R`): notes rise over the horizon. All models are built in code. Settings and best scores are in `orbit3d.v1`.
-- Not in the trial: own music files, MASTER, mirror, strict flick direction, automatic delay measurement.
-- Checked in a browser without a graphics card only. Not checked: a real phone, real frame rate, sound delay.
-- Tests: `node tests/orbit-3d-trial1.test.cjs` (about 45 seconds).
 ## 2027-01-01 JST — 1.3.42.0 tap sounds with the music, judgement that fits the player
 
 - Request: judgement is off, notes do not disappear at once, and tap sounds come late.
