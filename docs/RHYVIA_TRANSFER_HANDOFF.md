@@ -6,6 +6,17 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.38.0 one simple way to add a song, video behind the notes for everybody
+
+- Requests: an MP4 behind the notes must work for everybody, not only in admin mode; the new automatic charts must live where the automatic chart always was, without the many settings; the song must appear in the list under "ライブを遊ぶ".
+- Archive of the version just before: `*-v133701`. Live URLs unchanged.
+- `uiImport()` now opens `openAuto1337({fresh:true})`. `uiImport(true)` opens the older detailed dialog (link at the bottom of the simple screen); making a chart by hand (`purpose=create`) still uses it. The separate home card `rhAutoHome1337` is gone; `uiHomeAdd13165` stands below the play card.
+- Preparation screen: `#rhAutoPrep1337` is a card (shadow root) with the three choices, one button (`openAuto1337({style,go:true})`) and the video row. `#orbitGen` and, in the locked edition, `#uiAutoEntry405` are folded into `#rhAutoOld1337`.
+- `songKeep1338()` saves the song before its charts are made (`songFile1338` keeps the file at hand). Before, the locked edition's dialog had saving off by default, so the song was gone after a reload.
+- Video: `songMvRow1338()` adds, changes and removes it. Storage is still `orbit.video.trial.v1`, one row per song id, now up to 100 MB each, 100 songs, 1 GB. `loadDevVideoForSong` uses the chosen video first, then the pictures of a song that is itself a video. Switch, brightness and fit are the ordinary video settings; the admin switches are hidden. Deleting a song deletes its video. Videos are not part of the song transfer files. Drawing is still at most 384x216 at 15 fps.
+- Not checked: a real phone, and H.264 (the test browser has no H.264; VP9 in MP4 was used).
+- Tests: one more in `tests/song-chart-1337.test.cjs`.
+
 ## 2027-01-01 JST — 1.3.37.0 simple automatic charts (EASY to MASTER), studio follows the chosen design, design "pop"
 
 - Requests: better automatic charts made with the open-source parts, an easy way in for beginners, a new look; the chart studio must look like the home screen, and its violet/lime look must stay as a design that covers every menu.

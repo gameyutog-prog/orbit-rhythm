@@ -15,4 +15,9 @@ test('notes are legal: in the field, in order, and never on top of a long note',
 test('the tune decides the side: high to the right, low to the left',()=>{const m=charts[3].filter(a=>!a.d&&kana.some(k=>Math.abs(k.on-a.t)<.05)),p=a=>mel[Math.round(a.t*50)+3],mid=m.map(p).sort((a,b)=>a-b)[m.length>>1],mean=f=>{const q=m.filter(f).map(a=>a.x);return q.reduce((x,y)=>x+y,0)/q.length;};assert.ok(mean(a=>p(a)>mid)>mean(a=>p(a)<mid)+1.5);});
 test('held voices become long notes and a key change shines',()=>{assert.ok(charts[3].filter(a=>a.d>.6).length>=6);assert.ok(charts[1].filter(a=>a.d>.6).length>=6);assert.ok(charts.every(c=>c.some(a=>a.gold&&Math.abs(a.t-20)<.1)));});
 test('no beats, no chart; stars grow with the chart',()=>{assert.deepEqual(plain(s.songCompose1337({...reading,beats:[]},{level:0,duration:dur})),[]);const st=charts.map(c=>s.songStars1337(c,dur));assert.ok(st[0]<=st[1]&&st[1]<=st[2]&&st[2]<=st[3]&&st[0]<st[3]);});
-test('the page offers the simple way in, the shared design, and the version before',()=>{for(const x of ['id="rhAutoHome1337"','id="rhAutoPrep1337"','value="pop"','v133600'])assert.ok(html.includes(x),x);});
+test('the page offers the simple way in, the shared design, and the version before',()=>{for(const x of ['id="uiHomeAdd13165"','id="rhAutoPrep1337"','value="pop"','v133701','v133600'])assert.ok(html.includes(x),x);});
+test('adding a song opens the simple way, and anyone may put a video behind the notes',()=>{
+ const part=(a,b)=>{const i=html.indexOf(a);assert.ok(i>0,a);return html.slice(i,html.indexOf(b,i));};
+ assert.match(part('function uiImport(detailed=false){','showModal()'),/openAuto1337\(\{fresh:true\}\)/);
+ for(const f of ['async function saveDevVideo(','async function loadDevVideoForSong(','function paintDevVideo('])assert.doesNotMatch(part(f,'\n}\n'),/devUnlocked|experimentalVideo/,f);
+ assert.equal(html.split('id="uiHomeAdd13165"').length,2);});
