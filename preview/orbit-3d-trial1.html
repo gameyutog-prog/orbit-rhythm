@@ -1,0 +1,447 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<title>ORBIT 3D 試作1</title>
+<meta name="claude:search" content="A 3D rhythm game prototype in the browser. Notes come over the horizon of a planet towards a judgement line, and the player hits them with D F J K or by touch. Violet, mint and pink paper-cut look with a black cat planet wearing headphones. Two built-in songs, three difficulties and a demo mode.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#100e1a;color:#fff;font:16px/1.5 system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;user-select:none;-webkit-user-select:none;color-scheme:dark;--mint:#71ffdf;--pink:#ff86bf;--yel:#ffe461;--ink:#100e1a}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,.big,#combo b,#say,.go{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-style:italic;font-weight:400}
+button{font:inherit;color:#fff;background:#282439;border:2px solid #716a8e;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button.on{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:700}
+#title{position:fixed;left:clamp(16px,5vw,76px);bottom:clamp(16px,6vh,64px);width:min(400px,calc(100vw - 32px))}
+h1{font-size:clamp(58px,10vh,104px);line-height:.95;margin:0 0 18px;transform:rotate(-5deg);transform-origin:0 100%;text-shadow:4px 4px var(--ink),7px 7px #875afa}
+.row{display:flex;gap:8px;margin-bottom:10px}.row button{flex:1}
+.set{display:grid;grid-template-columns:auto 1fr 64px;gap:4px 12px;align-items:center;background:#151324e0;padding:8px 14px;margin-bottom:12px;font-size:14px}
+.set input{width:100%;height:30px;accent-color:var(--mint)}.set output{text-align:right;font-variant-numeric:tabular-nums}
+.go{display:block;width:100%;background:var(--yel);color:var(--ink);border:0;font-size:30px;letter-spacing:.03em;box-shadow:5px 5px #fff}
+.go:active{transform:translate(3px,3px);box-shadow:2px 2px #fff}
+#keys{font-size:14px;margin:14px 0 0;text-shadow:0 1px 3px #000}
+#hud{position:fixed;inset:0;pointer-events:none}
+#score{position:absolute;left:18px;top:12px;font-size:clamp(26px,4.6vh,40px);line-height:1;font-variant-numeric:tabular-nums;text-shadow:3px 3px var(--ink)}
+#life{position:absolute;left:20px;top:clamp(46px,8vh,62px);width:min(210px,42vw);height:10px;background:#100e1acc;border:2px solid #fff;transform:skewX(-20deg)}
+#life i{display:block;height:100%;background:var(--mint);transform-origin:0 50%}
+#prog{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--yel);transform-origin:0 50%;transform:scaleX(0)}
+#combo{position:absolute;right:clamp(16px,5vw,70px);top:34%;text-align:center;line-height:1;text-shadow:3px 3px var(--ink)}
+#combo b{display:block;font-size:clamp(48px,11vh,104px)}#combo span{font-size:14px;font-weight:700}
+#say{position:absolute;left:0;right:0;top:25%;text-align:center;font-size:clamp(26px,5.4vh,46px);line-height:1;text-shadow:3px 3px var(--ink)}
+#say small{display:block;font:700 14px system-ui;margin-top:5px}
+#pause{position:fixed;right:12px;top:12px;width:48px;height:48px;padding:0;background:#151324d0;border-color:#fff}
+#over{position:fixed;inset:0;display:grid;place-items:center;background:#100e1a99;padding:16px;overflow:auto}
+#card{width:min(440px,100%);background:#151324;border:3px solid #fff;box-shadow:8px 8px #875afa;padding:22px}
+#card .big{font-size:46px;line-height:1.05;margin:0 0 4px}#card .pts{font-size:34px;color:var(--yel)}
+#card table{width:100%;border-collapse:collapse;margin:12px 0 18px}#card td{padding:5px 0;border-bottom:1px solid #423c5c}#card td+td{text-align:right;font-variant-numeric:tabular-nums}
+#card .row{margin:0}
+@media(orientation:portrait){h1{position:fixed;left:20px;top:26px;font-size:min(17vw,104px);margin:0}#combo{top:74px;right:18px}#combo b{font-size:60px}#keys{background:#151324e0;padding:8px 12px;margin-top:12px}}
+[hidden]{display:none!important}
+@media(max-height:520px){#title{width:min(380px,48vw);bottom:12px}h1{font-size:44px;margin-bottom:10px}.row{margin-bottom:6px}.set{margin-bottom:8px;padding:4px 10px}#keys{display:none}.go{font-size:24px}}
+</style></head><body>
+<canvas id="c" aria-label="3Dリズムゲーム画面"></canvas>
+<main id="title">
+ <h1>ORBIT 3D</h1>
+ <div class="row" id="songs"><button>PRISM DRIVE</button><button>LUNAR TIDE</button></div>
+ <div class="row" id="levels"><button>EASY</button><button>NORMAL</button><button>EXPERT</button></div>
+ <div class="set"><label for="speed">速度</label><input id="speed" type="range" min="1" max="12" step=".5"><output id="speedV"></output>
+ <label for="offset">判定調整</label><input id="offset" type="range" min="-200" max="200" step="5"><output id="offsetV"></output></div>
+ <div class="row"><button id="auto" aria-pressed="false">お手本（AUTO）</button></div>
+ <button class="go" id="go">PLAY</button>
+ <p id="keys">キーは D F J K、スマホは道を直接タッチ。緑は押したまま線を追い、ピンクの矢印は指ではじきます（キーなら押すだけ）。</p>
+</main>
+<div id="hud" hidden><i id="prog"></i><div id="score" class="big">0000000</div><div id="life"><i></i></div><div id="combo" hidden><b>0</b><span>COMBO</span></div><div id="say" role="status"></div></div>
+<button id="pause" hidden aria-label="一時停止">Ⅱ</button>
+<div id="over" hidden><div id="card"></div></div>
+<script src="assets/orbit-3d/three-r188.min.js"></script>
+<script>
+{
+// ORBIT 3D, trial 1. Songs, charts and judgement windows come from orbit4.html; only the stage is new.
+const $=id=>document.getElementById(id)
+const MINT='#71ffdf',PINK='#ff86bf',YEL='#ffe461',INK='#100e1a',VIO='#875afa'
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+let cfg={song:0,level:1,speed:7,offset:0,best:{}}
+try{cfg={...cfg,...JSON.parse(localStorage.getItem('orbit3d.v1')||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem('orbit3d.v1',JSON.stringify(cfg))}catch{}}
+
+/* ---------- song, chart, sound (same as orbit4) ---------- */
+const BPM=[128,156],NAMES=['PRISM DRIVE','LUNAR TIDE'],LEVELS=['EASY','NORMAL','EXPERT'],KEYS=['KeyD','KeyF','KeyJ','KeyK']
+let A,g,beat=60/128
+function tone(t,f,d,v,type='sine',drop=false){let o=A.createOscillator(),a=A.createGain();o.type=type;o.frequency.value=f;if(drop)o.frequency.exponentialRampToValueAtTime(40,t+.11);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(v,t+.005);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(g);o.start(t);o.stop(t+d)}
+function music(i,t){
+ let root=[[45,41,48,43],[38,41,45,43]][cfg.song][Math.floor(i/8)%4],hz=n=>440*2**((n-69)/12),r=hz(root),third=[45,38].includes(root)?3:4
+ if(i%2===0){tone(t,155,.23,.32,'sine',true);tone(t,r,beat,.17,'triangle')}
+ if(i%4===2)for(let j=0;j<7;j++)tone(t,320+j*177,.12,.022,'triangle')
+ if(i%2)tone(t,7200,.05,.027,'square')
+ if(i%8===0)for(let n of [0,third,7])tone(t,hz(root+n+12),beat*5,.046,'triangle')
+ let n=[0,7,12,7,third,7,12,14,12,7,third,0,7,14,12,7][(i+cfg.song*5)%16];if(i<64&&i%2)return
+ tone(t,hz(root+n+24),beat*.95,.105,'triangle');if(i>=128)tone(t,hz(root+n+12),beat,.06)
+}
+function cue(n){
+ let t=A.currentTime,v=.075;tone(t,820,.045,v,'triangle')
+ if(n.gold){tone(t,1318,.135,v*.88);tone(t+.026,1976,.16,v*.65)}
+ else if(n.f){tone(t,670,.07,v*.78);tone(t+.016,1050,.075,v*.75);tone(t+.032,1580,.085,v*.65)}
+ else tone(t,1200,.055,v*.46)
+}
+function makeNotes(){
+ let out=[],{song,level}=cfg
+ for(let i=0;i<192;i++){
+  let j=i%16
+  if(i%2&&!(level===2&&[3,7,11].includes(j)))continue
+  if(!level&&i%4||j===14)continue
+  let l=([0,2,1,3,2,0,3,1,0,3,1,2,3,1,2,0][j]+Math.floor(i/16)+song)%4
+  const add=(k,d,f)=>{
+   let w=d||!level?3:2+(i+k)%3,x=Math.min(12-w,Math.max(0,3*k+((i+k)%2)*(3-w)))
+   out.push({x,w,d,f,t:i*beat/2,dx:d&&i%48!==12?(x<5?4:-4):0,dir:[0,-90,45,90,-45][(Math.floor(i/16)+song)%5],gold:!d&&!f&&i%16===0,s:0})
+  }
+  add(l,j===12?beat*1.6:0,j===8&&i>=16)
+  if(level&&j===0&&i%32===16)add((l+2)%4,0,false)
+ }
+ return out
+}
+const pos=(n,u)=>n.x+n.w/2+n.dx*(.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,u))))
+
+/* ---------- clock: what the player hears right now ---------- */
+let state='title',zero=0,org=null,frozen=0
+function syncClock(){
+ let wall=performance.now(),est=A.currentTime-(A.baseLatency||0)-(A.outputLatency||0),ts
+ try{ts=A.getOutputTimestamp?.()}catch{}
+ if(ts?.contextTime>0&&Math.abs(wall-ts.performanceTime)<500){let e=ts.contextTime+(wall-ts.performanceTime)/1000;if(Math.abs(e-A.currentTime)<.5)est=e}
+ let base=est-wall/1000
+ if(org===null||Math.abs(base-org)>.06)org=base;else org+=(base-org)*.05
+}
+function songTime(stamp){
+ if(state!=='play'||org===null)return frozen
+ let wall=performance.now();if(!(stamp>0&&stamp<=wall&&wall-stamp<500))stamp=wall
+ return stamp/1000+org-zero-cfg.offset/1000
+}
+
+/* ---------- 3D stage ---------- */
+// Everything lies on a cylinder of radius R, so notes rise over a real horizon.
+const T=window.THREE,R=400,FAR=150
+T.ColorManagement.enabled=false
+let gl
+try{gl=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}
+catch{$('keys').textContent='このブラウザでは3D表示（WebGL）が使えません。設定でハードウェア アクセラレーションを有効にしてください。';$('go').disabled=true;throw Error('WebGL unavailable')}
+gl.outputColorSpace=T.LinearSRGBColorSpace;gl.localClippingEnabled=true
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.5,900)
+scene.add(new T.HemisphereLight('#ffffff','#5a3f9c',2.4));const sun=new T.DirectionalLight('#fff',1.6);sun.position.set(-4,10,8);scene.add(sun)
+function put(o,x,s,h=0){let a=s/R;o.position.set(x,(R+h)*Math.cos(a)-R,-(R+h)*Math.sin(a));o.rotation.x=-a}
+function strip(x0,x1,s0,s1,nx,ns,h,drop=0){
+ let p=[],uv=[],ix=[]
+ for(let j=0;j<=ns;j++)for(let i=0;i<=nx;i++){
+  let x=x0+(x1-x0)*i/nx,s=s0+(s1-s0)*j/ns,a=s/R,r=R+h-drop*x*x;p.push(x,r*Math.cos(a)-R,-r*Math.sin(a));uv.push(x,s)
+  if(i<nx&&j<ns){let k=j*(nx+1)+i;ix.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)}
+ }
+ let b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));b.setIndex(ix);return b
+}
+const U={t:{value:0},v:{value:60},beat:{value:.47},pulse:{value:0},dpr:{value:1},moon:{value:0},
+ flash:{value:new Array(12).fill(0)},press:{value:[0,0,0,0]},sunDir:{value:new T.Vector3(0,0,-1)},edge:{value:-.18}}
+const VS='varying vec2 q;varying vec3 w;void main(){q=uv;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'
+const mat=(fs,o={})=>new T.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:'precision highp float;varying vec2 q;varying vec3 w;uniform float t,v,beat,pulse,dpr,moon,edge,flash[12],press[4];uniform vec3 sunDir;float dots(float r){vec2 c=fract(mat2(.707,-.707,.707,.707)*gl_FragCoord.xy/(6.5*dpr))-.5;return 1.-smoothstep(r-.08,r+.08,length(c));}'+fs,...o})
+const sky=new T.Mesh(new T.SphereGeometry(500,32,24),mat(`
+ float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ void main(){vec3 d=normalize(w-cameraPosition);float y=d.y-edge;
+ vec3 top=mix(vec3(.11,.07,.24),vec3(.03,.06,.2),moon),mid=mix(vec3(.38,.22,.78),vec3(.13,.28,.66),moon),low=mix(vec3(1.,.5,.72),vec3(.44,.94,.9),moon);
+ vec3 c=mix(mid,top,smoothstep(.05,.55,y));float g=1.-smoothstep(-.02,.3,y);c=mix(c,low,dots(g*.72)*step(.01,g));
+ float a=acos(clamp(dot(d,sunDir),-1.,1.));float r=.215+.006*pulse;float disc=1.-smoothstep(r-.002,r+.002,a);
+ float cut=step(.5+.34*smoothstep(-.02,.3,y),fract(y*42.));disc*=1.-cut*(1.-smoothstep(.1,.28,y));
+ c=mix(c,mix(vec3(1.,.89,.38),vec3(.85,.95,1.),moon),disc);
+ vec2 sp=vec2(atan(d.x,-d.z),d.y)*70.;vec2 id=floor(sp);float s=step(.965,h21(id))*(1.-smoothstep(.04,.13,length(fract(sp)-.5)));c+=s*smoothstep(.1,.3,y)*(1.-disc);
+ gl_FragColor=vec4(c,1.);}`,{side:T.BackSide,depthWrite:false}))
+sky.renderOrder=-9;scene.add(sky)
+scene.add(new T.Mesh(strip(-170,170,-24,FAR,30,60,-1.2,.0011),mat(`
+ void main(){float s=q.y+t*v;float f=clamp(q.y/110.,0.,1.);
+ vec3 c=mix(vec3(.10,.075,.19),mix(vec3(.34,.16,.55),vec3(.08,.25,.5),moon),f);
+ vec2 k=abs(fract(vec2(q.x,s)/8.)-.5);float wd=.02+.05*f;float l=max(smoothstep(.5-wd,.5,k.x),smoothstep(.5-wd,.5,k.y));
+ c=mix(c,mix(vec3(.53,.35,.98),vec3(.2,.6,.95),moon),l*(.55+.35*pulse)*(1.-f*.7));
+ gl_FragColor=vec4(c,1.);}`)))
+// The road: 12 lanes in 4 key groups. Flashes and beat bars are drawn in its shader.
+scene.add(new T.Mesh(strip(-6,6,-16,FAR,12,120,0),mat(`
+ void main(){float x=q.x+6.,s=q.y;int lane=int(clamp(floor(x),0.,11.)),grp=lane/3;float fw=fwidth(x);
+ vec3 c=(grp==0||grp==3)?vec3(.115,.095,.2):vec3(.15,.12,.27);
+ float e=abs(fract(x+.5)-.5),g3=abs(fract(x/3.+.5)-.5)*3.;
+ c=mix(c,vec3(.36,.31,.56),1.-smoothstep(fw*.6,fw*1.6,e));
+ c=mix(c,vec3(.82,.76,1.),1.-smoothstep(.02+fw*.5,.02+fw*1.5,g3));
+ float b=fract((s/v+t)/beat+.5)-.5,ds=abs(b)*beat*v;float bar=mod(floor((s/v+t)/beat+.5),4.);
+ float bw=fwidth(s);c=mix(c,vec3(.5,.43,.78),(1.-smoothstep(.05,.05+bw*1.5,ds))*(bar<.5?.9:.35)*step(0.,s));
+ float fl=0.,pr=0.;for(int i=0;i<12;i++)if(i==lane)fl=flash[i];for(int i=0;i<4;i++)if(i==grp)pr=press[i];
+ float up=exp(-max(s,0.)/9.);c+=vec3(.44,1.,.87)*fl*up*.75+vec3(.53,.4,1.)*pr*up*.55;
+ if(s<0.)c=mix(c*.55,vec3(.44,1.,.87),pr*.35+fl*.3);
+ gl_FragColor=vec4(c,1.);}`)))
+const basic=(color,o={})=>new T.MeshBasicMaterial({color,...o}),lam=(color,o={})=>new T.MeshLambertMaterial({color,...o})
+for(let sgn of [-1,1]){
+ let wall=new T.Mesh(strip(-.22,.22,-16,FAR,1,110,.25),basic('#ffffff'));wall.position.x=sgn*6.25;scene.add(wall)
+ let skirt=new T.Mesh(strip(-.3,.3,-16,FAR,1,110,.1),basic(VIO));skirt.position.x=sgn*6.75;scene.add(skirt)
+}
+const line=new T.Mesh(new T.RoundedBoxGeometry(12.4,.16,.34,2,.07),basic(MINT));line.position.y=.08;scene.add(line)
+'DFJK'.split('').forEach((c,i)=>{
+ let k=document.createElement('canvas');k.width=k.height=128;let x=k.getContext('2d');x.fillStyle='#fff';x.font='italic 900 96px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(c,62,68)
+ let m=new T.Mesh(new T.PlaneGeometry(1.5,1.9),basic('#fff',{map:new T.CanvasTexture(k),transparent:true,opacity:.85,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(i*3-4.5,.06,1.7);scene.add(m)
+})
+
+// Loudspeaker towers beside the road: lit like an equaliser.
+const NT=64,towers=[],seed=new Float32Array(NT),hue=new Float32Array(NT)
+const towerGeo=new T.BoxGeometry(1,1,1);towerGeo.translate(0,.5,0)
+for(let i=0;i<NT;i++){let side=i%2?1:-1,r=Math.sin(i*91.7)*.5+.5,q=Math.sin(i*37.1)*.5+.5;towers.push({x:side*(11+r*r*58),s:i*(190/NT),w:2+q*3,h:3+r*15+q*3});seed[i]=(i*.618)%1;hue[i]=i%3}
+towerGeo.setAttribute('seed',new T.InstancedBufferAttribute(seed,1));towerGeo.setAttribute('hue',new T.InstancedBufferAttribute(hue,1))
+const tower=new T.InstancedMesh(towerGeo,new T.ShaderMaterial({uniforms:U,vertexShader:`attribute float seed,hue;varying float sd,hu,far;varying vec3 p,n;varying vec3 sc;
+ void main(){sd=seed;hu=hue;p=position;n=normal;sc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vec4 m=modelViewMatrix*instanceMatrix*vec4(position,1.);far=clamp(-m.z/150.,0.,1.);gl_Position=projectionMatrix*m;}`,
+ fragmentShader:`precision highp float;uniform float pulse,t,beat,moon;varying float sd,hu,far;varying vec3 p,n,sc;
+ void main(){vec3 col=hu<.5?vec3(.44,1.,.87):hu<1.5?vec3(1.,.53,.75):vec3(1.,.89,.38);vec3 c=vec3(.085,.07,.15);
+ if(n.z>.5){vec2 u=vec2(p.x+.5,p.y);float y=u.y*sc.y;float lv=.25+.6*(.35+.65*pulse)*(.5+.5*sin(sd*40.+floor(t/beat)*(1.7+sd)));
+  float seg=step(.22,fract(y/1.1))*step(.14,u.x)*step(u.x,.86)*step(.15,abs(u.x-.5)*4.);c=mix(c,u.y<lv?col:vec3(.2,.16,.34),seg);}
+ else if(n.y>.5)c=vec3(.95);else c=mix(vec3(.26,.17,.5),vec3(.12,.25,.5),moon);
+ c=mix(c,mix(vec3(.62,.34,.78),vec3(.2,.5,.75),moon),far*.62);gl_FragColor=vec4(c,1.);}`}),NT)
+tower.frustumCulled=false;scene.add(tower)
+// A ring to fly through every eight beats.
+const gates=[0,1,2,3].map(i=>{let G=new T.Group(),a=new T.Mesh(new T.TorusGeometry(10.5,.34,8,64,Math.PI),basic([MINT,PINK,YEL,'#fff'][i])),b=new T.Mesh(new T.TorusGeometry(11.4,.16,6,64,Math.PI),basic('#fff'));G.add(a,b);G.visible=false;scene.add(G);return G})
+
+// The cat planet.
+const cat=new T.Group(),head=new T.Group();cat.add(head);scene.add(cat)
+const ink=lam('#211c33',{emissive:'#0c0a14'}),white=basic('#fff'),rim=basic('#fff',{side:T.BackSide})
+function paper(geo,m,grow=1.05,parent=head){let a=new T.Mesh(geo,m),b=new T.Mesh(geo,rim);b.scale.setScalar(grow);a.add(b);parent.add(a);return a}
+const skull=paper(new T.SphereGeometry(1,48,32),ink,1.03);skull.scale.set(1.14,.94,.9)
+for(let s of [-1,1]){
+ let ear=paper(new T.ConeGeometry(.42,.86,4,1),ink,1.09);ear.position.set(s*.66,.95,0);ear.rotation.set(0,Math.PI/4,0);ear.scale.z=.6
+ let holder=new T.Group();holder.position.copy(ear.position);holder.rotation.z=-s*.3;ear.position.set(0,0,0);holder.add(ear);head.add(holder)
+ let inner=new T.Mesh(new T.ConeGeometry(.24,.52,3,1),basic(PINK));inner.position.set(0,-.08,.2);inner.scale.z=.3;holder.add(inner)
+ let cup=paper(new T.CylinderGeometry(.43,.43,.3,32),lam(YEL,{emissive:'#6b5a10'}),1.07);cup.rotation.z=Math.PI/2;cup.position.set(s*1.24,-.02,.05)
+ let pad=new T.Mesh(new T.CylinderGeometry(.25,.25,.34,32),basic(INK));pad.rotation.z=Math.PI/2;pad.position.set(s*1.25,-.02,.05);head.add(pad)
+}
+const arc=new T.Mesh(new T.TorusGeometry(1.25,.085,10,64,Math.PI),basic(INK));arc.scale.y=1.02;head.add(arc)
+const arcW=new T.Mesh(new T.TorusGeometry(1.25,.13,10,64,Math.PI),white);arcW.scale.y=1.02;arcW.position.z=-.06;head.add(arcW)
+function flat(pts,color,z){let s=new T.Shape(pts.map(p=>new T.Vector2(...p))),m=new T.Mesh(new T.ShapeGeometry(s),basic(color));m.position.z=z;return m}
+const eyes=[],pupils=[]
+for(let s of [-1,1]){
+ let e=new T.Group();e.position.set(s*.44,.1,.9);let w=flat([[-s*.3,-.1],[-s*.12,-.2],[s*.2,-.14],[s*.36,.24]],'#ffffff',0);w.material.side=T.DoubleSide
+ let p=flat([[0,.16],[.07,0],[0,-.16],[-.07,0]],INK,.03);p.position.y=-.03;e.add(w,p);head.add(e);eyes.push(e);pupils.push(p)
+}
+let nose=flat([[-.09,.05],[.09,.05],[0,-.06]],YEL,.98);nose.position.y=-.2;head.add(nose)
+const mouth=flat([[-.3,-.02],[0,-.1],[.3,-.02],[0,-.26]],'#fff',.95);mouth.position.y=-.3;head.add(mouth)
+const ring=new T.Group();cat.add(ring);[[1.62,1.74,MINT],[1.8,2.06,VIO],[2.1,2.16,'#fff'],[2.24,2.34,PINK]].forEach(([a,b,c])=>{let m=new T.Mesh(new T.RingGeometry(a,b,96),basic(c,{side:T.DoubleSide}));m.rotation.x=-Math.PI/2;ring.add(m)})
+const moonlet=paper(new T.SphereGeometry(.13,16,12),lam(YEL,{emissive:'#6b5a10'}),1.18,ring);ring.rotation.set(.2,0,-.2);ring.position.y=-.34
+
+// Notes.
+const M={tap:lam('#ffffff',{emissive:'#5c6c86'}),gold:lam(YEL,{emissive:'#7a5c00'}),flick:lam(PINK,{emissive:'#7c2354'}),hold:lam(MINT,{emissive:'#1c7464'}),base:basic(INK),late:basic('#4d4666')}
+const clip=[new T.Plane(new T.Vector3(0,0,-1),0)]
+const geo={},arrow=new T.ExtrudeGeometry(new T.Shape([[0,.62],[.62,0],[.62,-.34],[0,.28],[-.62,-.34],[-.62,0]].map(p=>new T.Vector2(...p))),{depth:.14,bevelEnabled:false})
+function noteMesh(n){
+ let G=new T.Group(),w=n.w-.14,key=n.w;geo[key]??=[new T.RoundedBoxGeometry(w,.42,1,3,.16),new T.RoundedBoxGeometry(w+.16,.2,1.3,2,.08)]
+ let m=new T.Mesh(geo[key][0],n.gold?M.gold:n.f?M.flick:n.d?M.hold:M.tap);m.position.y=.36
+ let b=new T.Mesh(geo[key][1],M.base);b.position.y=.12;G.add(b,m);G.face=m
+ if(n.f){let h=new T.Group();h.position.y=1.25;h.rotation.x=-.75;let a=new T.Mesh(arrow,basic('#ffffff'));let a2=new T.Mesh(arrow,M.flick);a2.scale.setScalar(.72);a2.position.set(0,.02,.1);a.add(a2);a.rotation.z=-n.dir*Math.PI/180;h.add(a);G.add(h);G.arrow=h}
+ scene.add(G);return G
+}
+function ribbon(n){
+ let N=28,len=n.d*U.v.value,p=[],ix=[],W=n.w/2-.2
+ for(let i=0;i<=N;i++){let u=i/N,a=u*len/R,x=pos(n,u)-6,r=R+.1;for(let e of [-W,W])p.push(x+e,r*Math.cos(a)-R,-r*Math.sin(a));if(i<N){let k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}}
+ let b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setIndex(ix)
+ let m=new T.Mesh(b,basic(MINT,{transparent:true,opacity:.5,clippingPlanes:clip,depthWrite:false}))
+ // Turning about the planet's centre keeps the whole ribbon on the surface.
+ let G=new T.Group();m.position.y=R;G.position.y=-R;G.add(m);scene.add(G);G.skin=m;return G
+}
+function dropNote(n){if(n.mesh){scene.remove(n.mesh);n.mesh=null}if(n.rib){scene.remove(n.rib);n.rib.skin.geometry.dispose();n.rib.skin.material.dispose();n.rib=null}}
+
+// Hit effects: fixed pools, nothing is created while playing.
+const NS=180,shards=new T.InstancedMesh(new T.TetrahedronGeometry(.2),basic('#fff'),NS),bits=Array.from({length:NS},()=>({a:9})),dummy=new T.Object3D(),tint=new T.Color();let nextBit=0
+for(let i=0;i<NS;i++)shards.setColorAt(i,tint.set('#fff'))
+shards.instanceMatrix.setUsage(T.DynamicDrawUsage);shards.frustumCulled=false;scene.add(shards)
+const beamGeo=new T.PlaneGeometry(1,1);beamGeo.translate(0,.5,0);beamGeo.setAttribute('color',new T.BufferAttribute(new Float32Array([0,0,0,0,0,0,1,1,1,1,1,1]),3))
+const beams=Array.from({length:10},()=>{let m=new T.Mesh(beamGeo,basic(MINT,{vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));m.visible=false;m.a=9;scene.add(m);return m});let nextBeam=0
+const waves=Array.from({length:10},()=>{let m=new T.Mesh(new T.RingGeometry(.82,1,40),basic('#fff',{transparent:true,depthWrite:false,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=.2;m.visible=false;m.a=9;scene.add(m);return m});let nextWave=0
+function burst(x,w,color,q){
+ let b=beams[nextBeam++%10];b.a=0;b.position.set(x-6,.1,0);b.scale.set(w,q?3.4:5.2,1);b.material.color.set(color);b.visible=true;b.h=b.scale.y
+ let r=waves[nextWave++%10];r.a=0;r.w=w;r.position.x=x-6;r.material.color.set(color);r.visible=true
+ for(let i=0;i<(q?7:14);i++){let j=nextBit++%NS,p=bits[j],an=Math.random()*Math.PI;p.a=0;p.x=x-6+(Math.random()-.5)*w;p.y=.4;p.z=0;p.vx=Math.cos(an)*6;p.vy=5+Math.random()*7;p.vz=-Math.random()*5;p.r=Math.random()*6;shards.setColorAt(j,tint.set(i%3?color:'#ffffff'))}
+ shards.instanceColor.needsUpdate=true
+ for(let l=Math.max(0,Math.floor(x-w/2));l<Math.min(12,x+w/2);l++)U.flash.value[l]=1
+}
+
+/* ---------- play ---------- */
+let notes=[],cursor=0,nextStep=0,pts=0,weight=1,combo=0,maxCombo=0,hp=100,count=[0,0,0,0],auto=false,running=false,sayUntil=0,mood=0
+const held=new Map(),fingers=new Map(),down=[0,0,0,0],END=()=>96*beat+.6
+const score=()=>Math.round(pts/weight*1e6),bestKey=()=>cfg.song+'-'+cfg.level
+function say(q,e){
+ $('say').style.color=[YEL,MINT,'#fff',PINK][q];$('say').textContent=['PERFECT','GREAT','GOOD','MISS'][q]
+ if(q===1||q===2){let s=document.createElement('small');s.textContent=e<0?'早い':'遅い';$('say').append(s)}
+ sayUntil=performance.now()+420;if(!calm)$('say').animate([{transform:'scale(1.22)'},{transform:'none'}],{duration:110})
+}
+function hud(){
+ $('score').textContent=String(score()).padStart(7,'0');$('life').firstChild.style.transform='scaleX('+hp/100+')';$('life').firstChild.style.background=hp>30?MINT:PINK
+ $('combo').hidden=combo<2;$('combo').firstChild.textContent=combo
+}
+const colour=n=>n.gold?YEL:n.f?PINK:n.d?MINT:'#9fd4ff'
+function judge(n,q,e){
+ n.s=2;n.q=q;count[q]++;pts+=(n.gold?2:1)*[1,.75,.4,0][q];combo=q<2?combo+1:0;maxCombo=Math.max(maxCombo,combo);hp=Math.max(0,Math.min(100,hp+[1,0,0,-10][q]))
+ if(q<3){burst(pos(n,1),n.w,colour(n),q);dropNote(n)}else{mood=-1;if(n.mesh)n.mesh.face.material=M.late;if(n.rib)n.rib.skin.material.opacity=.14}
+ say(q,e);hud()
+}
+// id: 0-3 for a key, 'p..' for a finger.
+function hit(at,id,flick,stamp){
+ if(state!=='play'||auto)return false
+ let t=songTime(stamp),key=typeof id==='number',bestN=null,bestD=9
+ for(let i=cursor;i<notes.length;i++){
+  let n=notes[i],d=Math.abs(t-n.t);if(n.t>t+.15)break
+  if(n.s||d>.15)continue
+  let cost=d
+  if(key){
+   let over=Math.min(n.x+n.w,at*3+3)-Math.max(n.x,at*3);if(over<1)continue
+   // A note that only leans onto this key counts too, but a key's own note comes first.
+   if(Math.floor((n.x+n.w/2)/3)!==at){if(d>.09)continue;cost+=.2}
+  }else if(at<n.x-.4||at>n.x+n.w+.4||!!n.f!==flick)continue
+  if(cost<bestD){bestD=cost;bestN=n}
+ }
+ if(!bestN)return false
+ let n=bestN,e=t-n.t;n.e=e;n.q=Math.abs(e)<=.045?0:Math.abs(e)<=.09?1:2;cue(n)
+ if(n.d){n.s=1;n.id=id;held.set(id,n);burst(pos(n,0),n.w,MINT,n.q)}else judge(n,n.q,e)
+ return true
+}
+function release(id,stamp){let n=held.get(id);held.delete(id);if(n?.s===1&&state==='play')judge(n,songTime(stamp)<n.t+n.d-.09?3:n.q,n.e)}
+function logic(){
+ while(nextStep<192&&nextStep*beat/2<A.currentTime-zero+.35){music(nextStep,zero+nextStep*beat/2);nextStep++}
+ let t=songTime()
+ for(let i=cursor;i<notes.length;i++){
+  let n=notes[i];if(n.t>t+.16)break;if(n.s===2)continue
+  if(auto){if(t>=n.t){if(!n.s){cue(n);n.s=1;if(n.d)burst(pos(n,0),n.w,MINT,0)}if(t>=n.t+n.d)judge(n,0,0)}continue}
+  if(n.s===1){
+   let f=fingers.get(n.id)
+   if(typeof n.id==='string'&&(!f||Math.abs(f.at-pos(n,(t-n.t)/n.d))>n.w/2+.7)){n.off??=t;if(t-n.off>.12){held.delete(n.id);judge(n,3,0);continue}}else n.off=null
+   if(t>=n.t+n.d){held.delete(n.id);judge(n,n.q,n.e)}
+  }else if(t>n.t+.15)judge(n,3,0)
+ }
+ while(cursor<notes.length&&notes[cursor].s===2&&!notes[cursor].mesh)cursor++
+ if(hp<=0&&!auto)finish(true);else if(t>END())finish(false)
+}
+async function start(){
+ if(running)return;running=true
+ stopAudio();A=new AudioContext({latencyHint:'interactive'});g=A.createGain();g.gain.value=.62;g.connect(A.destination)
+ await A.resume()
+ notes.forEach(dropNote);held.clear();fingers.clear();beat=60/BPM[cfg.song];notes=makeNotes();weight=notes.reduce((a,n)=>a+(n.gold?2:1),0)
+ cursor=nextStep=pts=combo=maxCombo=0;hp=100;count=[0,0,0,0];mood=0;U.v.value=82/(2.6/(.5+cfg.speed*.2));U.beat.value=beat
+ org=null;zero=A.currentTime+2.8;state='play';$('title').hidden=$('over').hidden=true;$('hud').hidden=$('pause').hidden=false;$('say').textContent='';hud();document.activeElement?.blur();running=false
+ if(document.hidden)pause()
+}
+function stopAudio(){A?.close().catch(()=>{});A=null}
+function card(html){$('card').innerHTML=html;$('over').hidden=false;$('pause').hidden=true;$('card').querySelector('.go,button')?.focus({preventScroll:true})}
+function pause(){
+ if(state!=='play')return;frozen=songTime();state='paused';A.suspend()
+ card('<p class="big">PAUSE</p><p>'+NAMES[cfg.song]+' / '+LEVELS[cfg.level]+'</p><div class="row"><button data-do="title">曲選択へ</button><button data-do="retry">最初から</button><button data-do="resume" class="on">再開</button></div>')
+}
+function resume(){
+ if(state!=='paused')return;state='wait';$('over').hidden=true;let n=3
+ // Holds that were let go during the pause are not punished.
+ for(let [id,h] of held){h.s=2;h.q=h.q??0;count[h.q]++;pts+=[1,.75,.4][h.q];combo++;maxCombo=Math.max(maxCombo,combo);dropNote(h)}held.clear();fingers.clear();hud()
+ const tick=async()=>{if(state!=='wait')return;if(n){$('say').style.color=YEL;$('say').textContent=n--;sayUntil=performance.now()+600;setTimeout(tick,500);return}if(document.hidden){state='play';frozenPause();return}await A.resume();org=null;syncClock();state='play';$('pause').hidden=false}
+ tick()
+}
+function frozenPause(){state='paused';card('<p class="big">PAUSE</p><div class="row"><button data-do="title">曲選択へ</button><button data-do="resume" class="on">再開</button></div>')}
+function finish(fail){
+ frozen=songTime();state='result';stopAudio();held.clear();let s=score(),old=cfg.best[bestKey()]||0,fresh=!auto&&!fail&&s>old;if(fresh){cfg.best[bestKey()]=s;save()}
+ mood=fail?-1:1
+ card('<p class="big">'+(auto?'お手本おわり':fail?'FAILED':count[3]+count[2]===0?(count[1]?'FULL COMBO':'ALL PERFECT'):'CLEAR')+'</p><p>'+NAMES[cfg.song]+' / '+LEVELS[cfg.level]+'</p><div class="big pts">'+s.toLocaleString()+'</div>'+(fresh?'<p>自己ベスト更新</p>':'')
+ +'<table>'+['PERFECT','GREAT','GOOD','MISS'].map((k,i)=>'<tr><td>'+k+'<td>'+count[i]).join('')+'<tr><td>最大コンボ<td>'+maxCombo+' / '+notes.length+'</table><div class="row"><button data-do="title">曲選択へ</button><button data-do="retry" class="on">もう一度</button></div>')
+}
+function toTitle(){stopAudio();notes.forEach(dropNote);notes=[];state='title';mood=0;$('over').hidden=$('hud').hidden=$('pause').hidden=true;$('title').hidden=false}
+$('over').onclick=e=>{let d=e.target.dataset?.do;if(d==='title')toTitle();if(d==='retry')start();if(d==='resume')resume()}
+
+/* ---------- input ---------- */
+onkeydown=e=>{
+ if(e.code==='Escape'){if(state==='play')pause();else if(state==='paused'&&!e.repeat)resume();return}
+ let k=KEYS.indexOf(e.code);if(k<0||e.ctrlKey||e.metaKey||e.altKey)return
+ if(state==='play')e.preventDefault();if(e.repeat)return;down[k]=1;U.press.value[k]=1;hit(k,k,true,e.timeStamp)
+}
+onkeyup=e=>{let k=KEYS.indexOf(e.code);if(k>=0){down[k]=0;release(k,e.timeStamp)}}
+onblur=()=>{down.fill(0);if(state==='play'&&!auto)pause()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+let lineL=0,lineR=1;const column=x=>(x-lineL)/(lineR-lineL)*12
+$('c').onpointerdown=e=>{
+ if(state!=='play')return;e.preventDefault();try{$('c').setPointerCapture(e.pointerId)}catch{}
+ let at=column(e.clientX),id='p'+e.pointerId;fingers.set(id,{at,from:at,x:e.clientX,y:e.clientY,t:e.timeStamp,used:false})
+ let k=Math.floor(at/3);if(k>=0&&k<4)U.press.value[k]=1
+ fingers.get(id).used=hit(at,id,false,e.timeStamp)
+}
+$('c').onpointermove=e=>{
+ let id='p'+e.pointerId,f=fingers.get(id);if(!f)return;f.at=column(e.clientX)
+ if(!f.used&&Math.hypot(e.clientX-f.x,e.clientY-f.y)>14)f.used=hit(f.from,id,true,e.timeStamp)
+}
+$('c').onpointerup=$('c').onpointercancel=e=>{let id='p'+e.pointerId;release(id,e.timeStamp);fingers.delete(id)}
+$('c').oncontextmenu=e=>e.preventDefault()
+$('pause').onclick=pause;$('go').onclick=start
+const pick=(id,key)=>{let b=[...$(id).children],show=()=>b.forEach((x,i)=>{x.className=i===cfg[key]?'on':'';x.setAttribute('aria-pressed',i===cfg[key])});b.forEach((x,i)=>x.onclick=()=>{cfg[key]=i;save();show()});show()}
+pick('songs','song');pick('levels','level')
+$('auto').onclick=()=>{auto=!auto;$('auto').className=auto?'on':'';$('auto').setAttribute('aria-pressed',auto)}
+for(let id of ['speed','offset']){$(id).value=cfg[id];$(id).oninput=()=>{cfg[id]=+$(id).value;$(id+'V').value=id==='speed'?cfg[id].toFixed(1):(cfg[id]>0?'+':'')+cfg[id]+' ms';save()};$(id).oninput()}
+
+/* ---------- camera and frame ---------- */
+let wide=1,k=1,ratio=Math.min(devicePixelRatio||1,1.75),view=0,slow=0
+function resize(){
+ let w=innerWidth,h=innerHeight;wide=w/h;k=Math.max(1,1.215/wide);gl.setPixelRatio(ratio);gl.setSize(w,h,false);U.dpr.value=ratio;cam.aspect=wide;cam.updateProjectionMatrix()
+}
+const mix=(a,b,u)=>a+(b-a)*u,tmp=new T.Vector3()
+function aim(time,pulse,dt){
+ view+=((state==='title'?0:1)-view)*Math.min(1,dt*5);let u=view*view*(3-2*view)
+ let sway=calm?0:Math.sin(time*.5)*.25*u,hgt=6.2*k
+ cam.fov=mix(wide>1?36:52,50-(calm?0:pulse*.35),u);cam.position.set(sway,hgt,9.5*k)
+ cam.rotation.set(mix(wide>1?-.045:-.4,-.28,u),mix(wide>1?.2:0,0,u),calm?0:Math.sin(time*.37)*.006*u,'YXZ');cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ let horizon=Math.acos(R/(R+hgt));U.edge.value=-Math.sin(horizon);let z=-125
+ cat.position.set(0,hgt-(9.5*k-z)*Math.tan(horizon)+17,z);sky.position.copy(cam.position)
+ U.sunDir.value.copy(cat.position).sub(cam.position).normalize();U.sunDir.value.y+=.03;U.sunDir.value.normalize()
+}
+function measure(){ // where the judgement line is on the screen, for touches
+ cam.updateMatrixWorld();lineL=(tmp.set(-6,0,0).project(cam).x+1)/2*innerWidth;lineR=(tmp.set(6,0,0).project(cam).x+1)/2*innerWidth
+}
+let last=0,idle=0
+function frame(stamp){
+ requestAnimationFrame(frame);let wall=performance.now(),dt=Math.min(.1,(stamp-last)/1000||0);last=stamp
+ // Coarser picture when the computer cannot keep up; time in the background is not counted.
+ if(state==='play'&&document.hasFocus()&&dt<.1){slow=slow*.97+dt*.03;if(slow>.0225&&ratio>.7){ratio=Math.max(.7,ratio*.8);slow=.0167;resize()}}
+ if(state==='play'){syncClock();logic()}
+ if(state!=='paused'&&state!=='wait')idle+=dt
+ let t=state==='title'?idle:state==='result'?frozen:songTime(),v=U.v.value
+ if(state==='title'){U.beat.value=60/BPM[cfg.song];v=U.v.value=24}
+ let phase=t/U.beat.value,pulse=(1-(phase%1+1)%1)**2;if(state==='result'){pulse=.3}
+ U.t.value=t;U.pulse.value=pulse;U.moon.value+=(cfg.song-U.moon.value)*Math.min(1,dt*4)
+ for(let i=0;i<12;i++)U.flash.value[i]*=Math.exp(-dt*9)
+ for(let i=0;i<4;i++)U.press.value[i]=Math.max(down[i],U.press.value[i]*Math.exp(-dt*14))
+ aim(idle,pulse,dt);measure()
+ // notes
+ let lead=FAR/v
+ for(let i=cursor;i<notes.length;i++){
+  let n=notes[i];if(n.t-t>lead)break
+  if(n.s===2&&!n.mesh&&!n.rib)continue
+  if(!n.mesh){n.mesh=noteMesh(n);if(n.d)n.rib=ribbon(n)}
+  let s=(n.t-t)*v
+  if(n.s===1){put(n.mesh,pos(n,(t-n.t)/n.d)-6,0);n.rib.skin.material.opacity=.72+.2*pulse;if(Math.random()<dt*22){U.flash.value[Math.max(0,Math.min(11,Math.floor(pos(n,(t-n.t)/n.d))))]=.8}}
+  else put(n.mesh,n.x+n.w/2-6,s)
+  if(n.mesh.arrow&&!calm)n.mesh.arrow.position.y=1.25+.22*pulse
+  if(n.rib)n.rib.rotation.x=-s/R
+  if(n.s===2&&s+n.d*v<-7)dropNote(n)
+ }
+ // scenery
+ let off=t*v
+ for(let i=0;i<NT;i++){let o=towers[i],s=((o.s-off)%190+190)%190-24;put(dummy,o.x,s,-1.4-.0011*o.x*o.x);dummy.scale.set(o.w,o.h*(1+.05*pulse),o.w);dummy.updateMatrix();tower.setMatrixAt(i,dummy.matrix)}
+ tower.instanceMatrix.needsUpdate=true;dummy.scale.setScalar(1)
+ let first=Math.ceil((t-.2)/(8*U.beat.value));gates.forEach((G,i)=>{let j=first+((i-first)%4+4)%4,s=(j*8*U.beat.value-t)*v;G.visible=s<FAR&&state!=='title'&&j*8<=96;if(G.visible)put(G,0,s,-.8)})
+ // cat
+ cat.scale.setScalar(13.5*(1+.012*pulse));head.position.y=.04*pulse;head.rotation.z=Math.sin(phase*Math.PI/2)*.07;head.rotation.x=.04+.07*pulse
+ let aimX=0;for(let i=cursor;i<notes.length;i++)if(!notes[i].s){aimX=(notes[i].x+notes[i].w/2-6)/6;break}
+ head.rotation.y+=(aimX*.22-head.rotation.y)*Math.min(1,dt*6)
+ mood=mood<0&&state==='play'?Math.min(0,mood+dt*1.6):mood
+ let blink=(idle%3.7)<.12?.12:1,open=mood<0?1+mood*.72:blink
+ eyes.forEach((e,i)=>{e.scale.y+=(open-e.scale.y)*Math.min(1,dt*22);pupils[i].position.x+=(aimX*.07-pupils[i].position.x)*Math.min(1,dt*8);e.children[0].material.color.set(combo>=30||mood>0?YEL:'#ffffff')})
+ mouth.scale.y=mood<0?-.55:1;mouth.position.y=mood<0?-.48:-.3
+ ring.children.forEach(m=>{if(m!==moonlet)m.rotation.z=idle*.2});moonlet.position.set(Math.cos(idle*.7)*1.93,0,Math.sin(idle*.7)*1.93)
+ // effects
+ for(let b of beams)if(b.a<1){b.a+=dt/.2;b.visible=b.a<1;b.scale.y=b.h*(1-.4*b.a);b.material.opacity=.8*(1-b.a)}
+ for(let r of waves)if(r.a<1){r.a+=dt/.26;r.visible=r.a<1;let e=1-(1-r.a)**3;r.scale.set(r.w*.5+e*1.8,.5+e*1.5,1);r.material.opacity=.9*(1-r.a)}
+ for(let i=0;i<NS;i++){let p=bits[i];if(p.a<.6){p.a+=dt;p.vy-=26*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.r+p.a*9,p.a*7,0);dummy.scale.setScalar(Math.max(0,1-p.a/.6)*1.2)}else dummy.scale.setScalar(0);dummy.updateMatrix();shards.setMatrixAt(i,dummy.matrix)}
+ dummy.scale.setScalar(1);dummy.rotation.set(0,0,0);shards.instanceMatrix.needsUpdate=true
+ if(state==='play')$('prog').style.transform='scaleX('+Math.max(0,Math.min(1,t/END()))+')'
+ if($('say').textContent&&wall>sayUntil)$('say').textContent=''
+ gl.render(scene,cam)
+}
+onresize=resize;resize();requestAnimationFrame(frame)
+// For tests only.
+window.__orbit3d={get state(){return state},get notes(){return notes},get count(){return count},get combo(){return combo},get hp(){return hp},time:songTime,lane:c=>lineL+(lineR-lineL)*c/12,info:gl.info,get ratio(){return ratio}}
+}
+</script></body></html>
