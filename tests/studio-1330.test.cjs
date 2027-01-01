@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8');
 const js=html.split('<script id="rhStudioScript1330">')[1].split('</script>')[0];
-const s=vm.runInNewContext(js.slice(js.indexOf('function studioGrid1330'),js.indexOf('const STUDIO_KINDS1330'))+';({studioGrid1330,studioSnap1330,studioToBeat1330,studioToTime1330,studioBarRange1330,studioNote1330,studioMirror1330,studioQuantize1330,studioKind1330,studioFlow1330,studioShape1330,STUDIO_SHAPES1330,studioFinest1330,studioToText1330,studioFromText1330})',{Blob,CompressionStream,DecompressionStream,TextEncoder,TextDecoder,atob,btoa,Uint8Array});
+const s=vm.runInNewContext(js.slice(js.indexOf('function studioGrid1330'),js.indexOf('const STUDIO_KINDS1330'))+';({studioGrid1330,studioSnap1330,studioToBeat1330,studioToTime1330,studioBarRange1330,studioNote1330,studioMirror1330,studioQuantize1330,studioKind1330,studioFlow1330,studioShape1330,STUDIO_SHAPES1330,studioFinest1330,studioSounds1330,studioToText1330,studioFromText1330})',{Blob,CompressionStream,DecompressionStream,TextEncoder,TextDecoder,atob,btoa,Uint8Array});
 const plain=v=>JSON.parse(JSON.stringify(v));
 test('the grid covers the whole song when the first measured beat is late',()=>{
  const g=s.studioGrid1330([{t:1.1,down:true,meter:4},{t:1.6},{t:2.1},{t:2.6},{t:3.1,down:true,meter:4}],8,.5);
@@ -69,4 +69,10 @@ test('cut, altered, foreign, and oversized text is refused with a reason',async(
  const i=300,bad=code.slice(0,i)+(code[i]==='A'?'B':'A')+code.slice(i+1);await assert.rejects(s.studioFromText1330(bad),/一部が変わって/);
  const bomb=new Uint8Array(await new Response(new Blob([new Uint8Array(2e7)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
  await assert.rejects(s.studioFromText1330('RHYVIA1.Z'+Buffer.from(bomb).toString('base64url')+'.'),/大きすぎ/);
+});
+
+test('sound steps stay on the grid, skip silence and weak or off-grid sounds',()=>{
+ const m=(t,x=.8)=>({t,s:x}),list=[m(.01),m(.26),m(.5),m(.625),m(1.5,.1),m(3.02),m(3.03),m(15.99)];
+ assert.deepEqual(plain(s.studioSounds1330(list,bar,2,16)),[0,.25,.5,3]);
+ assert.deepEqual(plain(s.studioSounds1330(list,bar,4,16)),[0,.25,.5,.625,3]);
 });

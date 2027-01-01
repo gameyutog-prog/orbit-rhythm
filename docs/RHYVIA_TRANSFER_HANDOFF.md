@@ -6,6 +6,11 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.34.0 admin mode is kept, pads follow the music
+- At the user's request, admin mode and its chosen design are kept on the device (`orbit.dev.local-session` and `orbit.uiTheme.admin-session.v1` in local storage, also copied to the session so archived versions opened from the picker stay unlocked). 「試験メニューを閉じてロック」 removes both and a `storage` event locks other open tabs. This is a display/trial gate in a browser page, not a secret.
+- 「♪音へ進む」 (on by default): pads and 「休み」 move to the next grid position that has a sound (`studioSounds1330`, at most one bar ahead) and play a short slice of the music there. Built-in songs use their automatic chart's timing. Off = step by the beat as before.
+- 「ここから最後までおまかせ」 replaces the chart from the current bar on with the automatic chart (one undo step).
+
 ## 2027-01-01 JST — 1.3.33.0 admin designs in the studio, one-pad input
 - The studio, its home, and its text panels follow `body[data-orbit-theme]`: `command` (SIGNAL LAB) has its own palette and layout (left rail, numbered tools, top transport, right drawer), `admin` (Aurora) its own palette. Base colours are mapped in `STUDIO_SKINS1330`; canvas colours go through `tint()`. Use those when adding colours, and check all three looks. Other themes keep the normal studio look.
 - Pads with the tap tool: press = tap, keep pressing = long (grows one division at a time), swipe = flick; each press is one undo step. 「⟳ 前の小節」/B repeats the previous bar and moves on.
