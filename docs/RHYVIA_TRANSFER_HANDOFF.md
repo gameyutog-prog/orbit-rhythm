@@ -9,6 +9,14 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-01 JST — 1.3.45.0 home picture, rank, clearer notes
+
+- Request: a better design. Everything uses the theme variables `--*1346`, so all seven themes follow.
+- Home: `heroArt1348` draws the stage as SVG (notes fall by CSS, rest for reduced motion). The command theme, which has its own home, shows it along the bottom edge. `.sky1348` gives every menu a light glow.
+- Result: `resultLook1348` adds the rank (SS 980k, S 930k, A 850k, B 700k, else C; none for AUTO, a dash for FAILED), a bar of the judgement shares and moves retry and back above the graph. Nothing is stored. The heading takes the focus so that a late key starts nothing.
+- Notes (matte skin): bright rim and coloured ends, same extents. Phones: one-row navigation, MISS no longer wraps.
+- Tests: `tests/design-1348.test.cjs`. New code must not go between `// Tap sounds start together` and `// A key may play any note`: a test runs that part alone.
+
 ## 2027-01-01 JST — 1.3.44.0 automatic play video, new stage
 
 - Request: recording the screen by hand for every play is a nuisance; and a better design.

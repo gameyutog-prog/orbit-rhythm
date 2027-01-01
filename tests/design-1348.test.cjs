@@ -1,0 +1,8 @@
+// Rank on the result, home picture, notes: looks only, never stored and never part of judgement.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8');
+const src=html.slice(html.indexOf('function heroArt1348('),html.indexOf('// Tap sounds start together with the music'));
+test('rank follows the score',()=>{const f=new Function('return '+src.match(/function rank1348[^\n]*/)[0])();assert.deepEqual([1e6,98e4,979999,93e4,85e4,7e5,699999,0].map(f),['SS','SS','S','S','A','B','C','C']);});
+test('result look stores nothing and changes no counts',()=>{assert.doesNotMatch(src,/localStorage|save\(|cfg\[|cfg\.\w+=|count\[[^\]]*\]\s*[+-]?=[^=]|points\s*=/);assert.match(src,/if\(!auto\)/);});
+test('home picture rests for reduced motion and during play',()=>{assert.match(html,/prefers-reduced-motion:reduce\)\{\.fall1348\{animation:none/);assert.match(html,/body\.playing \.sky1348\{display:none\}/);assert.doesNotMatch(src,/requestAnimationFrame|setInterval/);});
+test('a note keeps its size',()=>{const s=html.slice(html.indexOf('function paintCapBody649('),html.indexOf('\n}',html.indexOf('function paintCapBody649(')));const f=new Function(s+'\n}return paintCapBody649')();for(const skin of ['matte','contrast'])for(const [g,k,h] of [[0,0,0],[1,0,0],[0,1,0],[0,0,1]]){const seen=[];assert.equal(f({},(...a)=>seen.push(a),6,3,.9,.02,'#dceaff',g,k,h,skin),true);for(const [l,r,a,b,c] of seen){assert.ok(l>=4.55-1e-9&&r<=7.45+1e-9&&a>=.88-1e-9&&b<=.92+1e-9);assert.match(c,/^#[0-9a-f]{6}([0-9a-f]{2})?$/i);}}});
