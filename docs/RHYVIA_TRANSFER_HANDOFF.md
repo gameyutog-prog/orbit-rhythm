@@ -6,6 +6,11 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.32.0 autosave, text charts, rhythm-only input
+- Autosave: every studio edit is written straight to `orbit.take.<created>` (0.35 s debounce); 「完成」 only names and closes. Before the first change to an existing chart its old row is copied to `orbit.studio.before.v1:<take>` (「前の状態に戻す」). If storage changed in another tab, a separate chart is created. Contact-start charts are immutable, so they stay drafts until 「完成」.
+- Text charts: `RHYVIA1.<Z|N><base64url>.` = varint columns + JSON head (title, length, name; never audio or the local file key) + CRC-32, raw deflate when available. Reading ignores whitespace and surrounding text, and refuses cut, altered, oversized, or wrong-song data. Keep `RHYVIA1` readable forever; use `RHYVIA2` for a changed layout.
+- 「リズムだけ叩く」 chooses lanes (`studioFlow1330`), 「かたちを入れる」 fills a bar, 「音を減らしてやさしくする」 removes the finest beat division.
+
 ## 2027-01-01 JST — 1.3.31.0 chart studio redesign
 - Plum/lime look; tool buttons glow in their note colour. Phones show six main tools, with the rare note kinds under 「その他」, and selection actions fit one row without scrolling.
 - Pads (D F J K) under the playfield enter a note on the current beat and step forward once every pad is released, so chords work; 「休み」/Enter skips. Undo also returns the playhead. First use shows a three-step guide instead of a long help text. The default beat division is now 8th notes.
