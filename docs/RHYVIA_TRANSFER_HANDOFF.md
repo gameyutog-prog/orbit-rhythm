@@ -9,6 +9,16 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-01 JST — 1.3.47.0 chart studio and the remaining dialogs
+
+Request: 「譜面スタジオの中も同じように直して　あと終わったらもうちょい見つけて」. Same files, same URLs, no archive (small improvement).
+
+- Studio (script block `rhStudioScript1330`, byte-identical in both editions; CSS at the end of `STUDIO_LAB_CSS1330`): Japanese phrase breaking (`-webkit-locale:"ja"`, because `:host{all:initial}` resets it), no text under 11px, selection buttons are hidden while nothing is selected instead of greyed out, readable descriptions on switched-on items on phones, title line may wrap on phones.
+- Movement: sheets rise, buttons answer a press, ring round ▶, `air(L)` (light and two orbits beside the lanes) and `beatGlow(L)` (judgement line follows the beat while playing). Both only draw, inside the existing `frame()`; no extra animation loop. Universal design and reduced motion: no CSS movement and no beat glow.
+- Outside the studio (CSS end of `#look1346`): song library dialog in the theme colours, main button of the transfer dialog in the theme colour, readable disabled import button, step numbers, small print 11.5px, 曲の読み取り完了 box on white, phone held sideways (the play button is on the first screen), narrow phone header, locked edition's trial note no longer covers the header.
+- Test: `tests/studio-look-1350.test.cjs`.
+- Still open: judgement / notes vanishing / tap sound lag. Needs the user's copied timing record (`RHYVIA-LOG1`), do not guess.
+
 ## 2027-01-01 JST — 1.3.46.0 readable text, line breaks, movement
 
 - Request: bad line breaks, text that is hard to read, no animation, plain backgrounds.
