@@ -8,6 +8,11 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - After every update, send the user the new version number and both unchanged play URLs (public and locked), every time. They cannot tell at a glance whether an update has arrived. The title screen shows the version.
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 
+## 2027-01-01 JST — 1.3.41.1 a window in the background is not a slow computer
+
+- Checked on the user's computer (Windows 11, Chrome 159, AMD Radeon Graphics, 1920x1080 at 60 Hz) with 1.3.41.0: 59.94 pictures a second in a window and in full screen, no task over 50 ms, key press to next draw 2.5-13.4 ms, no console errors. What a person sees and hears was not measured.
+- Behind another window the browser draws about 24 pictures a second. `rasterPace1341()` now ignores that time, so the picture does not stay coarse afterwards.
+
 ## 2027-01-01 JST — 1.3.41.0 light on big screens, shorter wait after a key press
 
 - Request: a lag between input and reaction while playing; stuttering and very heavy in full screen, without a video.
