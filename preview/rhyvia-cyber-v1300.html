@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RHYVIA / Rhythm Voyage Into Aurora（Ver. 1.3.34.0）</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RHYVIA / Rhythm Voyage Into Aurora（Ver. 1.3.35.0）</title>
 <style id="rhCommandPaletteStyle681">
 #rhCommandPalette681{width:min(720px,92vw);max-height:min(78dvh,720px);padding:0;border:1px solid #65f7e2;border-radius:18px;background:linear-gradient(145deg,#10162b,#111027 58%,#21133b);color:#f3f8ff;box-shadow:0 28px 100px #020611c9;overflow:hidden}
 #rhCommandPalette681::backdrop{background:#050712c9;backdrop-filter:blur(7px)}
@@ -602,7 +602,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
 }</style>
 <span id="playfieldSafeBottom13251" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);padding:0;border:0;visibility:hidden;pointer-events:none"></span><canvas id=c></canvas><aside id="devPlayHUD" hidden aria-label="管理者プレイ診断"><div id="devDiagClock"></div><div id="devDiagInput"></div><div id="devDiagGrade"></div><div id="devDiagDetail"></div></aside><style>#devPlayHUD{position:fixed;z-index:7;top:3px;left:50%;transform:translateX(-50%);width:min(81vw,900px);box-sizing:border-box;background:#071020c9;border:1px solid #4fded1;border-radius:6px;color:#e5ffff;font:600 clamp(9px,1.18vw,13px)/1.25 ui-monospace,monospace;pointer-events:none;padding:4px 7px;text-align:left;letter-spacing:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere}#devPlayHUD[hidden],body:not(.playing) #devPlayHUD{display:none!important}#devDiagInput{color:#b0f7ff}#devDiagGrade{color:#fff6b3}#devDiagDetail{color:#efc4ff}@media(max-width:550px){#devPlayHUD{width:79vw;font-size:9px;line-height:1.15;padding:3px}}</style><dialog id="rhCommandPalette681" aria-label="コマンドパレット"><div class="rhCmdHead681"><span class="rhCmdEyebrow681">RHYVIA / QUICK COMMAND</span><h2>何をしますか？</h2><p>検索・矢印・Enterで移動。よく使う機能は次回上に並びます。</p><input id="rhCmdSearch681" type="search" autocomplete="off" placeholder="例：創作、動画、設定" aria-label="機能を検索"></div><div class="rhCmdList681" id="rhCmdList681" role="group" aria-label="機能一覧"><button class="rhCmdItem681" type="button" data-cmd="home" data-search="ホーム トップ 最初 start top"><span class="rhCmdIcon681">⌂</span><span><strong>ホーム</strong><small>最初の画面へ戻る</small></span></button><button class="rhCmdItem681" type="button" data-cmd="songs" data-search="曲 選曲 プレイ song music"><span class="rhCmdIcon681">♫</span><span><strong>曲を選ぶ</strong><small>ライブ・保存曲・内蔵曲</small></span></button><button class="rhCmdItem681" type="button" data-cmd="create" data-search="創作 譜面 手作り エディタ chart editor"><span class="rhCmdIcon681">✎</span><span><strong>手作業で譜面を作る</strong><small>創作譜面の曲選択へ</small></span></button><button class="rhCmdItem681" type="button" data-cmd="add" data-search="追加 音源 ファイル import audio"><span class="rhCmdIcon681">＋</span><span><strong>曲・譜面を追加</strong><small>音源やORBIT形式を読み込む</small></span></button><button class="rhCmdItem681" type="button" data-cmd="studio" data-search="動画 録画 変換 signal lab transfer"><span class="rhCmdIcon681">▣</span><span><strong>録画から譜面を作る</strong><small>SIGNAL LAB / 動画変換</small></span></button><button class="rhCmdItem681" type="button" data-cmd="drill" data-search="連打 練習 トレーニング practice"><span class="rhCmdIcon681">⚡</span><span><strong>連打トレーニング</strong><small>オリジナル練習パターン</small></span></button><button class="rhCmdItem681" type="button" data-cmd="settings" data-search="設定 操作 画面 デザイン theme"><span class="rhCmdIcon681">⚙</span><span><strong>設定・デザイン</strong><small>操作、表示、テーマ</small></span></button><button class="rhCmdItem681" type="button" data-cmd="replay" data-search="リプレイ 過去 記録 replay score"><span class="rhCmdIcon681">↺</span><span><strong>リプレイ</strong><small>前のプレイを確認</small></span></button></div><p class="rhCmdEmpty681" id="rhCmdEmpty681" role="status" hidden>見つかりません。別の言葉で検索してください。</p><div class="rhCmdFoot681"><span>↑ ↓ 選択　Enter 実行　Esc 閉じる</span><span>Ctrl / ⌘ + K でいつでも開く</span></div></dialog>
 
-<main id=home data-screen="landing"><header><div class="uiBrand494"><strong>✳ RHYVIA</strong><span id="uiStage494" aria-live="polite">ホーム</span><span id="rhyviaAdminBadge673" hidden role="status">管理者モード中</span></div><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion">Ver. 1.3.34.0</small><button class="rhPrepNav13221" onclick="uiShowScreen('landing')" type="button">ホーム</button><button class="rhPrepNav13221" onclick="uiShowScreen('songs')" type="button">選曲</button><button id="rhCommandTrigger681" type="button" aria-haspopup="dialog" aria-controls="rhCommandPalette681">⌕ コマンド <kbd>Ctrl K</kbd></button><button onclick="uiOpenMenu()" type="button" aria-label="メニューを開く">☰ メニュー</button></nav></header>
+<main id=home data-screen="landing"><header><div class="uiBrand494"><strong>✳ RHYVIA</strong><span id="uiStage494" aria-live="polite">ホーム</span><span id="rhyviaAdminBadge673" hidden role="status">管理者モード中</span></div><nav class="uiTopNav" aria-label="メインナビ"><small id="uiVersion">Ver. 1.3.35.0</small><button class="rhPrepNav13221" onclick="uiShowScreen('landing')" type="button">ホーム</button><button class="rhPrepNav13221" onclick="uiShowScreen('songs')" type="button">選曲</button><button id="rhCommandTrigger681" type="button" aria-haspopup="dialog" aria-controls="rhCommandPalette681">⌕ コマンド <kbd>Ctrl K</kbd></button><button onclick="uiOpenMenu()" type="button" aria-label="メニューを開く">☰ メニュー</button></nav></header>
 <nav id="rhLabDock132627" hidden aria-label="開発者ナビゲーション"><div class="labDockBrand">RHYVIA<small>SIGNAL LAB / DEV</small></div>
 <button type="button" data-lab-page="landing" onclick="uiShowScreen('landing')"><span aria-hidden="true">⌂</span><span>ホーム</span></button>
 <button type="button" data-lab-page="songs" onclick="uiShowScreen('songs')"><span aria-hidden="true">♫</span><span>選曲</span></button>
@@ -724,7 +724,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
 <footer><button id="stopClip">■ 停止</button><button id="neutral">標準に戻す</button></footer>
 <small id="clipStatus" role="status"></small>
 <small>採用すると持ち込み曲の MASTER に反映。この端末に好みを保存し、ベストは設定別に記録します。</small>
-</details><button type="button" class="uiQuickSettings" onclick="openDrill149()">⚡ 連打トレーニング ›</button><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>RHYVIA 試験版 1.3.34.0</small></div></section></article>
+</details><button type="button" class="uiQuickSettings" onclick="openDrill149()">⚡ 連打トレーニング ›</button><button class="uiQuickSettings uiOpenConfig" type="button" onclick="uiOpenSettings('operation')">⚙ 操作設定・画面設定　›</button><div style="margin-top:14px;line-height:1.6"><a href="./chart-review.html" style="color:var(--mint);font-weight:bold">譜面の検証ツール（試験版） ↗</a><br><small>0.2.32のブラウザ向け検証。音源・解析・候補データは端末内で確認。生成用Pythonモデルの実ゲーム統合は未完。</small><br><small>RHYVIA 試験版 1.3.35.0</small></div></section></article>
 <footer id="uiPrepFooter"><small> D　F　J　K　／　画面下の12レーンをタッチ（キーは3列ずつ担当）<br>白・金はタップ　<b>緑は帯に沿って動かし、○で離す（PC は始点キー）／ ◆ は半拍ごとに＋1</b>　<strong>ピンクはフリック（PC は対応キーをタップ）</strong></small><small>ESC　⏸</small></footer></main>
 <button hidden id=recStop onclick="endTake()">■ 完了</button><button hidden id=pause onclick="freeze()">Ⅱ</button><dialog id=box></dialog><dialog id="uiDevPinDialog" aria-label="暗証番号"><h2>暗証番号</h2><input id="uiDevPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="暗証番号"><p id="uiDevPinStatus" role="status"></p><nav><button onclick="$('uiDevPinDialog').close()">取消</button><button id="uiDevPinSubmit">確認</button></nav></dialog>
 <dialog id="uiDevDialog" aria-label="試験用開発メニュー"><div class="uiDialogHead"><h2>試験用開発メニュー</h2><button type="button" onclick="$('uiDevDialog').close()">✕ 閉じる</button></div><p>この端末で試験機能を開くためのメニューです。公開HTMLの暗証番号はセキュリティ上の認証ではありません。</p><section><h3>プレイ診断・録画用HUD</h3><label><input id="uiDevDiagEnable" type="checkbox">プレイ中の診断データを画面上部に表示</label><p>入力認識・成立/不成立の理由、判定ズレ、フリック、長押し、描画FPS、補正を表示。通常プレイの得点・判定を変えません。</p><button id="uiDevDiagExport" type="button">直前のプレイ診断JSONを出力</button><small id="uiDevDiagStatus"></small></section>
@@ -768,7 +768,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
  </section>
  <button class="uiGuideStart" type="button" onclick="$('uiAudioGuideDialog').close();uiImport()">音楽を入れてみる　›</button>
 </dialog>
-<dialog id="uiDrill149" class="uiDialog" aria-label="連打トレーニング"><div class="uiDialogHead"><h2>連打トレーニング</h2><button type="button" onclick="$('uiDrill149').close()">✕ 閉じる</button></div><p>オリジナルの練習譜面。楽曲なし・判定音だけで、入力を集中練習できます。通常の記録や学習には保存しません。</p><label>パターン<select id="drill149Pattern"></select></label><label>テンポ（BPM）<select id="drill149Bpm"><option value="100">100 / ゆっくり</option><option value="120">120 / 基本</option><option value="140" selected>140 / 標準</option><option value="160">160 / 高速</option><option value="180">180 / 超高速</option></select></label><output id="drill149Info" aria-live="polite"></output><label><input type="checkbox" id="drill149Demo"> AUTOのお手本を見る</label><button type="button" id="drill149Start" class="on">▶ 練習開始</button></dialog><dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><section aria-label="変換済みファイル"><h3>動画から譜面を作る・追加</h3><button type="button" onclick="rhOpenStudio1328()">録画から新しく作る　›</button><p>動画変換で作成したファイルも下から追加できます。</p><h3>変換済みの曲＋譜面を追加</h3><label>保存ファイル（ORBIT）<input id="uiImportPack1413" type="file" accept=".orbitpack,.orbitguidepack,.orbitvisualpack,application/x-orbit-library,application/x-orbit-visual-pack"></label><p>録画変換で保存した曲と譜面をそのまま取り込みます。譜面JSONのみや下書きには音源が含まれません。</p></section><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAV・MP4の用意、Scratchから音を取る方法</button><h3>1. 音楽・動画ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov" aria-label="音楽・動画ファイル"><p id="uiImportAudioName"></p><small id="uiImportMovieHint">MP3・WAVは音楽、MP4は音声から譜面を作り映像を背景にします。</small></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportCanonical" checked>端末間の解析差を抑える（新規曲に推奨）</label><small>解析専用の22.05kHz固定方式。標準では既存曲の解析方式を維持します。ここを変更すると今回だけ指定できます。再生音や既存譜面は変更しません。</small><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・映像・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')" data-rh-command682="SYS"><span class="rhMenuCode682" aria-hidden="true">SYS</span><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')" data-rh-command682="LIVE"><span class="rhMenuCode682" aria-hidden="true">LIVE</span><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('songs','create')" data-rh-command682="EDIT"><span class="rhMenuCode682" aria-hidden="true">EDIT</span><strong>創作譜面</strong><small>曲を選べば手動編集できます</small></button><button type="button" onclick="rhOpenStudio1328()" data-rh-command682="VIDEO"><span class="rhMenuCode682" aria-hidden="true">VIDEO</span><strong>動画から譜面を作る</strong><small>同じ画面で録画を解析</small></button><button onclick="uiCloseMenu();openPlayerHub()" data-rh-command682="STATS"><span class="rhMenuCode682" aria-hidden="true">STATS</span><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()" data-rh-command682="REPLAY"><span class="rhMenuCode682" aria-hidden="true">REPLAY</span><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()" data-rh-command682="BACKUP"><span class="rhMenuCode682" aria-hidden="true">BACKUP</span><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()" data-rh-command682="PACK"><span class="rhMenuCode682" aria-hidden="true">PACK</span><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()" data-rh-command682="HELP"><span class="rhMenuCode682" aria-hidden="true">HELP</span><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button type="button" id="orbitReturnTitle643" data-rh-command682="TITLE"><span class="rhMenuCode682" aria-hidden="true">TITLE</span><strong>◉ タイトルへ</strong><small>タイトル・デザイン設定</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden data-rh-command682="ADMIN"><span class="rhMenuCode682" aria-hidden="true">ADMIN</span><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>RHYVIA / Ver. 1.3.34.0</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div id="rhSettingsFrame677"><div class="uiDialogHead"><div class="rhSettingsHeading681"><span class="rhSettingsKicker681" aria-hidden="true">RHYVIA / CONTROL SYSTEM</span><h2>設定</h2></div><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ" onkeydown="uiSettingsKey779(event)"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" tabindex="0" onclick="uiSettingsTab('operation')"><span class="rhTabMeta681" aria-hidden="true"><b>01</b> INPUT</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">操作設定</span></button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" tabindex="-1" onclick="uiSettingsTab('visual')"><span class="rhTabMeta681" aria-hidden="true"><b>02</b> DISPLAY</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">画面・演出</span></button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" tabindex="-1" onclick="uiSettingsTab('sound')"><span class="rhTabMeta681" aria-hidden="true"><b>03</b> AUDIO</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">音声</span></button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" tabindex="-1" onclick="uiSettingsTab('judgement')"><span class="rhTabMeta681" aria-hidden="true"><b>04</b> JUDGE</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">判定・譜面</span></button></nav><div id="rhSettingsScroll677" role="region" aria-label="設定項目（スクロール範囲）" tabindex="0"><p class="uiAutoSave"><span class="rhSettingsMessage681">変更は端末に自動保存されます。</span><span class="rhSettingsRelease678">RHYVIA Ver. 1.3.34.0</span></p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><div class="rhSettingsReset766"><small>このタブだけ標準に戻せます。</small><button type="button" onclick="resetSettingsTab766('operation')">操作設定をリセット</button><p id="uiResetStatus766-operation" role="status" aria-live="polite"></p></div><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1 aria-label="ノーツ速度"><button type="button" aria-controls="noteStartDetails755" onclick="openNoteStart755()">ノーツの開始位置を調整</button><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
+<dialog id="uiDrill149" class="uiDialog" aria-label="連打トレーニング"><div class="uiDialogHead"><h2>連打トレーニング</h2><button type="button" onclick="$('uiDrill149').close()">✕ 閉じる</button></div><p>オリジナルの練習譜面。楽曲なし・判定音だけで、入力を集中練習できます。通常の記録や学習には保存しません。</p><label>パターン<select id="drill149Pattern"></select></label><label>テンポ（BPM）<select id="drill149Bpm"><option value="100">100 / ゆっくり</option><option value="120">120 / 基本</option><option value="140" selected>140 / 標準</option><option value="160">160 / 高速</option><option value="180">180 / 超高速</option></select></label><output id="drill149Info" aria-live="polite"></output><label><input type="checkbox" id="drill149Demo"> AUTOのお手本を見る</label><button type="button" id="drill149Start" class="on">▶ 練習開始</button></dialog><dialog id="uiImportDialog" aria-label="新しく曲を入れる"><div class="uiDialogHead"><h2>新しく曲を入れる</h2><button type="button" onclick="$('uiImportDialog').close()">✕ 閉じる</button></div><section aria-label="変換済みファイル"><h3>動画から譜面を作る・追加</h3><button type="button" onclick="rhOpenStudio1328()">録画から新しく作る　›</button><p>動画変換で作成したファイルも下から追加できます。</p><h3>変換済みの曲＋譜面を追加</h3><label>保存ファイル（ORBIT）<input id="uiImportPack1413" type="file" accept=".orbitpack,.orbitguidepack,.orbitvisualpack,application/x-orbit-library,application/x-orbit-visual-pack"></label><p>録画変換で保存した曲と譜面をそのまま取り込みます。譜面JSONのみや下書きには音源が含まれません。</p></section><button type="button" class="uiGuideButton" onclick="uiOpenAudioGuide()">？ MP3・WAV・MP4の用意、Scratchから音を取る方法</button><h3>1. 音楽・動画ファイル（必須）</h3><div class="uiImportAudioBox"><input id="uiImportAudio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov" aria-label="音楽・動画ファイル"><p id="uiImportAudioName"></p><small id="uiImportMovieHint">MP3・WAVは音楽、MP4は音声から譜面を作り映像を背景にします。</small></div><h3>2. ジャケット画像（任意）</h3><div class="uiImportArtBox"><div class="uiImportArtPreview"><span id="uiImportPlaceholder" aria-hidden="true">♫</span><img id="uiImportPreview" alt="正方形ジャケットのプレビュー" hidden></div><div><input id="uiImportImage" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ジャケット画像"><label>正方形に調整<select id="uiImportFit"><option value="crop">中央を切り抜く</option><option value="contain">全体を収める</option></select></label><button id="uiImportClear" type="button">画像を外す</button><p id="uiImportImageStatus" role="status"></p></div></div><p>自作または利用許可のある画像を選んでください。曲の選択画面に表示します。</p><div id="uiImportVideoWrap" hidden><h3>3. 背景動画（試験）</h3><label>動画ファイル（任意）<input id="uiImportVideo" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></label><p>音声なしの低解像度背景、40MB以下。端末内に保存します。</p></div><label><input type="checkbox" id="uiImportCanonical" checked>端末間の解析差を抑える（新規曲に推奨）</label><small>解析専用の22.05kHz固定方式。標準では既存曲の解析方式を維持します。ここを変更すると今回だけ指定できます。再生音や既存譜面は変更しません。</small><label><input type="checkbox" id="uiImportKeep" checked>端末に保存する（保存許可のある音源のみ）</label><p>保存しない場合も今すぐプレイできます。音源・映像・画像の外部送信はありません。</p><button type="button" id="uiImportGo" disabled>音源を解析して選曲</button></dialog><dialog id="uiMainMenuDialog" aria-label="メニュー"><div class="uiDialogHead"><h2>メニュー</h2><button type="button" onclick="uiCloseMenu()">✕ 閉じる</button></div><div class="uiMenuChoices"><button onclick="uiOpenSettings('operation')" data-rh-command682="SYS"><span class="rhMenuCode682" aria-hidden="true">SYS</span><strong>⚙ 設定</strong><small>操作・画面・音量・判定</small></button><button onclick="uiCloseMenu();uiShowScreen('songs')" data-rh-command682="LIVE"><span class="rhMenuCode682" aria-hidden="true">LIVE</span><strong>♫ 選曲</strong><small>保存曲・内蔵曲</small></button><button onclick="uiCloseMenu();uiShowScreen('songs','create')" data-rh-command682="EDIT"><span class="rhMenuCode682" aria-hidden="true">EDIT</span><strong>創作譜面</strong><small>曲を選べば手動編集できます</small></button><button type="button" onclick="rhOpenStudio1328()" data-rh-command682="VIDEO"><span class="rhMenuCode682" aria-hidden="true">VIDEO</span><strong>動画から譜面を作る</strong><small>同じ画面で録画を解析</small></button><button onclick="uiCloseMenu();openPlayerHub()" data-rh-command682="STATS"><span class="rhMenuCode682" aria-hidden="true">STATS</span><strong>プロフィール</strong><small>スコア・ランキング</small></button><button onclick="uiCloseMenu();openReplayHub()" data-rh-command682="REPLAY"><span class="rhMenuCode682" aria-hidden="true">REPLAY</span><strong>リプレイ</strong><small>過去のプレイを確認</small></button><button onclick="uiCloseMenu();openBackupHub()" data-rh-command682="BACKUP"><span class="rhMenuCode682" aria-hidden="true">BACKUP</span><strong>バックアップ</strong><small>設定・成績・個別譜面</small></button><button onclick="openLibraryPack()" data-rh-command682="PACK"><span class="rhMenuCode682" aria-hidden="true">PACK</span><strong>曲・譜面の引き継ぎ</strong><small>複数曲をファイルにまとめる</small></button><button onclick="uiOpenAudioGuide()" data-rh-command682="HELP"><span class="rhMenuCode682" aria-hidden="true">HELP</span><strong>音楽の入れ方</strong><small>初心者・Scratch向け</small></button><button type="button" id="orbitReturnTitle643" data-rh-command682="TITLE"><span class="rhMenuCode682" aria-hidden="true">TITLE</span><strong>◉ タイトルへ</strong><small>タイトル・デザイン設定</small></button><button id="uiDevEntry" onclick="uiOpenDev()" hidden data-rh-command682="ADMIN"><span class="rhMenuCode682" aria-hidden="true">ADMIN</span><strong>試験用開発メニュー</strong><small>背景動画・生成設定</small></button></div><small>RHYVIA / Ver. 1.3.35.0</small></dialog><dialog id="uiSettingsDialog" aria-label="設定"><div id="rhSettingsFrame677"><div class="uiDialogHead"><div class="rhSettingsHeading681"><span class="rhSettingsKicker681" aria-hidden="true">RHYVIA / CONTROL SYSTEM</span><h2>設定</h2></div><button type="button" onclick="uiCloseSettings();uiOpenMenu()">‹ メニュー</button><button type="button" onclick="uiCloseSettings()">✕ 閉じる</button></div><nav class="uiSettingsTabs" role="tablist" aria-label="設定カテゴリ" onkeydown="uiSettingsKey779(event)"><button role="tab" type="button" id="uiTab-operation" aria-controls="uiSetting-operation" aria-selected="true" tabindex="0" onclick="uiSettingsTab('operation')"><span class="rhTabMeta681" aria-hidden="true"><b>01</b> INPUT</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">操作設定</span></button><button role="tab" type="button" id="uiTab-visual" aria-controls="uiSetting-visual" aria-selected="false" tabindex="-1" onclick="uiSettingsTab('visual')"><span class="rhTabMeta681" aria-hidden="true"><b>02</b> DISPLAY</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">画面・演出</span></button><button role="tab" type="button" id="uiTab-sound" aria-controls="uiSetting-sound" aria-selected="false" tabindex="-1" onclick="uiSettingsTab('sound')"><span class="rhTabMeta681" aria-hidden="true"><b>03</b> AUDIO</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">音声</span></button><button role="tab" type="button" id="uiTab-judgement" aria-controls="uiSetting-judgement" aria-selected="false" tabindex="-1" onclick="uiSettingsTab('judgement')"><span class="rhTabMeta681" aria-hidden="true"><b>04</b> JUDGE</span><span class="rhTabNode681" aria-hidden="true"></span><span class="rhTabName681">判定・譜面</span></button></nav><div id="rhSettingsScroll677" role="region" aria-label="設定項目（スクロール範囲）" tabindex="0"><p class="uiAutoSave"><span class="rhSettingsMessage681">変更は端末に自動保存されます。</span><span class="rhSettingsRelease678">RHYVIA Ver. 1.3.35.0</span></p><div role="tabpanel" id="uiSetting-operation" aria-labelledby="uiTab-operation"><div class="rhSettingsReset766"><small>このタブだけ標準に戻せます。</small><button type="button" onclick="resetSettingsTab766('operation')">操作設定をリセット</button><p id="uiResetStatus766-operation" role="status" aria-live="polite"></p></div><h3>ノーツ速度・タイミング</h3><label>ノーツ速度 <output id=sv></output></label><input id=speed type=range min=1 max=12 step=.1 aria-label="ノーツ速度"><button type="button" aria-controls="noteStartDetails755" onclick="openNoteStart755()">ノーツの開始位置を調整</button><label>落下タイプ<select id=motion><option>遠近・等速</option><option>ワイド・等速</option></select></label>
 <footer><small id=motionHint></small><button onclick="videoPreset()">映像設定 10</button></footer>
 <label>音声出力の遅延を自動補正<input id=sync type=checkbox></label><small id=syncNote></small>
 <label>手動補正 <output id=ov></output></label><input id=offset type=range min=-300 max=300 aria-label="手動タイミング補正（ミリ秒）">
@@ -1064,7 +1064,7 @@ body:not(.playing) #home[data-screen=songs] .uiFutureGrades135 button{padding:2p
  </div>
 <section id="rhVersionPanel678" hidden aria-labelledby="rhVersionHeading678">
  <header class="vrHead678"><div><p class="vrKicker678">RHYVIA / VERSION SELECT</p><h2 id="rhVersionHeading678" tabindex="-1">バージョン選択</h2><p class="vrIntro678">今遊ぶ版を選んでください。最新のおすすめは一番上です。</p></div><button type="button" id="rhVersionClose678">‹ タイトルへ戻る</button></header>
- <div class="vrCurrent678"><div><span class="vrTag678">現在のバージョン・おすすめ</span><strong class="vrNumber678">1.3.34.0</strong><h3>新しい譜面スタジオ</h3><p>創作譜面の画面を一新。パッドを押すたびに、次の音が鳴る所へ自動で進みます。作った譜面は自動で保存され、短い文字にして送れます。</p></div><button type="button" id="rhVersionPlay678">このバージョンを遊ぶ <span aria-hidden="true">▶</span></button></div>
+ <div class="vrCurrent678"><div><span class="vrTag678">現在のバージョン・おすすめ</span><strong class="vrNumber678">1.3.35.0</strong><h3>新しい譜面スタジオ</h3><p>創作譜面の画面を一新。ノーツを2つ置いてつなぐとロングになり、続けて押すと曲がり方が変わります。始まり・終わり・中継点・ガイドも自由に作れます。</p></div><button type="button" id="rhVersionPlay678">このバージョンを遊ぶ <span aria-hidden="true">▶</span></button></div>
  <h3 class="vrHistoryHeading678">以前のバージョン</h3><div class="vrArchive678"><a class="vrOld678" href="./rhyvia-cyber-v132915.html"><span><span class="vrOldNumber678">1.3.29.15</span><strong class="vrOldTitle678">譜面スタジオ 大型更新の直前</strong><small>創作譜面の画面を作り直す前で、最後に不具合修正だけを行った版。動画変換 1.3.10.13 付き。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./rhyvia-cyber-v13282.html"><span><span class="vrOldNumber678">1.3.28.2</span><strong class="vrOldTitle678">SIGNAL LAB 大型更新の直前</strong><small>動画変換画面の作り直し前で、最後に不具合修正だけを行った版。動画変換 1.3.9.2 付き。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./rhyvia-titleflow-v1200.html?build=c223a43"><span><span class="vrOldNumber678">1.2.0.0</span><strong class="vrOldTitle678">新しいタイトルとバージョン選択</strong><small>タイトル演出・デザイン・設定画面を更新した前の試験版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./rhyvia-aurora-trial675.html?build=2147e21"><span><span class="vrOldNumber678">1.1.0.0</span><strong class="vrOldTitle678">オーロラ演出・白テーマ</strong><small>新しいタイトル演出と配色の試験版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./rhyvia-title-trial671.html?build=7a6f4c8"><span><span class="vrOldNumber678">1.0.0.0</span><strong class="vrOldTitle678">初代RHYVIA</strong><small>ゲーム名RHYVIAと初代タイトルを追加。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./orbit4-title-library-trial651.html?build=7014329"><span><span class="vrOldNumber678">0.9.0.0</span><strong class="vrOldTitle678">旧ORBIT 最終期</strong><small>改名前のタイトル・曲管理の試験版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a><a class="vrOld678" href="./orbit4.html"><span><span class="vrOldNumber678">0.1.0.0</span><strong class="vrOldTitle678">旧ORBIT 初期の公開版</strong><small>従来の公開開発版。</small></span><span class="vrArrow678" aria-hidden="true">↗</span></a></div>
  <div class="vrNotice678"><p><strong>保存データについて：</strong>同じ公開サイトの保存領域を使います。旧ORBITの初期版は保存容量上限が異なります。 切替前に必要な曲と譜面を書き出してください。</p><p><strong>番号の見方：</strong>大改修・機能追加・小改良・不具合修正の4つの番号です。機能追加が9の次になると大改修の番号を繰り上げます。大改修と機能追加の版を履歴に残し、小改良や不具合修正は通常、最新カードだけを更新します。大型更新の直前の版も残します。過去版の内部表示は従来のままです。</p></div>
 </section></dialog>
@@ -2127,7 +2127,7 @@ function publicVisualReady1326(row){
 let publicScroll1326=null,publicGuides1326=[];
 function loadPublicVisual1326(){
  publicScroll1326=null;publicGuides1326=[];
- if(!maker||recording()||!maker.row?.visualPublic1326)return;
+ if(!maker||recording()||!maker.row?.visualPublic1326&&!(maker.row?.song===songKey()&&(maker.row.guides318?.length||maker.row.scrollSpeed!=null)))return;
  const r=maker.row;publicVisualReady1326(r);
  const guides=validateGuides316(r.guides318??[],r.end);
  publicScroll1326=scrollClock313(r.scrollSpeed,r.end);
@@ -2229,7 +2229,7 @@ for(let [id,row] of [...takeLibrary].filter(([,r])=>r.song===songKey()).sort((a,
 let button=document.createElement('button')
 renderSavedTake754(button,row,++takeIndex754)
 button.onclick=()=>takeReview(row)
-$('takes').append(studioTakeCard1330(button,row,!row.visualPublic1326&&!row.passivePublic1944&&!row.events.some(n=>Object.hasOwn(n,'passiveStart'))))}
+$('takes').append(studioTakeCard1330(button,row,!row.visualPublic1326&&!row.passivePublic1944))}
 if(!$('takes').children.length)$('takes').textContent='まだ保存譜面はありません';
  const panel=document.createElement('details'),title=document.createElement('summary'),p=document.createElement('p'),input=document.createElement('input'),info=document.createElement('p');
  title.textContent='接触開始譜面の端末内試遊（未保存）';p.textContent='同じWAVを先に選曲し、接触開始専用JSONを指定。曲線ロング・個別中間点・終点だけ金は未対応。通常成績・保存譜面には影響しません。';input.type='file';input.accept='.json,application/json';input.disabled=songNo!==2||!custom;
@@ -2242,7 +2242,7 @@ function playTake(autoPlay){
 maker={record:false,row:maker.row,autoPlay};start()}
 function takeReview(row){
 maker={record:false,row,autoPlay:false}
-if(row.events.some(n=>Object.hasOwn(n,'passiveStart'))&&!row.passivePublic1944){makerPanel('<p>この接触開始譜面は専用JSONからの一時試遊で開いてください。編集や保存はできません。</p><button onclick="makerHome()">譜面メーカーへ戻る</button>');return;}
+if(row.events.some(n=>!validPassiveStart1944(n))){makerPanel('<p>この接触開始譜面は専用JSONからの一時試遊で開いてください。編集や保存はできません。</p><button onclick="makerHome()">譜面メーカーへ戻る</button>');return;}
 if(row.passivePublic1944){makerPanel('<div class="takeTotal">'+row.events.length+' <small>NOTES</small></div><p>接触開始ロング '+row.events.filter(n=>n.passiveStart===true).length+'本 ／ 公開版の端末内試遊（未保存）</p><p>押し続けた状態で開始できます。ロング中間点・終点は既存の判定を使用します。通常成績・保存譜面には影響しません。</p><button class="recStart" onclick="playTake(false)">試遊する ▷</button><button onclick="playTake(true)">AUTOで確認</button><button onclick="makerHome()">譜面メーカーへ戻る</button>');return;}
 if(row.visualPublic1326){makerPanel('<div class="takeTotal">'+row.events.length+' <small>NOTES</small></div><p>演出パック（'+(row.saved?'保存済み':'未保存')+'）／ ガイド '+row.guides318.length+'本 ／ '+(row.scrollSpeed?'速度変化あり':'通常速度')+'</p><button class="recStart" onclick="playTake(false)">試遊する ▷</button><button onclick="playTake(true)">AUTOで確認</button><button onclick="menu()">選曲へ戻る</button>');return;}
 let holds=row.events.filter(n=>n.d).length,up=row.events.filter(n=>n.f&&!n.dir).length,down=row.events.filter(n=>n.dir===180).length
@@ -4693,7 +4693,7 @@ function tracePass(t){
  }
  while(traceCursor<tracePulses.length&&tracePulses[traceCursor].s!==0)traceCursor++;
 }
-const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){if(maker?.row?.events?.some(n=>n&&Object.hasOwn(n,'passiveStart'))&&(!maker.row.passivePublic1944||maker.row.events.some(n=>!validPassiveStart1944(n)))){notice('接触開始譜面は専用JSONの一時試遊から開いてください。');return;}try{loadPublicVisual1326()}catch(e){publicScroll1326=null;publicGuides1326=[];notice(e.message);return;}if(maker?.row?.events?.some(n=>n&&!validTraceFlick225(n))){notice('トレースフリックの形式が不正です。元の譜面は保存されたままです。');return;}if(session?.pair&&(!session.pair.valid()||session.pair.settings!==pairPracticeSettings())){stopAudio();menu();notice('比較条件が変わりました。候補比較を開き直してください。');return;}cancelPortableWrites747();devDiagBegin();inputFeedbackPulses=[];stopClip();clearTraceContacts();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
+const releasedHolds=new Set(),failedHoldVisuals=new Set();let cursor=0,resumeAt=0,limit,burst=[];function start(){if(maker?.row?.events?.some(n=>n&&!validPassiveStart1944(n))){notice('なぞって始まるロングの形式が不正です。');return;}try{loadPublicVisual1326()}catch(e){publicScroll1326=null;publicGuides1326=[];notice(e.message);return;}if(maker?.row?.events?.some(n=>n&&!validTraceFlick225(n))){notice('トレースフリックの形式が不正です。元の譜面は保存されたままです。');return;}if(session?.pair&&(!session.pair.valid()||session.pair.settings!==pairPracticeSettings())){stopAudio();menu();notice('比較条件が変わりました。候補比較を開き直してください。');return;}cancelPortableWrites747();devDiagBegin();inputFeedbackPulses=[];stopClip();clearTraceContacts();launchSession();lastBuzz=-10;shifting=!maker&&!session&&isShift();$('recStop').hidden=!recording();releasedHolds.clear();failedHoldVisuals.clear();cursor=0;document.body.className="playing";modal.close();audio();homeEl.hidden=true;$('pause').hidden=false;state='play';auto=$('mode').selectedIndex===2;practice=$('mode').selectedIndex===1;notes=[];held.clear();flash=[];points=combo=maxCombo=next=0;milestoneUntil=-10;milestoneValue=0;burst=[];fingers.clear();hp=limit=[100,200,10][$('life').selectedIndex];count=precisionRules()?[0,0,0,0,0]:[0,0,0,0];errors=[];until=-10
 const transferredFrozen=session?.drill?session.drill.notes:session?.pair?pairPracticePlayRows(session.pair,session.side):!maker&&songNo===2?genFrozenChart():null;
 if(session?.drill){
  notes=transferredFrozen.map(n=>({...n,s:0,x:$('mirror').checked?12-n.w-n.x:n.x,dx:$('mirror').checked?-n.dx:n.dx,dir:$('mirror').checked?-n.dir:n.dir}));
@@ -4748,6 +4748,10 @@ function noteWeight(n){if(n.trace)return n.gold?.2:.1;return n.gold?(precisionRu
 function missParts(){return count[3]+(count[4]||0)}
 function inHitWidth(n,l){return Number.isFinite(l)&&l>=n.x-(precisionRules()?(n.d||n.f?1:.5):.32)&&l<=n.x+n.w+(precisionRules()?(n.d||n.f?1:.5):.32)}
 function validTraceNote(n){return n.trace===undefined||n.trace===false||n.trace===true&&n.d===0&&n.dx===0&&!n.f&&!n.tailFlick}
+// A long that ends by simply staying on it; letting go is not needed.
+function validTailTrace1335(n){return !Object.hasOwn(n,'tailTrace')||n.tailTrace===true&&Number.isFinite(n.d)&&n.d>0&&!n.f&&!n.trace&&!n.tailFlick;}
+// The older transfer formats cannot carry these, so they are counted as left out instead of being changed.
+function studioOnly1335(r){return !!r?.guides318?.length||!!r?.events?.some(n=>n?.passiveStart===true||n?.tailTrace===true);}
 function validPassiveStart1944(n){return !Object.hasOwn(n,'passiveStart')||n.passiveStart===true&&Number.isFinite(n.d)&&n.d>0&&!n.f&&!n.trace&&!n.traceFlick&&!n.guideOnly316&&!n.guideOnly;}
 function validTraceFlick225(n){return !Object.hasOwn(n,'traceFlick')||n.traceFlick===true&&n.f===true&&n.d===0&&n.dx===0&&!n.trace&&!n.tailFlick&&!Object.hasOwn(n,'ribbonPath')&&!Object.hasOwn(n,'tailGold')&&!Object.hasOwn(n,'holdTicks');}
 function validTail(n){return (n.tailFlick===undefined||n.tailFlick===false)&&n.tailDir===undefined||n.tailFlick===true&&n.d>0&&!n.f&&Number.isFinite(n.tailDir)&&Math.abs(n.tailDir)<=180}
@@ -4902,7 +4906,7 @@ function validHoldTicks238(n){
 }
 function validTailGold228(n){return !Object.hasOwn(n,'tailGold')||n.tailGold===true&&n.tailFlick===true&&n.d>0&&!n.f&&!n.gold;}
 function ribbonHash225(h,n){
- if(n.passiveStart===true)h=Math.imul(h,31)+2000059|0;
+ if(n.passiveStart===true)h=Math.imul(h,31)+2000059|0;if(n.tailTrace===true)h=Math.imul(h,31)+2000081|0;
  if(n.traceFlick===true)h=Math.imul(h,31)+2000023|0;if(n.tailGold===true)h=Math.imul(h,31)+2000031|0;
  if(Object.hasOwn(n,'holdTicks')){h=Math.imul(h,31)+2000041|0;h=Math.imul(h,31)+n.holdTicks.length|0;for(const v of n.holdTicks)h=Math.imul(h,31)+Math.round(v*1000)|0;}
  if(!n.ribbonPath)return h;
@@ -5738,7 +5742,7 @@ let x=fingers.get(+n.id.slice(1))?.[0]
 tickAtContact350(n,Math.min(t,n.t+n.d),x,true);
 if(!onRibbon(n,x,t)){n.off??=t;if(t>n.t+n.d+.150001*rate)judge(n,3,t-n.t-n.d);else if(t-n.off>.105)detachHold(n);continue}
 n.off=null}else ticksThrough(n,t)
-if(auto&&t>=n.t+n.d)judge(n,0,0)
+if((auto||n.tailTrace===true)&&t>=n.t+n.d)judge(n,0,0)
 else if(!auto&&t>n.t+n.d+.15*rate)judge(n,3,t-n.t-n.d)
 }else if(t>n.t+.18*rate){if(n.d&&!auto)beginMissedHold(n,t);else judge(n,3,0)}}
 if((hp<=0&&!practice)||raw>end+.5)return finish(hp<=0&&!practice)}
@@ -5871,7 +5875,7 @@ ctx.save();ctx.translate(px(pos(n,(at-n.t)/n.d),v),py(v));ctx.rotate(Math.PI/4)
 rect(-side,-side,side*2,side*2,n.gold?'#935a12':'#07565c')
 rect(-side*.65,-side*.65,side*1.3,side*1.3,n.gold?'#fff4b1':'#ebfffc');ctx.restore()}
 if((!fractions1326||fractions1326.at(-1)===1)&&prev>=0&&prev<1){
-cap(last,n.ribbonPath?w/.49:n.w,prev,n.tailGold&&!failed?'#ffd151':ribbonInk,!!n.tailFlick,n.tailDir||0,tailGold228(n)&&!failed)
+if(n.tailTrace===true)paintTrace163(ctx,px(last,prev),py(prev),Math.max(4,lane*(w/.49)*scale(prev)*.46),Math.max(3,half*depth*Math.max(.16,scale(prev))*.65),n.gold);else cap(last,n.ribbonPath?w/.49:n.w,prev,n.tailGold&&!failed?'#ffd151':ribbonInk,!!n.tailFlick,n.tailDir||0,tailGold228(n)&&!failed)
 let x=px(last,prev),y=py(prev),radius=Math.max(2,Math.min(8,lane*.17)*scale(prev))
 ctx.save();ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2)
 ctx.fillStyle=n.gold?'#9b6b18':'#143954';ctx.fill();ctx.strokeStyle=n.gold?'#fff4b1':'#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
@@ -13523,15 +13527,15 @@ let currentAudioSha='';
 const packHashPattern=/^[0-9a-f]{64}$/;
 async function packSHA(bytes){if(!globalThis.crypto?.subtle)throw Error('HTTPS版で引き継ぎを使ってください。');const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')}
 function packNoteRows(rows,duration){
- if(Array.isArray(rows)&&rows.some(n=>n&&Object.hasOwn(n,"passiveStart")))throw Error("接触開始譜面は公開版の専用JSON試遊でのみ対応します。");
+ if(Array.isArray(rows)&&rows.some(n=>n&&!validPassiveStart1944(n)))throw Error("なぞって始まるロングの形式が不正です。");
  if(!Array.isArray(rows)||!rows.length||rows.length>16000||!Number.isFinite(duration)||duration<=0||duration>3600)throw Error('譜面の長さ・形式が不正です。');
  let old=-1;
  return rows.map(n=>{
   if(!n||typeof n!=='object'||!Number.isFinite(n.t)||n.t<0||n.t>=duration||!Number.isFinite(n.d)||n.d<0||n.t+n.d>duration+.002||
    !Number.isInteger(n.x)||!Number.isInteger(n.w)||n.x<0||n.w<1||n.x+n.w>12||!Number.isFinite(n.dx)||n.x+n.dx<0||n.x+n.w+n.dx>12||!n.d&&n.dx!==0||
-   !Number.isFinite(n.dir)||Math.abs(n.dir)>180||typeof n.f!=='boolean'||typeof n.gold!=='boolean'||n.f&&n.d||!validTail(n)||!validTraceNote(n)||!validRibbonPath225(n)||!validTraceFlick225(n)||!validTailGold228(n)||!validHoldTicks238(n)||!validPassiveStart1944(n))throw Error('譜面に不正なノーツがあります。');
+   !Number.isFinite(n.dir)||Math.abs(n.dir)>180||typeof n.f!=='boolean'||typeof n.gold!=='boolean'||n.f&&n.d||!validTail(n)||!validTraceNote(n)||!validRibbonPath225(n)||!validTraceFlick225(n)||!validTailGold228(n)||!validHoldTicks238(n)||!validPassiveStart1944(n)||!validTailTrace1335(n))throw Error('譜面に不正なノーツがあります。');
   if(n.t<old)throw Error('譜面の順番が不正です。');old=n.t;
-  return {t:n.t,x:n.x,w:n.w,d:n.d,dx:n.dx,dir:n.dir,f:n.f,gold:n.gold,...(n.trace===true?{trace:true}:{}),...(n.tailFlick===true?{tailFlick:true,tailDir:n.tailDir}:{}),...mirrorRibbon225(n,false),...(n.traceFlick===true?{traceFlick:true}:{}),...(n.tailGold===true?{tailGold:true}:{}),...(Object.hasOwn(n,'holdTicks')?{holdTicks:n.holdTicks.slice()}:{}),...(n.passiveStart===true?{passiveStart:true}:{})}
+  return {t:n.t,x:n.x,w:n.w,d:n.d,dx:n.dx,dir:n.dir,f:n.f,gold:n.gold,...(n.trace===true?{trace:true}:{}),...(n.tailFlick===true?{tailFlick:true,tailDir:n.tailDir}:{}),...mirrorRibbon225(n,false),...(n.traceFlick===true?{traceFlick:true}:{}),...(n.tailGold===true?{tailGold:true}:{}),...(Object.hasOwn(n,'holdTicks')?{holdTicks:n.holdTicks.slice()}:{}),...(n.passiveStart===true?{passiveStart:true}:{}),...(n.tailTrace===true?{tailTrace:true}:{})}
  });
 }
 function packConfig(c){
@@ -13588,7 +13592,7 @@ async function importPublicVisual1413(loaded){
 }
 // Anything left out of the pack is counted, so the export screen can say so.
 function readSavedTakes(id,omitted={visual:0,invalid:0}){
- const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^orbit\.take\.\d+$/.test(k||''))continue;let r;try{r=JSON.parse(localStorage.getItem(k))}catch{continue}if(r?.song!=='file:'+id)continue;if(r.visualPublic1326){omitted.visual++;continue;}try{out.push(...packTakes(id,[r]))}catch{omitted.invalid++;}}
+ const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^orbit\.take\.\d+$/.test(k||''))continue;let r;try{r=JSON.parse(localStorage.getItem(k))}catch{continue}if(r?.song!=='file:'+id)continue;if(studioOnly1335(r)){omitted.visual++;continue;}if(r.visualPublic1326){omitted.visual++;continue;}try{out.push(...packTakes(id,[r]))}catch{omitted.invalid++;}}
  if(out.length>40)throw Error('1曲の自作譜面は40件まで移行できます。');return out;
 }
 function validChartRelease742(value){return typeof value==='string'&&/^\d{1,3}(?:\.\d{1,6}){3}$/.test(value)?value:null}
@@ -18038,17 +18042,17 @@ function studioToBeat1330(grid,t){const i=studioBeatIndex1330(grid,t),a=grid[i],
 function studioToTime1330(grid,q){const i=Math.max(0,Math.min(grid.length-1,Math.floor(q+1e-9))),a=grid[i],b=grid[i+1],p=b?b.t-a.t:(i?a.t-grid[i-1].t:.5);return a.t+(q-i)*p;}
 function studioSnap1330(grid,t,div){if(!div)return Math.round(t*1000)/1000;const q=Math.round(studioToBeat1330(grid,t)*div)/div;return Math.round(studioToTime1330(grid,q)*1000)/1000;}
 function studioBarRange1330(grid,t){let i=studioBeatIndex1330(grid,t),j=i+1;while(i>0&&!grid[i].down)i--;while(j<grid.length&&!grid[j].down)j++;return {from:grid[i].t,to:grid[j]?.t??studioToTime1330(grid,j),a:i,b:j};}
-const studioSpecial1330=n=>['ribbonPath','holdTicks','passiveStart','tailGold'].some(k=>Object.hasOwn(n,k));
+const studioLongKind1335=k=>k==='hold'||k==='tailFlick'||k==='guide';
 /* One plain note in the game's own format. */
 function studioNote1330(o){
- const w=Math.max(1,Math.min(12,Math.round(o.w))),x=Math.max(0,Math.min(12-w,Math.round(o.x))),d=o.kind==='hold'||o.kind==='tailFlick'?Math.round(o.d*1000)/1000:0;
+ const w=Math.max(1,Math.min(12,Math.round(o.w))),x=Math.max(0,Math.min(12-w,Math.round(o.x))),d=studioLongKind1335(o.kind)?Math.round(o.d*1000)/1000:0;
  const f=o.kind==='flick'||o.kind==='traceFlick';
- return {t:Math.round(o.t*1000)/1000,x,w,d,dx:d?Math.max(-x,Math.min(12-x-w,Math.round(o.dx||0))):0,dir:f?o.dir:0,f,gold:!!o.gold,...(o.kind==='trace'?{trace:true}:{}),...(o.kind==='tailFlick'?{tailFlick:true,tailDir:o.dir}:{}),...(o.kind==='traceFlick'?{traceFlick:true}:{})};
+ return {t:Math.round(o.t*1000)/1000,x,w,d,dx:d?Math.max(-x,Math.min(12-x-w,Math.round(o.dx||0))):0,dir:f?o.dir:0,f,gold:o.kind!=='guide'&&!!o.gold,...(o.kind==='guide'?{guide:o.color||'#78caff'}:{}),...(o.kind==='trace'?{trace:true}:{}),...(o.kind==='tailFlick'?{tailFlick:true,tailDir:o.dir}:{}),...(o.kind==='traceFlick'?{traceFlick:true}:{})};
 }
-const studioKind1330=n=>n.traceFlick===true?'traceFlick':n.trace===true?'trace':n.tailFlick===true?'tailFlick':n.d?'hold':n.f?'flick':'tap';
+const studioKind1330=n=>n.guide?'guide':n.traceFlick===true?'traceFlick':n.trace===true?'trace':n.tailFlick===true?'tailFlick':n.d?'hold':n.f?'flick':'tap';
 const studioFlip1330=v=>Math.abs(v)===180?180:v?-v:0;
-function studioMirror1330(n){return {...n,x:12-n.x-n.w,dx:n.dx?-n.dx:0,dir:studioFlip1330(n.dir),...(n.tailFlick?{tailDir:studioFlip1330(n.tailDir)}:{}),...(Object.hasOwn(n,'ribbonPath')&&typeof mirrorRibbon225==='function'?mirrorRibbon225(n,true):{})};}
-const studioClash1330=(a,b)=>a!==b&&Math.abs(a.t-b.t)<.025&&a.x<b.x+b.w&&b.x<a.x+a.w;
+function studioMirror1330(n){return studioSpan1335({...n,x:12-n.x-n.w,dx:n.dx?-n.dx:0,dir:studioFlip1330(n.dir),...(n.tailFlick?{tailDir:studioFlip1330(n.tailDir)}:{}),...(Object.hasOwn(n,'ribbonPath')&&typeof mirrorRibbon225==='function'?mirrorRibbon225(n,true):{})});}
+const studioClash1330=(a,b)=>a.guide||b.guide?a!==b&&!!a.guide&&!!b.guide&&Math.abs(a.t-b.t)<.025&&a.x===b.x&&Math.abs(a.d-b.d)<.025:a!==b&&Math.abs(a.t-b.t)<.025&&a.x<b.x+b.w&&b.x<a.x+a.w;
 /* Turn live input into clean notes: snap heads and hold ends, drop doubles. */
 function studioQuantize1330(raw,grid,div,duration,existing=[]){
  const out=[];
@@ -18092,6 +18096,109 @@ function studioFinest1330(rows,grid){
  return top>1?rows.filter(n=>level(n)===top):[];
 }
 
+/* ---- long notes: start, bends, relay points, end ----
+   The game plays a bend as sampled ribbonPath points. The studio reads the editable
+   points back from those samples, so nothing extra has to be stored with a chart. */
+const STUDIO_EASES1335=[['まっすぐ',u=>u],['なめらか',u=>.5-.5*Math.cos(Math.PI*u)],['あとから曲がる',u=>u*u],['先に曲がる',u=>1-(1-u)*(1-u)],['波うつ',u=>u<.5?.5*(1-(1-2*u)**2):.5+.5*(2*u-1)**2]];
+const studioMs1335=v=>Math.round(v*1000)/1000;
+/* dx follows the last point, but the game also wants the head's own width to fit there. */
+function studioSpan1335(n){const p=n.ribbonPath;if(p)n.dx=Math.max(-n.x,Math.min(12-n.x-n.w,p.at(-1).x-n.x));return n;}
+/* Left edge and width of a long at 0..1, exactly as the game draws it. */
+function studioAt1335(n,u){
+ const p=n.ribbonPath;u=Math.max(0,Math.min(1,u));if(!p||p.length<2)return {x:n.x+(n.dx||0)*(.5-.5*Math.cos(Math.PI*u)),w:n.w};
+ let i=1;while(i<p.length-1&&p[i].u<u)i++;const a=p[i-1],b=p[i],f=Math.max(0,Math.min(1,(u-a.u)/(b.u-a.u)));return {x:a.x+(b.x-a.x)*f,w:a.w+(b.w-a.w)*f};
+}
+/* Editable points: t from the head, place, bend to the next point, tick = counted relay, path = shapes the band. */
+function studioPoints1335(n){
+ const p=n.ribbonPath,out=[];
+ if(!p||p.length<2)out.push({t:0,x:n.x,w:n.w,ease:n.dx?1:0,path:true,tick:false},{t:n.d,x:n.x+(n.dx||0),w:n.w,ease:0,path:true,tick:false});
+ else for(let i=0;i<p.length;){
+  const a=p[i];let to=i+1,ease=0;
+  for(const k of [12,8,4]){
+   const b=p[i+k];if(!b||Math.abs(b.x-a.x)+Math.abs(b.w-a.w)<.01)continue;
+   const hit=STUDIO_EASES1335.findIndex((e,j)=>j&&Array.from({length:k-1},(_,m)=>m+1).every(m=>{const q=p[i+m],v=e[1](m/k);return Math.abs(q.u-a.u-(b.u-a.u)*m/k)<1e-5&&Math.abs(q.x-a.x-(b.x-a.x)*v)<.003&&Math.abs(q.w-a.w-(b.w-a.w)*v)<.003;}));
+   if(hit>0){to=i+k;ease=hit;break;}
+  }
+  out.push({t:i?studioMs1335(a.u*n.d):0,x:a.x,w:a.w,ease,path:true,tick:false});if(i===p.length-1)break;i=Math.min(to,p.length-1);
+ }
+ out.at(-1).t=n.d;out.at(-1).ease=0;
+ for(const v of n.holdTicks||[]){const on=out.slice(1,-1).find(a=>Math.abs(a.t-v)<.0016);if(on){on.t=v;on.tick=true;}else out.push({t:v,...studioAt1335(n,v/n.d),ease:0,path:false,tick:true});}
+ return out.sort((a,b)=>a.t-b.t);
+}
+/* The same note with new points. Returns null when the game could not hold that many. */
+function studioBuild1335(n,points){
+ const out={...n},end=points.at(-1),had=Object.hasOwn(n,'holdTicks');delete out.ribbonPath;delete out.holdTicks;
+ const mid=points.slice(1,-1).filter(p=>p.path||p.tick),P=[points[0],...mid.filter(p=>p.path),end],d=studioMs1335(end.t);
+ Object.assign(out,{x:P[0].x,w:P[0].w,d,dx:Math.max(-P[0].x,Math.min(12-P[0].x-P[0].w,end.x-P[0].x))});
+ const same=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.w-b.w)<.01;
+ if(!(P.length===2&&P[0].w===end.w&&(P[0].ease===1||P[0].x===end.x))){
+  const bends=P.slice(0,-1).filter((a,i)=>a.ease&&!same(a,P[i+1])).length,k=[12,8,4,1].find(v=>P.length+bends*(v-1)<=128);if(!k)return null;
+  const path=[];P.forEach((a,i)=>{const b=P[i+1],u=b?a.t/d:1,r=v=>Math.round(v*1000)/1000;path.push({u:i?b?Math.round(u*1e6)/1e6:1:0,x:a.x,w:a.w});
+   if(b&&a.ease&&k>1&&!same(a,b)){const e=STUDIO_EASES1335[a.ease][1],u2=i===P.length-2?1:b.t/d;for(let m=1;m<k;m++){const v=e(m/k);path.push({u:Math.round((u+(u2-u)*m/k)*1e6)/1e6,x:r(a.x+(b.x-a.x)*v),w:r(a.w+(b.w-a.w)*v)});}}});
+  out.ribbonPath=path;
+ }
+ const ticks=mid.filter(p=>p.tick).map(p=>studioMs1335(p.t));if(ticks.length&&!n.guide)out.holdTicks=ticks;else if(had&&!n.holdTicks.length)out.holdTicks=[];
+ return out;
+}
+/* Move or resize one point; the others stay at their own time. */
+function studioSetPoint1335(n,i,o){
+ const P=studioPoints1335(n).map(p=>({...p,t:n.t+p.t})),z=P.length-1;Object.assign(P[i],o);const a=P[0].t,b=P[z].t;
+ return studioBuild1335({...n,t:studioMs1335(a)},P.filter((p,k)=>k===i||k===0||k===z||p.t>a+.009&&p.t<b-.009).map(p=>({...p,t:studioMs1335(p.t-a)})));
+}
+/* A new relay point at a time in the song. */
+function studioDot1335(n,t){
+ const P=studioPoints1335(n),v=studioMs1335(t-n.t);if(v<.03||v>n.d-.03||P.some(p=>p.path&&Math.abs(p.t-v)<.02))return null;
+ const g=studioAt1335(n,v/n.d),w=Math.max(1,Math.min(12,Math.round(g.w))),x=Math.max(0,Math.min(12-w,Math.round(g.x+g.w/2-w/2))),seg=P.filter(p=>p.path&&p.t<v).at(-1);
+ return studioBuild1335(n,[...P.filter(p=>Math.abs(p.t-v)>=.02),{t:v,x,w,ease:seg.ease,path:true,tick:!n.guide}].sort((a,b)=>a.t-b.t));
+}
+function studioCut1335(n,t){
+ const v=studioMs1335(t-n.t);if(v<.1||v>n.d-.1)return null;
+ const had=studioPoints1335(n).some(p=>p.path&&Math.abs(p.t-v)<.02),m=had?n:studioDot1335(n,t);if(!m)return null;
+ const P=studioPoints1335(m),i=P.findIndex(p=>p.path&&Math.abs(p.t-v)<.02),at=P[i].t,w=Math.max(1,Math.round(P[i].w)),c={...P[i],w,x:Math.max(0,Math.min(12-w,Math.round(P[i].x)))};
+ const a={...m},b={...m,t:studioMs1335(n.t+at)};for(const k of ['tailFlick','tailDir','tailGold','tailTrace'])delete a[k];delete b.passiveStart;
+ return [studioBuild1335(a,[...P.slice(0,i),c]),studioBuild1335(b,[c,...P.slice(i+1)].map(p=>({...p,t:studioMs1335(p.t-at)})))];
+}
+/* Two or more notes become one long. Notes between the ends become relay points. */
+function studioJoin1335(list){
+ const a=list.slice().sort((p,q)=>p.t-q.t||p.x-q.x),guide=a.every(n=>n.guide);if(a.length<2||!guide&&a.some(n=>n.guide))return null;
+ const pts=[],t0=a[0].t;
+ for(const n of a){
+  const own=(n.d?studioPoints1335(n):[{t:0,x:n.x,w:n.w,ease:1,path:true}]).map(p=>({...p,t:studioMs1335(n.t-t0+p.t)})),last=pts.at(-1);
+  if(last&&own[0].t<last.t-.026)return null;
+  if(last){last.tick=!guide;if(own[0].t-last.t<.026){last.ease=own[0].ease;last.join=true;own.shift();if(!own.length)return null;}else{last.ease=1;if(own.length)own[0].tick=!guide;}}
+  pts.push(...own);
+ }
+ const head=a[0],end=a.at(-1),d=pts.at(-1).t;if(d<.1)return null;pts.at(-1).tick=false;pts[0].tick=false;
+ const o={t:t0,x:head.x,w:head.w,d,dx:0,dir:0,f:false,gold:!!head.gold};if(guide)o.guide=head.guide;
+ else{
+  if(head.trace||head.passiveStart)o.passiveStart=true;
+  if(end.f||end.tailFlick){o.tailFlick=true;o.tailDir=end.f?end.dir:end.tailDir;if((end.gold||end.tailGold)&&!o.gold)o.tailGold=true;}else if(end.trace||end.tailTrace)o.tailTrace=true;
+ }
+ return studioBuild1335(o,pts);
+}
+/* Pairs of chords become as many longs as the chord has notes: left with left, right with right. */
+function studioJoinAll1335(list){
+ const groups=[];for(const n of list.slice().sort((p,q)=>p.t-q.t||p.x-q.x)){const g=groups.at(-1);if(g&&n.t-g[0].t<.026)g.push(n);else groups.push([n]);}
+ const m=groups[0]?.length||0;if(groups.length<2||groups.some(g=>g.length!==m))return null;
+ const out=Array.from({length:m},(_,i)=>studioJoin1335(groups.map(g=>g.sort((a,b)=>a.x-b.x)[i])));return out.every(Boolean)?out:null;
+}
+/* Next bend. A long that runs straight up bulges right, then left. */
+function studioBend1335(n,only=-1,step=1){
+ const P=studioPoints1335(n),Q=P.filter((p,i)=>p.path||!i||i===P.length-1),same=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.w-b.w)<.01,z=Q.length-1;
+ const bow=z===2&&same(Q[0],Q[2])&&!Q[1].tick&&Q[1].w===Q[0].w&&Q[0].ease===3&&Q[1].ease===2;
+ if(only<0&&(bow||z===1&&same(Q[0],Q[1]))){
+  const a=Q[0],room={1:Math.min(2,12-a.x-a.w),2:Math.min(2,a.x)},all=[0,1,2].filter(k=>!k||room[k]>=1),now=bow?Q[1].x>a.x?1:2:0,k=all[(Math.max(0,all.indexOf(now))+step+all.length)%all.length],rest=P.filter(p=>p!==Q[1]||!bow);
+  if(all.length<2)return {n:null,name:''};rest[0].ease=k?3:0;
+  if(k)rest.push({t:studioMs1335(n.d/2),x:a.x+(k===1?room[1]:-room[2]),w:a.w,ease:2,path:true,tick:false});
+  return {n:studioBuild1335(n,rest.sort((p,q)=>p.t-q.t)),name:['まっすぐ','右へふくらむ','左へふくらむ'][k]};
+ }
+ const segs=only<0?Q.slice(0,-1):[P.slice(0,only+1).filter(p=>p.path).at(-1)].filter(p=>p&&p!==Q[z]),live=segs.filter(p=>!same(p,Q[Q.indexOf(p)+1]));if(!live.length)return {n:null,name:''};
+ const e=(live[0].ease+step+5)%5;for(const p of segs)p.ease=e;return {n:studioBuild1335(n,P),name:STUDIO_EASES1335[e][0]};
+}
+/* Guides live among the notes while editing and apart from them in a saved chart. */
+const studioGuideRow1335=(n,end)=>({t:n.t,d:Math.min(n.d,end-n.t),color:n.guide,path:n.ribbonPath?n.ribbonPath.map(p=>({...p})):n.dx?Array.from({length:13},(_,i)=>({u:i===12?1:Math.round(i/12*1e6)/1e6,x:studioMs1335(studioAt1335(n,i/12).x),w:n.w})):[{u:0,x:n.x,w:n.w},{u:1,x:n.x,w:n.w}]});
+const studioGuideNote1335=g=>{const a=g.path[0],b=g.path.at(-1);return {t:g.t,x:a.x,w:a.w,d:g.d,dx:Math.max(-a.x,Math.min(12-a.x-a.w,b.x-a.x)),dir:0,f:false,gold:false,guide:g.color,ribbonPath:g.path.map(p=>({...p}))};};
+
 /* ---------- chart as text: no audio, checked, compressed ---------- */
 const studioCrc1330=b=>{let c=-1;for(const v of b){c^=v;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0);}return ~c>>>0;};
 const studioSortKeys1330=v=>Array.isArray(v)?v.map(studioSortKeys1330):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,studioSortKeys1330(v[k])])):v;
@@ -18129,7 +18236,8 @@ async function studioFromText1330(text){
  const events=rows.map(studioNote1330);for(const [i,n] of Array.isArray(h.p)?h.p:[])if(events[i]&&n&&typeof n==='object')events[i]=n;
  return {song:typeof h.s==='string'?h.s:'',title:typeof h.t==='string'?h.t:'',name:typeof h.n==='string'?h.n.slice(0,40):'',end:h.d/1000,events,extras:h.x&&typeof h.x==='object'?h.x:{}};
 }
-const STUDIO_KINDS1330=[['tap','タップ','1'],['hold','ロング','2'],['flick','フリック','3'],['trace','トレース','4'],['tailFlick','終点フリック','5'],['traceFlick','なぞりフリック','6']];
+const STUDIO_KINDS1330=[['tap','タップ','1'],['hold','ロング','2'],['flick','フリック','3'],['trace','トレース','4'],['tailFlick','終点フリック','5'],['traceFlick','なぞりフリック','6'],['guide','ガイド','7']];
+const STUDIO_GUIDES1335=['#78caff','#a8f2be','#ffc96a','#ff88c4','#b7a1ff','#f1f3fa'];
 const STUDIO_ARROWS1330={0:'↑',45:'↗',90:'→',135:'↘',180:'↓','-180':'↓','-135':'↙','-90':'←','-45':'↖'};
 const STUDIO_DIVS1330=[[1,'4分'],[2,'8分'],[3,'3連'],[4,'16分'],[6,'24分'],[8,'32分'],[0,'自由']];
 
@@ -18157,7 +18265,7 @@ button[aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:700}
 .opts,.sel{display:flex;gap:5px;align-items:center;min-height:44px;overflow-x:auto;scrollbar-width:none}.opts>*,.sel>*{flex:none}
 .step{display:flex;align-items:center;background:var(--p2);border-radius:12px}.step button{background:transparent;font-size:20px}.step output{min-width:40px;text-align:center;font-size:13px}
 .dirs{display:flex;gap:2px}.dirs button{min-width:33px;padding:0;min-height:40px;font-size:17px;border-radius:9px}
-.gold[aria-pressed=true]{background:var(--gd);color:#2b2100}.sel{display:none}.sel b{display:none}.picked .sel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-height:54px}.sel button{min-width:0;min-height:54px;padding:4px 0;font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.sel button:before{content:attr(data-i);font-size:19px;line-height:1}.opts{min-height:54px}.pc{display:none!important}.opts>button{padding:0 10px}.opts .step button{min-width:38px;padding:0}.opts .step output{min-width:38px}.opts button[data-a=sound][aria-pressed=true]{background:color-mix(in srgb,var(--ac) 20%,var(--p2));color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}.picked .opts{display:none}.del{color:#ffb3c4}
+.gold[aria-pressed=true]{background:var(--gd);color:#2b2100}.sel{display:none}.sel b{display:none}.picked .sel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-height:54px}.sel button{min-width:0;min-height:54px;padding:4px 0;font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.sel button:before{content:attr(data-i);font-size:19px;line-height:1}.opts{min-height:54px}.pc{display:none!important}.opts>button{padding:0 10px}.opts .step button{min-width:38px;padding:0}.opts .step output{min-width:38px}.opts button[data-a=sound][aria-pressed=true]{background:color-mix(in srgb,var(--ac) 20%,var(--p2));color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}.picked .opts{display:none}.plong .sel [data-a=repeat],.st:not(.plong) .sel [data-a=long],.st:not(.longs) .opts .ls{display:none}.longs .opts [data-a=again]{display:none}.clip .opts [data-a=sound]{display:none}.clip .opts .slim{order:-1;background:var(--ac);color:var(--on)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{flex:1 1 auto;min-width:64px;font-size:13px;padding:0 10px}.chips button[data-c]{flex:0 0 44px;min-width:44px;padding:0;background:var(--c)}.chips button[data-c][aria-pressed=true]{outline:3px solid var(--tx);outline-offset:-5px}.card h3{margin:2px 0 -4px;font-size:13px;color:var(--mu);font-weight:600}.keys{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;align-items:baseline}.keys b{font-size:12px;white-space:nowrap;background:var(--p2);border-radius:7px;padding:3px 8px}.del{color:#ffb3c4}
 .side{display:none}.side h3{margin:0;font-size:13px;color:var(--mu);font-weight:600}
 .sheet{position:absolute;inset:0;z-index:5;display:none;align-items:flex-end;justify-content:center;background:#0a0514d9}.sheet.on{display:flex}
 .card{width:100%;max-width:520px;max-height:88%;overflow:auto;background:var(--p1);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
@@ -18165,6 +18273,7 @@ button[aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:700}
 .card input{min-height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);padding:0 12px;color:var(--tx);width:100%;user-select:text;-webkit-user-select:text}
 .card li{margin:0 0 9px}.card ol{margin:0;padding-left:20px}.card button{white-space:normal}.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shapes button{display:grid;justify-items:center;gap:6px;padding:10px 2px;font-size:13px}.list{display:grid;gap:7px}.list button{text-align:left;width:100%;padding:9px 12px}.list small{display:block;color:var(--mu);font-size:12px}
 @media(min-width:900px){
+ .longs .opts [data-a=again]{display:initial}.clip .opts .slim{order:0}.clip .opts [data-a=sound]{display:initial}
  .st{grid-template:"top top top" auto "dock stage side" minmax(0,1fr) "play play play" auto/224px minmax(0,1fr) 248px}
  .top{padding:10px 14px}.dock{align-content:start;padding:14px;overflow:auto;gap:12px}.kinds{grid-template-columns:1fr 1fr;gap:8px}.kinds button{min-height:66px;font-size:13px}.kinds .xk{display:flex}.kinds .mk,.sp{display:none!important}.pc{display:flex!important}.dirs.pc{display:flex!important}.dirs.off{display:none!important}.sheet .card{max-width:520px}
  .opts{display:flex!important;flex-wrap:wrap;overflow:visible}.dirs{flex-wrap:wrap;width:196px;gap:4px}.dirs button{min-width:46px}.sel{display:none!important}
@@ -18201,7 +18310,7 @@ const STUDIO_LAB_CSS1330=`
  .lab .side{border-left:1px solid var(--ln);padding:18px 14px}.lab .side h3{color:var(--ac);font-weight:800;letter-spacing:.08em}.lab .sheet{align-items:stretch;justify-content:flex-end}.lab .card{max-width:430px!important;max-height:none;border-top:0;border-left:5px solid var(--ac);align-content:start;padding:38px 28px}}
 @media(max-height:520px) and (min-width:560px) and (max-width:950px){.lab .play .big{flex:1.2 1 0;height:44px;min-height:44px}.lab .play button{min-height:44px}.lab .kinds button:nth-child(3n){border-right:0}}
 .aur .top,.aur .play,.aur .dock,.aur .side{background:linear-gradient(180deg,#2a2040,#231b34)}.aur .top{border-bottom:1px solid #edc87666}.aur button{border-radius:10px}.aur .play button{border-radius:12px}.aur .play .big{border-radius:50%;background:linear-gradient(145deg,#ffe8ab,#d9a94f);color:#241a2e}.aur .pri{background:linear-gradient(145deg,#ffe8ab,#d9a94f)}.aur .kinds button:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px #a28ab955}.aur .card{border-top:2px solid var(--ac)}.aur .ttl b{color:var(--ac)}`;
-const STUDIO_ICONS1330={tap:'<rect x="1" y="5" width="24" height="6" rx="3" fill="#eef0ff"/>',hold:'<path d="M5 0h16v13H5z" fill="#58e6b866"/><rect x="2" y="10" width="22" height="5" rx="2.5" fill="#58e6b8"/>',flick:'<rect x="2" y="11" width="22" height="5" rx="2.5" fill="#ff7db8"/><path d="M8 8l5-6 5 6" fill="none" stroke="#ff7db8" stroke-width="2.6"/>',trace:'<rect x="2" y="7" width="22" height="3" rx="1.5" fill="#7ce9ff"/><path d="M13 4l4.5 4.5L13 13 8.500 8.500z" fill="#d9fbff"/>',tailFlick:'<path d="M5 6h16v10H5z" fill="#58e6b866"/><path d="M8 7l5-6 5 6" fill="none" stroke="#ff7db8" stroke-width="2.6"/>',traceFlick:'<rect x="2" y="12" width="22" height="3" rx="1.500" fill="#ff7db8"/><path d="M8 9l5-6 5 6" fill="none" stroke="#7ce9ff" stroke-width="2.6"/>',erase:'<path d="M7 1.500l12 12M19 1.500l-12 12" stroke="#ffb3c4" stroke-width="2.600"/>',range:'<rect x="3" y="1.500" width="20" height="13" rx="2" fill="none" stroke="#c9d1f5" stroke-width="2" stroke-dasharray="4 3"/>'};
+const STUDIO_ICONS1330={tap:'<rect x="1" y="5" width="24" height="6" rx="3" fill="#eef0ff"/>',hold:'<path d="M5 0h16v13H5z" fill="#58e6b866"/><rect x="2" y="10" width="22" height="5" rx="2.5" fill="#58e6b8"/>',flick:'<rect x="2" y="11" width="22" height="5" rx="2.5" fill="#ff7db8"/><path d="M8 8l5-6 5 6" fill="none" stroke="#ff7db8" stroke-width="2.6"/>',trace:'<rect x="2" y="7" width="22" height="3" rx="1.5" fill="#7ce9ff"/><path d="M13 4l4.5 4.5L13 13 8.500 8.500z" fill="#d9fbff"/>',tailFlick:'<path d="M5 6h16v10H5z" fill="#58e6b866"/><path d="M8 7l5-6 5 6" fill="none" stroke="#ff7db8" stroke-width="2.6"/>',guide:'<path d="M4 15L9 1h10l3 14z" fill="#78caff44" stroke="#78caff" stroke-width="1.6" stroke-dasharray="3 2"/>',traceFlick:'<rect x="2" y="12" width="22" height="3" rx="1.500" fill="#ff7db8"/><path d="M8 9l5-6 5 6" fill="none" stroke="#7ce9ff" stroke-width="2.6"/>',erase:'<path d="M7 1.500l12 12M19 1.500l-12 12" stroke="#ffb3c4" stroke-width="2.600"/>',range:'<rect x="3" y="1.500" width="20" height="13" rx="2" fill="none" stroke="#c9d1f5" stroke-width="2" stroke-dasharray="4 3"/>'};
 
 function openStudio1330(options={}){
  if(document.getElementById('rhStudio1330')||document.getElementById('orbEditor')||!['menu','maker','result'].includes(state))return;
@@ -18211,14 +18320,15 @@ function openStudio1330(options={}){
  const given=options.given||null,extras={},from0=given?given.extras:draft?draft.extras:base;for(const k of ['guides318','scrollSpeed','visualSource349'])if(from0?.[k]!=null)extras[k]=from0[k];
  const full=isFile?custom.duration:96*beat,duration=Object.keys(extras).length&&base?.end?Math.min(full,base.end):full;
  const period0=isFile?(analysis?.blocks?.[0]?.period||beat||.5):beat;
+ const pack=rows=>packNoteRows(sorted(rows.filter(n=>!n.guide)),duration),guidesOf=rows=>{const g=rows.filter(n=>n.guide).map(n=>studioGuideRow1335(n,duration));return g.length?validateGuides316(g,duration):[];},readGuides=a=>a?.length?validateGuides316(a,duration).map(studioGuideNote1335):[];
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sorted=a=>a.slice().sort((p,q)=>p.t-q.t||p.x-q.x);
  const fill=n=>({...n,w:n.w??3,dx:n.dx??0,dir:n.dir??0,gold:!!n.gold,f:!!n.f,d:n.d||0});
  function automatic(){
   const rows=isFile?((typeof genCurrent==='function'&&genCurrent())||analysis?.notes||[]):masterNotes(songNo,beat,false);
-  return packNoteRows(sorted(rows.map(fill).filter(n=>n.t<duration&&n.t+n.d<=duration)),duration).map(n=>!isFile&&$('mirror')?.checked?studioMirror1330(n):n);
+  return pack(rows.map(fill).filter(n=>n.t<duration&&n.t+n.d<=duration)).map(n=>!isFile&&$('mirror')?.checked?studioMirror1330(n):n);
  }
  let events;
- try{const src=given?given.events:draft?draft.events:base?base.events:options.mode==='auto'?automatic():[];events=src.length?packNoteRows(sorted(src.map(fill)),duration):[];}
+ try{const src=given?given.events:draft?draft.events:base?base.events:options.mode==='auto'?automatic():[];events=sorted([...(src.length?pack(src.map(fill)):[]),...readGuides(extras.guides318)]);delete extras.guides318;}
  catch(e){notice('この譜面は開けませんでした。'+e.message+' 元の譜面は変更していません。');return;}
 
  const pref=Object.assign({sound:true,listen:true,flow:false,zoom:1,div:2,rate:1,hit:true,click:false,marks:true,seen:false},studioRead1330(STUDIO_PREF1330,{}));
@@ -18235,23 +18345,23 @@ function openStudio1330(options={}){
  const marks=(isFile&&typeof peaks!=='undefined'&&Array.isArray(peaks)?peaks:[]).filter(p=>Number.isFinite(p?.t)).map(p=>({t:p.t,s:Number.isFinite(p.relative)?p.relative:.6})).filter(p=>p.s>=.3).sort((a,b)=>a.t-b.t);
 
  let undo=[],redo=[],picked=new Set(),clip=null,draftId=draft?.id||Date.now(),sourceId=draft?draft.sourceId||null:base?studioTakeId1330(base):null;
- const passive=()=>/passive/i.test(sourceId||'')||events.some(n=>n.passiveStart);
+ const passive=()=>/passive/i.test(sourceId||'');
  let takeId=base?.saved===true&&!/passive/i.test(sourceId||'')?sourceId:null,mine=false,known=null,first=events,backed=false;try{known=takeId&&studioStore1330().getItem(takeId);}catch{}if(!known)takeId=null;
  let name=given?.name||draft?.name||(base?studioName1330(base):''),dirty=!!(draft||given),draftTimer=0,checkTimer=0,issues=[],summary='',autoVariant=0;
- const tool={mode:'tap',kind:'tap',w:3,gold:false,dir:0};
+ const tool={mode:'tap',kind:'tap',w:3,gold:false,dir:0,start:false,end:false,ease:1,color:STUDIO_GUIDES1335[0]};let recent=[],dot=null,lastUp=null;
  let pos=0,W=0,H=0,pps=200,raf=0,alive=true,hidden=false,ghost=null,gesture=null,wave=isFile?custom:null,peak=null,fling=0,player=null,rec=null,sheetClose=null;
  const pointers=new Map(),pads=new Map();let padEnd=0,padTimer=0,coach=-1;
 
  const root=document.createElement('dialog');root.id='rhStudio1330';root.setAttribute('aria-label','譜面スタジオ');
  root.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--q120b1f,#120b1f);overflow:hidden;box-shadow:none;border-radius:0;transform:none;animation:none';
  const host=document.createElement('div');root.append(host);const sh=host.attachShadow({mode:'open'});
- const acts=[['repeat','次の小節へくり返す'],['delete','削除'],['copy','コピー'],['mirror','左右反転'],['narrow','幅 −'],['wide','幅 ＋'],['convert','種類を変える'],['turn','向き'],['goldSel','金にする']];
+ const acts=[['join','つなぐ（Ctrl+P）'],['long','ロングの形を変える'],['repeat','次の小節へくり返す'],['delete','削除'],['copy','コピー'],['mirror','左右反転'],['narrow','幅 −'],['wide','幅 ＋'],['convert','種類を変える'],['turn','向き'],['goldSel','金にする']];
  sh.innerHTML='<style>'+studioVars1330(STUDIO_CSS1330)+STUDIO_LAB_CSS1330+'</style><div class="st"><div class="top"><button data-a="close" class="ghost" aria-label="閉じる" style="font-size:24px;padding:0">‹</button><div class="ttl"><b></b><span></span></div><button data-a="undo" aria-label="元に戻す">↶</button><button data-a="redo" aria-label="やり直す">↷</button><button data-a="more" class="more" aria-label="便利機能">⋯</button><button data-a="save" class="pri">完成</button></div>'
  +'<div class="stage"><canvas tabindex="0" aria-label="譜面。下から上へ時間が進みます。"></canvas><div class="coach" role="status"><i></i><div><b></b><span></span></div><button data-a="skip">とばす</button></div><div class="toast" role="status"></div></div>'
  +'<div class="play"><button data-a="rec" class="rec"></button><button data-a="div" aria-label="拍の細かさ"></button><button data-a="play" class="big" aria-label="再生">▶</button><button data-a="rate" aria-label="再生の速さ"></button><button data-a="test">遊ぶ</button><button data-a="paste" disabled class="wide">貼り付け</button><button data-a="zoomOut" aria-label="縮小" class="wide">−</button><button data-a="zoomIn" aria-label="拡大" class="wide">＋</button><span class="clock"></span></div>'
- +'<div class="dock"><div class="kinds">'+[...STUDIO_KINDS1330,['range','まとめて選ぶ','V'],['erase','消す','E']].map(k=>(k[0]==='range'?'<button data-a="kinds" class="mk" aria-pressed="false" style="--k:#7ce9ff"></button>':'')+'<button style="--k:'+({hold:'#58e6b8',flick:'#ff7db8',trace:'#7ce9ff',tailFlick:'#58e6b8',traceFlick:'#ff7db8',erase:'#ff8fa8',range:'#c8ff6b'}[k[0]]||'#ffffff')+'"'+(/^tr|^tail/.test(k[0])?' class="xk"':'')+' data-k="'+k[0]+'" title="'+k[1]+'（'+k[2]+'キー）" aria-pressed="false"><svg viewBox="0 0 26 16" aria-hidden="true">'+STUDIO_ICONS1330[k[0]]+'</svg>'+(k[0]==='range'?'<span class="sp">選ぶ</span><span class="pc">まとめて選ぶ</span>':k[1])+'</button>').join('')+'</div>'
- +'<div class="opts"><div class="step"><button data-a="wDown" aria-label="幅を狭く">−</button><output></output><button data-a="wUp" aria-label="幅を広く">＋</button></div><button data-a="gold" class="gold" aria-pressed="false"><span class="sp">金</span><span class="pc">金ノーツ</span></button><button data-a="again" title="前の小節をもう一回（Bキー）">⟳前の小節</button><button data-a="sound" aria-pressed="true" title="音の鳴る所へ自動で進む">♪音へ進む</button><button data-a="paste" disabled class="slim">貼り付け</button><button data-a="dirNext" class="sp dn"></button><div class="dirs pc">'+[-45,0,45,-90,90,-135,180,135].map(d=>'<button data-d="'+d+'" aria-label="向き '+STUDIO_ARROWS1330[d]+'">'+STUDIO_ARROWS1330[d]+'</button>').join('')+'</div></div>'
- +'<div class="sel"><b></b>'+[['repeat','⏭','くり返す'],['copy','⧉','コピー'],['mirror','⇄','反転'],['narrow','−','細く'],['wide','＋','広く'],['delete','✕','削除'],['selMore','⋯','その他']].map(a=>'<button data-a="'+a[0]+'" data-i="'+a[1]+'"'+(a[0]==='delete'?' class="del"':'')+'>'+a[2]+'</button>').join('')+'</div></div>'
+ +'<div class="dock"><div class="kinds">'+[...STUDIO_KINDS1330,['range','まとめて選ぶ','V'],['erase','消す','E']].map(k=>(k[0]==='range'?'<button data-a="kinds" class="mk" aria-pressed="false" style="--k:#7ce9ff"></button>':'')+'<button style="--k:'+({hold:'#58e6b8',flick:'#ff7db8',trace:'#7ce9ff',tailFlick:'#58e6b8',traceFlick:'#ff7db8',erase:'#ff8fa8',range:'#c8ff6b',guide:'#78caff'}[k[0]]||'#ffffff')+'"'+(/^tr|^tail|^guide/.test(k[0])?' class="xk"':'')+' data-k="'+k[0]+'" title="'+k[1]+'（'+k[2]+'キー）" aria-pressed="false"><svg viewBox="0 0 26 16" aria-hidden="true">'+STUDIO_ICONS1330[k[0]]+'</svg>'+(k[0]==='range'?'<span class="sp">選ぶ</span><span class="pc">まとめて選ぶ</span>':k[1])+'</button>').join('')+'</div>'
+ +'<div class="opts"><div class="step"><button data-a="wDown" aria-label="幅を狭く">−</button><output></output><button data-a="wUp" aria-label="幅を広く">＋</button></div><button data-a="gold" class="gold" aria-pressed="false"><span class="sp">金</span><span class="pc">金ノーツ</span></button><button data-a="again" title="前の小節をもう一回（Bキー）">⟳前の小節</button><button data-a="long" class="ls">ロングの形</button><button data-a="sound" aria-pressed="true" title="音の鳴る所へ自動で進む">♪音へ進む</button><button data-a="paste" disabled class="slim">貼り付け</button><button data-a="dirNext" class="sp dn"></button><div class="dirs pc">'+[-45,0,45,-90,90,-135,180,135].map(d=>'<button data-d="'+d+'" aria-label="向き '+STUDIO_ARROWS1330[d]+'">'+STUDIO_ARROWS1330[d]+'</button>').join('')+'</div></div>'
+ +'<div class="sel"><b></b>'+[['repeat','⏭','くり返す'],['long','⌇','形'],['copy','⧉','コピー'],['join','∿','つなぐ'],['narrow','−','細く'],['wide','＋','広く'],['delete','✕','削除'],['selMore','⋯','その他']].map(a=>'<button data-a="'+a[0]+'" data-i="'+a[1]+'"'+(a[0]==='delete'?' class="del"':'')+'>'+a[2]+'</button>').join('')+'</div></div>'
  +'<div class="side"><h3 class="selT"></h3><div class="acts">'+acts.map(a=>'<button data-a="'+a[0]+'"'+(a[0]==='delete'?' class="del"':'')+'>'+a[1]+'</button>').join('')+'</div><hr><h3>便利機能</h3><div class="list tools"></div></div><div class="sheet"><div class="card" role="dialog" aria-modal="true"></div></div></div>';
  const q=s=>sh.querySelector(s),qa=s=>[...sh.querySelectorAll(s)],ui=q('.st'),canvas=q('canvas'),pen=canvas.getContext('2d'),act=a=>qa('[data-a="'+a+'"]');
  let toastTimer=0;const say=(t,ms=2600)=>{const e=q('.toast');e.textContent=t;e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('on'),ms);};
@@ -18296,7 +18406,7 @@ function openStudio1330(options={}){
  function pump(p){
   if(player!==p||!p.ready)return;
   const to=p.from+(p.ctx.currentTime+.14-p.when)*p.rate,at=t=>p.when+(t-p.from)/p.rate;
-  if(pref.hit&&cfg.se)for(const n of events){if(n.t>to)break;if(n.t>p.sent)playSfx(p.ctx,p.ctx.destination,n,'head',at(n.t),cfg.se/100);}
+  if(pref.hit&&cfg.se)for(const n of events){if(n.t>to)break;if(n.guide)continue;if(n.t>p.sent)playSfx(p.ctx,p.ctx.destination,n,'head',at(n.t),cfg.se/100);if(n.holdTicks&&n.t+n.d>p.sent)for(const v of n.holdTicks)if(n.t+v>p.sent&&n.t+v<=to)playSfx(p.ctx,p.ctx.destination,n,'tick',at(n.t+v),cfg.se/100);}
   if(pref.click||p.count)for(let i=studioBeatIndex1330(grid,Math.max(0,p.sent));i<grid.length&&grid[i].t<=to;i++)if(grid[i].t>p.sent)click(p.ctx,at(grid[i].t),grid[i].down);
   if(p.count&&p.from<0){const step=p.count;for(let k=Math.ceil(p.sent/step);k*step<=to&&k<0;k++)if(k*step>p.sent)click(p.ctx,at(k*step),k%4===0);}
   p.sent=to;if(playTime()>=duration)stop();
@@ -18345,13 +18455,15 @@ function openStudio1330(options={}){
   const S=studioStore1330();
   try{
    if(!events.length){if(mine&&takeId){S.removeItem(takeId);takeLibrary.delete(takeId);takeId=null;}dirty=false;paintBar();return true;}
-   const rows=packNoteRows(sorted(events),duration);let row;
+   if(!events.some(n=>!n.guide)){say('ガイドだけでは保存できません。ノーツも置いてください。',5000);return false;}
+   const rows=pack(events),guides=guidesOf(events);let row;
    // Another tab changed or removed this chart: keep both instead of overwriting.
    if(takeId&&S.getItem(takeId)!==known){takeId=null;say('ほかの画面で変更されていたため、別の譜面として保存します。',4500);}
    if(takeId){
     row={...(takeLibrary.get(takeId)||JSON.parse(known)),events:rows,end:duration,saved:true};
     if(!mine&&!backed){S.setItem(STUDIO_BEFORE1330+takeId,known);backed=true;}
    }else{const key=nextTakeIdentity788(S,Date.now());row={song,created:key.created,events:rows,end:duration,saved:true,...extras};takeId=key.id;mine=true;}
+   if(guides.length)row.guides318=guides;else delete row.guides318;
    const raw=JSON.stringify(row);S.setItem(takeId,raw);known=raw;takeLibrary.set(takeId,row);
    const e=studioRead1330(STUDIO_EDIT1330,{});e[takeId]=Date.now();studioWrite1330(STUDIO_EDIT1330,e);keepName();
    if(draft)studioDropDraft1330(draftId,song);dirty=false;paintBar();return true;
@@ -18361,16 +18473,16 @@ function openStudio1330(options={}){
  // Contact-start charts have their own immutable store, so they stay as drafts until finished.
  function keepDraft(){
   const list=studioDrafts1330(song).filter(d=>d.id!==draftId);
-  if(events.length)list.unshift({id:draftId,at:Date.now(),name,sourceId,extras,end:duration,events});
+  if(events.length)list.unshift({id:draftId,at:Date.now(),name,sourceId,extras:{...extras,guides318:guidesOf(events)},end:duration,events:events.filter(n=>!n.guide)});
   const ok=studioWrite1330(STUDIO_DRAFT1330+song,list.slice(0,5));if(ok){dirty=false;paintBar();}else say('自動保存できません。端末の空き容量を確認してください。',6000);return ok;
  }
  function revert(){
-  let old=first;if(events===first||!first.length)try{const r=JSON.parse(studioStore1330().getItem(STUDIO_BEFORE1330+takeId));old=packNoteRows(sorted(r.events.map(fill)),duration);}catch{old=null;}
+  let old=first;if(events===first||!first.length)try{const r=JSON.parse(studioStore1330().getItem(STUDIO_BEFORE1330+takeId));old=sorted([...pack(r.events.map(fill)),...readGuides(r.guides318)]);}catch{old=null;}
   if(!old?.length)return say('戻せる前の状態はありません。');commit(old,[]);say('前の状態に戻しました。取り消すときは ↶',3600);
  }
  function check(){
   clearTimeout(checkTimer);checkTimer=0;issues=[];summary='';
-  if(events.length)try{const per=60/bpmAt(pos),d=typeof genDiagnose==='function'?genDiagnose(events.map(n=>({...n})),duration,per):diagnose(events.map(n=>({...n})),duration,per,[],[]);issues=(d.issues||[]).filter(i=>Number.isFinite(i.t)).slice(0,200);summary=(String(d.summary||'').match(/Lv\.?\s*\d+/)||[''])[0];}catch{}
+  const real=events.filter(n=>!n.guide);if(real.length)try{const per=60/bpmAt(pos),d=typeof genDiagnose==='function'?genDiagnose(real.map(n=>({...n})),duration,per):diagnose(real.map(n=>({...n})),duration,per,[],[]);issues=(d.issues||[]).filter(i=>Number.isFinite(i.t)).slice(0,200);summary=(String(d.summary||'').match(/Lv\.?\s*\d+/)||[''])[0];}catch{}
   paintBar();draw();
  }
  let soundKey='',soundList=[],builtMarks=null;
@@ -18401,7 +18513,7 @@ function openStudio1330(options={}){
   const t=studioSnap1330(grid,player?recTime(e):pos,pref.div),x=clamp(i*3+Math.round((3-tool.w)/2),0,12-tool.w),n={t:clamp(t,0,duration),x,d:60/bpmAt(t)},old=events.find(o=>Math.abs(o.t-n.t)<.025&&o.x===x);
   if(old)say('その拍には、もう入っています。↶ で消せます。');else{const at=pos,was=new Set(events),had=events;place(n);if(events!==had){if(!player)undo[undo.length-1].pos=at;if(tool.kind==='tap')pad.n=events.find(o=>!was.has(o))||null;}}
   if(pad.n&&!padTimer)padTimer=setInterval(padGrow,40);
-  if(coach===0)guide(1);padEnd=Math.max(padEnd,tool.kind==='hold'||tool.kind==='tailFlick'?n.t+n.d:0);draw();
+  if(coach===0)guide(1);padEnd=Math.max(padEnd,studioLongKind1335(tool.kind)?n.t+n.d:0);draw();
  }
  // Changes the note that this press made, inside the same undo step.
  function padTurn(pad,o){
@@ -18435,12 +18547,17 @@ function openStudio1330(options={}){
  }
  const clash=(n,rest)=>rest.some(o=>studioClash1330(o,n));
  function place(o){
-  const n=studioNote1330({kind:tool.kind,w:tool.w,gold:tool.gold,dir:tool.dir,...o});
+  const n=studioNote1330({kind:tool.kind,w:tool.w,gold:tool.gold,dir:tool.dir,color:tool.color,...o});
   if(n.t>=duration-.02||n.t+n.d>duration)return say('曲の終わりを越えています。');
   if(clash(n,events))return say('同じ場所にノーツがあります。');
-  if(commit([...events,n],[]))beep(n);
+  const m=shaped(n);if(commit([...events,m],[])){recent=[...recent.slice(-1),m];beep(m);}
  }
- function beep(n){if(player||!pref.hit||!cfg.se)return;try{const c=openStudio1330.ctx??=new AudioContext();c.resume();playSfx(c,c.destination,n,'head',c.currentTime+.01,cfg.se/100);}catch{}}
+ /* Start, end and bend chosen for new longs. */
+ function shaped(n){
+  if(!n.d)return n;const m={...n};if(!m.guide&&tool.start)m.passiveStart=true;if(!m.guide&&!m.tailFlick&&tool.end)m.tailTrace=true;
+  if(tool.ease===1||!m.dx)return m;const P=studioPoints1335(m);P[0].ease=tool.ease;return studioBuild1335(m,P)||m;
+ }
+ function beep(n){if(n.guide||player||!pref.hit||!cfg.se)return;try{const c=openStudio1330.ctx??=new AudioContext();c.resume();playSfx(c,c.destination,n,'head',c.currentTime+.01,cfg.se/100);}catch{}}
  const remap=(list,fn)=>{const m=new Map(list.map(n=>[n,fn(n)]));return {next:events.map(n=>m.get(n)||n),now:[...m.values()]};};
  function change(fn,force){
   if(!picked.size)return;const r=remap([...picked],fn);
@@ -18449,41 +18566,104 @@ function openStudio1330(options={}){
  }
  /* Shift in beats, so a phrase keeps its rhythm where the tempo changes. */
  function shifted(n,beats,dx=0){
-  const t=Math.round(studioToTime1330(grid,studioToBeat1330(grid,n.t)+beats)*1000)/1000;
-  const d=!n.d?0:studioSpecial1330(n)?n.d:Math.round((studioToTime1330(grid,studioToBeat1330(grid,n.t+n.d)+beats)-t)*1000)/1000;
-  return {...n,t,d,x:Object.hasOwn(n,'ribbonPath')?n.x:n.x+dx};
+  return moved(n,b=>b+beats,dx);
  }
+ /* One note on a changed beat line; relay points and bends go with it. */
+ function moved(n,map,dx=0,t=studioMs1335(studioToTime1330(grid,map(studioToBeat1330(grid,n.t))))){
+  const o={...n,t,x:studioMs1335(n.x+dx)};if(!n.d)return o;
+  o.d=studioMs1335(studioToTime1330(grid,map(studioToBeat1330(grid,n.t+n.d)))-t);
+  if(n.holdTicks)o.holdTicks=n.holdTicks.map(v=>studioMs1335(v/n.d*o.d)).filter((v,i,a)=>v>.009&&v<o.d-.001&&(!i||v-a[i-1]>.0101));
+  if(n.ribbonPath)o.ribbonPath=n.ribbonPath.map(p=>({...p,x:studioMs1335(p.x+dx)}));return studioSpan1335(o);
+ }
+ const reach=n=>n.ribbonPath?[Math.min(...n.ribbonPath.map(p=>p.x)),Math.max(...n.ribbonPath.map(p=>p.x+p.w))]:[Math.min(n.x,n.x+n.dx),Math.max(n.x,n.x+n.dx)+n.w];
  function shift(list,beats,dx){
-  if(list.some(n=>Object.hasOwn(n,'ribbonPath')))dx=0;
-  dx=clamp(dx,-Math.min(...list.map(n=>Math.min(n.x,n.x+n.dx))),Math.min(...list.map(n=>12-n.w-Math.max(n.x,n.x+n.dx))));
+  if(dx){const r=list.map(reach);dx=clamp(dx,-Math.floor(Math.min(...r.map(a=>a[0]))+1e-6),Math.floor(12-Math.max(...r.map(a=>a[1]))+1e-6));}
   const low=Math.min(...list.map(n=>n.t)),b0=studioToBeat1330(grid,low);if(b0+beats<0||studioToTime1330(grid,b0+beats)<0)beats=-b0;
   const out=list.map(n=>shifted(n,beats,dx));return out.every(n=>n.t>=0&&n.t<duration-.01&&n.t+n.d<=duration)?out:null;
  }
- function copy(){
-  if(!picked.size)return say('先にノーツを選んでください。');const list=sorted([...picked]),a=studioBarRange1330(grid,list[0].t),b=studioBarRange1330(grid,list[list.length-1].t);
-  clip={list,a:a.a,len:b.b-a.a};paintBar();say(list.length+'音をコピーしました。「貼り付け」で、いまの小節へ入ります。');
+ function copy(quiet){
+  let from=[...picked];if(!from.length){const r=studioBarRange1330(grid,(player?playTime():pos)+.005);from=events.filter(n=>n.t>=r.from-.004&&n.t<r.to-.004);if(!from.length)return say('コピーするノーツを選んでください。');}
+  const list=sorted(from),a=studioBarRange1330(grid,list[0].t),b=studioBarRange1330(grid,list[list.length-1].t);
+  clip={list,a:a.a,len:b.b-a.a,at:studioToBeat1330(grid,list[0].t)};if(!quiet&&W<560)pick([]);paintBar();draw();say(list.length+'音をコピーしました。'+(W<560?'入れたい小節へ動いて「貼り付け」。':'Ctrl+V で貼り付けます。続けて押すと、次々に入ります。'),3600);
  }
- function pasteAt(c,beatIndex){
-  const rows=c.list.map(n=>shifted(n,beatIndex-c.a));
+ function pasteAt(c,beatIndex,flip){
+  const rows=c.list.map(n=>shifted(flip?studioMirror1330(n):n,beatIndex-c.a));
   if(rows.some(n=>n.t>=duration-.01||n.t+n.d>duration))return say('曲の終わりを越えるため、貼り付けられません。');
-  const fresh=rows.filter(n=>!clash(n,events));if(!fresh.length)return say('同じノーツがすでにあります。');
-  if(!commit([...events,...fresh],fresh))return;
-  const end=studioToTime1330(grid,beatIndex+c.len);if(!player)pos=clamp(end,0,duration);say(fresh.length+'音を貼り付けました。'+(fresh.length<rows.length?'重なる'+(rows.length-fresh.length)+'音は省きました。':''));
+  const fresh=rows.filter(n=>!clash(n,events));if(!fresh.length)return say('重なるノーツがあるため、ここには貼り付けられません。');const at=pos;
+  if(!commit([...events,...fresh],fresh))return;undo[undo.length-1].pos=at;
+  const end=studioToTime1330(grid,beatIndex+c.len);if(!player)pos=clamp(end,0,duration);say(fresh.length+'音を'+(flip?'左右反転で':'')+'貼り付けました。'+(fresh.length<rows.length?'重なる'+(rows.length-fresh.length)+'音は省きました。':''));
  }
- const paste=()=>{if(!clip)return say('先にコピーしてください。');pasteAt(clip,studioBarRange1330(grid,(player?playTime():pos)+.005).a);};
+ /* At a bar line the copy keeps its place in the bar; anywhere else its first note lands on the line. */
+ const paste=flip=>{
+  if(!clip)return say('先にコピーしてください。');const now=player?playTime():pos,r=studioBarRange1330(grid,now+.005);
+  pasteAt(clip,now-r.from<.03?r.a:clip.a+Math.round((studioToBeat1330(grid,now)-clip.at)*48)/48,flip===true);
+ };
  function repeat(){
   if(!picked.size)return say('小節番号をタップすると、その小節をまるごと選べます。');
   const list=sorted([...picked]),a=studioBarRange1330(grid,list[0].t),b=studioBarRange1330(grid,list[list.length-1].t);pasteAt({list,a:a.a,len:b.b-a.a},b.b);
  }
  function convert(){
-  const k=tool.kind;change(n=>{if(studioSpecial1330(n))return n;const beatS=60/bpmAt(n.t);return studioNote1330({kind:k,t:n.t,x:n.x,w:n.w,gold:n.gold,dx:n.dx,dir:studioKind1330(n).toLowerCase().includes('flick')?(n.tailFlick?n.tailDir:n.dir):tool.dir,d:n.d||Math.min(beatS,duration-n.t-.01)});},true);
+  const k=tool.kind;change(n=>{
+   if(n.d&&studioLongKind1335(k)){
+    const m={...n};for(const x of ['tailFlick','tailDir','tailGold','guide'])delete m[x];
+    if(k==='guide'){for(const x of ['passiveStart','tailTrace','holdTicks'])delete m[x];return {...m,gold:false,guide:n.guide||tool.color};}
+    if(k==='tailFlick'){delete m.tailTrace;m.tailFlick=true;m.tailDir=n.tailDir??tool.dir;}
+    if(!n.guide)return m;const P=studioPoints1335(m);P[0].w=Math.max(1,Math.round(P[0].w));P[0].x=clamp(Math.round(P[0].x),0,12-P[0].w);return studioBuild1335(m,P)||n;
+   }
+   const beatS=60/bpmAt(n.t);return studioNote1330({kind:k,t:n.t,x:n.x,w:n.w,gold:n.gold,dx:n.dx,color:tool.color,dir:studioKind1330(n).toLowerCase().includes('flick')?(n.tailFlick?n.tailDir:n.dir):tool.dir,d:n.d||Math.min(beatS,duration-n.t-.01)});},true);
  }
- function resize(by){change(n=>{if(Object.hasOwn(n,'ribbonPath'))return n;const w=clamp(n.w+by,1,12-Math.abs(n.dx)),x=clamp(n.x,Math.max(0,-n.dx),12-w-Math.max(0,n.dx));return {...n,w,x};});}
+ const dotAt=()=>{if(!dot||picked.size!==1||!picked.has(dot.n))return null;const i=studioPoints1335(dot.n).findIndex(p=>Math.abs(dot.n.t+p.t-dot.t)<.0025);return i>0&&i<studioPoints1335(dot.n).length-1?{n:dot.n,i,t:dot.t}:null;};
+ /* Replaces one long and keeps its relay point in hand. */
+ function reshape(old,next,t){if(!next)return say('この形にはできません。');if(next===old)return;if(clash(next,events.filter(n=>n!==old)))return say('ほかのノーツと重なるため、変えられません。');if(commit(events.map(n=>n===old?next:n),[next])&&t!=null)dot={n:next,t};paintBar();draw();return true;}
+ function resize(by){
+  const d=dotAt();if(d){const p=studioPoints1335(d.n)[d.i],w=clamp(p.w+by,1,12);return reshape(d.n,studioSetPoint1335(d.n,d.i,{w,x:clamp(p.x,0,12-w)}),d.t);}
+  change(n=>{
+   if(n.ribbonPath){const P=studioPoints1335(n).map(p=>{const w=clamp(p.w+by,Math.min(1,p.w),12);return {...p,w,x:clamp(p.x,0,12-w)};});return studioBuild1335(n,P)||n;}
+   const w=clamp(n.w+by,1,12-Math.abs(n.dx)),x=clamp(n.x,Math.max(0,-n.dx),12-w-Math.max(0,n.dx));return {...n,w,x};});
+ }
+ /* ---- join and bend: the same key, pressed again, goes to the next bend ---- */
+ const longsOnly=()=>picked.size>0&&[...picked].every(n=>n.d);
+ const touching=a=>{a=sorted(a);return a.length>1&&a.every((n,i)=>!i||Math.abs(a[i-1].t+a[i-1].d-n.t)<.03);};
+ function joinable(){
+  if(longsOnly()&&!touching([...picked]))return null;if(picked.size>1)return [...picked];
+  const live=recent.filter(n=>events.includes(n));return live.length===2&&(!picked.size||live.includes([...picked][0]))?live:null;
+ }
+ function join(list=joinable(),step=1){
+  if(!list){if(longsOnly())return bend(step);return say('ノーツを2つ置くか選んでから押すと、1本のロングになります。',3600);}
+  const made=studioJoinAll1335(list);if(!made)return say(new Set(list.map(n=>Math.round(n.t*40))).size<2?'同じ時間のノーツです。上下に離れた2つを選んでください。':'この組み合わせはつなげません。始まりと終わりの数をそろえてください。',4200);
+  const gone=new Set(list),rest=events.filter(n=>!gone.has(n));if(made.some(n=>clash(n,rest)))return say('ほかのノーツと重なるため、つなげません。');
+  if(!commit([...rest,...made],made))return;recent=[];beep(made[0]);say((made.length>1?made.length+'本の':'')+'ロングにしました。もう一度'+(W<560?'「曲げる」で':' Ctrl+P で')+'曲がり方が変わります。',4200);
+ }
+ function bend(step=1){
+  const d=dotAt();if(d){const r=studioBend1335(d.n,d.i,step);if(!r.n)return say('この先はまっすぐです。次の点を横へずらすと曲がります。');if(reshape(d.n,r.n,d.t))say('ここから先：'+r.name);return;}
+  const list=[...picked],done=new Map(list.map(n=>[n,studioBend1335(n,-1,step)])),some=[...done.values()].find(r=>r.n);if(!some)return say('まっすぐ並んでいます。終わりの丸を横へ引くと曲がります。',3600);
+  commit(events.map(n=>done.get(n)?.n||n),list.map(n=>done.get(n).n||n));say('曲がり方：'+some.name);
+ }
+ function addDot(n,t){
+  const m=studioDot1335(n,t);if(!m)return say('ここには中継点を置けません。点の間をあけてください。');if(reshape(n,m,studioMs1335(t)))say(n.guide?'形の点を足しました。横へ引くと曲がります。':'中継点を足しました。横へ引くと曲がります。',3400);
+ }
+ function cut(){
+  const d=dotAt(),n=longsOnly()&&picked.size===1?[...picked][0]:null;if(!n)return say('切りたいロングを1本選んでください。');
+  const t=d?d.t:studioSnap1330(grid,pos,pref.div),r=studioCut1335(n,t);if(!r||r.some(x=>!x))return say('水色の線をロングの途中に合わせるか、中継点を選んでから押してください。',4200);
+  if(r.some(x=>clash(x,events.filter(o=>o!==n))))return say('ほかのノーツと重なるため、切れません。');commit([...events.filter(o=>o!==n),...r],r);say('2本に切りました。');
+ }
+ function stretch(k){
+  if(picked.size<2)return say('2音以上選んでください。');const list=sorted([...picked]),b0=studioToBeat1330(grid,list[0].t),to=list.map(n=>moved(n,b=>b0+(b-b0)*k)),m=new Map(list.map((n,i)=>[n,to[i]])),next=events.map(n=>m.get(n)||n);
+  if(to.some(n=>n.t+n.d>duration||n.t>duration-.02))return say('曲の終わりを越えるため、広げられません。');if(to.some(n=>n.d&&n.d<.1)||to.some(n=>clash(n,next)))return say('ノーツが重なるため、変えられません。');commit(next,to);say(k>1?'間隔を2倍にしました。':'間隔を半分にしました。');
+ }
+ /* ---- choosing ---- */
+ const pickBar=t=>{const r=studioBarRange1330(grid,t+.004);pick(events.filter(n=>n.t>=r.from-.004&&n.t<r.to-.004));};
+ function pickSame(){const k=new Set([...picked].map(studioKind1330)),g=[...picked].every(n=>n.gold);if(!k.size)return say('先に、見本にするノーツを1つ選んでください。');pick(events.filter(n=>k.has(studioKind1330(n))&&(!g||n.gold)));say(picked.size+'音を選びました。');}
+ const pickRest=()=>{const r=studioBarRange1330(grid,pos+.005);pick(events.filter(n=>n.t>=r.from-.004));};
+ function pickMore(s){
+  if(!picked.size)return pickBar(pos);const a=sorted([...picked]),r=studioBarRange1330(grid,a[0].t+.004),e=studioBarRange1330(grid,a.at(-1).t+.004),from=s<0?studioBarRange1330(grid,Math.max(0,r.from-.02)).from:r.from,to=s>0?studioBarRange1330(grid,Math.min(duration,e.to+.01)).to:e.to;
+  pick(events.filter(n=>n.t>=from-.004&&n.t<to-.004));if(!player){const y=s>0?to:from;if(Y(y)<20||Y(y)>H)seek(Math.max(0,y-(s>0?H*.5/pps:0)));}
+ }
  function turn(){const next=d=>{const v=(d===-180?180:d)+45;return v>180?v-360:v;};if(![...picked].some(n=>n.f||n.tailFlick))return say('フリックを選ぶと、向きを変えられます。');change(n=>n.f?{...n,dir:next(n.dir)}:n.tailFlick?{...n,tailDir:next(n.tailDir)}:n,true);}
- function remove(){if(!picked.size)return;const count=picked.size;commit(events.filter(n=>!picked.has(n)),[]);say(count+'音を消しました。↶ で戻せます。');}
+ function remove(){const d=dotAt();if(d){const P=studioPoints1335(d.n);P.splice(d.i,1);if(reshape(d.n,studioBuild1335(d.n,P)))say('点を消しました。');return;}if(!picked.size)return;const count=picked.size;commit(events.filter(n=>!picked.has(n)),[]);say(count+'音を消しました。↶ で戻せます。');}
  function autofill(){
   const one=picked.size?sorted([...picked]):null,r=one?{from:studioBarRange1330(grid,one[0].t).from,to:studioBarRange1330(grid,one[one.length-1].t).to}:studioBarRange1330(grid,pos+.005);
-  const inside=n=>n.t>=r.from-.004&&n.t<r.to-.004;let rows=[];const v=autoVariant++;
+  const inside=n=>!n.guide&&n.t>=r.from-.004&&n.t<r.to-.004;let rows=[];const v=autoVariant++;
   try{if(v>1&&isFile&&typeof genRange==='function')rows=packNoteRows(sorted((genRange(r.from,r.to,v)||[]).map(fill)),duration).filter(inside);if(!rows.length){rows=automatic().filter(inside);if(v%2)rows=rows.map(studioMirror1330);}}catch{rows=[];}
   if(!rows.length)return say('この小節には、おまかせの候補がありません。');
   commit([...events.filter(n=>!inside(n)),...rows],rows);say('おまかせで'+rows.length+'音を入れました。もう一度押すと別の案になります。',3600);
@@ -18491,31 +18671,38 @@ function openStudio1330(options={}){
 
  function fillRest(){
   if(player)stop();const from=studioBarRange1330(grid,pos+.005).from;let rows=[];try{rows=automatic().filter(n=>n.t>=from-.004);}catch{}
-  const keep=events.filter(n=>n.t<from-.004),add=rows.filter(n=>!clash(n,keep));if(!add.length)return say('ここから先には、おまかせの候補がありません。');
+  const keep=events.filter(n=>n.guide||n.t<from-.004),add=rows.filter(n=>!clash(n,keep));if(!add.length)return say('ここから先には、おまかせの候補がありません。');
   commit([...keep,...add],[]);say('ここから最後まで、'+add.length+'音を入れました。戻すときは ↶',4200);
  }
 
  /* ---- drawing ---- */
- const col=n=>n.gold?'#ffd95a':n.traceFlick||n.f?'#ff7db8':n.trace?'#7ce9ff':n.d?'#58e6b8':'#eef0ff';
+ const col=n=>n.guide?n.guide:n.gold?'#ffd95a':n.traceFlick||n.f?'#ff7db8':n.trace?'#7ce9ff':n.d?'#58e6b8':'#eef0ff';
  function bar(x,y,w,h,r,c){pen.fillStyle=c;pen.beginPath();if(pen.roundRect)pen.roundRect(x,y,w,h,r);else pen.rect(x,y,w,h);pen.fill();}
  function note(n,L,o={}){
   const x=L.l+n.x*L.c+2,w=n.w*L.c-4,y=Y(n.t),c=col(n),sel=o.sel;pen.globalAlpha=o.alpha||1;
   if(n.d){
-   const y2=Y(n.t+n.d),x2=x+n.dx*L.c;pen.beginPath();
-   if(Array.isArray(n.ribbonPath)&&n.ribbonPath.length>1){const p=n.ribbonPath;p.forEach((a,i)=>pen[i?'lineTo':'moveTo'](L.l+(a.x??n.x)*L.c+2,Y(n.t+(a.u??i/(p.length-1))*n.d)));p.slice().reverse().forEach((a,i)=>pen.lineTo(L.l+((a.x??n.x)+(a.w??n.w))*L.c-2,Y(n.t+(a.u??1-i/(p.length-1))*n.d)));}
-   else{pen.moveTo(x,y);pen.lineTo(x2,y2);pen.lineTo(x2+w,y2);pen.lineTo(x+w,y);}
-   pen.closePath();pen.fillStyle=c+(sel?'88':'55');pen.fill();
-   const ex=Array.isArray(n.ribbonPath)?L.l+(n.ribbonPath.at(-1).x??n.x+n.dx)*L.c+2:x2;bar(ex,y2-3,w,6,3,n.tailFlick?'#ff7db8':c);
-   if(n.tailFlick)arrow(ex+w/2,y2-17,n.tailDir);
-   if(sel&&!o.alpha){pen.fillStyle='#fff';pen.beginPath();pen.arc(ex+w/2,y2,7,0,7);pen.fill();}
+   const at=u=>{const a=studioAt1335(n,u);return [L.l+a.x*L.c+2,Y(n.t+n.d*u),Math.max(3,a.w*L.c-4)];},us=n.ribbonPath?n.ribbonPath.map(a=>a.u):n.dx?Array.from({length:17},(_,i)=>i/16):[0,1],e=at(1),line=us.map(at);
+   pen.beginPath();line.forEach((a,i)=>pen[i?'lineTo':'moveTo'](a[0],a[1]));line.reverse().forEach(a=>pen.lineTo(a[0]+a[2],a[1]));pen.closePath();pen.fillStyle=c+(n.guide?sel?'66':'33':sel?'88':'55');pen.fill();
+   if(n.guide){pen.strokeStyle=c;pen.lineWidth=sel?2.5:1.3;pen.setLineDash([6,4]);pen.stroke();pen.setLineDash([]);}
+   else{bar(e[0],e[1]-(n.tailTrace?2:3),e[2],n.tailTrace?4:6,3,n.tailFlick?n.tailGold?'#ffd95a':'#ff7db8':c);if(n.tailTrace)gem(e[0]+e[2]/2,e[1],4);}
+   if(n.tailFlick)arrow(e[0]+e[2]/2,e[1]-17,n.tailDir);
+   const only=sel&&!o.alpha&&picked.size===1,D=only?dotAt():null;
+   if(only||n.holdTicks||n.ribbonPath)for(const [i,p] of studioPoints1335(n).entries()){
+    if(!i||p.t>=n.d||!only&&!p.tick)continue;const a=at(p.t/n.d),X=a[0]+a[2]/2,on=D?.i===i;
+    if(only&&p.path)bar(a[0],a[1]-1.5,a[2],3,1.5,on?tint('#c8ff6b'):'#ffffffaa');if(on){pen.fillStyle=tint('#c8ff6b');pen.beginPath();pen.arc(X,a[1],12,0,7);pen.fill();}
+    if(p.tick)gem(X,a[1],p.path?5:3.5);else{pen.strokeStyle='#fff';pen.lineWidth=2;pen.beginPath();pen.arc(X,a[1],5,0,7);pen.stroke();}
+   }
+   if(only){for(const k of [e[0],e[0]+e[2]])bar(k-3,e[1]-9,6,18,3,tint('#c8ff6b'));}
+   if(sel&&!o.alpha){pen.fillStyle='#fff';pen.beginPath();pen.arc(e[0]+e[2]/2,e[1],7,0,7);pen.fill();}
   }
-  const th=n.trace||n.traceFlick?5:Math.max(9,Math.min(14,L.c*.42));
+  const thin=n.trace||n.traceFlick||n.passiveStart,th=n.guide?3:thin?5:Math.max(9,Math.min(14,L.c*.42));
   if(sel)bar(x-4,y-th/2-4,w+8,th+8,8,'#fff');bar(x,y-th/2,w,th,th/2,c);
-  if(n.trace){pen.save();pen.translate(x+w/2,y);pen.rotate(Math.PI/4);pen.fillStyle='#fff';pen.fillRect(-4,-4,8,8);pen.restore();}
+  if(n.trace||n.passiveStart)gem(x+w/2,y,5.5);
   if(n.f)arrow(x+w/2,y-17,n.dir);
-  if(sel&&!o.alpha&&picked.size===1&&!Object.hasOwn(n,'ribbonPath'))for(const k of [x,x+w])bar(k-3,y-9,6,18,3,tint('#c8ff6b'));
+  if(sel&&!o.alpha&&picked.size===1){for(const k of [x,x+w])bar(k-3,y-9,6,18,3,tint('#c8ff6b'));if(n.d){pen.fillStyle='#fff';pen.beginPath();pen.arc(x+w/2,y,7,0,7);pen.fill();pen.fillStyle=c;pen.beginPath();pen.arc(x+w/2,y,3,0,7);pen.fill();}}
   pen.globalAlpha=1;
  }
+ function gem(x,y,r){pen.save();pen.translate(x,y);pen.rotate(Math.PI/4);pen.fillStyle='#153a44';pen.fillRect(-r-1.5,-r-1.5,2*r+3,2*r+3);pen.fillStyle='#fff';pen.fillRect(-r,-r,2*r,2*r);pen.restore();}
  function arrow(x,y,dir){pen.save();pen.translate(x,y);pen.rotate((dir||0)*Math.PI/180);pen.strokeStyle='#ff7db8';pen.lineWidth=3.5;pen.lineCap=pen.lineJoin='round';pen.beginPath();pen.moveTo(-7,4);pen.lineTo(0,-4);pen.lineTo(7,4);pen.stroke();pen.restore();}
  const PADC={base:['#ff8fb4','#ffc46b','#6ff0c0','#7fb8ff'],command:['#ffb35c','#ff8f86','#b1a0ff','#7fd8e8'],admin:['#edc876','#e79ac0','#bd9ff2','#8fc6ea']},padc=()=>PADC[studioLook1330()]||PADC.base,tint=h=>{const m=STUDIO_SKINS1330[studioLook1330()],v=m?.[h.slice(0,7)];return v?v+h.slice(7):h;},round=()=>studioLook1330()==='command'?1:14;
  const DIVC={1:'#7a66a8',2:'#5d4b86',3:'#8a4f86',4:'#43345f',6:'#5f3a68',8:'#352a4c'};
@@ -18541,7 +18728,7 @@ function openStudio1330(options={}){
    if((b.down||!i)&&b.t<duration){pen.font='700 '+(W<520?12:13)+'px system-ui,sans-serif';pen.textAlign='left';const s=String(b.bar),yy=Y(b.t);bar(3,yy-22,Math.max(26,pen.measureText(s).width+12),20,7,picked.size&&[...picked].some(n=>n.t>=b.t-.004&&n.t<studioBarRange1330(grid,b.t).to-.004)?tint('#c8ff6b'):tint('#3d2d60'));pen.fillStyle=picked.size&&pen.fillStyle===tint('#c8ff6b')?tint('#1b2a00'):tint('#f3eaff');pen.fillText(s,9,yy-7.5);}
   }
   if(pref.marks){let lo=0,hi=marks.length;while(lo<hi){const m=(lo+hi)>>1;marks[m].t<t0?lo=m+1:hi=m;}for(let i=lo;i<marks.length&&marks[i].t<=t1;i++){const m=marks[i];pen.fillStyle=tint('#ffb46b');pen.globalAlpha=clamp(m.s,.35,1);pen.beginPath();pen.arc(L.l-7,Y(m.t),2+m.s*2.2,0,7);pen.fill();}pen.globalAlpha=1;}
-  const moving=gesture?.moved&&gesture.from?new Set(gesture.from):null;
+  const moving=gesture?.moved&&gesture.from&&!gesture.copy?new Set(gesture.from):null;
   for(const n of events){if(n.t>t1)break;if(n.t+n.d<t0)continue;if(moving?.has(n))note(n,L,{alpha:.18});else note(n,L,{sel:picked.has(n)});}
   for(const i of issues)if(i.t>=t0&&i.t<=t1){pen.fillStyle=i.severe?tint('#ff5577'):tint('#ffb46b');pen.font='800 14px system-ui';pen.textAlign='center';pen.fillText('!',L.l+L.w+6,Y(i.t)+5);}
   if(gesture?.moved&&gesture.to)for(const n of gesture.to)note(n,L,{sel:true});
@@ -18572,14 +18759,14 @@ function openStudio1330(options={}){
   const a=H-clamp(T(0),0,duration)/duration*H,b=H-clamp(T(H),0,duration)/duration*H;pen.strokeStyle=tint('#c8ff6b');pen.lineWidth=1.5;pen.strokeRect(x-2,a,w+4,Math.max(5,b-a));
  }
  function paintBar(){const look=studioLook1330();ui.classList.toggle('lab',look==='command');ui.classList.toggle('aur',look==='admin');
-  const n=picked.size;ui.classList.toggle('picked',n>0);q('.ttl b').textContent=name||songTitle();
-  q('.ttl span').textContent=events.length+'音'+(events.length?dirty?'・保存中…':takeId||passive()?'・保存ずみ':'':'')+(summary&&events.length>=30?'・めやす '+summary:'')+(issues.length?'・確認 '+issues.length+'か所':'');
-  for(const b of act('undo'))b.disabled=!undo.length;for(const b of act('redo'))b.disabled=!redo.length;for(const b of act('save'))b.disabled=!events.length;for(const b of act('paste'))b.disabled=!clip;
+  const n=picked.size;ui.classList.toggle('picked',n>0);ui.classList.toggle('plong',longsOnly());ui.classList.toggle('longs',studioLongKind1335(tool.mode));ui.classList.toggle('clip',!!clip);const jl=longsOnly()&&!touching([...picked]);for(const b of act('join'))b.textContent=(b.closest('.sel')?jl?'曲げる':'つなぐ':jl?'曲がり方を変える（Ctrl+P）':'つないでロングに（Ctrl+P）');const real=events.filter(n=>!n.guide).length;q('.ttl b').textContent=name||songTitle();
+  q('.ttl span').textContent=real+'音'+(real<events.length?'・ガイド'+(events.length-real):'')+(events.length?dirty?'・保存中…':takeId||passive()?'・保存ずみ':'':'')+(summary&&events.length>=30?'・めやす '+summary:'')+(issues.length?'・確認 '+issues.length+'か所':'');
+  for(const b of act('undo'))b.disabled=!undo.length;for(const b of act('redo'))b.disabled=!redo.length;for(const b of act('save'))b.disabled=!events.length;for(const b of act('paste'))b.disabled=!clip;for(const b of act('join'))if(!b.closest('.acts'))b.disabled=!jl&&!joinable();
   const p=act('play')[0];p.textContent=player&&!rec?'■':'▶';p.setAttribute('aria-label',player?'停止':'再生');p.disabled=!!rec;const r=act('rec')[0];r.innerHTML=rec?'■ 終える':pref.flow?'<small>リズムだけ</small>● 叩く':'● 叩く';r.classList.toggle('on',!!rec);
   act('div')[0].innerHTML='<small>拍</small>'+STUDIO_DIVS1330.find(d=>d[0]===pref.div)[1];act('rate')[0].innerHTML='<small>速さ</small>'+(pref.rate===1?'ふつう':pref.rate===.75?'少し遅く':pref.rate===.5?'半分':'1/4');
   for(const b of qa('[data-k]'))b.setAttribute('aria-pressed',String(b.dataset.k===tool.mode));for(const b of qa('[data-d]'))b.setAttribute('aria-pressed',String(+b.dataset.d===tool.dir));
-  const fl=/flick/i.test(tool.mode);q('.dirs').classList.toggle('off',!fl);q('.dn').style.display=fl?'':'none';q('.dn').textContent='向き '+STUDIO_ARROWS1330[tool.dir];const xk=/^tr|^tail/.test(tool.mode),mk=q('.mk'),show=STUDIO_KINDS1330.find(k=>k[0]===tool.mode);mk.setAttribute('aria-pressed',String(xk));mk.innerHTML='<svg viewBox="0 0 26 16" aria-hidden="true">'+STUDIO_ICONS1330[xk?tool.mode:'trace']+'</svg>'+(xk?show[1].replace('フリック','F'):'その他');act('gold')[0].setAttribute('aria-pressed',String(tool.gold));q('.step output').textContent='幅 '+tool.w;
-  q('.sel b').textContent=n+'音';q('.selT').textContent=n?n+'音を選択中':'ノーツを選ぶと使えます';for(const b of qa('.acts button'))b.disabled=!n;
+  const fl=/flick/i.test(tool.mode);q('.dirs').classList.toggle('off',!fl);q('.dn').style.display=fl?'':'none';q('.dn').textContent='向き '+STUDIO_ARROWS1330[tool.dir];const xk=/^tr|^tail|^guide/.test(tool.mode),mk=q('.mk'),show=STUDIO_KINDS1330.find(k=>k[0]===tool.mode);mk.setAttribute('aria-pressed',String(xk));mk.innerHTML='<svg viewBox="0 0 26 16" aria-hidden="true">'+STUDIO_ICONS1330[xk?tool.mode:'trace']+'</svg>'+(xk?show[1].replace('フリック','F'):'その他');act('gold')[0].setAttribute('aria-pressed',String(tool.gold));q('.step output').textContent='幅 '+tool.w;
+  q('.sel b').textContent=n+'音';q('.selT').textContent=n?n+'音を選択中':'ノーツを選ぶと使えます';for(const b of qa('.acts button'))b.disabled=b.dataset.a==='join'?!n&&!joinable():b.dataset.a==='long'?!longsOnly():!n;
   const k=STUDIO_KINDS1330.find(k=>k[0]===tool.kind)[1];for(const b of act('convert'))b.textContent=k+'に変える';
   act('sound')[0].setAttribute('aria-pressed',String(pref.sound));for(const b of qa('[data-t="listen"]'))b.setAttribute('aria-pressed',String(pref.listen));for(const b of qa('[data-t="flow"]'))b.setAttribute('aria-pressed',String(pref.flow));for(const b of qa('[data-t="marks"]'))b.setAttribute('aria-pressed',String(pref.marks));for(const b of qa('[data-t="hit"]'))b.setAttribute('aria-pressed',String(pref.hit));for(const b of qa('[data-t="click"]'))b.setAttribute('aria-pressed',String(pref.click));
  }
@@ -18590,13 +18777,17 @@ function openStudio1330(options={}){
  const point=e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,L=lanes();return {x,y,t:T(y),lane:(x-L.l)/L.c,L,touch:e.pointerType!=='mouse'};};
  const spot=(p,w=tool.w)=>({t:clamp(studioSnap1330(grid,p.t,pref.div),0,duration),x:clamp(Math.round(p.lane-w/2),0,12-w)});
  function hit(p){
-  let best=null,score=1e9;const ry=p.touch?19:11,ex=p.touch?.45:.15;
+  let best=null,score=1e9;const ry=p.touch?19:11,ex=p.touch?.45:.15,seeGuide=/guide|range|erase/.test(tool.mode);
+  const edge=(x,w,a,b,c,ok)=>{const s=p.touch?.55:Math.min(.45,w*.2);return ok&&w*p.L.c>24?p.lane<x+s?a:p.lane>x+w-s?b:c:c;};
   for(const n of events){
-   if(n.t>p.t+ry/pps+.01)break;if(n.t+n.d<p.t-ry/pps-.01)continue;
-   const head=Math.abs(Y(n.t)-p.y),over=p.lane>=n.x-ex&&p.lane<=n.x+n.w+ex;
-   if(n.d&&!Object.hasOwn(n,'ribbonPath')){const d=Math.abs(Y(n.t+n.d)-p.y);if(d<ry&&p.lane>=n.x+n.dx-ex&&p.lane<=n.x+n.dx+n.w+ex&&d<score&&d<=head){best={n,part:'tail'};score=d;}}
-   if(head<ry&&over&&head<score){const side=p.touch?.55:Math.min(.45,n.w*.2),edit=!Object.hasOwn(n,'ribbonPath')&&picked.size<2&&(picked.has(n)||!p.touch)&&n.w*p.L.c>24;best={n,part:edit&&p.lane<n.x+side?'left':edit&&p.lane>n.x+n.w-side?'right':'head'};score=head;}
-   if(n.d&&p.t>n.t&&p.t<n.t+n.d){const u=(p.t-n.t)/n.d,x=n.x+n.dx*u;if(p.lane>=x&&p.lane<=x+n.w&&score>30){best={n,part:'head'};score=30;}}
+   if(n.t>p.t+ry/pps+.01)break;if(n.t+n.d<p.t-ry/pps-.01||n.guide&&!seeGuide&&!picked.has(n))continue;
+   const late=n.guide?50:0,sole=picked.size===1&&picked.has(n),head=Math.abs(Y(n.t)-p.y),over=p.lane>=n.x-ex&&p.lane<=n.x+n.w+ex;
+   if(n.d){
+    const e=studioAt1335(n,1),d=Math.abs(Y(n.t+n.d)-p.y);if(d<ry&&p.lane>=e.x-ex&&p.lane<=e.x+e.w+ex&&d+late<score&&d<=head){best={n,part:edge(e.x,e.w,'tl','tr','tail',sole)};score=d+late;}
+    if(sole)studioPoints1335(n).forEach((a,i,P)=>{if(!i||i===P.length-1)return;const g=Math.abs(Y(n.t+a.t)-p.y),near=p.lane>=a.x-ex&&p.lane<=a.x+a.w+ex||Math.abs(a.x+a.w/2-p.lane)*p.L.c<24;if(near&&g<(p.touch?20:11)&&g/3<score){best={n,part:'dot',i,t:n.t+a.t};score=g/3;}});
+   }
+   if(head<ry&&over&&head+late<score){best={n,part:edge(n.x,n.w,'left','right',n.d&&sole?'start':'head',picked.size<2&&(picked.has(n)||!p.touch))};score=head+late;}
+   if(n.d&&p.t>n.t&&p.t<n.t+n.d){const a=studioAt1335(n,(p.t-n.t)/n.d);if(p.lane>=a.x&&p.lane<=a.x+a.w&&score>30+late){best={n,part:'body'};score=30+late;}}
   }
   return best;
  }
@@ -18618,13 +18809,17 @@ function openStudio1330(options={}){
   const h=hit(p);
   if(e.button===2||tool.mode==='erase'){g.type='erase';g.gone=new Set(h?[h.n]:[]);eraseAt(p);return;}
   if(h){
-   if(e.shiftKey||e.ctrlKey||e.metaKey){const s=new Set(picked);s.has(h.n)?s.delete(h.n):s.add(h.n);pick(s);g.type='none';return;}
+   if(e.ctrlKey||e.metaKey){const s=new Set(picked);s.has(h.n)?s.delete(h.n):s.add(h.n);recent=[...recent.slice(-1),h.n];pick(s);g.type='none';return;}
+   if(e.shiftKey){const t=[...picked,h.n].map(n=>n.t),a=Math.min(...t),b=Math.max(...t);pick(events.filter(n=>n.t>=a-.004&&n.t<=b+.004&&(!n.guide||h.n.guide)));g.type='none';return;}
    if(tool.mode==='range'&&p.touch&&!picked.has(h.n)){g.type='tapPick';g.n=h.n;return;}
-   if(!picked.has(h.n))pick([h.n]);g.type=h.part==='head'?'move':h.part;g.n=h.n;g.from=h.part==='head'?[...picked]:[h.n];g.edge=true;beep(h.n);return;
+   if(!picked.has(h.n))pick([h.n]);if(recent.at(-1)!==h.n)recent=[...recent.slice(-1),h.n];
+   const whole=h.part==='head'||h.part==='body'||e.altKey,z=h.n.d?studioPoints1335(h.n).length-1:0;dot=h.part==='dot'?{n:h.n,t:h.t}:null;
+   g.type=whole?'move':h.n.d&&/^(start|tail|dot)$/.test(h.part)?'point':h.n.d?'wide':h.part;g.i=h.part==='dot'?h.i:/^t/.test(h.part)?z:0;g.side=/^(left|tl)$/.test(h.part)?'l':'r';
+   g.copy=whole&&e.altKey;g.n=h.n;g.from=whole?[...picked]:[h.n];g.edge=true;g.body=h.part==='body';paintBar();beep(h.n);return;
   }
-  if(tool.mode==='range'){g.type='box';g.keep=e.shiftKey?[...picked]:[];g.edge=true;return;}
+  if(tool.mode==='range'||!p.touch&&(e.shiftKey||e.ctrlKey||e.metaKey)){g.type='box';g.keep=e.shiftKey?[...picked]:[];g.edge=true;return;}
   const s=spot(p);
-  if(tool.kind==='hold'||tool.kind==='tailFlick'){g.type='hold';g.s=s;g.edge=true;ghost=studioNote1330({kind:tool.kind,...s,w:tool.w,gold:tool.gold,dir:tool.dir,d:Math.max(.1,studioToTime1330(grid,studioToBeat1330(grid,s.t)+1)-s.t)});draw();return;}
+  if(studioLongKind1335(tool.kind)){g.type='hold';g.s=s;g.edge=true;ghost=studioNote1330({kind:tool.kind,...s,w:tool.w,gold:tool.gold,dir:tool.dir,color:tool.color,d:Math.max(.1,studioToTime1330(grid,studioToBeat1330(grid,s.t)+1)-s.t)});draw();return;}
   if(tool.kind==='flick'||tool.kind==='traceFlick'){g.type='flick';g.s=s;g.dir=tool.dir;ghost=studioNote1330({kind:tool.kind,...s,w:tool.w,gold:tool.gold,dir:tool.dir});draw();return;}
   g.type='place';g.s=s;ghost=studioNote1330({kind:tool.kind,...s,w:tool.w,gold:tool.gold});
   if(p.touch)g.long=setTimeout(()=>{if(gesture===g&&g.type==='place'){g.aim=true;navigator.vibrate?.(8);}},220);draw();
@@ -18641,10 +18836,13 @@ function openStudio1330(options={}){
    g.to=shift(g.from,beats,Math.round(p.lane-g.lane))||g.to;
   }else if(g.type==='left'||g.type==='right'){
    const n=g.n,l=Math.round(p.lane);let x=n.x,w=n.w;if(g.type==='left'){x=clamp(l,Math.max(0,-n.dx),n.x+n.w-1);w=n.x+n.w-x;}else w=clamp(l-n.x,1,12-n.x-Math.max(0,n.dx));g.to=[{...n,x,w}];
-  }else if(g.type==='tail'){
-   const n=g.n,t=clamp(studioSnap1330(grid,p.t,pref.div),n.t+.1,duration);g.to=[{...n,d:studioSpecial1330(n)?n.d:Math.round((t-n.t)*1000)/1000,dx:clamp(n.dx+Math.round(p.lane-g.lane),-n.x,12-n.x-n.w)}];
+  }else if(g.type==='point'){
+   const n=g.n,P=studioPoints1335(n),q=P[g.i],z=P.length-1,held=Math.abs(p.y-g.y)<6&&pos===g.pos;let t=held?n.t+q.t:studioSnap1330(grid,n.t+q.t+p.t-g.t,pref.div);
+   t=clamp(t,g.i?n.t+(g.i===z?.1:P[g.i-1].t+.02):0,g.i===z?duration:n.t+(g.i?P[g.i+1].t-.02:n.d-.1));g.to=[studioSetPoint1335(n,g.i,{t,x:q.path?clamp(q.x+Math.round(p.lane-g.lane),0,12-q.w):q.x})||n];g.dot=g.i&&g.i<z?t:null;
+  }else if(g.type==='wide'){
+   const n=g.n,q=studioPoints1335(n)[g.i],by=Math.round(p.lane-g.lane),r=q.x+q.w,o=g.side==='l'?{x:clamp(q.x+by,0,r-1)}:{w:clamp(q.w+by,1,12-q.x)};if(g.side==='l')o.w=r-o.x;g.to=[studioSetPoint1335(n,g.i,o)||n];
   }else if(g.type==='hold'){
-   const t=studioSnap1330(grid,p.t,pref.div),dx=Math.round(p.lane-g.lane);ghost=studioNote1330({kind:tool.kind,...g.s,w:tool.w,gold:tool.gold,dir:tool.dir,d:clamp(t-g.s.t,.1,duration-g.s.t),dx});
+   const t=studioSnap1330(grid,p.t,pref.div),dx=Math.round(p.lane-g.lane);ghost=shaped(studioNote1330({kind:tool.kind,...g.s,w:tool.w,gold:tool.gold,dir:tool.dir,color:tool.color,d:clamp(t-g.s.t,.1,duration-g.s.t),dx}));
   }else if(g.type==='box'){
    const a=Math.min(g.t,p.t),b=Math.max(g.t,p.t),l=Math.min(g.lane,p.lane),r=Math.max(g.lane,p.lane);picked=new Set([...g.keep,...events.filter(n=>n.t>=a&&n.t<=b&&n.x<r&&n.x+n.w>l)]);paintBar();
   }
@@ -18654,8 +18852,8 @@ function openStudio1330(options={}){
   if(pointers.has(e.pointerId))pointers.set(e.pointerId,p);
   const g=gesture;
   if(!g){
-   if(!p.touch&&!player){const ok=p.lane>=0&&p.lane<=12&&p.x<W-M()&&!['range','erase'].includes(tool.mode),h=ok?hit(p):null;ghost=ok&&!h?studioNote1330({kind:tool.kind==='hold'||tool.kind==='tailFlick'?'tap':tool.kind,...spot(p),w:tool.w,gold:tool.gold,dir:tool.dir}):null;
-    canvas.style.cursor=p.lane<0?'pointer':h?(h.part==='head'?'grab':h.part==='tail'?'move':'ew-resize'):'crosshair';draw();}
+   if(!p.touch&&!player){const ok=p.lane>=0&&p.lane<=12&&p.x<W-M()&&!['range','erase'].includes(tool.mode),h=ok?hit(p):null;ghost=ok&&!h?studioNote1330({kind:studioLongKind1335(tool.kind)?'tap':tool.kind,...spot(p),w:tool.w,gold:tool.gold,dir:tool.dir}):null;
+    canvas.style.cursor=p.lane<0?'pointer':h?(/^(head|body)$/.test(h.part)?'grab':/^(tail|start|dot)$/.test(h.part)?'move':'ew-resize'):'crosshair';draw();}
    return;
   }
   if(g.type==='pinch'){const a=[...pointers.values()];if(a.length<2)return;const y=(a[0].y+a[1].y)/2,gap=Math.max(30,Math.abs(a[0].y-a[1].y));if(Math.abs(gap-g.gap)>24){pref.zoom=clamp(g.zoom*gap/g.gap,.4,3);zoomed();}if(!player)seek(g.pos+(y-g.y)/pps);draw();return;}
@@ -18689,7 +18887,13 @@ function openStudio1330(options={}){
   else if(g.type==='hold'){place({...g.s,d:held.d,dx:held.dx});if(coach===1)guide(2);}
   else if(g.type==='tapPick'&&!g.moved)pick(picked.has(g.n)?[...picked].filter(n=>n!==g.n):[...picked,g.n]);
   else if(g.type==='box'&&!g.moved)pick([]);
-  else if(g.to&&g.moved){const m=new Map(g.from.map((n,i)=>[n,g.to[i]])),next=events.map(n=>m.get(n)||n);if(g.from.every((n,i)=>JSON.stringify(n)===JSON.stringify(g.to[i]))){}else if(g.to.some(n=>clash(n,next)))say('ほかのノーツと重なるため、元の場所に戻しました。');else commit(next,g.to);}
+  else if(!g.moved&&g.n&&/^(move|point|wide)$/.test(g.type)){
+   // A second press on the same note: a relay point on a long, the whole bar on anything else.
+   const now=performance.now(),twice=lastUp&&now-lastUp.at<380&&lastUp.n===g.n&&Math.hypot(g.x-lastUp.x,g.y-lastUp.y)<22;lastUp=twice?null:{n:g.n,at:now,x:g.x,y:g.y};
+   if(twice){if(g.body)addDot(g.n,studioSnap1330(grid,g.t,pref.div));else if(g.type==='move')pickBar(g.n.t);}
+  }
+  else if(g.copy&&g.to){if(g.to.some(n=>clash(n,events)))say('ほかのノーツと重なるため、置けません。');else if(commit([...events,...g.to],g.to))say(g.to.length+'音をコピーして置きました。');}
+  else if(g.to&&g.moved){const m=new Map(g.from.map((n,i)=>[n,g.to[i]])),next=events.map(n=>m.get(n)||n);if(g.from.every((n,i)=>JSON.stringify(n)===JSON.stringify(g.to[i]))){}else if(g.to.some(n=>clash(n,next)))say('ほかのノーツと重なるため、元の場所に戻しました。');else if(commit(next,g.to)&&g.dot!=null)dot={n:g.to[0],t:g.dot};}
   draw();
  }
  canvas.addEventListener('pointerup',e=>release(e,false));canvas.addEventListener('pointercancel',e=>release(e,true));
@@ -18701,14 +18905,14 @@ function openStudio1330(options={}){
  function sheet(html,after){const s=q('.sheet'),c=q('.card');c.innerHTML=html;s.classList.add('on');sheetClose=after||null;c.querySelector('button,input')?.focus({preventScroll:true});return c;}
  function closeSheet(){const s=q('.sheet');if(!s.classList.contains('on'))return false;s.classList.remove('on');q('.card').textContent='';const f=sheetClose;sheetClose=null;f?.();canvas.focus({preventScroll:true});return true;}
  q('.sheet').addEventListener('click',e=>{if(e.target===q('.sheet')||e.target.closest('[data-x]'))closeSheet();});
- const TOOLS=[['shape','かたちを入れる','階段や同時押しを、1小節まとめて'],['flow','リズムだけ叩く','置き場所は自動。「● 叩く」に効きます'],['fill','この小節をおまかせで埋める','自動譜面から入れます。押すたびに別の案'],['rest','ここから最後までおまかせ','今いる小節から先を、自動譜面に入れ替えます'],['easy','音を減らしてやさしくする','細かい音から順に抜きます'],['issues','遊びにくい所を探す','重なりや無理な配置へ飛べます'],['text','文字にして送る','コピーして、友だちや別の端末へ'],['revert','前の状態に戻す','直す前の譜面にします'],['marks','音の目印','オレンジの点が、音の鳴る場所です'],['hit','ノーツの音を鳴らす',''],['click','拍の音を鳴らす',''],['listen','進んだ所の曲を鳴らす','次に置く音を、耳で確かめられます'],['beat','拍がずれているとき','テンポと1拍目を直します'],['help','使い方','']];
+ const TOOLS=[['choose','まとめて選ぶ','小節・同じ種類・ここから最後まで'],['shape','かたちを入れる','階段や同時押しを、1小節まとめて'],['flow','リズムだけ叩く','置き場所は自動。「● 叩く」に効きます'],['fill','この小節をおまかせで埋める','自動譜面から入れます。押すたびに別の案'],['rest','ここから最後までおまかせ','今いる小節から先を、自動譜面に入れ替えます'],['easy','音を減らしてやさしくする','細かい音から順に抜きます'],['issues','遊びにくい所を探す','重なりや無理な配置へ飛べます'],['text','文字にして送る','コピーして、友だちや別の端末へ'],['revert','前の状態に戻す','直す前の譜面にします'],['marks','音の目印','オレンジの点が、音の鳴る場所です'],['hit','ノーツの音を鳴らす',''],['click','拍の音を鳴らす',''],['listen','進んだ所の曲を鳴らす','次に置く音を、耳で確かめられます'],['beat','拍がずれているとき','テンポと1拍目を直します'],['keys','キーボード操作の一覧',''],['help','使い方','']];
  const toolList=()=>TOOLS.map(t=>'<button data-t="'+t[0]+'">'+t[1]+(t[2]?'<small>'+t[2]+'</small>':'')+'</button>').join('');
  q('.tools').innerHTML=toolList();
  function runTool(k){
   const mine=q('.sheet').classList.contains('on');
   if(['marks','hit','click','flow','listen'].includes(k)){pref[k]=!pref[k];savePref();paintBar();draw();return;}
   if(mine)closeSheet();
-  if(k==='fill')autofill();else if(k==='rest')fillRest();else if(k==='shape')shapes();else if(k==='easy')easier();else if(k==='revert')revert();else if(k==='text'){if(!events.length)return say('先にノーツを置いてください。');done(row=>studioTextPanel1330(row,true));}else if(k==='help')help();else if(k==='beat')beatSheet();
+  if(k==='fill')autofill();else if(k==='rest')fillRest();else if(k==='shape')shapes();else if(k==='easy')easier();else if(k==='revert')revert();else if(k==='text'){if(!events.length)return say('先にノーツを置いてください。');done(row=>studioTextPanel1330(row,true));}else if(k==='help')help();else if(k==='keys')keys();else if(k==='choose')choose2();else if(k==='beat')beatSheet();
   else if(k==='issues'){check();if(!issues.length)return say(events.length?'遊びにくい所は見つかりませんでした。':'まだノーツがありません。');const c=sheet('<h2>確認したい所</h2><div class="list">'+issues.slice(0,40).map((_,i)=>'<button data-i="'+i+'"></button>').join('')+'</div><button data-x>閉じる</button>');c.querySelectorAll('[data-i]').forEach(b=>{const i=issues[+b.dataset.i];b.textContent=studioTime1330(i.t)+'　'+(i.reason||'配置を確認してください');b.onclick=()=>{closeSheet();jump(i.t);};});}
  }
  const COACH=[['1/3','下のパッドを押してみよう','次に音が鳴る所へ、自動で進みます'],['2/3','長押しと、はらうのも試そう','長押しでロング、はらうとフリック'],['3/3','▶ で聞いてみよう','できたら「遊ぶ」で試せます']];
@@ -18723,11 +18927,52 @@ function openStudio1330(options={}){
   const on=picked.size?[...picked]:events,out=new Set(studioFinest1330(on,grid));if(!out.size)return say(events.length?'これ以上やさしくできる細かい音はありません。':'先にノーツを置いてください。');
   const keep=picked.size?[...picked].filter(n=>!out.has(n)):[];commit(events.filter(n=>!out.has(n)),keep);say('細かい'+out.size+'音を抜きました。戻すときは ↶',3600);
  }
- function kindsSheet(){const c=sheet('<h2>ほかのノーツ</h2><div class="list">'+[['trace','トレース','押さずに、なぞるだけで取れる'],['tailFlick','終点フリック','ロングの最後を、はらって終える'],['traceFlick','なぞりフリック','なぞったまま、はらう']].map(k=>'<button data-k="'+k[0]+'">'+k[1]+'<small>'+k[2]+'</small></button>').join('')+'</div><button data-x>閉じる</button>');c.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>closeSheet()));}
- function selMore(){sheet('<h2>'+picked.size+'音を変える</h2><div class="list"><button data-a="convert" data-x></button><button data-a="goldSel" data-x>金にする・戻す</button><button data-a="turn" data-x>フリックの向きを回す</button><button data-a="unpick" data-x>選択をやめる</button></div><button data-x>閉じる</button>');paintBar();}
+ function kindsSheet(){const c=sheet('<h2>ほかのノーツ</h2><div class="list">'+[['trace','トレース','押さずに、なぞるだけで取れる'],['tailFlick','終点フリック','ロングの最後を、はらって終える'],['traceFlick','なぞりフリック','なぞったまま、はらう'],['guide','ガイド','押さなくていい、飾りの帯']].map(k=>'<button data-k="'+k[0]+'">'+k[1]+'<small>'+k[2]+'</small></button>').join('')+'</div><button data-x>閉じる</button>');c.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>closeSheet()));}
+ function selMore(){sheet('<h2>'+picked.size+'音を変える</h2><div class="list">'+(longsOnly()?'<button data-a="repeat" data-x>次の小節へくり返す</button>':'')+'<button data-a="mirror" data-x>左右反転</button><button data-a="convert" data-x></button><button data-a="goldSel" data-x>金にする・戻す</button><button data-a="turn" data-x>フリックの向きを回す</button><button data-a="same" data-x>同じ種類を全部選ぶ</button><button data-a="far" data-x>間隔を2倍に広げる</button><button data-a="near" data-x>間隔を半分にちぢめる</button>'+(longsOnly()&&picked.size>1?'<button data-a="bond" data-x>1本につなぐ</button>':'')+'<button data-a="unpick" data-x>選択をやめる</button></div><button data-x>閉じる</button>');paintBar();}
+ function choose2(){const c=sheet('<h2>まとめて選ぶ</h2><div class="list">'+[['bar','この小節','左の小節番号を押しても選べます'],['rest','ここから最後まで',''],['same','同じ種類を全部','先に見本を1つ選んでおきます'],['all','全部','']].map(a=>'<button data-p="'+a[0]+'">'+a[1]+(a[2]?'<small>'+a[2]+'</small>':'')+'</button>').join('')+'</div><button data-x>閉じる</button>');c.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{closeSheet();({bar:()=>pickBar(pos),rest:pickRest,same:pickSame,all:()=>pick(events)})[b.dataset.p]();});}
+ /* Start, bend, relay points and end: for the chosen longs, or for the next ones when none is chosen. */
+ function longSheet(){
+  if(picked.size&&!longsOnly())return say('ロングだけを選んでください。');
+  const on=picked.size>0,chip=(k,t,is,x='')=>'<button data-l="'+k+'" aria-pressed="'+!!is+'"'+x+'>'+t+'</button>',row=(t,a)=>a.length?'<h3>'+t+'</h3><div class="chips">'+a.join('')+'</div>':'';
+  const c=sheet('');
+  const show=()=>{
+   const L=on?[...picked]:[],all=f=>L.length>0&&L.every(f),g=on?all(n=>n.guide):tool.kind==='guide',d=dotAt(),P=d&&studioPoints1335(d.n)[d.i],ease=on?(()=>{const e=L.map(n=>{const p=studioPoints1335(n).filter(q=>q.path);return (p.slice(0,-1).find((q,i)=>Math.abs(q.x-p[i+1].x)+Math.abs(q.w-p[i+1].w)>.01)||p[0]).ease;});return e.every(v=>v===e[0])?e[0]:-1;})():tool.ease;
+   c.innerHTML='<h2>'+(on?(g?'ガイド':'ロング')+(L.length>1?L.length+'本':'')+'の形':'これから置く'+(g?'ガイド':'ロング')+'の形')+'</h2>'
+   +(d?row('選んでいる点',[chip('dot:both','見える中継点',P.tick&&P.path),chip('dot:path','形だけ',!P.tick),chip('dot:tick','音だけ',!P.path),chip('dot:none','点を消す')].filter((x,i)=>!g||i===3)):'')
+   +(g?row('色',STUDIO_GUIDES1335.map(v=>chip('color:'+v,'',on?all(n=>n.guide===v):tool.color===v,' data-c style="--c:'+v+'" aria-label="色"'))):row('始まり',[chip('start:tap','押す',on?all(n=>!n.passiveStart):!tool.start),chip('start:trace','なぞる（押さない）',on?all(n=>n.passiveStart):tool.start)]))
+   +row('曲がり方'+(d?'（選んだ点から先）':''),STUDIO_EASES1335.map((e,i)=>chip('ease:'+i,e[0],(d?P.ease:ease)===i)))
+   +(on&&!d&&all(n=>!n.dx&&studioAt1335(n,1).w===n.w)?row('ふくらみ',[chip('bow','押すたびに 右 → 左 → まっすぐ')]):'')
+   +(on&&!g?row('中継点',[chip('tick:add','足す'),chip('tick:beat','1拍ごと'),chip('tick:auto','おまかせ',all(n=>!n.holdTicks)),chip('tick:none','なし',all(n=>n.holdTicks&&!n.holdTicks.length))]):on?row('形の点',[chip('tick:add','足す')]):'')
+   +(g?'':row('終わり',[chip('end:up','離す',on?all(n=>!n.tailFlick&&!n.tailTrace):!tool.end),chip('end:trace','そのまま（離さない）',on?all(n=>n.tailTrace):tool.end),...(on?[chip('end:flick','はらう',all(n=>n.tailFlick&&!n.tailGold)),chip('end:gold','金ではらう',all(n=>n.tailGold))]:[])]))
+   +(on&&L.length===1?row('1本を2本に',[chip('cut','いまの線か、選んだ点で切る')]):'')+'<button data-x class="pri">できた</button>';
+   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{run(...b.dataset.l.split(':'));if(q('.sheet').classList.contains('on'))show();});
+  };
+  const each=f=>change(n=>{const m={...n};return f(m)||m;},true);
+  const run=(k,v)=>{
+   const d=dotAt(),t=d?.t;
+   if(k==='color'){tool.color=v;if(on)each(n=>{n.guide=v;});}
+   else if(k==='start'){if(!on)tool.start=v==='trace';else each(n=>{if(n.guide)return;if(v==='trace')n.passiveStart=true;else delete n.passiveStart;});}
+   else if(k==='end'){if(!on)tool.end=v==='trace';else each(n=>{if(n.guide)return;const dir=n.tailDir??tool.dir;for(const x of ['tailFlick','tailDir','tailGold','tailTrace'])delete n[x];if(v==='trace')n.tailTrace=true;if(v==='flick'||v==='gold'){n.tailFlick=true;n.tailDir=dir;if(v==='gold'&&!n.gold)n.tailGold=true;}});}
+   else if(k==='ease'){if(!on)tool.ease=+v;else if(d){const P=studioPoints1335(d.n);P[d.i].ease=+v;reshape(d.n,studioBuild1335(d.n,P),t);}else each(n=>studioBuild1335(n,studioPoints1335(n).map(p=>({...p,ease:+v}))));}
+   else if(k==='bow')bend();
+   else if(k==='cut'){closeSheet();cut();}
+   else if(k==='dot'&&d){if(v==='none')return remove();const P=studioPoints1335(d.n);Object.assign(P[d.i],{tick:v!=='path',path:v!=='tick'});reshape(d.n,studioBuild1335(d.n,P),t);}
+   else if(k==='tick'){
+    if(v==='add'){const n=[...picked][0];if(picked.size>1)return say('1本だけ選んでください。');const P=studioPoints1335(n).filter(p=>p.path);let at=studioSnap1330(grid,pos,pref.div);if(at<n.t+.03||at>n.t+n.d-.03||P.some(p=>Math.abs(n.t+p.t-at)<.02)){let i=0;P.forEach((p,j)=>{if(P[j+1]&&P[j+1].t-p.t>P[i+1].t-P[i].t+.001)i=j;});const a=n.t+P[i].t,b=n.t+P[i+1].t;at=studioSnap1330(grid,(a+b)/2,pref.div||4);if(at<a+.03||at>b-.03)at=(a+b)/2;}addDot(n,at);}
+    else each(n=>{
+     if(n.guide)return;const P=studioPoints1335(n).filter(p=>p.path).map(p=>({...p,tick:false}));delete n.holdTicks;if(v==='none')n.holdTicks=[];
+     if(v==='beat')for(let i=studioBeatIndex1330(grid,n.t)+1;i<grid.length&&grid[i].t<n.t+n.d-.05;i++){const at=studioMs1335(grid[i].t-n.t);if(at<.05)continue;const p=P.slice(1,-1).find(p=>Math.abs(p.t-at)<.02);if(p)p.tick=true;else P.push({t:at,x:0,w:1,ease:0,path:false,tick:true});}
+     return studioBuild1335(n,P.sort((a,b)=>a.t-b.t));});
+   }
+  };show();
+ }
+ function keys(){
+  const g=[['選ぶ',[['クリック','1音を選ぶ'],['ダブルクリック','その小節を全部選ぶ'],['Shift＋クリック','そこまで全部選ぶ'],['Ctrl＋クリック','1音ずつ足す・外す'],['Shift＋ドラッグ','囲んで選ぶ'],['Shift＋↑ ↓','次の小節・前の小節も選ぶ'],['Ctrl＋A','全部選ぶ'],['Ctrl＋Shift＋A','同じ種類を全部選ぶ']]],['コピー・消す・戻す',[['Ctrl＋C / X','コピー / 切り取り'],['Ctrl＋V','貼り付け（続けて押せる）'],['Ctrl＋Shift＋V','左右反転して貼り付け'],['Ctrl＋D','次の小節へくり返す'],['Alt＋ドラッグ','コピーしながら動かす'],['Delete','消す（右クリックでも消せる）'],['Ctrl＋Z / Y','元に戻す / やり直す']]],['ロング',[['Ctrl＋P','2音を1本につなぐ。続けて押すと曲がり方が変わる'],['Ctrl＋Shift＋P','曲がり方を1つ前へ'],['帯をダブルクリック','中継点を足す'],['L','始まり・終わり・曲がり方を選ぶ'],['X','水色の線か、選んだ点で切る']]],['置く・動かす',[['1〜7','ノーツの種類'],['D F J K','置いて次へ進む'],['Enter / B','休み / 前の小節をもう一回'],['↑ ↓ ← →','選んだ音、または位置を動かす'],['[ ]','幅'],['G / M','金 / 左右反転'],['V / E','まとめて選ぶ / 消す']]],['聞く',[['Space','再生・停止'],['R / T','叩いて入力 / 遊ぶ'],['Ctrl＋S','完成']]]];
+  sheet('<h2>キーボード操作</h2>'+g.map(a=>'<h3>'+a[0]+'</h3><div class="keys">'+a[1].map(k=>'<b>'+k[0]+'</b><span>'+k[1]+'</span>').join('')+'</div>').join('')+'<p>Mac は Ctrl の代わりに ⌘ でも使えます。</p><button data-x class="pri">閉じる</button>');
+ }
  function help(){
   const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  sheet('<h2>使い方</h2><ol><li><b>パッドで置く</b>：下の4つのパッドを押すと、いまの拍に入って次へ進みます。同時に押すと同時押し、「休み」で1つ飛ばします。</li><li><b>好きな所に置く</b>：種類を選び、レーンをタップ。拍に自動でそろいます。</li><li><b>ロング</b>：始まりから終わりまでなぞります。横へずらすと、斜めに動くロングになります。</li><li><b>フリック</b>：置きたい場所から、はらいたい向きへなぞります。</li><li><b>直す</b>：ノーツをドラッグで移動。選んでから左右の端を引くと幅、ロングの白い丸を引くと長さが変わります。</li><li><b>まとめる</b>：左の小節番号をタップするとその小節を全部選べます。「次の小節へくり返す」で増やせます。</li><li><b>叩いて入力</b>：曲に合わせて叩くだけ。ズレは拍にそろえます。「速さ」を下げると楽です。</li><li><b>進む・戻る</b>：'+(pc?'ホイール。右端の全体図からも移動できます。':'左の波形を上下になぞるか、2本指。右端の全体図からも移動できます。')+'</li></ol>'+(pc?'<p>キー：Space 再生／1〜6 種類／V まとめて選ぶ／E 消す／G 金／[ ] 幅／D F J K で置いて次へ進む／Enter 休み／↑↓で1つ移動／Ctrl+Z・Y・C・V・D・A／M 反転／R 叩いて入力／T 遊ぶ／右クリックで消す</p>':'')+'<p>作った譜面は、この端末に自動で保存されます。</p><button data-x class="pri">はじめる</button>',()=>{if(!pref.seen){pref.seen=true;savePref();}});
+  sheet('<h2>使い方</h2><ol><li><b>パッドで置く</b>：下の4つのパッドを押すと、いまの拍に入って次へ進みます。同時に押すと同時押し、「休み」で1つ飛ばします。</li><li><b>好きな所に置く</b>：種類を選び、レーンをタップ。拍に自動でそろいます。</li><li><b>ロング</b>：始まりから終わりまでなぞります。横へずらすと、斜めに動くロングになります。</li><li><b>つなぐ・曲げる</b>：ノーツを2つ続けて置いて'+(pc?' Ctrl+P':'から両方選んで「つなぐ」')+'。もう一度押すと曲がり方が変わります。帯を2回続けて押すと中継点が付き、引っぱると好きな形になります。</li><li><b>フリック</b>：置きたい場所から、はらいたい向きへなぞります。</li><li><b>直す</b>：ノーツをドラッグで移動。選んでから左右の端を引くと幅、ロングの白い丸を引くと、始まりと終わりを別々に動かせます。</li><li><b>まとめる</b>：左の小節番号をタップするとその小節を全部選べます。「次の小節へくり返す」で増やせます。</li><li><b>叩いて入力</b>：曲に合わせて叩くだけ。ズレは拍にそろえます。「速さ」を下げると楽です。</li><li><b>進む・戻る</b>：'+(pc?'ホイール。右端の全体図からも移動できます。':'左の波形を上下になぞるか、2本指。右端の全体図からも移動できます。')+'</li></ol>'+(pc?'<p>キーボード操作は「?」キーで一覧を見られます。</p>':'')+'<p>作った譜面は、この端末に自動で保存されます。</p><button data-x class="pri">はじめる</button>',()=>{if(!pref.seen){pref.seen=true;savePref();}});
  }
  function beatSheet(){
   const bpm=manual?.bpm||Math.round(bpmAt(pos)*100)/100,taps=[];
@@ -18747,7 +18992,7 @@ function openStudio1330(options={}){
   let row;
   if(passive()){
    if(typeof saveGuideTake318!=='function')return say('この譜面は保存できません。');
-   try{row=saveGuideTake318({song,end:duration,...extras},packNoteRows(sorted(events),duration),extras.guides318||[],extras.scrollSpeed??null);takeId=studioTakeId1330(row);studioDropDraft1330(draftId,song);}catch(e){return say('保存できませんでした。'+e.message,6000);}
+   try{row=saveGuideTake318({song,end:duration,...extras},pack(events),guidesOf(events),extras.scrollSpeed??null);takeId=studioTakeId1330(row);studioDropDraft1330(draftId,song);}catch(e){return say('保存できませんでした。'+e.message,6000);}
   }else{if(!takeId)dirty=true;if(!saveDraft())return;row=takeLibrary.get(takeId);}
   dirty=false;keepName();shut();(after||takeReview)(row);
  }
@@ -18761,15 +19006,15 @@ function openStudio1330(options={}){
  function away(e){if(document.hidden||e?.type==='pagehide'){stop();if(draftTimer)saveDraft();}}
  function test(){
   if(rec)stop();stop();const from=clamp(pos,0,duration);
-  if(!events.some(n=>n.t>=from))return say(events.length?'ここから先にノーツがありません。前へ戻ってから押してください。':'先にノーツを置いてください。');
-  let rows;try{rows=packNoteRows(sorted(events),duration);}catch(e){return say(e.message);}
+  if(!events.some(n=>!n.guide&&n.t>=from))return say(events.length?'ここから先にノーツがありません。前へ戻ってから押してください。':'先にノーツを置いてください。');
+  let rows,guides;try{rows=pack(events);guides=guidesOf(events);}catch(e){return say(events.some(n=>!n.guide)?e.message:'ノーツを1つ置くと、試しに遊べます。');}
   saveDraft();const keep=pos;hidden=true;root.close();let returning=true;
   const back=()=>{if(!returning)return;returning=false;hidden=false;modal.close();state='editor';maker=null;homeEl.hidden=false;document.body.classList.remove('playing');if(!root.open)root.showModal();pos=keep;W=0;paintBar();draw();canvas.focus({preventScroll:true});say('おかえりなさい。続きから直せます。');};
-  try{playEditorSection({song,created:Date.now(),events:rows,end:duration,saved:false,...extras},from,duration,back);}catch{back();say('試しに遊べませんでした。');}
+  try{playEditorSection({song,created:Date.now(),events:rows,end:duration,saved:false,...extras,...(guides.length?{guides318:guides}:{})},from,duration,back);}catch{back();say('試しに遊べませんでした。');}
  }
  const setTool=k=>{tool.mode=k;if(k!=='range'&&k!=='erase')tool.kind=k;ghost=null;paintBar();draw();};
  const setW=v=>{tool.w=clamp(v,1,12);paintBar();draw();};
- const ACT={close:leave,skip:()=>guide(-1),kinds:kindsSheet,selMore,dirNext:()=>{const a=[0,45,90,135,180,-135,-90,-45];tool.dir=a[(a.indexOf(tool.dir)+1)%8];paintBar();},undo:()=>travel(undo,redo),redo:()=>travel(redo,undo),save:()=>finish(),play:()=>{if(coach===2)guide(3);toggle();},test,rec:record,paste,copy,repeat,again,sound:()=>{pref.sound=!pref.sound;savePref();paintBar();draw();say(pref.sound?'パッドを押すと、次に音の鳴る所へ進みます。':'パッドを押すと、次の拍へ進みます。');},mirror:()=>change(studioMirror1330),narrow:()=>resize(-1),wide:()=>resize(1),convert,turn,goldSel:()=>{const on=![...picked].every(n=>n.gold);change(n=>n.tailGold?n:{...n,gold:on},true);},delete:remove,unpick:()=>pick([]),gold:()=>{tool.gold=!tool.gold;paintBar();},wDown:()=>setW(tool.w-1),wUp:()=>setW(tool.w+1),zoomIn:()=>zoom(1.25),zoomOut:()=>zoom(.8),
+ const ACT={join:()=>join(),bond:()=>join([...picked]),long:longSheet,same:pickSame,far:()=>stretch(2),near:()=>stretch(.5),close:leave,skip:()=>guide(-1),kinds:kindsSheet,selMore,dirNext:()=>{const a=[0,45,90,135,180,-135,-90,-45];tool.dir=a[(a.indexOf(tool.dir)+1)%8];paintBar();},undo:()=>travel(undo,redo),redo:()=>travel(redo,undo),save:()=>finish(),play:()=>{if(coach===2)guide(3);toggle();},test,rec:record,paste:()=>paste(),copy:()=>copy(),repeat,again,sound:()=>{pref.sound=!pref.sound;savePref();paintBar();draw();say(pref.sound?'パッドを押すと、次に音の鳴る所へ進みます。':'パッドを押すと、次の拍へ進みます。');},mirror:()=>change(studioMirror1330),narrow:()=>resize(-1),wide:()=>resize(1),convert,turn,goldSel:()=>{const on=![...picked].every(n=>n.gold);change(n=>{if(n.guide)return n;const m={...n,gold:on};if(on)delete m.tailGold;return m;},true);},delete:remove,unpick:()=>pick([]),gold:()=>{tool.gold=!tool.gold;paintBar();},wDown:()=>setW(tool.w-1),wUp:()=>setW(tool.w+1),zoomIn:()=>zoom(1.25),zoomOut:()=>zoom(.8),
   div:()=>{const i=STUDIO_DIVS1330.findIndex(d=>d[0]===pref.div);pref.div=STUDIO_DIVS1330[(i+1)%STUDIO_DIVS1330.length][0];savePref();paintBar();draw();},rate:()=>{const a=[1,.75,.5,.25];pref.rate=a[(a.indexOf(pref.rate)+1)%4];savePref();paintBar();if(player&&!rec)start(playTime());},
   more:()=>{sheet('<h2>便利機能</h2><div class="list">'+toolList()+'</div><button data-x>閉じる</button>');paintBar();}};
  sh.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled)return;if(rec&&!['rec','close'].includes(b.dataset.a))return;if(b.dataset.a)ACT[b.dataset.a]?.();else if(b.dataset.k)setTool(b.dataset.k);else if(b.dataset.d!=null){tool.dir=+b.dataset.d;paintBar();}else if(b.dataset.t)runTool(b.dataset.t);});
@@ -18779,13 +19024,15 @@ function openStudio1330(options={}){
  root.addEventListener('keydown',e=>{
   e.stopPropagation();if(e.isComposing)return;const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey,inSheet=q('.sheet').classList.contains('on');
   if(k==='escape'){e.preventDefault();if(closeSheet())return;if(rec||player)return stop();if(picked.size)pick([]);return;}
+  if(mod&&/^[pds]$/.test(k))e.preventDefault();
   if(inSheet||e.composedPath()[0]?.tagName==='INPUT')return;
   if(rec){if(KEYS[k]!=null||rec.flow&&k===' '){e.preventDefault();if(!e.repeat)recDown('k'+k,KEYS[k]||0,3,e);}else if(k===' '||k==='r'||k==='enter'){e.preventDefault();stop();}return;}
   const unit=1/(pref.div||8);let used=true;
-  if(mod){if(k==='z')e.shiftKey?ACT.redo():ACT.undo();else if(k==='y')ACT.redo();else if(k==='c')copy();else if(k==='x'){copy();remove();}else if(k==='v')paste();else if(k==='d')repeat();else if(k==='a')pick(events);else if(k==='s')finish();else used=false;}
+  if(mod){if(k==='z')e.shiftKey?ACT.redo():ACT.undo();else if(k==='y')ACT.redo();else if(k==='c')copy();else if(k==='x'){if(picked.size){dot=null;copy(true);remove();say(clip.list.length+'音を切り取りました。Ctrl+V で貼り付けます。');}}else if(k==='v')paste(e.shiftKey);else if(k==='p')e.shiftKey&&longsOnly()?bend(-1):join();else if(k==='d')repeat();else if(k==='a')e.shiftKey?pickSame():pick(events);else if(k==='s')finish();else used=false;}
   else if(k===' ')toggle();else if(k==='delete'||k==='backspace')remove();
-  else if(/^[1-6]$/.test(k))setTool(STUDIO_KINDS1330[k-1][0]);else if(k==='v')setTool('range');else if(k==='e')setTool('erase');else if(k==='g')picked.size?ACT.goldSel():ACT.gold();else if(k==='m')ACT.mirror();else if(k==='r')record();else if(k==='t')test();
+  else if(/^[1-7]$/.test(k))setTool(STUDIO_KINDS1330[k-1][0]);else if(k==='v')setTool('range');else if(k==='e')setTool('erase');else if(k==='g')picked.size?ACT.goldSel():ACT.gold();else if(k==='m')ACT.mirror();else if(k==='r')record();else if(k==='t')test();
   else if(k==='[')picked.size?resize(-1):setW(tool.w-1);else if(k===']')picked.size?resize(1):setW(tool.w+1);
+  else if(k==='l')longSheet();else if(k==='x')cut();else if(k==='?')keys();else if(e.shiftKey&&(k==='arrowup'||k==='arrowdown'))pickMore(k==='arrowup'?1:-1);
   else if(k==='arrowup'||k==='arrowdown'){const s=k==='arrowup'?1:-1;if(picked.size)nudge(s*unit,0);else if(!player)seek(studioToTime1330(grid,Math.max(0,Math.round(studioToBeat1330(grid,pos)/unit+s)*unit)));}
   else if(k==='arrowleft'||k==='arrowright'){const s=k==='arrowright'?1:-1;if(picked.size)nudge(0,s);else if(!player){const r=studioBarRange1330(grid,pos+.005);seek(s>0?r.to:pos>r.from+.02?r.from:studioBarRange1330(grid,Math.max(0,r.from-.02)).from);}}
   else if(k==='home')jump(0);else if(k==='end')jump(duration);
@@ -18873,7 +19120,7 @@ function studioReadPanel1330(){
    if(!c.song&&Math.abs(c.end-len)>1&&!confirm('これは「'+name+'」（'+studioTime1330(c.end)+'）の譜面です。いまの曲は '+studioTime1330(len)+' で、長さが違います。音がずれるかもしれませんが、読み込みますか？')){info.textContent='読み込みをやめました。';return;}
    let events=c.events.filter(n=>n.t<len-.01&&n.t+(n.d||0)<=len);const lost=c.events.length-events.length;if(!events.length)throw Error('この曲に入る音がありません。');
    const extras={},end=Math.min(len,c.end);let left='';
-   if(c.extras.guides318?.length||c.extras.scrollSpeed!=null){if(typeof validateGuides316==='function'&&typeof validateScrollSpeed313==='function'&&typeof saveGuideTake318==='function'){if(c.extras.guides318?.length)extras.guides318=validateGuides316(c.extras.guides318,end);if(c.extras.scrollSpeed!=null)extras.scrollSpeed=validateScrollSpeed313(c.extras.scrollSpeed,end);}else left='ガイドと速度変化は、この版では使えないため省きました。';}
+   if(c.extras.guides318?.length||c.extras.scrollSpeed!=null){if(typeof validateGuides316==='function'&&typeof validateScrollSpeed313==='function'){if(c.extras.guides318?.length)extras.guides318=validateGuides316(c.extras.guides318,end);if(c.extras.scrollSpeed!=null)extras.scrollSpeed=validateScrollSpeed313(c.extras.scrollSpeed,end);}else left='ガイドと速度変化は、この版では使えないため省きました。';}
    packNoteRows(events.slice().sort((a,b)=>a.t-b.t),len);
    openStudio1330({given:{events,name:c.name,extras},row:Object.keys(extras).length?{song:now,end,events:[],saved:false}:null});
    const said=[lost?'曲の長さを越える'+lost+'音を省きました。':'',left].filter(Boolean).join(' ');if(said)alert(said);

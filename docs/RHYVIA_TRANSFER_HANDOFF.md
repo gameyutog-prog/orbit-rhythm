@@ -6,6 +6,14 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Keep the play URLs fixed. Always update the same files and never hand the user a URL with a new `?build=` value; the page ignores that query, so existing links always open the latest version.
 - Before a large update, keep the preceding version whose last changes were bug fixes only. Save the game page together with its matching converter page, and add it to the title screen's version picker (first archive: 1.3.28.2, `*-v13282.html`).
 
+## 2027-01-01 JST — 1.3.35.0 long-note shapes, joining, guides, desktop-style keys
+- Ctrl+P / 「つなぐ」 joins two or more notes (or the last two touched) into one long; pressed again it walks through the bends (`studioJoinAll1335`, `studioBend1335`). Ctrl+Shift+P goes back. Chords pair up left to left.
+- Bends are stored only as the engine's `ribbonPath` samples (12, 8, or 4 steps per bend). `studioPoints1335` reads the editable points back from the samples and `studioBuild1335` writes them; no extra data is saved. Relay points: visible = path + `holdTicks`, shape only = path, sound only = tick. No `holdTicks` = the engine's automatic ticks.
+- `passiveStart` (touch start) now plays and saves in the public edition too, as an ordinary `orbit.take.*`. Old locked `orbit.passiveTake.*` rows stay immutable. New note key `tailTrace` (stay to the end, no release needed): validated in `packNoteRows`, included in `ribbonHash225`, judged at the end time in `frame`, drawn as a trace.
+- Guides are edited as notes with a `guide` colour and split back into `guides318` on save. The public edition now plays guides of studio charts. They, `passiveStart`, and `tailTrace` are left out of (and counted by) the older transfer pack.
+- Not offered: scroll-speed changes and fully hidden long ends.
+- Checks: random-input run (3 seeds x 420 actions, both editions) with no row refused by the game's validation.
+
 ## 2027-01-01 JST — 1.3.34.0 admin mode is kept, pads follow the music
 - At the user's request, admin mode and its chosen design are kept on the device (`orbit.dev.local-session` and `orbit.uiTheme.admin-session.v1` in local storage, also copied to the session so archived versions opened from the picker stay unlocked). 「試験メニューを閉じてロック」 removes both and a `storage` event locks other open tabs. This is a display/trial gate in a browser page, not a secret.
 - 「♪音へ進む」 (on by default): pads and 「休み」 move to the next grid position that has a sound (`studioSounds1330`, at most one bar ahead) and play a short slice of the music there. Built-in songs use their automatic chart's timing. Off = step by the beat as before.
