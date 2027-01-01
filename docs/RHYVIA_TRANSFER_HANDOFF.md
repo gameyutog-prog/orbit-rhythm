@@ -16,6 +16,23 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Not in the trial: own music files, MASTER, mirror, strict flick direction, automatic delay measurement.
 - Checked in a browser without a graphics card only. Not checked: a real phone, real frame rate, sound delay.
 - Tests: `node tests/orbit-3d-trial1.test.cjs` (about 45 seconds).
+## 2027-01-01 JST — 1.3.42.0 tap sounds with the music, judgement that fits the player
+
+- Request: judgement is off, notes do not disappear at once, and tap sounds come late.
+- `cueAhead1344()` schedules each tap sound for the exact time of its note, so music and tap sound share the delay of the device. Before, the sound started after the press and the device delay was added. After a MISS nothing sounds until the player hits again. Setting `cfg.cueMode1344`: `song` (default) or `press` (former way).
+- `judgeShift1344()`: the median of the last 24 presses slowly moves the judgement, at most 80 ms, kept in `orbit.judge.fit.v1`, separate for each offset/sync setting. Not for replays or AUTO. The picture does not move. Setting `cfg.judgeFit1344` (default on).
+- A note now ends at the line and fades within 75 ms; it never runs on below it.
+- Simulated players 55 ms late and 50 ms early: 329 of 345 taps PERFECT in MASTER. Sounds: at least 95% exactly on the note, none twice.
+- Not checked on the user's computer. No archive (small improvement). Tests: `tests/sound-judge-fit-1344.test.cjs`.
+
+## 2027-01-01 JST — 1.3.41.3 long notes forgive small timing errors
+
+- Request: better, but still odd. Whole songs were played by a simulated person with small random errors, and every wrong result was listed.
+- A long note ending in a flick broke when its key was let go even 2 ms early: it asked to press again, stayed 150 ms and became a MISS. Letting go of a key now counts within the usual release window.
+- Holding past the end became a MISS. `heldPast1343()` now ends it as GREAT at the end of the late GREAT window. Touch still has to flick when the end is a flick.
+- A long note not yet caught waits at the line instead of sliding past it.
+- `earlierHead1342()` also keeps the present note for presses 83-125 ms late when the next one is more than 45 ms away.
+- Result in the simulation: no broken long notes, and no press taken by the next note. Presses over 125 ms late are still a MISS.
 
 ## 2027-01-01 JST — 1.3.41.2 a press belongs to the note you see
 
