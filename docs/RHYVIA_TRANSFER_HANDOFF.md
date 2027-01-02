@@ -9,6 +9,17 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-02 JST — 1.3.49.0 home: new places and shapes
+
+Request (with a picture of the lab design): words, contents, buttons and background are fine, but the placing and shapes need more ingenuity; change the normal designs as well. Same files, same URLs. CSS only (end of `#look1346`, from `/* 1.3.49: home.`); HTML, order and handlers are untouched.
+
+- Every design except the lab one: 「ライブを遊ぶ」 is a disc on the vanishing point of the road, the other three sit on the orbit round it, a small moon circles the disc. Lengths are `calc(n*var(--u))` on a 1300x640 plan, `--u` follows the window, so it fits without scrolling.
+- Lab design (`command`): the four choices are four lanes cut with `clip-path`, above a judgement line, the scope on the horizon. Plan 1300x706. Text rows are placed along each lane's middle line.
+- Narrow or low windows: disc and arc (normal), steps along one slanted edge (lab).
+- In the large layout the notes inside the faded picture stand still: moving them repainted the whole picture (47 instead of 60 fps without a GPU).
+- Test: `tests/home-shape-1352.test.cjs`.
+- Still open: judgement / notes vanishing / tap sound lag; needs the copied timing record (`RHYVIA-LOG1`).
+
 ## 2027-01-02 JST — 1.3.48.0 every song has its own colours
 
 Request: 「もっとデザインをよくして」. Same files, same URLs, no archive.
