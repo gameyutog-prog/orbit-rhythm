@@ -1,0 +1,9 @@
+// Every song has its own colours from the list to the result. Only a look: judging, notes and saved data stay out of it.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const html=fs.readFileSync(process.env.ORBIT_GAME_FILE||path.join(__dirname,'../preview/rhyvia-cyber-v1300.html'),'utf8');
+const js=html.slice(html.indexOf('const song1351='),html.indexOf('// Tap sounds start together with the music'));
+const fn=n=>{const at=html.indexOf('\nfunction '+n+'(')+1;assert.ok(at>0,n);return html.slice(at,html.indexOf('\n}',at)+2)};
+test('a name always gives the same colour, and names differ',()=>{const hue=vm.runInNewContext(js.match(/function hue1351.*\n/)[0]+';hue1351');assert.equal(hue('曲'),hue('曲'));const all=new Set(['a','b','曲','song','夜','LONG NAME'].map(hue));assert.ok(all.size>=5);for(const h of all)assert.ok(h>=0&&h<360);});
+test('nothing is stored, sent or judged',()=>{assert.doesNotMatch(js,/localStorage|trialLocal|fetch\(|XMLHttp|notes\b|count\[|points|setInterval/);});
+test('a phone shows the combo in the sky beside the lanes',()=>{const at=html.indexOf('function hudOverlay351('),src=html.slice(at,html.indexOf('\n}',at)+2),f=vm.runInNewContext(src+';hudOverlay351',{hudLayout162:()=>null});for(const [w,h,Y] of [[390,520,430],[360,480,396],[430,573,474]]){const o=f(w,h,Y,false,false,true);assert.ok(o.separate);for(const s of [o.combo,o.comboLabel]){assert.ok(s.x-s.width/2>=w*.72&&s.x+s.width/2<=w,'free of the lanes');assert.ok(s.y<h*.3);}assert.ok(o.combo.y-o.combo.font>o.comboLabel.y-8);}});
+test('calm in the universal design; the picture beside the lanes never takes a touch',()=>{assert.match(html,/body\[data-orbit-theme=universal\] \.song1351\{opacity:\.24;animation:none\}/);assert.match(html,/\.stage1351\{[^}]*pointer-events:none/);assert.ok(fn('stage1351'));});

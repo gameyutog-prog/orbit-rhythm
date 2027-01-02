@@ -9,6 +9,18 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-02 JST — 1.3.48.0 every song has its own colours
+
+Request: 「もっとデザインをよくして」. Same files, same URLs, no archive.
+
+- `paint1351(img,name,art)` makes a small blurred picture from the jacket, or from the song name when there is none, and sets `--sky1351` (backdrop), `--cov1351` (square cover), `--h1351` (hue) on `body`. Nothing is stored. Called from `applySongLook`, `renderShelfDetail`, `finish` and when the screen changes.
+- Used by: `.song1351` behind song list and preparation, records without picture, the result `::backdrop` and its cover, `.stage1351` beside (wide) or above and below (tall) the lanes with cover, title and difficulty. The stage is still during play; `paintEdges1347` now also fades the top edge.
+- Result on wide screens: two columns made with floats, so no elements are moved.
+- Phone play: the combo stands right of the lanes in the sky (`hudOverlay351`), it used to lie on the notes.
+- Half-drawn strokes (`::after`) in buttons and result tiles removed; difficulty colours on the song list.
+- Test: `tests/song-colours-1351.test.cjs`.
+- Still open: judgement / notes vanishing / tap sound lag; needs the copied timing record (`RHYVIA-LOG1`).
+
 ## 2027-01-01 JST — 1.3.47.0 chart studio and the remaining dialogs
 
 Request: 「譜面スタジオの中も同じように直して　あと終わったらもうちょい見つけて」. Same files, same URLs, no archive (small improvement).
