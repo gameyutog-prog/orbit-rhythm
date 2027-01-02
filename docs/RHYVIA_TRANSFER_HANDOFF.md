@@ -9,6 +9,18 @@ Updated 2026-12-31 JST. Source of truth: `gameyutog-prog/orbit-rhythm` main, `pr
 - Checks on the user's own computer, and any other work on that computer, are done by a different AI. When such work is wanted, tell the user, and give the complete request for that AI in one code block that can be copied as it is. It must make sense without this conversation, and must never contain passwords. Automatic tests in the development environment are still run here.
 - This repository is for RHYVIA. Do not add pages of other projects here (an ORBIT 3D trial was added by mistake and removed at the user's request; its work is on the branch `claude/kind-wozniak-bdc6pj`, which must not be merged into main).
 
+## 2027-01-02 JST — 1.3.50.0 every other screen: places, shapes, a background that stays interesting
+
+Request: do the same as on the home screen for the other screens, mend what looks wrong, make what moves behind visible, and make it nice to keep looking at. Same files, same URLs. Look only; words, handlers and order in the document are untouched.
+
+- CSS: end of `#look1346`, from `/* 1.3.50: the other screens`. Normal designs use the orbit, the lab design (`command`) slanted lanes.
+  - Song select: rows turn on an arc (lab: step along a slant) by `animation-timeline:view()`; older browsers get a straight list. The keyframes use `translate`, because older rules hold `transform:none!important`.
+  - Play setup: three columns on one screen, play button large. Normal from 1240 px, lab from 1400 px; song select in the lab design from 1480 px. Narrower windows keep the earlier arrangement with the new outlines.
+  - Menu: ten choices on a ring (locked edition: six and two folds). Settings: tabs on a route. Add song: two columns. Versions: a route with stops, and now in the colours of the chosen design (was always cyan). The heading mark in settings no longer looks like a "back" arrow.
+- `live1353()`: every 3-7 s one of eight events behind the screens (comet, equaliser, constellation, flock, notes, planet, small lanes, rings), never the same twice in a row; a tap on an empty place answers. Nothing during a play, in a hidden tab, behind windows, in the calm design (`universal`) or with reduced motion.
+- Test: `tests/screen-shape-1353.test.cjs`.
+- Still open: judgement / notes vanishing / tap sound lag; needs the copied timing record (`RHYVIA-LOG1`).
+
 ## 2027-01-02 JST — 1.3.49.0 home: new places and shapes
 
 Request (with a picture of the lab design): words, contents, buttons and background are fine, but the placing and shapes need more ingenuity; change the normal designs as well. Same files, same URLs. CSS only (end of `#look1346`, from `/* 1.3.49: home.`); HTML, order and handlers are untouched.
