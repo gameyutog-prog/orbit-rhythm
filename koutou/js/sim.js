@@ -7,9 +7,9 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,wrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-M
 /* hits: [発生, {d:威力, st:のけぞり, kb:押し, ty:種類}]  ty: hit / launch(打ち上げ) / blow(吹き飛ばし) / slam(叩きつけ) / heavy
    end=全体, can=次へつなげる時刻, r=届く距離, w=横幅(cos), fwd:[[開始,終了,速さ]] */
 const MV={
- m1:{end:25,can:14,r:2.1,w:.3,hits:[[7,{d:3.2,st:24,kb:2.6}]],fwd:[[2,8,5.5]],m1:1},
- m2:{end:26,can:15,r:2.1,w:.3,hits:[[8,{d:3.2,st:25,kb:2.6}]],fwd:[[2,9,5.5]],m1:1},
- m3:{end:31,can:19,r:2.2,w:.2,hits:[[10,{d:4.2,st:30,kb:3}]],fwd:[[3,11,5]],m1:1},
+ m1:{end:22,can:12,r:2.1,w:.3,hits:[[5,{d:3.2,st:24,kb:2.6}]],fwd:[[1,6,6.8]],m1:1},
+ m2:{end:23,can:13,r:2.1,w:.3,hits:[[6,{d:3.2,st:25,kb:2.6}]],fwd:[[1,7,6.5]],m1:1},
+ m3:{end:28,can:17,r:2.2,w:.2,hits:[[8,{d:4.2,st:30,kb:3}]],fwd:[[2,9,5.8]],m1:1},
  fBlow:{end:44,can:34,r:2.4,w:.2,hits:[[14,{d:7,ty:'blow',kb:17,up:4.2,brk:28}]],fwd:[[6,14,7]],fin:1},
  fUp:{end:42,can:22,r:2.2,w:.2,hits:[[11,{d:5.5,ty:'launch',kb:1.2,up:10.6,brk:22}]],fwd:[[3,11,5]],fin:1},
  fSlam:{end:46,can:34,r:2.2,w:.2,hits:[[15,{d:7,ty:'slam',kb:2.5,up:-14,brk:34}]],fwd:[[5,15,4]],fin:1},
@@ -32,7 +32,7 @@ const fighter=(x,a,o={})=>({x,y:0,z:0,vx:0,vy:0,vz:0,a,hp:o.hp||260,max:o.hp||26
   cb:{n:0,d:0,t:0,l:0,w:0,b:0,k:0},s:{dmg:0,taken:0,max:0,maxHits:0,jd:0,jg:0,hitsIn:0,wall:0,kinds:{},m1:0},last:'',ug:0});
 const create=(seed=1,o={})=>({f:0,seed:seed>>>0,fs:[fighter(-3.2,Math.PI/2,o.a),fighter(3.2,-Math.PI/2,o.b)],pil:o.pil||[[-9,-7],[-9,7],[9,-7],[9,7],[0,-11],[0,11],[-14,0],[14,0]].map(([x,z])=>({x,z,hp:1})),wall:Array(20).fill(2),shots:[],stop:0,cine:null,over:0,win:-1,time:0,limit:o.limit??60*150,train:!!o.train,ev:[]});
 function step(S,inp){S.ev=[];S.f++;const F=S.fs;
-  for(let i=0;i<2;i++){const f=F[i],b=inp[i].b,pr=b&~f.prev;f.prev=b;f.mx=inp[i].x;f.mz=inp[i].z;f.held=b;if(pr){f.buf=pr;f.bufT=11}else if(f.bufT>0&&--f.bufT===0)f.buf=0}
+  for(let i=0;i<2;i++){const f=F[i],b=inp[i].b,pr=b&~f.prev;f.prev=b;f.mx=inp[i].x;f.mz=inp[i].z;f.held=b;if(pr){/* 使える技を押した直後の連打で、技の入力を消さない */const k=[16,32,64,128].findIndex(q=>f.buf&q);if(!(pr===BTN.ATK&&k>=0&&f.cds[k]<=0&&f.y<=0)){f.buf=pr;f.bufT=pr&240?40:14}}else if(!S.stop&&!S.cine&&f.bufT>0&&--f.bufT===0)f.buf=0}
   if(S.cine){cine(S);return S}
   if(S.stop>0){S.stop--;return S}
   if(!S.over){S.time++}
@@ -43,14 +43,14 @@ function step(S,inp){S.ev=[];S.f++;const F=S.fs;
 const face=(f,o,k=1)=>{const w=Math.atan2(o.x-f.x,o.z-f.z);f.a=wrap(f.a+wrap(w-f.a)*k)};
 const dst=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const set=(f,st,mv='')=>{f.st=st;f.t=0;f.mv=mv;f.hit=0};
-const free=f=>f.st==='idle'||f.st==='guard';
+const free=f=>f.st==='idle'||f.st==='guard'||f.st==='dash';
 function gain(f,v){if(!f.awk)f.rg=cl(f.rg+v,0,100)}
 function start(S,i,mv){const f=S.fs[i],o=S.fs[1-i];set(f,'atk',mv);f.ok=0;if(dst(f,o)<9)face(f,o,1);else if(f.mx||f.mz)f.a=Math.atan2(f.mx,f.mz);S.ev.push({k:'mv',i,mv})}
 /* 押されたボタンから次の行動を決める。to=いまの技を途中で切り替えるとき */
-function decide(S,i){const f=S.fs[i],o=S.fs[1-i],b=f.buf,use=()=>{f.buf=0;f.bufT=0};if(!b||S.over)return false;const at=f.st==='atk',M=MV[f.mv],can=at&&f.t>=M.can,hitOK=at&&f.ok&&f.t>=M.can-3;
+function decide(S,i){const f=S.fs[i],o=S.fs[1-i],b=f.buf,use=()=>{f.buf=0;f.bufT=0};if(!b||S.over)return false;const at=f.st==='atk',M=MV[f.mv],can=at&&f.t>=(M.n&&f.ok&&!M.multi?M.can-16:M.can),hitOK=at&&f.ok&&f.t>=M.can-3;
   if(b&BTN.ULT){if(f.awk&&!at||f.awk&&hitOK){if(f.ug){use();set(f,'grab');face(f,o);f.ug=0;S.ev.push({k:'grab',i});return true}}else if(!f.awk&&f.rg>=100&&(free(f)||can||hitOK)&&f.y<=0){use();f.rg=100;f.awk=60*17;f.ug=1;f.inv=20;S.cine={k:'awake',i,t:0,len:AWAKE_LEN};S.ev.push({k:'awake',i});return true}}
   const sk=b&BTN.S1?0:b&BTN.S2?1:b&BTN.S3?2:b&BTN.S4?3:-1;
-  if(sk>=0&&f.y<=0&&(free(f)||can||hitOK&&!M.skill||f.st==='run')&&f.cds[sk]<=0){const mv=(f.awk?'z':'s')+(sk+1);if(!(at&&f.mv[0]===mv[0]&&M.n)){use();f.cds[sk]=MV[mv].cd;f.chain=0;start(S,i,mv);return true}}
+  if(sk>=0&&f.y<=0&&(free(f)||can||hitOK&&!M.skill||f.st==='run')&&f.cds[sk]<=0){const mv=(f.awk?'z':'s')+(sk+1);if(!(at&&M.n&&f.t<M.can)){use();f.cds[sk]=MV[mv].cd;f.chain=0;start(S,i,mv);return true}}
   if(b&BTN.DASH&&f.dcd<=0&&f.y<=.01&&(free(f)||at&&f.t>=Math.min(M.can-4,10)&&!M.n||can)){use();const m=Math.hypot(f.mx,f.mz);f.dx=m>.2?f.mx/m:-Math.sin(f.a);f.dz=m>.2?f.mz/m:-Math.cos(f.a);set(f,'dash');f.dcd=38;f.chain=0;S.ev.push({k:'dash',i});return true}
   /* 3発目のあと: 跳ぶ=打ち上げ / 守る=叩きつけ(攻撃を同時に押さなくてよい) */
   if(!(b&BTN.ATK)&&b&(BTN.JUMP|BTN.GUARD)&&at&&f.mv==='m3'&&(can||hitOK)&&o.st==='hurt'){use();f.chain=0;f.cT=0;start(S,i,b&BTN.JUMP?'fUp':'fSlam');return true}
@@ -65,11 +65,11 @@ function act(S,i){const f=S.fs[i],o=S.fs[1-i];f.t++;if(f.inv>0)f.inv--;if(f.dcd>
   if(S.train){for(const c in f.cds)f.cds[c]=Math.min(f.cds[c],60)}
   if(f.st!=='guard'&&f.gd<100)f.gd=Math.min(100,f.gd+.28);
   if(f.cb.n&&!['hurt','air','down'].includes(f.st)&&++f.cb.k>14)f.cb={n:0,d:0,t:0,l:0,w:0,b:0,k:0};else if(['hurt','air'].includes(f.st)){f.cb.t++;f.cb.k=0}
-  const sp=f.awk?6.9:5.4;
+  const sp=f.awk?7.2:5.8;
   switch(f.st){
   case'idle':{if(decide(S,i))break;if(f.held&BTN.GUARD&&!S.over){set(f,'guard');break}move(f,sp);if(dst(f,o)<11||!(f.mx||f.mz))face(f,o,.22);else f.a=wrap(f.a+wrap(Math.atan2(f.mx,f.mz)-f.a)*.25);break}
   case'guard':{if(decide(S,i))break;move(f,1.9);face(f,o,.3);if(!(f.held&BTN.GUARD)){set(f,'idle')}break}
-  case'dash':{const v=f.t<11?17.5*(f.awk?1.15:1):17.5*Math.max(0,1-(f.t-10)/9);f.vx=f.dx*v;f.vz=f.dz*v;f.x+=f.vx*DT;f.z+=f.vz*DT;if(dst(f,o)<9)face(f,o,.2);if(f.t>13&&decide(S,i))break;if(f.t>=18)set(f,'idle');break}
+  case'dash':{const v=f.t<11?17.5*(f.awk?1.15:1):17.5*Math.max(0,1-(f.t-10)/9);f.vx=f.dx*v;f.vz=f.dz*v;f.x+=f.vx*DT;f.z+=f.vz*DT;if(dst(f,o)<9)face(f,o,.2);if(f.t>=10&&decide(S,i))break;if(f.t>=12&&f.held&BTN.GUARD){set(f,'guard');break}if(f.t>=17)set(f,'idle');break}
   case'jump':{f.vy-=22*DT;f.y+=f.vy*DT;f.x+=f.mx*4.5*DT;f.z+=f.mz*4.5*DT;f.vx=f.mx*4.5;f.vz=f.mz*4.5;face(f,o,.15);if(decide(S,i))break;if(f.y<=0){f.y=0;f.vy=0;set(f,'idle');S.ev.push({k:'land',i})}break}
   case'chase':{const k=cl(f.t/9,0,1);const w=Math.atan2(f.x-o.x,f.z-o.z),tx=o.x+Math.sin(w)*1.15,tz=o.z+Math.cos(w)*1.15;f.x+=(tx-f.x)*.32;f.z+=(tz-f.z)*.32;f.y+=(Math.max(1.5,o.y)-f.y)*.34;face(f,o);if(o.st==='air'){o.vy=Math.max(o.vy,1.2);}if(f.t>=10){set(f,'float');f.vy=2.5;f.chain=0}break}
   case'float':{f.vy-=(f.t<16?6:20)*DT;f.y+=f.vy*DT;face(f,o,.3);if(decide(S,i))break;if(f.y<=0){f.y=0;f.vy=0;set(f,'idle');S.ev.push({k:'land',i})}break}
@@ -83,9 +83,11 @@ function act(S,i){const f=S.fs[i],o=S.fs[1-i];f.t++;if(f.inv>0)f.inv--;if(f.dcd>
     if(M.air){f.vy=f.t<M.can?0:f.vy-14*DT;f.y+=f.vy*DT;if(f.y<=0){f.y=0;f.vy=0;set(f,'lag');S.ev.push({k:'land',i});break}}
     if(M.shot===f.t){S.shots.push({i,x:f.x+Math.sin(f.a)*1.2,z:f.z+Math.cos(f.a)*1.2,a:f.a,t:0});S.ev.push({k:'shot',i})}
     for(let h=0;h<M.hits.length;h++){const[t,H]=M.hits[h];if(M.seek?f.t>=M.seek[0]+2&&f.t<M.seek[1]&&!f.hit:f.t===t){if(M.ground)S.ev.push({k:'ground',i,r:M.r,mv:f.mv});if(reach(f,o,M)){if(M.seek)f.hit=1;strike(S,i,H,M)}else if(!M.seek)S.ev.push({k:'whiff',i})}}
-    if(decide(S,i))break;if(M.m1&&f.t===M.can)f.cT=26;if(f.t>=M.end){if(M.air&&f.y>0)set(f,'fall');else set(f,'idle');f.ok=0}break}
+    /* 押しっぱなしでも続く / 基本の攻撃は途中から守りへ移れる */
+    if(!f.buf&&f.held&BTN.ATK&&M.m1&&f.t>=M.can){f.buf=BTN.ATK;f.bufT=2}
+    if(decide(S,i))break;if(M.m1&&!M.air&&f.t>=M.can&&f.held&BTN.GUARD&&!S.over){set(f,'guard');break}if(M.m1&&f.t===M.can)f.cT=26;if(f.t>=M.end){if(M.air&&f.y>0)set(f,'fall');else set(f,'idle');f.ok=0}break}
   case'fall':{f.vy-=22*DT;f.y+=f.vy*DT;if(f.y<=0){f.y=0;f.vy=0;set(f,'idle');S.ev.push({k:'land',i})}break}
-  case'lag':if(f.t>=15)set(f,'idle');break;
+  case'lag':if(f.t>=(f.buf?8:13))set(f,'idle');break;
   case'hurt':{if(burst(S,i))break;f.x+=f.vx*DT;f.z+=f.vz*DT;f.vx*=.86;f.vz*=.86;if(f.t>=f.stun)set(f,'idle');break}
   case'broke':{if(f.t>=78){set(f,'idle');f.gd=60}break}
   case'air':{if(burst(S,i))break;f.vy-=(f.cb.l&&f.fly!=='blow'?17:20)*DT;f.x+=f.vx*DT;f.z+=f.vz*DT;f.y+=f.vy*DT;const v=Math.hypot(f.vx,f.vz);
@@ -99,7 +101,7 @@ function act(S,i){const f=S.fs[i],o=S.fs[1-i];f.t++;if(f.inv>0)f.inv--;if(f.dcd>
   if(f.st!=='air'&&f.st!=='hurt'&&f.st!=='down'&&f.y<0)f.y=0;
   const r=Math.hypot(f.x,f.z);if(r>RING-.7){f.x*=(RING-.7)/r;f.z*=(RING-.7)/r}
   if(f.st!=='air')for(const p of S.pil)if(p.hp>0){const d=Math.hypot(f.x-p.x,f.z-p.z);if(d<1.15&&d>.001){if(f.st==='atk'&&MV[f.mv].seek&&f.awk){p.hp=0;S.ev.push({k:'pillar',n:S.pil.indexOf(p),x:p.x,z:p.z,vx:f.vx,vz:f.vz})}else{f.x=p.x+(f.x-p.x)/d*1.15;f.z=p.z+(f.z-p.z)/d*1.15}}}}
-function move(f,sp){const k=.2;f.vx+=(f.mx*sp-f.vx)*k;f.vz+=(f.mz*sp-f.vz)*k;f.x+=f.vx*DT;f.z+=f.vz*DT}
+function move(f,sp){const k=Math.hypot(f.mx,f.mz)>.1?.34:.45;f.vx+=(f.mx*sp-f.vx)*k;f.vz+=(f.mz*sp-f.vz)*k;f.x+=f.vx*DT;f.z+=f.vz*DT}
 function reach(f,o,M){const d=dst(f,o),dy=Math.abs(o.y-f.y);if(M.ground)return d<M.r&&o.y<2.2;if(d>M.r||dy>(M.air?2.6:2.1))return false;if(d<.9)return true;const w=Math.atan2(o.x-f.x,o.z-f.z);return Math.cos(wrap(w-f.a))>M.w}
 function area(S,i,r,H){const f=S.fs[i],o=S.fs[1-i];S.ev.push({k:'ground',i,r,mv:'dive'});if(dst(f,o)<r&&o.y<1.6)strike(S,i,H,{})}
 function splat(S,i,d,keep){const f=S.fs[i],o=S.fs[1-i];if(f.cb.w){f.vx*=.3;f.vz*=.3;return}f.cb.w=1;o.s.wall++;hurt(S,1-i,d);f.vx*=keep;f.vz*=keep;if(keep<0){f.vy=5.2;f.fly='splat'}S.stop=Math.max(S.stop,7)}
